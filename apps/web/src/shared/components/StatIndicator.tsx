@@ -1,5 +1,4 @@
 import Box from "@mui/material/Box";
-import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
@@ -20,12 +19,6 @@ export function StatIndicator({
   color = "primary",
 }: Props) {
   const hasMaximum = maximum !== undefined;
-
-  const progress =
-    value !== undefined && maximum !== undefined && maximum > 0
-      ? Math.min(100, Math.max(0, (value / maximum) * 100))
-      : 0;
-
   const formattedValue = value?.toLocaleString() ?? "-";
 
   const displayValue = hasMaximum
@@ -33,7 +26,7 @@ export function StatIndicator({
     : formattedValue;
 
   return (
-    <Stack spacing={0.5} sx={{ minWidth: 0 }}>
+    <Stack spacing={0.5} sx={{ minWidth: 0, alignItems: "center" }}>
       <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
         <Box
           sx={{
@@ -57,20 +50,6 @@ export function StatIndicator({
           {displayValue}
         </Typography>
       </Stack>
-
-      {hasMaximum && (
-        <LinearProgress
-          variant="determinate"
-          value={progress}
-          color={color}
-          aria-label={label}
-          sx={{ height: 4 }}
-        />
-      )}
-
-      <Typography variant="caption" color="textSecondary">
-        {label}
-      </Typography>
     </Stack>
   );
 }

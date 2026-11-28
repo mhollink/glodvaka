@@ -37,7 +37,7 @@ export function GameLayout() {
           py: { xs: 1, md: 2 },
         }}
       >
-        <Box sx={{ maxWidth: 1440, mx: "auto" }}>
+        <Box sx={{ maxWidth: 1440, px: { xs: 1.5, md: 3 }, mx: "auto" }}>
           <ActiveActivity />
         </Box>
       </Box>

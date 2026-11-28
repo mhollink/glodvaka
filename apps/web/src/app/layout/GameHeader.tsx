@@ -40,11 +40,11 @@ export function GameHeader() {
             "brand location settings"
             "stats stats stats"
           `,
-          md: `"brand location stats settings"`,
+          md: `"brand stats location settings"`,
         },
         gridTemplateColumns: {
           xs: "auto minmax(0, 1fr) auto",
-          md: "auto minmax(0, 1fr) minmax(0, 380px) auto",
+          md: "minmax(0, 1fr) auto minmax(0, 1fr) auto",
         },
         alignItems: "center",
         gap: { xs: 1.5, md: 3 },
@@ -117,6 +117,7 @@ function CurrentLocation() {
       sx={{
         gridArea: "location",
         alignItems: "center",
+        justifySelf: "end",
         color: "text.primary",
         textDecoration: "none",
         minWidth: 0,
@@ -160,6 +161,10 @@ function CharacterStatistics() {
         gridArea: "stats",
         display: "grid",
         gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        justifySelf: {
+          xs: "space-around",
+          md: "center",
+        },
         gap: { xs: 1.5, md: 2 },
       }}
     >
@@ -190,27 +195,12 @@ function BackpackIndicator() {
   const capacity = useGameStore(selectBackpackCapacity);
 
   return (
-    <Box
-      component={Link}
-      to="/inventory"
-      aria-label="Open inventory"
-      sx={{
-        textDecoration: "none",
-        color: "text.primary",
-        minWidth: 0,
-        borderRadius: 1,
-        "&:hover": {
-          bgcolor: "action.hover",
-        },
-      }}
-    >
-      <StatIndicator
-        label="Backpack"
-        icon={<LuBackpack size={18} aria-hidden />}
-        value={usedSlots}
-        maximum={capacity}
-      />
-    </Box>
+    <StatIndicator
+      label="Backpack"
+      icon={<LuBackpack size={18} aria-hidden />}
+      value={usedSlots}
+      maximum={capacity}
+    />
   );
 }
 
