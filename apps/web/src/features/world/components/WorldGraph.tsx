@@ -18,13 +18,15 @@ interface Props {
   readonly onSelect: (nodeId: string) => void;
 }
 
-const colors: Readonly<Record<WorldNodeKind, string>> = {
+const nodeBackgrounds: Readonly<Record<WorldNodeKind, string>> = {
   settlement: "#D5AC70",
   gathering: "#83BA91",
   combat: "#D48080",
-  mixed: "#74C9C4",
+  mixed: "linear-gradient(90deg, #83BA91 50%, #D48080 50%)",
   site: "#A4B1C2",
 };
+const mapBackground = "#16232B";
+const playerLocationColor = "#BE9AF5";
 
 export function WorldGraph({
   graph,
@@ -168,9 +170,11 @@ function NodeMarker({ node, selected, current, onSelect }: NodeMarkerProps) {
           width: settlement ? 17 : 12,
           height: settlement ? 17 : 12,
           borderRadius: settlement ? 1 : "50%",
-          bgcolor: colors[node.kind],
+          background: nodeBackgrounds[node.kind],
 
-          boxShadow: current ? "0 0 0 4px #7EA8DB" : "none",
+          boxShadow: current
+            ? `0 0 0 2px ${mapBackground}, 0 0 0 5px ${playerLocationColor}`
+            : "none",
         }}
       />
 
@@ -209,7 +213,7 @@ function GraphLegend() {
         alignItems: "center",
       }}
     >
-      {Object.entries(colors)
+      {Object.entries(nodeBackgrounds)
         .filter(([kind]) => kind !== "site")
         .map(([kind, color]) => (
           <Stack
@@ -223,7 +227,7 @@ function GraphLegend() {
                 width: 10,
                 height: 10,
                 borderRadius: kind === "settlement" ? 0.5 : "50%",
-                bgcolor: color,
+                background: color,
               }}
             />
 
@@ -233,9 +237,18 @@ function GraphLegend() {
           </Stack>
         ))}
 
-      <Typography variant="caption" color="primary.main">
-        Blue ring: current location
-      </Typography>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+        <Box
+          sx={{
+            width: 10,
+            height: 10,
+            borderRadius: "50%",
+            border: `2px solid ${playerLocationColor}`,
+          }}
+        />
+
+        <Typography variant="caption">Current location</Typography>
+      </Stack>
     </Stack>
   );
 }
