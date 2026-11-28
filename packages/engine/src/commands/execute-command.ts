@@ -1,9 +1,10 @@
 import type { GameContent } from "@runemark/content";
-import type {
-  ActivityDefinition,
-  ActivitySession,
-  Character,
-  GameSave,
+import {
+  type ActivityDefinition,
+  type ActivitySession,
+  type Character,
+  type GameSave,
+  getUnmetSkillRequirements,
 } from "@runemark/domain";
 import { tryProduce } from "../activities/production-operations";
 import { transitionToTravel } from "../activities/shared/activity-session";
@@ -49,6 +50,13 @@ function createActivitySession(
   activityId: string,
 ): ActivitySession {
   const { node, activity } = resolveActivity(content, nodeId, activityId);
+  const unmetRequirements = getUnmetSkillRequirements(
+    character.skills,
+    activity.requirements,
+  );
+  if (unmetRequirements.length > 0) {
+    throw new Error(`Skill requirements not met for ${activity.name}.`);
+  }
   const requiresBank = requiresBankBeforeActivity(character, activity, content);
   const route = requiresBank
     ? findNearestBank(content, character.nodeId)

@@ -7,6 +7,7 @@ import type { GameCommand, SimulationResult } from "./simulation-types";
 export { isActivityAvailableAtNode } from "./activities/shared/resolve-activity";
 export { getPlayerCombatStats } from "./combat/player-stats";
 export { BANKING_DURATION_MS } from "./logistics/config";
+export { guaranteedDrops } from "./loot/resolve-loot";
 export type {
   GameCommand,
   GameEvent,
