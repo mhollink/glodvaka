@@ -1,44 +1,60 @@
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import { LuPickaxe } from "react-icons/lu";
-import {
-  selectActiveActivity,
-  selectStartActivity,
-  useGameStore,
-} from "@/game";
-import { PlaceholderPage } from "@/shared/components/PlaceholderPage";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import { gameContent } from "@runemark/content";
+import { useMemo } from "react";
+import { Navigate, useParams } from "react-router";
+import { createActivityCatalog } from "@/features/activities/activity-catalog";
+import { selectNodeId, useGameStore } from "@/game";
+import { SkillNavigation } from "./components/SkillNavigation";
+import { SkillOverview } from "./components/SkillOverview";
+
+const defaultSkill =
+  gameContent.skills.mining ?? Object.values(gameContent.skills)[0];
 
 export function SkillsPage() {
-  const startActivity = useGameStore(selectStartActivity);
-  const activity = useGameStore(selectActiveActivity);
+  const { skillId } = useParams();
+  const nodeId = useGameStore(selectNodeId);
 
-  const mining =
-    activity?.activityId === "mine-copper" &&
-    activity.nodeId === "goldvale-copper-mine" &&
-    activity.status === "running";
+  const node = nodeId
+    ? (gameContent.locations[nodeId] ?? gameContent.sites[nodeId])
+    : undefined;
+
+  const regionId = node?.regionId;
+
+  const catalog = useMemo(
+    () => (regionId ? createActivityCatalog(gameContent, regionId) : []),
+    [regionId],
+  );
+
+  const selectedSkill = skillId ? gameContent.skills[skillId] : undefined;
+
+  if (!defaultSkill) {
+    return <Alert severity="info">No skills are currently defined.</Alert>;
+  }
+
+  if (!selectedSkill) {
+    return <Navigate to={`/skills/${defaultSkill.id}`} replace />;
+  }
 
   return (
-    <PlaceholderPage
-      title="Skills"
-      description="Train your skills and unlock new activities."
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: {
+          xs: "minmax(0, 1fr)",
+          md: "260px minmax(0, 1fr)",
+        },
+        gap: { xs: 2, md: 3 },
+        alignItems: "start",
+      }}
     >
-      <Stack spacing={2} sx={{ alignItems: "flex-start" }}>
-        <Typography variant="h6">Mining</Typography>
+      <SkillNavigation selectedSkill={selectedSkill} />
 
-        <Typography color="textSecondary">
-          Temporary activity selection.
-        </Typography>
-
-        <Button
-          variant="contained"
-          startIcon={<LuPickaxe size={18} />}
-          disabled={mining}
-          onClick={() => startActivity("goldvale-copper-mine", "mine-copper")}
-        >
-          Mine copper
-        </Button>
-      </Stack>
-    </PlaceholderPage>
+      <SkillOverview
+        key={`${selectedSkill.id}:${regionId}`}
+        skill={selectedSkill}
+        catalog={catalog}
+      />
+    </Box>
   );
 }

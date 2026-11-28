@@ -1,0 +1,121 @@
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
+import Typography from "@mui/material/Typography";
+import { levelForExperience, type SkillDefinition } from "@runemark/domain";
+import { useState } from "react";
+import {
+  type ActivityCatalogEntry,
+  getActivitiesForSkill,
+} from "@/features/activities/activity-catalog";
+import { ActivityList } from "@/features/activities/components/ActivityList";
+import { selectSkillExperience, useGameStore } from "@/game";
+import { SkillIcon } from "@/shared/components/SkillIcon";
+import { SkillProgress } from "@/shared/components/SkillProgress";
+import { SkillUnlocks } from "./SkillUnlocks";
+
+interface Props {
+  readonly skill: SkillDefinition;
+  readonly catalog: readonly ActivityCatalogEntry[];
+}
+
+export function SkillOverview({ skill, catalog }: Props) {
+  const experience = useGameStore(selectSkillExperience(skill.id)) ?? 0;
+
+  const level = levelForExperience(experience);
+
+  const [tab, setTab] = useState<"activities" | "unlocks">("activities");
+
+  const entries = getActivitiesForSkill(catalog, skill);
+
+  return (
+    <Stack spacing={2}>
+      <Paper variant="outlined" sx={{ p: 3 }}>
+        <Stack spacing={2}>
+          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+            <Box
+              sx={{
+                width: 56,
+                height: 56,
+                bgcolor: "background.default",
+                borderRadius: 2,
+                display: "grid",
+                placeItems: "center",
+              }}
+            >
+              <SkillIcon skillId={skill.id} size={36} />
+            </Box>
+
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h5" component="h1">
+                {skill.name}
+              </Typography>
+
+              <Typography color="textSecondary">Level {level}</Typography>
+            </Box>
+          </Stack>
+
+          <SkillProgress
+            experience={experience}
+            color={skill.icon?.color}
+            label={`${skill.name} level progress`}
+            showDetails
+          />
+        </Stack>
+      </Paper>
+
+      <Tabs
+        value={tab}
+        onChange={(_, value) => setTab(value)}
+        aria-label="Skill details"
+        sx={{
+          borderBottom: 1,
+          borderColor: "divider",
+        }}
+      >
+        <Tab
+          value="activities"
+          label="Activities"
+          id="skill-activities-tab"
+          aria-controls="skill-activities-panel"
+        />
+
+        <Tab
+          value="unlocks"
+          label="Unlocks"
+          id="skill-unlocks-tab"
+          aria-controls="skill-unlocks-panel"
+        />
+      </Tabs>
+
+      {tab === "activities" ? (
+        <Stack
+          spacing={2}
+          role="tabpanel"
+          id="skill-activities-panel"
+          aria-labelledby="skill-activities-tab"
+        >
+          {skill.category === "combat" && (
+            <Alert severity="info">
+              Combat currently awards Attack and Constitution experience.
+              Strength and Defense training will be introduced later.
+            </Alert>
+          )}
+
+          <ActivityList entries={entries} />
+        </Stack>
+      ) : (
+        <Box
+          role="tabpanel"
+          id="skill-unlocks-panel"
+          aria-labelledby="skill-unlocks-tab"
+        >
+          <SkillUnlocks skill={skill} level={level} catalog={catalog} />
+        </Box>
+      )}
+    </Stack>
+  );
+}

@@ -16,6 +16,7 @@ export * from "./monsters/monster-definition";
 export * from "./save/game-save";
 export * from "./skills/skill";
 export * from "./skills/skill-progress";
+export * from "./skills/skill-requirement";
 export * from "./world/location";
 export * from "./world/node";
 export * from "./world/region";
