@@ -5,7 +5,7 @@ import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { gameContent } from "@runemark/content";
-import { LuActivity, LuSwords } from "react-icons/lu";
+import { LuActivity, LuFootprints, LuLandmark, LuSwords } from "react-icons/lu";
 import { Link } from "react-router";
 import { selectActiveActivity, selectStopActivity, useGameStore } from "@/game";
 import { GameIcon } from "@/shared/icons/GameIcon";
@@ -32,11 +32,11 @@ export function ActiveActivity() {
 
   const presentation = getActivityPresentation(session, activity);
 
+  const blocked = session.status === "blocked";
+  const banking = session.phase === "banking";
   const traveling =
     session.phase === "travel-to-bank" ||
     session.phase === "travel-to-activity";
-
-  const blocked = session.status === "blocked";
 
   return (
     <Paper
@@ -59,7 +59,11 @@ export function ActiveActivity() {
               flexShrink: 0,
             }}
           >
-            {activity?.kind === "combat" ? (
+            {traveling ? (
+              <LuFootprints size={26} aria-hidden />
+            ) : banking ? (
+              <LuLandmark size={26} aria-hidden />
+            ) : activity?.kind === "combat" ? (
               <LuSwords size={26} aria-hidden />
             ) : (
               <GameIcon icon={skill?.icon} size={26} />

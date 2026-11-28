@@ -10,9 +10,6 @@ export function GameNavigation() {
       aria-label="Main navigation"
       sx={{
         bgcolor: "background.paper",
-        borderColor: "divider",
-        borderTop: { xs: 1, md: 0 },
-        borderBottom: { xs: 0, md: 1 },
         display: "flex",
         justifyContent: { xs: "space-around", md: "center" },
         gap: { xs: 0, md: 2 },
