@@ -1,4 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
+import { BankPage } from "@/features/bank/BankPage";
+import { InventoryPage } from "@/features/inventory/InventoryPage";
 import { SkillsPage } from "@/features/skills/SkillsPage";
 import { PlaceholderPage } from "@/shared/components/PlaceholderPage";
 import { GameLayout } from "./layout/GameLayout";
@@ -21,25 +23,9 @@ export function AppRouter() {
           }
         />
 
-        <Route
-          path="inventory"
-          element={
-            <PlaceholderPage
-              title="Inventory"
-              description="Manage the resources carried in your backpack."
-            />
-          }
-        />
+        <Route path="inventory" element={<InventoryPage />} />
 
-        <Route
-          path="bank"
-          element={
-            <PlaceholderPage
-              title="Bank"
-              description="View your stored resources and equipment."
-            />
-          }
-        />
+        <Route path="bank" element={<BankPage />} />
 
         <Route
           path="journal"
