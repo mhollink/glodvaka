@@ -1,0 +1,171 @@
+import type { GameContent } from "@runemark/content";
+import type { TravelRouteDefinition } from "@runemark/domain";
+import { describe, expect, it } from "vitest";
+import { testContent } from "@/test/fixtures/test-content";
+import type { RegionLayout } from "./layouts";
+import {
+  createRegionGraph,
+  getNodeConnections,
+  getRegionalNodes,
+} from "./world-model";
+
+const route: TravelRouteDefinition = {
+  id: "town-to-mine",
+  fromId: "test-town",
+  toId: "test-mine",
+  durationMs: 5_000,
+};
+
+const content: GameContent = {
+  ...testContent,
+
+  activities: {
+    "mine-copper": {
+      id: "mine-copper",
+      name: "Mine Copper",
+      kind: "gathering",
+      skillId: "mining",
+      durationMs: 5_000,
+      experiencePerAction: 5,
+      rewards: {
+        kind: "fixed",
+        drops: [{ itemId: "copper-ore", quantity: 1 }],
+      },
+    },
+  },
+
+  sites: {
+    "test-mine": {
+      id: "test-mine",
+      name: "Test mine",
+      regionId: "test-region",
+      activityIds: ["mine-copper"],
+    },
+  },
+
+  routes: {
+    [route.id]: route,
+  },
+};
+
+const layout: RegionLayout = {
+  "test-town": [20, 40],
+  "test-mine": [80, 60],
+};
+
+describe("Regional world nodes", () => {
+  it("finds nodes in the selected region", () => {
+    const nodes = getRegionalNodes(content, "test-region");
+
+    expect(nodes.map((node) => node.id)).toEqual(["test-mine", "test-town"]);
+  });
+
+  it("classifies settlements correctly", () => {
+    const nodes = getRegionalNodes(content, "test-region");
+
+    expect(nodes.find((node) => node.id === "test-town")?.kind).toBe(
+      "settlement",
+    );
+  });
+
+  it("classifies gathering sites from their activities", () => {
+    const nodes = getRegionalNodes(content, "test-region");
+
+    expect(nodes.find((node) => node.id === "test-mine")?.kind).toBe(
+      "gathering",
+    );
+  });
+
+  it("excludes nodes from other regions", () => {
+    expect(getRegionalNodes(content, "unknown-region")).toEqual([]);
+  });
+});
+
+describe("Region graph", () => {
+  const nodes = getRegionalNodes(content, "test-region");
+
+  it("assigns presentation coordinates to nodes", () => {
+    const graph = createRegionGraph(nodes, [route], layout);
+
+    expect(graph?.nodes).toContainEqual(
+      expect.objectContaining({
+        id: "test-town",
+        x: 20,
+        y: 40,
+      }),
+    );
+  });
+
+  it("resolves route endpoints", () => {
+    const graph = createRegionGraph(nodes, [route], layout);
+
+    expect(graph?.routes).toEqual([
+      {
+        route,
+        from: expect.objectContaining({
+          id: "test-town",
+        }),
+        to: expect.objectContaining({
+          id: "test-mine",
+        }),
+      },
+    ]);
+  });
+
+  it("excludes routes outside the regional graph", () => {
+    const externalRoute: TravelRouteDefinition = {
+      id: "town-to-other-region",
+      fromId: "test-town",
+      toId: "other-town",
+      durationMs: 10_000,
+    };
+
+    const graph = createRegionGraph(nodes, [route, externalRoute], layout);
+
+    expect(graph?.routes).toHaveLength(1);
+  });
+
+  it("returns no graph when a layout is unavailable", () => {
+    expect(createRegionGraph(nodes, [route], undefined)).toBeNull();
+  });
+
+  it("returns no graph when a node has no coordinates", () => {
+    expect(
+      createRegionGraph(nodes, [route], {
+        "test-town": [20, 40],
+      }),
+    ).toBeNull();
+  });
+});
+
+describe("Node connections", () => {
+  it("finds outgoing connections", () => {
+    const connections = getNodeConnections(content, "test-town");
+
+    expect(connections).toEqual([
+      {
+        route,
+        destination: expect.objectContaining({
+          id: "test-mine",
+        }),
+      },
+    ]);
+  });
+
+  it("finds incoming connections", () => {
+    const connections = getNodeConnections(content, "test-mine");
+
+    expect(connections).toEqual([
+      {
+        route,
+        destination: expect.objectContaining({
+          id: "test-town",
+        }),
+      },
+    ]);
+  });
+
+  it("returns no connections for an unknown node", () => {
+    expect(getNodeConnections(content, "unknown-node")).toEqual([]);
+  });
+});

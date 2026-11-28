@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import {
   createActivityCatalog,
+  getActivitiesAtNode,
   getActivitiesForSkill,
   getActivityRequiredLevel,
 } from "./activity-catalog";
@@ -157,5 +158,31 @@ describe("Activity catalog", () => {
     };
 
     expect(getActivityRequiredLevel(activity, "mining")).toBe(15);
+  });
+
+  it("finds activities at the selected site", () => {
+    const entries = getActivitiesAtNode(catalog, "test-mine");
+
+    expect(entries.map(({ activity }) => activity.id)).toEqual(["mine-copper"]);
+  });
+
+  it("finds production activities at the required facility", () => {
+    const entries = getActivitiesAtNode(catalog, "test-forge");
+
+    expect(entries.map(({ activity }) => activity.id)).toEqual([
+      "smith-copper",
+    ]);
+  });
+
+  it("only includes the selected node in each entry", () => {
+    const entries = getActivitiesAtNode(catalog, "test-mine");
+
+    expect(entries).toHaveLength(1);
+
+    expect(entries[0]?.nodes.map((node) => node.id)).toEqual(["test-mine"]);
+  });
+
+  it("returns no activities at an unknown node", () => {
+    expect(getActivitiesAtNode(catalog, "unknown-node")).toEqual([]);
   });
 });

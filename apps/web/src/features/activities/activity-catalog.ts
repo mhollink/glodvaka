@@ -58,3 +58,18 @@ export function getActivitiesForSkill(
         first.activity.name.localeCompare(second.activity.name),
     );
 }
+
+export function getActivitiesAtNode(
+  catalog: readonly ActivityCatalogEntry[],
+  nodeId: string,
+): readonly ActivityCatalogEntry[] {
+  return catalog
+    .flatMap(({ activity, nodes }) => {
+      const node = nodes.find((candidate) => candidate.id === nodeId);
+
+      return node ? [{ activity, nodes: [node] }] : [];
+    })
+    .sort((first, second) =>
+      first.activity.name.localeCompare(second.activity.name),
+    );
+}

@@ -97,6 +97,7 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
             fullWidth
             label="Activity location"
             value={nodeId}
+            disabled={nodes.length === 1}
             onChange={(event) => setNodeId(event.target.value)}
           >
             {nodes.map((node) => (
