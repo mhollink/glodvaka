@@ -5,17 +5,8 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { PropsWithChildren } from "react";
-import {
-  selectCommandError,
-  selectDismissCommandError,
-  selectDismissOfflineReport,
-  selectGameStatus,
-  selectOfflineReport,
-  selectRuntimeError,
-  selectStorageError,
-  useGameStore,
-} from "@/game";
-import { RunemarkLogo } from "./RunemarkLogo";
+import { selectGameStatus, selectRuntimeError, useGameStore } from "@/game";
+import { RunemarkLogo } from "@/shared/components/RunemarkLogo";
 
 type Props = PropsWithChildren<{
   readonly onReset: () => Promise<void>;
@@ -24,13 +15,6 @@ type Props = PropsWithChildren<{
 export function GameStateGate({ children, onReset }: Props) {
   const status = useGameStore(selectGameStatus);
   const runtimeError = useGameStore(selectRuntimeError);
-  const storageError = useGameStore(selectStorageError);
-  const commandError = useGameStore(selectCommandError);
-  const offlineReport = useGameStore(selectOfflineReport);
-
-  const dismissCommandError = useGameStore(selectDismissCommandError);
-
-  const dismissOfflineReport = useGameStore(selectDismissOfflineReport);
 
   if (status === "loading") {
     return (
@@ -71,31 +55,7 @@ export function GameStateGate({ children, onReset }: Props) {
     );
   }
 
-  return (
-    <>
-      {storageError && (
-        <Alert severity="warning">
-          Your progress could not be saved: {storageError}
-        </Alert>
-      )}
-
-      {commandError && (
-        <Alert severity="error" onClose={dismissCommandError}>
-          {commandError}
-        </Alert>
-      )}
-
-      {offlineReport && (
-        <Alert severity="success" onClose={dismissOfflineReport}>
-          While you were away, you completed{" "}
-          {offlineReport.summary.completedActions} actions and gained{" "}
-          {offlineReport.summary.coinsGained} coins.
-        </Alert>
-      )}
-
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }
 
 function CenteredScreen({ children }: PropsWithChildren) {
