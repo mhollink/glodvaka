@@ -111,7 +111,11 @@ function CurrentLocation() {
   return (
     <Stack
       component={Link}
-      to={region ? `/world/${region.id}` : "/world"}
+      to={
+        region && node
+          ? `/world/${region.id}?node=${encodeURIComponent(node.id)}`
+          : "/world"
+      }
       direction="row"
       spacing={1}
       sx={{

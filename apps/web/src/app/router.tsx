@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import { BankPage } from "@/features/bank/BankPage";
 import { InventoryPage } from "@/features/inventory/InventoryPage";
 import { SkillsPage } from "@/features/skills/SkillsPage";
+import { WorldPage } from "@/features/world/WorldPage.tsx";
 import { PlaceholderPage } from "@/shared/components/PlaceholderPage";
 import { GameLayout } from "./layout/GameLayout";
 
@@ -12,19 +13,8 @@ export function AppRouter() {
         <Route index element={<Navigate to="/skills" replace />} />
 
         <Route path="skills/:skillId?" element={<SkillsPage />} />
-
-        <Route
-          path="world/:regionId?"
-          element={
-            <PlaceholderPage
-              title="World"
-              description="Explore regions, settlements and activity sites."
-            />
-          }
-        />
-
+        <Route path="world/:regionId?" element={<WorldPage />} />
         <Route path="inventory" element={<InventoryPage />} />
-
         <Route path="bank" element={<BankPage />} />
 
         <Route

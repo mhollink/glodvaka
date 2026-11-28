@@ -19,6 +19,12 @@ export function ActivityList({ entries }: Props) {
     return activity?.status === "running" ? activity.activityId : undefined;
   });
 
+  const activeNodeId = useGameStore((state) => {
+    const activity = state.game?.activeActivity;
+
+    return activity?.status === "running" ? activity.nodeId : undefined;
+  });
+
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const selected = entries.find((entry) => entry.activity.id === selectedId);
@@ -41,7 +47,10 @@ export function ActivityList({ entries }: Props) {
             key={entry.activity.id}
             entry={entry}
             skills={skills}
-            active={activeActivityId === entry.activity.id}
+            active={
+              activeActivityId === entry.activity.id &&
+              entry.nodes.some((node) => node.id === activeNodeId)
+            }
             onConfigure={() => setSelectedId(entry.activity.id)}
           />
         ))}
