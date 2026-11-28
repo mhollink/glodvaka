@@ -4,4 +4,5 @@ export const bread = {
   id: "bread",
   name: "Bread",
   stackable: false,
+  icon: { name: "bread", color: "#D6A269" },
 } satisfies ItemDefinition;

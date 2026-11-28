@@ -5,6 +5,7 @@ export * from "./character/character";
 export * from "./character/currency";
 export * from "./combat/combat-progress";
 export * from "./combat/combat-stats";
+export * from "./common/icon-definition";
 export * from "./experience/experience-table";
 export * from "./inventory/inventory";
 export * from "./items/item-definition";

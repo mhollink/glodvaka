@@ -5,4 +5,5 @@ export const constitution = {
   name: "Constitution",
   category: "combat",
   initialLevel: 10,
+  icon: { name: "heart", color: "#D48080" },
 } satisfies SkillDefinition;

@@ -3,6 +3,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { GameRuntimePreview } from "@/app/GameRuntimePreview.tsx";
 import { GameStorePreview } from "@/app/GameStorePreview.tsx";
+import { ItemIconPreview } from "@/app/ItemIconPreview.tsx";
 import { RunemarkLogo } from "@/app/RunemarkLogo.tsx";
 
 export function App() {
@@ -35,6 +36,7 @@ export function App() {
 
         <GameStorePreview />
         <GameRuntimePreview />
+        <ItemIconPreview />
 
         <Typography variant="caption" color="textSecondary">
           Early development
