@@ -4,4 +4,5 @@ export const oakLog = {
   id: "oak-log",
   name: "Oak Log",
   stackable: false,
+  icon: { name: "log", color: "#AD8257" },
 } satisfies ItemDefinition;

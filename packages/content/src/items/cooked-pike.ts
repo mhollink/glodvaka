@@ -4,4 +4,5 @@ export const cookedPike = {
   id: "cooked-pike",
   name: "Pike",
   stackable: false,
+  icon: { name: "fish", color: "#B5A46F" },
 } satisfies ItemDefinition;
