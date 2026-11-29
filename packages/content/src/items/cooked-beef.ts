@@ -5,4 +5,8 @@ export const cookedBeef = {
   name: "Beef",
   stackable: false,
   icon: { name: "meat", color: "#D1A06A" },
+  consumable: {
+    kind: "food",
+    heals: 6,
+  },
 } satisfies ItemDefinition;

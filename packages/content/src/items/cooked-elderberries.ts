@@ -5,4 +5,8 @@ export const cookedElderberries = {
   name: "Cooked Elderberries",
   stackable: false,
   icon: { name: "berries-bowl", color: "#B789BE" },
+  consumable: {
+    kind: "food",
+    heals: 3,
+  },
 } satisfies ItemDefinition;
