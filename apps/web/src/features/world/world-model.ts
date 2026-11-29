@@ -34,7 +34,7 @@ export interface RegionGraph {
 
 export interface NodeConnection {
   readonly route: TravelRouteDefinition;
-  readonly destination: WorldNodeDefinition;
+  readonly destination: RegionalNode;
 }
 
 export function getWorldNode(
@@ -121,6 +121,10 @@ export function getNodeConnections(
   content: GameContent,
   nodeId: string,
 ): readonly NodeConnection[] {
+  const source = getWorldNode(content, nodeId);
+
+  if (!source) return [];
+
   return Object.values(content.routes)
     .flatMap((route) => {
       const destinationId =
@@ -134,9 +138,34 @@ export function getNodeConnections(
 
       const destination = getWorldNode(content, destinationId);
 
-      return destination ? [{ route, destination }] : [];
+      return destination
+        ? [
+            {
+              route,
+              destination: {
+                ...destination,
+                kind: getNodeKind(content, destination.id),
+              },
+            },
+          ]
+        : [];
     })
-    .sort((first, second) =>
-      first.destination.name.localeCompare(second.destination.name),
+    .sort(
+      (first, second) =>
+        connectionSortOrder(first, source.regionId) -
+          connectionSortOrder(second, source.regionId) ||
+        first.destination.name.localeCompare(second.destination.name),
     );
+}
+
+function connectionSortOrder(
+  connection: NodeConnection,
+  regionId: string,
+): number {
+  const { destination } = connection;
+
+  const regionOrder = destination.regionId === regionId ? 0 : 2;
+  const nodeOrder = destination.kind === "settlement" ? 0 : 1;
+
+  return regionOrder + nodeOrder;
 }

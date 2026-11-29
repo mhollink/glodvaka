@@ -5,7 +5,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Paper from "@mui/material/Paper";
-import { LuHouse, LuMapPin, LuSwords, LuTrees } from "react-icons/lu";
+import { nodePresentation } from "@/features/world/node-presentation.ts";
 import type { RegionalNode } from "../world-model";
 
 interface Props {
@@ -14,34 +14,6 @@ interface Props {
   readonly currentNodeId: string | undefined;
   readonly onSelect: (nodeId: string) => void;
 }
-
-const nodePresentation = {
-  settlement: {
-    icon: LuHouse,
-    color: "#D5AC70",
-    label: "Settlement",
-  },
-  gathering: {
-    icon: LuTrees,
-    color: "#83BA91",
-    label: "Gathering site",
-  },
-  combat: {
-    icon: LuSwords,
-    color: "#D48080",
-    label: "Combat site",
-  },
-  mixed: {
-    icon: LuMapPin,
-    color: "#74C9C4",
-    label: "Mixed activity site",
-  },
-  site: {
-    icon: LuMapPin,
-    color: "#A4B1C2",
-    label: "Activity site",
-  },
-} as const;
 
 export function WorldNodeList({
   nodes,

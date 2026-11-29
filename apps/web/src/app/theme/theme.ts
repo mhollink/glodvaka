@@ -6,6 +6,9 @@ export const theme = createTheme({
     primary: {
       main: "#7ea8db",
     },
+    secondary: {
+      main: "#BE9AF5",
+    },
     success: {
       main: "#83ba91",
     },
