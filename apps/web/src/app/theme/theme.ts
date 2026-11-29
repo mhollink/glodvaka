@@ -69,6 +69,12 @@ export const theme = createTheme({
       },
     },
 
+    MuiAlert: {
+      defaultProps: {
+        variant: "outlined"
+      }
+    },
+
     MuiButton: {
       defaultProps: {
         disableElevation: true,
