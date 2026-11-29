@@ -15,8 +15,6 @@ export const ironMailShirt = {
         magic: -4,
       },
     },
-    requirements: [
-      {skillId: "defense", level: 15}
-    ]
-  }
+    requirements: [{ skillId: "defense", level: 15 }],
+  },
 } satisfies ItemDefinition;

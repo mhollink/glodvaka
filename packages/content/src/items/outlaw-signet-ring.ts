@@ -9,7 +9,7 @@ export const outlawSignetRing = {
     kind: "wearable",
     slot: "ring",
     bonuses: {
-      accuracy: 0.10,
+      accuracy: 0.1,
       defense: {
         melee: 2,
         ranged: 2,

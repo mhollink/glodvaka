@@ -15,8 +15,6 @@ export const ironHelmet = {
         magic: -2,
       },
     },
-    requirements: [
-      {skillId: "defense", level: 15}
-    ]
+    requirements: [{ skillId: "defense", level: 15 }],
   },
 } satisfies ItemDefinition;

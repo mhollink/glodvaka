@@ -1,4 +1,4 @@
-import type { GameSave } from "@runemark/domain";
+import type { EquipmentSlot, GameSave, ItemId } from "@runemark/domain";
 
 export interface SimulationSummary {
   readonly completedActions: number;
@@ -34,4 +34,12 @@ export type GameCommand =
       readonly nodeId: string;
       readonly activityId: string;
     }
-  | { readonly type: "STOP_ACTIVITY" };
+  | { readonly type: "STOP_ACTIVITY" }
+  | {
+      readonly type: "EQUIP_ITEM";
+      readonly itemId: ItemId;
+    }
+  | {
+      readonly type: "UNEQUIP_ITEM";
+      readonly slot: EquipmentSlot;
+    };
