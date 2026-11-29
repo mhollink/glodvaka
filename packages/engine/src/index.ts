@@ -26,6 +26,7 @@ export function executeCommand(
 ): SimulationResult {
   return executeGameCommand(state, gameContent, command, at);
 }
+export { getEquipmentAccessError } from "./equipment/equipment-access";
 export {
   findNearestBank,
   findShortestRoute,

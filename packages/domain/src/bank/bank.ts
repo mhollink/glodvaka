@@ -1,6 +1,7 @@
 import type { Inventory } from "../inventory/inventory";
 import { InsufficientItemsError } from "../inventory/inventory";
 import type { ItemId } from "../items/item-definition";
+import type { ItemQuantity } from "../items/item-quantity";
 import {
   assertNonEmptyString,
   assertPositiveSafeInteger,
@@ -23,16 +24,26 @@ export function depositInventory(
   bank: BankStorage,
   inventory: Inventory,
 ): BankStorage {
-  const items: Record<ItemId, number> = { ...bank.items };
+  return depositBankItems(bank, inventory.slots);
+}
 
-  for (const slot of inventory.slots) {
-    const total = (items[slot.itemId] ?? 0) + slot.quantity;
+export function depositBankItems(
+  bank: BankStorage,
+  deposits: readonly ItemQuantity[],
+): BankStorage {
+  const items = { ...bank.items };
+
+  for (const { itemId, quantity } of deposits) {
+    assertNonEmptyString(itemId, "Item ID");
+    assertPositiveSafeInteger(quantity, "Quantity");
+
+    const total = (items[itemId] ?? 0) + quantity;
 
     if (!Number.isSafeInteger(total)) {
       throw new RangeError("Bank item quantity overflow");
     }
 
-    items[slot.itemId] = total;
+    items[itemId] = total;
   }
 
   return { items };

@@ -1,4 +1,9 @@
-import type { EquipmentSlot, GameSave, ItemId } from "@runemark/domain";
+import type {
+  EquipmentSlot,
+  EquipmentSource,
+  GameSave,
+  ItemId,
+} from "@runemark/domain";
 
 export interface SimulationSummary {
   readonly completedActions: number;
@@ -42,6 +47,7 @@ export type GameCommand =
   | {
       readonly type: "EQUIP_ITEM";
       readonly itemId: ItemId;
+      readonly source?: EquipmentSource;
     }
   | {
       readonly type: "UNEQUIP_ITEM";
