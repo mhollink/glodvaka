@@ -10,10 +10,10 @@ export const goldvaleCoordinates = {
   "goldvale-willow-grove": [35, 53],
   "goldvale-wolf-clearing": [60, 28],
   "goldvale-greenwood": [20, 35],
-  "goldvale-outlaw-camp": [10, 26],
-  "goldvale-riverbend-quarry": [80, 8],
+  "goldvale-outlaw-camp": [12, 31],
+  "goldvale-riverbend-quarry": [70, 8],
   "goldvale-oakridge-woods": [85, 40],
-  "goldvale-old-barrow": [89, 80],
+  "goldvale-old-barrow": [80, 80],
   "goldvale-sunfield-farm": [34, 78],
   "goldvale-sunmead-meadows": [13, 82],
 } as const;

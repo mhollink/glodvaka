@@ -10,6 +10,7 @@ import type { LocationFacility, WorldNodeDefinition } from "@runemark/domain";
 import type { IconType } from "react-icons";
 import {
   LuAnvil,
+  LuArrowRight,
   LuFlame,
   LuHammer,
   LuLandmark,
@@ -20,6 +21,8 @@ import {
 } from "react-icons/lu";
 import type { ActivityCatalogEntry } from "@/features/activities/activity-catalog";
 import { ActivityList } from "@/features/activities/components/ActivityList";
+import { nodePresentation } from "../node-presentation";
+import type { NodeConnection } from "../world-model";
 import { getNodeConnections, type RegionalNode } from "../world-model";
 
 interface Props {
@@ -114,13 +117,12 @@ export function WorldNodeDetails({
             </Typography>
           ) : (
             <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 1 }}>
-              {connections.map(({ route, destination }) => (
-                <Chip
-                  key={route.id}
-                  label={`${destination.name} · ${route.durationMs / 1_000}s`}
-                  variant="outlined"
-                  clickable
-                  onClick={() => onSelectNode(destination)}
+              {connections.map((connection) => (
+                <ConnectionChip
+                  key={connection.route.id}
+                  connection={connection}
+                  regionId={node.regionId}
+                  onSelect={onSelectNode}
                 />
               ))}
             </Stack>
@@ -172,5 +174,53 @@ function Facilities({
         })}
       </Stack>
     </Stack>
+  );
+}
+
+interface ConnectionChipProps {
+  readonly connection: NodeConnection;
+  readonly regionId: string;
+  readonly onSelect: (node: WorldNodeDefinition) => void;
+}
+
+function ConnectionChip({
+  connection,
+  regionId,
+  onSelect,
+}: ConnectionChipProps) {
+  const { route, destination } = connection;
+
+  const presentation = nodePresentation[destination.kind];
+  const Icon = presentation.icon;
+
+  const external = destination.regionId !== regionId;
+
+  const destinationRegion = gameContent.regions[destination.regionId];
+
+  return (
+    <Chip
+      variant="outlined"
+      color={external ? "secondary" : "default"}
+      clickable
+      icon={<Icon size={16} color={presentation.color} aria-hidden />}
+      label={
+        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+          <span>{destination.name}</span>
+
+          {external && (
+            <Typography component="span" variant="caption" color="inherit">
+              · {destinationRegion?.name ?? destination.regionId}
+            </Typography>
+          )}
+
+          <Typography component="span" variant="caption" color="inherit">
+            · {route.durationMs / 1_000}s
+          </Typography>
+
+          {external && <LuArrowRight size={16} aria-hidden />}
+        </Stack>
+      }
+      onClick={() => onSelect(destination)}
+    />
   );
 }

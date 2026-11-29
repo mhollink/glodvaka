@@ -328,7 +328,7 @@ describe("game content", () => {
       }
     });
 
-    it("travel routes have unique bidirectional connections", () => {
+    it("travel routes have unique bidirectional connections.ts", () => {
       const connections = new Set<string>();
 
       for (const route of Object.values(gameContent.routes)) {

@@ -1,3 +1,4 @@
+import type { GameContent } from "@runemark/content";
 import { describe, expect, it } from "vitest";
 import { testContent } from "../testing/test-content";
 import { findNearestBank, findShortestRoute } from "./find-route";
@@ -54,5 +55,69 @@ describe("world navigation", () => {
       [],
     );
     expect(findNearestBank(testContent, "test-town")).toEqual([]);
+  });
+
+  describe("Inter-regional navigation", () => {
+    const content: GameContent = {
+      ...testContent,
+
+      regions: {
+        ...testContent.regions,
+        "other-region": {
+          id: "other-region",
+          name: "Other Region",
+        },
+      },
+
+      locations: {
+        ...testContent.locations,
+        "border-town": {
+          id: "border-town",
+          name: "Border Town",
+          regionId: "other-region",
+          facilities: [],
+        },
+      },
+
+      routes: {
+        ...testContent.routes,
+        bridge: {
+          id: "bridge",
+          fromId: "test-village",
+          toId: "border-town",
+          durationMs: 30_000,
+        },
+      },
+    };
+
+    it("finds a route across regional boundaries", () => {
+      const path = findShortestRoute(content, "test-town", "border-town");
+
+      expect(path?.map((leg) => leg.routeId)).toEqual([
+        "forest-route",
+        "village-route",
+        "bridge",
+      ]);
+    });
+
+    it("supports returning through a regional connection", () => {
+      const path = findShortestRoute(content, "border-town", "test-town");
+
+      expect(path?.map((leg) => leg.routeId)).toEqual([
+        "bridge",
+        "village-route",
+        "forest-route",
+      ]);
+    });
+
+    it("finds a bank in another region", () => {
+      const path = findNearestBank(content, "border-town");
+
+      expect(path?.map((leg) => leg.routeId)).toEqual([
+        "bridge",
+        "village-route",
+        "forest-route",
+      ]);
+    });
   });
 });

@@ -138,8 +138,8 @@ describe("Region graph", () => {
   });
 });
 
-describe("Node connections", () => {
-  it("finds outgoing connections", () => {
+describe("Node connections.ts", () => {
+  it("finds outgoing connections.ts", () => {
     const connections = getNodeConnections(content, "test-town");
 
     expect(connections).toEqual([
@@ -152,7 +152,7 @@ describe("Node connections", () => {
     ]);
   });
 
-  it("finds incoming connections", () => {
+  it("finds incoming connections.ts", () => {
     const connections = getNodeConnections(content, "test-mine");
 
     expect(connections).toEqual([
@@ -165,7 +165,76 @@ describe("Node connections", () => {
     ]);
   });
 
-  it("returns no connections for an unknown node", () => {
+  it("returns no connections.ts for an unknown node", () => {
     expect(getNodeConnections(content, "unknown-node")).toEqual([]);
+  });
+
+  it("sorts local settlements and sites before external destinations", () => {
+    const extendedContent: GameContent = {
+      ...content,
+
+      regions: {
+        ...content.regions,
+        external: {
+          id: "external",
+          name: "External Region",
+        },
+      },
+
+      locations: {
+        ...content.locations,
+        "local-village": {
+          id: "local-village",
+          name: "Z Village",
+          regionId: "test-region",
+        },
+        "external-town": {
+          id: "external-town",
+          name: "B Town",
+          regionId: "external",
+        },
+      },
+
+      sites: {
+        ...content.sites,
+        "external-site": {
+          id: "external-site",
+          name: "A Forest",
+          regionId: "external",
+          activityIds: [],
+        },
+      },
+
+      routes: {
+        ...content.routes,
+        village: {
+          id: "village",
+          fromId: "test-town",
+          toId: "local-village",
+          durationMs: 5_000,
+        },
+        bridge: {
+          id: "bridge",
+          fromId: "external-town",
+          toId: "test-town",
+          durationMs: 30_000,
+        },
+        forest: {
+          id: "forest",
+          fromId: "test-town",
+          toId: "external-site",
+          durationMs: 40_000,
+        },
+      },
+    };
+
+    const connections = getNodeConnections(extendedContent, "test-town");
+
+    expect(connections.map(({ destination }) => destination.id)).toEqual([
+      "local-village",
+      "test-mine",
+      "external-town",
+      "external-site",
+    ]);
   });
 });
