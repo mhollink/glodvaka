@@ -50,7 +50,7 @@ export function WorldGraph({
           sx={{
             position: "relative",
             minWidth: 840,
-            height: 510,
+            height: 640,
             bgcolor: "#16232B",
             backgroundImage:
               "radial-gradient(circle at 48% 45%, #223638, transparent 70%)",
