@@ -71,8 +71,8 @@ export const theme = createTheme({
 
     MuiAlert: {
       defaultProps: {
-        variant: "outlined"
-      }
+        variant: "outlined",
+      },
     },
 
     MuiButton: {

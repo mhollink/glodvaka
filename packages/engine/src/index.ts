@@ -5,9 +5,16 @@ import { simulateGame } from "./simulation";
 import type { GameCommand, SimulationResult } from "./simulation-types";
 
 export { isActivityAvailableAtNode } from "./activities/shared/resolve-activity";
+export { getCombatFoodCapacity } from "./combat/combat-food";
 export { getPlayerCombatStats } from "./combat/player-stats";
+export { getEquipmentAccessError } from "./equipment/equipment-access";
 export { BANKING_DURATION_MS } from "./logistics/config";
 export { guaranteedDrops } from "./loot/resolve-loot";
+export {
+  findNearestBank,
+  findShortestRoute,
+  routeDuration,
+} from "./navigation/find-route";
 export type {
   GameCommand,
   GameEvent,
@@ -26,9 +33,3 @@ export function executeCommand(
 ): SimulationResult {
   return executeGameCommand(state, gameContent, command, at);
 }
-export { getEquipmentAccessError } from "./equipment/equipment-access";
-export {
-  findNearestBank,
-  findShortestRoute,
-  routeDuration,
-} from "./navigation/find-route";

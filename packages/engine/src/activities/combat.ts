@@ -7,6 +7,11 @@ import {
   type MonsterDefinition,
   type WorldNodeDefinition,
 } from "@runemark/domain";
+import {
+  consumeCombatFood,
+  getEncounterFood,
+  restockCombatFood,
+} from "../combat/combat-food";
 import { advanceEncounter, createEncounter } from "../combat/encounter";
 import { getPlayerCombatStats } from "../combat/player-stats";
 import { guaranteedDrops } from "../loot/resolve-loot";
@@ -22,6 +27,7 @@ import {
   bankInventoryOrBlock,
   blockActivity,
   clearCombatProgress,
+  travelToBank,
 } from "./shared/activity-session";
 import { awardExperience } from "./shared/activity-summary";
 import { remainingSimulationTime } from "./shared/activity-time";
@@ -42,6 +48,7 @@ export function simulateCombat(
   const guaranteed = guaranteedDrops(monster.loot, content);
   simulateActivity(runtime, {
     advanceWork: (current) => advanceCombat(current, monster, guaranteed),
+    prepareAfterBanking: restockCombatFood,
   });
   return createSimulationResult(state, runtime);
 }
@@ -55,10 +62,19 @@ function advanceCombat(
     blockActivity(runtime, "PLAYER_DEFEATED");
     return;
   }
+
+  const food = getEncounterFood(runtime);
+
+  if (food && food.quantity === 0) {
+    travelToBank(runtime);
+    return;
+  }
+
   if (!canStoreCombatLoot(runtime, guaranteed)) {
     bankInventoryOrBlock(runtime);
     return;
   }
+
   const encounter = advanceEncounter(
     {
       progress: runtime.session.combat ?? createEncounter(monster.combat),
@@ -68,25 +84,51 @@ function advanceCombat(
     getPlayerCombatStats(runtime.character, runtime.content.items),
     monster.combat,
     remainingSimulationTime(runtime),
+    food,
   );
+
   runtime.cursor += encounter.consumedMs;
   runtime.randomState = encounter.randomState;
+
   runtime.character = {
     ...runtime.character,
     currentHitpoints: encounter.playerHitpoints,
   };
-  runtime.session = { ...runtime.session, combat: encounter.progress };
+
+  runtime.session = {
+    ...runtime.session,
+    combat: encounter.progress,
+  };
+
+  consumeCombatFood(runtime, encounter.foodConsumed);
+
   switch (encounter.outcome) {
     case "ongoing":
       return;
+
     case "player-killed":
       blockActivity(runtime, "PLAYER_DEFEATED");
       return;
+
+    case "food-depleted":
+      travelToBank(runtime);
+      return;
+
     case "monster-killed":
       completeEncounter(runtime, monster);
       break;
   }
-  if (!canStoreCombatLoot(runtime, guaranteed)) bankInventoryOrBlock(runtime);
+
+  const remainingFood = getEncounterFood(runtime);
+
+  if (remainingFood && remainingFood.quantity === 0) {
+    travelToBank(runtime);
+    return;
+  }
+
+  if (!canStoreCombatLoot(runtime, guaranteed)) {
+    bankInventoryOrBlock(runtime);
+  }
 }
 
 function completeEncounter(

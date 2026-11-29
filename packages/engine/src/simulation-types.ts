@@ -1,4 +1,5 @@
 import type {
+  CombatFoodConfiguration,
   EquipmentSlot,
   EquipmentSource,
   GameSave,
@@ -24,7 +25,8 @@ export type GameEvent = {
     | "INVENTORY_FULL"
     | "BANK_UNAVAILABLE"
     | "INSUFFICIENT_MATERIALS"
-    | "PLAYER_DEFEATED";
+    | "PLAYER_DEFEATED"
+    | "OUT_OF_FOOD";
 };
 
 export interface SimulationResult {
@@ -38,6 +40,7 @@ export type GameCommand =
       readonly type: "START_ACTIVITY";
       readonly nodeId: string;
       readonly activityId: string;
+      readonly food?: CombatFoodConfiguration;
     }
   | { readonly type: "STOP_ACTIVITY" }
   | {

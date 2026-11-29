@@ -30,6 +30,7 @@ const blockedReasons: Readonly<Record<GameEvent["reason"], string>> = {
   BANK_UNAVAILABLE: "No accessible bank could be reached.",
   INSUFFICIENT_MATERIALS: "You ran out of the required materials.",
   PLAYER_DEFEATED: "You were defeated during combat.",
+  OUT_OF_FOOD: "You ran out of the selected food in your bank.",
 };
 
 export function describeGameEvent(

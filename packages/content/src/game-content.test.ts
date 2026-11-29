@@ -555,6 +555,22 @@ describe("game content", () => {
         );
       }
     });
+
+    it("all food has valid healing properties", () => {
+      for (const item of Object.values(gameContent.items)) {
+        const consumable = item.consumable;
+
+        if (consumable?.kind !== "food") continue;
+
+        expect(item.stackable, item.id).toBe(false);
+
+        expect(Number.isSafeInteger(consumable.heals), item.id).toBe(true);
+
+        expect(consumable.heals, item.id).toBeGreaterThan(0);
+
+        expect(item.equipment, item.id).toBeUndefined();
+      }
+    });
   });
 
   describe("monsters", () => {

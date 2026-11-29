@@ -148,6 +148,34 @@ export function ItemDetails({ itemId, source }: Props) {
             )}
           </>
         )}
+
+        {item.consumable?.kind === "food" && (
+          <>
+            <Divider />
+
+            <Typography variant="subtitle2">Food</Typography>
+
+            <Stack
+              direction="row"
+              sx={{
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <Typography variant="body2" color="textSecondary">
+                Hitpoints restored
+              </Typography>
+
+              <Typography
+                variant="body2"
+                color="success.main"
+                sx={{ fontWeight: 600 }}
+              >
+                +{item.consumable.heals} HP
+              </Typography>
+            </Stack>
+          </>
+        )}
       </Stack>
     </Paper>
   );

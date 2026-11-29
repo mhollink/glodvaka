@@ -9,25 +9,31 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { gameContent } from "@runemark/content";
+import type { CombatFoodConfiguration as FoodConfiguration } from "@runemark/domain";
 import {
   countBankItem,
   countInventoryItem,
   getUnmetSkillRequirements,
   type ItemQuantity,
 } from "@runemark/domain";
-import { guaranteedDrops } from "@runemark/engine";
+import { getCombatFoodCapacity, guaranteedDrops } from "@runemark/engine";
 import { useState } from "react";
 import {
   selectBackpack,
+  selectBackpackCapacity,
   selectBank,
+  selectDispatch,
+  selectHasActiveOperation,
+  selectMaxHitpoints,
   selectNodeId,
   selectSkills,
-  selectStartActivity,
   useGameStore,
 } from "@/game";
 import { ItemIcon } from "@/shared/components/ItemIcon";
 import type { ActivityCatalogEntry } from "../activity-catalog";
 import { ActivityIcon } from "./ActivityIcon";
+
+import { CombatFoodConfiguration } from "./CombatFoodConfiguration";
 
 interface Props {
   readonly entry: ActivityCatalogEntry;
@@ -37,9 +43,14 @@ interface Props {
 export function ActivityConfigurationDialog({ entry, onClose }: Props) {
   const { activity, nodes } = entry;
 
+  const dispatch = useGameStore(selectDispatch);
+  const hasActiveActivity = useGameStore(selectHasActiveOperation);
   const currentNodeId = useGameStore(selectNodeId);
   const skills = useGameStore(selectSkills);
-  const startActivity = useGameStore(selectStartActivity);
+  const backpackCapacity = useGameStore(selectBackpackCapacity) ?? 0;
+  const maxHitpoints = useGameStore(selectMaxHitpoints) ?? 1;
+
+  const [food, setFood] = useState<FoodConfiguration>();
 
   const [nodeId, setNodeId] = useState(
     () =>
@@ -56,22 +67,38 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
     );
   });
 
-  const hasActiveActivity = useGameStore(
-    (state) => state.game?.activeActivity != null,
-  );
-
   const unmet = getUnmetSkillRequirements(skills ?? {}, activity.requirements);
+
+  const foodCapacity =
+    activity.kind === "combat"
+      ? getCombatFoodCapacity(gameContent, activity, backpackCapacity)
+      : 0;
+
+  const validFood =
+    food === undefined ||
+    (activity.kind === "combat" &&
+      food.quantity >= 1 &&
+      food.quantity <= foodCapacity &&
+      food.autoEatThreshold >= 1 &&
+      food.autoEatThreshold < maxHitpoints);
 
   const canStart =
     skills !== undefined &&
     unmet.length === 0 &&
     nodes.some((node) => node.id === nodeId) &&
+    validFood &&
     !alreadyRunning;
 
   function handleStart() {
     if (!canStart) return;
 
-    startActivity(nodeId, activity.id);
+    dispatch({
+      type: "START_ACTIVITY",
+      nodeId,
+      activityId: activity.id,
+      ...(activity.kind === "combat" && food ? { food } : {}),
+    });
+
     onClose();
   }
 
@@ -150,7 +177,15 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
           )}
 
           {activity.kind === "combat" && (
-            <CombatDetails monsterId={activity.monsterId} />
+            <>
+              <CombatDetails monsterId={activity.monsterId} />
+
+              <CombatFoodConfiguration
+                value={food}
+                maxQuantity={foodCapacity}
+                onChange={setFood}
+              />
+            </>
           )}
 
           {unmet.length > 0 && (

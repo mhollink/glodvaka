@@ -155,3 +155,119 @@ describe("combat encounter", () => {
     expect(second.playerHitpoints).toBe(direct.playerHitpoints);
   });
 });
+
+describe("Combat encounter food", () => {
+  const food = {
+    quantity: 3,
+    heals: 4,
+    autoEatThreshold: 9,
+  };
+
+  it("automatically eats after taking damage", () => {
+    const result = advanceEncounter(
+      createState(),
+      player,
+      monster,
+      3_000,
+      food,
+    );
+
+    expect(result.playerHitpoints).toBe(10);
+    expect(result.foodConsumed).toBe(1);
+    expect(result.outcome).toBe("ongoing");
+  });
+
+  it("does not reset attack timers when eating", () => {
+    const result = advanceEncounter(
+      createState(),
+      player,
+      monster,
+      3_000,
+      food,
+    );
+
+    expect(result.progress.playerAttackElapsedMs).toBe(1_000);
+
+    expect(result.progress.monsterAttackElapsedMs).toBe(0);
+  });
+
+  it("ends the encounter after consuming the last food", () => {
+    const result = advanceEncounter(createState(), player, monster, 60_000, {
+      ...food,
+      quantity: 1,
+    });
+
+    expect(result.outcome).toBe("food-depleted");
+    expect(result.consumedMs).toBe(3_000);
+    expect(result.foodConsumed).toBe(1);
+    expect(result.playerHitpoints).toBe(10);
+  });
+
+  it("does not eat after receiving lethal damage", () => {
+    const result = advanceEncounter(
+      {
+        ...createState(),
+        playerHitpoints: 10,
+      },
+      player,
+      {
+        ...monster,
+        maxHit: 1,
+        defense: monster.defense,
+      },
+      3_000,
+      {
+        ...food,
+        autoEatThreshold: 1,
+      },
+    );
+
+    // A non-lethal hit does not trigger eating.
+    expect(result.foodConsumed).toBe(0);
+
+    const lethal = advanceEncounter(
+      {
+        ...createState(),
+        playerHitpoints: 2,
+      },
+      {
+        ...player,
+        defense: {
+          ...player.defense,
+          melee: -100,
+        },
+      },
+      monster,
+      3_000,
+      {
+        ...food,
+        autoEatThreshold: 1,
+      },
+    );
+
+    expect(lethal.outcome).toBe("player-killed");
+    expect(lethal.playerHitpoints).toBe(0);
+    expect(lethal.foodConsumed).toBe(0);
+  });
+
+  it("remains deterministic across simulation boundaries", () => {
+    const initial = createState();
+
+    const direct = advanceEncounter(initial, player, monster, 5_000, food);
+
+    const first = advanceEncounter(initial, player, monster, 3_000, food);
+
+    const second = advanceEncounter(first, player, monster, 2_000, {
+      ...food,
+      quantity: food.quantity - first.foodConsumed,
+    });
+
+    expect(second.progress).toEqual(direct.progress);
+
+    expect(second.playerHitpoints).toBe(direct.playerHitpoints);
+
+    expect(second.randomState).toBe(direct.randomState);
+
+    expect(first.foodConsumed + second.foodConsumed).toBe(direct.foodConsumed);
+  });
+});
