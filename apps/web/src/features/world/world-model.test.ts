@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import type { RegionLayout } from "./layouts";
 import {
+  createRegionGateways,
   createRegionGraph,
   getNodeConnections,
   getRegionalNodes,
@@ -236,5 +237,107 @@ describe("Node connections.ts", () => {
       "external-town",
       "external-site",
     ]);
+  });
+});
+
+describe("Regional gateways", () => {
+  const bridge: TravelRouteDefinition = {
+    id: "bridge",
+    fromId: "test-town",
+    toId: "external-town",
+    durationMs: 30_000,
+  };
+
+  const extendedContent: GameContent = {
+    ...content,
+
+    regions: {
+      ...content.regions,
+      external: {
+        id: "external",
+        name: "External Region",
+      },
+    },
+
+    locations: {
+      ...content.locations,
+      "external-town": {
+        id: "external-town",
+        name: "External Town",
+        regionId: "external",
+      },
+    },
+
+    routes: {
+      ...content.routes,
+      bridge,
+    },
+  };
+
+  const graph = createRegionGraph(
+    getRegionalNodes(extendedContent, "test-region"),
+    Object.values(extendedContent.routes),
+    layout,
+  );
+
+  it("creates a gateway for a regional connection", () => {
+    const gateways = createRegionGateways(extendedContent, graph, {
+      bridge: [90, 50],
+    });
+
+    expect(gateways).toEqual([
+      {
+        route: bridge,
+        from: expect.objectContaining({
+          id: "test-town",
+        }),
+        destination: expect.objectContaining({
+          id: "external-town",
+        }),
+        regionName: "External Region",
+        x: 90,
+        y: 50,
+      },
+    ]);
+  });
+
+  it("creates a gateway in the reverse direction", () => {
+    const externalGraph = createRegionGraph(
+      getRegionalNodes(extendedContent, "external"),
+      Object.values(extendedContent.routes),
+      { "external-town": [50, 50] },
+    );
+
+    const gateways = createRegionGateways(extendedContent, externalGraph, {
+      bridge: [10, 50],
+    });
+
+    expect(gateways).toEqual([
+      expect.objectContaining({
+        route: bridge,
+        from: expect.objectContaining({
+          id: "external-town",
+        }),
+        destination: expect.objectContaining({
+          id: "test-town",
+        }),
+      }),
+    ]);
+  });
+
+  it("does not create gateways for internal routes", () => {
+    expect(
+      createRegionGateways(extendedContent, graph, { [route.id]: [90, 50] }),
+    ).toEqual([]);
+  });
+
+  it("ignores gateways without presentation coordinates", () => {
+    expect(createRegionGateways(extendedContent, graph, {})).toEqual([]);
+  });
+
+  it("returns no gateways when the graph is unavailable", () => {
+    expect(
+      createRegionGateways(extendedContent, null, { bridge: [90, 50] }),
+    ).toEqual([]);
   });
 });
