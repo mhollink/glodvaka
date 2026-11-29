@@ -7,7 +7,7 @@ export const gatherElderberries = {
   skillId: "foraging",
   durationMs: 20_000,
   experiencePerAction: 20,
-  requirements: [{ skillId: "foraging", level: 1 }],
+  requirements: [{ skillId: "foraging", level: 5 }],
   rewards: {
     kind: "all",
     rewards: [
