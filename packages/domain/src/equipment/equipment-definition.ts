@@ -1,0 +1,54 @@
+import type { AttackType } from "../combat/combat-stats";
+import type { SkillId } from "../skills/skill";
+import type { SkillRequirement } from "../skills/skill-requirement";
+
+export const EQUIPMENT_SLOTS = [
+  "head",
+  "chest",
+  "legs",
+  "boots",
+  "gloves",
+  "neck",
+  "ring",
+  "main-hand",
+  "off-hand",
+  "tool",
+] as const;
+
+export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
+
+export interface EquipmentBonuses {
+  readonly maxHit?: number;
+  readonly accuracy?: number;
+  readonly defense?: Readonly<Partial<Record<AttackType, number>>>;
+}
+
+interface BaseEquipmentDefinition {
+  readonly requirements?: readonly SkillRequirement[];
+}
+
+export interface WeaponEquipmentDefinition extends BaseEquipmentDefinition {
+  readonly kind: "weapon";
+  readonly slot: "main-hand";
+  readonly hands: 1 | 2;
+  readonly attackType: AttackType;
+  readonly attackIntervalMs: number;
+  readonly bonuses?: EquipmentBonuses;
+}
+
+export interface WearableEquipmentDefinition extends BaseEquipmentDefinition {
+  readonly kind: "wearable";
+  readonly slot: Exclude<EquipmentSlot, "main-hand" | "tool">;
+  readonly bonuses?: EquipmentBonuses;
+}
+
+export interface ToolEquipmentDefinition extends BaseEquipmentDefinition {
+  readonly kind: "tool";
+  readonly slot: "tool";
+  readonly skillId: SkillId;
+}
+
+export type EquipmentDefinition =
+  | WeaponEquipmentDefinition
+  | WearableEquipmentDefinition
+  | ToolEquipmentDefinition;
