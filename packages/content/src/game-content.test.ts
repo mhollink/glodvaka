@@ -499,6 +499,62 @@ describe("game content", () => {
 
       expect(missing).toEqual([]);
     });
+
+    it("all equipment is non-stackable", () => {
+      for (const item of Object.values(gameContent.items)) {
+        if (!item.equipment) continue;
+
+        expect(item.stackable, item.id).toBe(false);
+      }
+    });
+
+    it("all equipment requirements reference valid skills", () => {
+      for (const item of Object.values(gameContent.items)) {
+        const seen = new Set<string>();
+
+        for (const requirement of item.equipment?.requirements ?? []) {
+          const { skillId, level } = requirement;
+
+          expect(gameContent.skills[skillId], item.id).toBeDefined();
+
+          expect(Number.isSafeInteger(level), item.id).toBe(true);
+
+          expect(level, item.id).toBeGreaterThanOrEqual(MIN_SKILL_LEVEL);
+
+          expect(level, item.id).toBeLessThanOrEqual(MAX_SKILL_LEVEL);
+
+          expect(seen.has(skillId), item.id).toBe(false);
+
+          seen.add(skillId);
+        }
+      }
+    });
+
+    it("all weapon attack intervals are valid", () => {
+      for (const item of Object.values(gameContent.items)) {
+        const equipment = item.equipment;
+
+        if (equipment?.kind !== "weapon") continue;
+
+        expect(Number.isSafeInteger(equipment.attackIntervalMs), item.id).toBe(
+          true,
+        );
+
+        expect(equipment.attackIntervalMs, item.id).toBeGreaterThan(0);
+      }
+    });
+
+    it("all tools reference existing gathering skills", () => {
+      for (const item of Object.values(gameContent.items)) {
+        const equipment = item.equipment;
+
+        if (equipment?.kind !== "tool") continue;
+
+        expect(gameContent.skills[equipment.skillId]?.category, item.id).toBe(
+          "gathering",
+        );
+      }
+    });
   });
 
   describe("monsters", () => {
