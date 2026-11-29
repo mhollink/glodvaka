@@ -17,56 +17,28 @@ export function equipItem(
   itemId: ItemId,
   items: ItemDefinitions,
 ): Character {
-  const item = items[itemId];
+  const change = getEquipmentChange(character, itemId, items);
 
-  if (!item) {
-    throw new Error(`Unknown item: ${itemId}`);
-  }
-
-  const definition = item.equipment;
-
-  if (!definition || item.stackable) {
-    throw new Error(`${item.name} cannot be equipped.`);
-  }
-
-  const unmet = getUnmetSkillRequirements(
-    character.skills,
-    definition.requirements,
-  );
-
-  if (unmet.length > 0) {
-    throw new Error(`Skill requirements not met for ${item.name}.`);
-  }
-
-  if (character.equipment[definition.slot] === itemId) {
+  if (change.equipment === character.equipment) {
     return character;
   }
 
-  // Remove the new item first, freeing a backpack slot.
-  let updated: Character = {
-    ...character,
-    backpack: removeInventoryItem(character.backpack, itemId, 1),
-  };
+  let backpack = removeInventoryItem(character.backpack, itemId, 1);
 
-  updated = unequipItem(updated, definition.slot, items);
+  for (const displacedId of change.displacedItems) {
+    const displaced = items[displacedId];
 
-  if (definition.kind === "weapon" && definition.hands === 2) {
-    updated = unequipItem(updated, "off-hand", items);
-  }
+    if (!displaced) {
+      throw new Error(`Unknown equipped item: ${displacedId}`);
+    }
 
-  if (
-    definition.slot === "off-hand" &&
-    hasTwoHandedWeapon(updated.equipment, items)
-  ) {
-    updated = unequipItem(updated, "main-hand", items);
+    backpack = addInventoryItem(backpack, displaced, 1);
   }
 
   return {
-    ...updated,
-    equipment: {
-      ...updated.equipment,
-      [definition.slot]: itemId,
-    },
+    ...character,
+    backpack,
+    equipment: change.equipment,
   };
 }
 
@@ -107,4 +79,75 @@ export function hasTwoHandedWeapon(
   const definition = itemId ? items[itemId]?.equipment : undefined;
 
   return definition?.kind === "weapon" && definition.hands === 2;
+}
+
+export interface EquipmentChange {
+  readonly equipment: Equipment;
+  readonly displacedItems: readonly ItemId[];
+}
+
+export function getEquipmentChange(
+  character: Character,
+  itemId: ItemId,
+  items: ItemDefinitions,
+): EquipmentChange {
+  const item = items[itemId];
+
+  if (!item) {
+    throw new Error(`Unknown item: ${itemId}`);
+  }
+
+  const definition = item.equipment;
+
+  if (!definition || item.stackable) {
+    throw new Error(`${item.name} cannot be equipped.`);
+  }
+
+  const unmet = getUnmetSkillRequirements(
+    character.skills,
+    definition.requirements,
+  );
+
+  if (unmet.length > 0) {
+    throw new Error(`Skill requirements not met for ${item.name}.`);
+  }
+
+  if (character.equipment[definition.slot] === itemId) {
+    return {
+      equipment: character.equipment,
+      displacedItems: [],
+    };
+  }
+
+  const slots = new Set<EquipmentSlot>([definition.slot]);
+
+  if (definition.kind === "weapon" && definition.hands === 2) {
+    slots.add("off-hand");
+  }
+
+  if (
+    definition.slot === "off-hand" &&
+    hasTwoHandedWeapon(character.equipment, items)
+  ) {
+    slots.add("main-hand");
+  }
+
+  const equipment = { ...character.equipment };
+  const displacedItems: ItemId[] = [];
+
+  for (const slot of slots) {
+    const equipped = equipment[slot];
+
+    if (equipped) {
+      displacedItems.push(equipped);
+      delete equipment[slot];
+    }
+  }
+
+  equipment[definition.slot] = itemId;
+
+  return {
+    equipment,
+    displacedItems,
+  };
 }

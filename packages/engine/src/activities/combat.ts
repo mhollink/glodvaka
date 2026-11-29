@@ -65,7 +65,7 @@ function advanceCombat(
       playerHitpoints: runtime.character.currentHitpoints,
       randomState: runtime.randomState,
     },
-    getPlayerCombatStats(runtime.character),
+    getPlayerCombatStats(runtime.character, runtime.content.items),
     monster.combat,
     remainingSimulationTime(runtime),
   );

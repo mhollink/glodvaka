@@ -3,14 +3,16 @@ import {
   type ActivityDefinition,
   type ActivitySession,
   type Character,
-  equipItem,
+  type EquipmentTransfer,
+  equipItemAtBank,
   type GameSave,
   getUnmetSkillRequirements,
-  unequipItem,
+  unequipItemAtBank,
 } from "@runemark/domain";
 import { tryProduce } from "../activities/production-operations";
 import { transitionToTravel } from "../activities/shared/activity-session";
 import { resolveActivity } from "../activities/shared/resolve-activity";
+import { getEquipmentAccessError } from "../equipment/equipment-access";
 import { findNearestBank, findShortestRoute } from "../navigation/find-route";
 import { createTravelSession } from "../navigation/standalone-travel";
 import { simulateGame } from "../simulation";
@@ -45,17 +47,27 @@ export function executeGameCommand(
     case "EQUIP_ITEM":
       assertEquipmentChangeAllowed(result, content);
 
-      return updateCharacter(
+      return updateEquipment(
         result,
-        equipItem(result.state.character, command.itemId, content.items),
+        equipItemAtBank(
+          result.state.character,
+          result.state.bank,
+          command.itemId,
+          content.items,
+          command.source,
+        ),
       );
 
     case "UNEQUIP_ITEM":
       assertEquipmentChangeAllowed(result, content);
 
-      return updateCharacter(
+      return updateEquipment(
         result,
-        unequipItem(result.state.character, command.slot, content.items),
+        unequipItemAtBank(
+          result.state.character,
+          result.state.bank,
+          command.slot,
+        ),
       );
   }
 }
@@ -148,15 +160,16 @@ function startTravel(
   };
 }
 
-function updateCharacter(
+function updateEquipment(
   result: SimulationResult,
-  character: Character,
+  transfer: EquipmentTransfer,
 ): SimulationResult {
   return {
     ...result,
     state: {
       ...result.state,
-      character,
+      character: transfer.character,
+      bank: transfer.bank,
     },
   };
 }
@@ -165,13 +178,9 @@ function assertEquipmentChangeAllowed(
   result: SimulationResult,
   content: GameContent,
 ): void {
-  const { character, activeActivity } = result.state;
-  if (activeActivity?.status === "running") {
-    throw new Error("Stop your current activity before changing equipment.");
-  }
+  const error = getEquipmentAccessError(result.state, content);
 
-  const location = content.locations[character.nodeId];
-  if (!location?.facilities?.includes("bank")) {
-    throw new Error("You must be at a bank to change equipment.");
+  if (error) {
+    throw new Error(error);
   }
 }
