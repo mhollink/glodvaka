@@ -233,7 +233,6 @@ export function WorldPage() {
       {selectedNode && (
         <WorldNodeDetails
           node={selectedNode}
-          currentNodeId={currentNodeId}
           entries={getActivitiesAtNode(catalog, selectedNode.id)}
           canStartActivities={region.id === currentNode?.regionId}
           onSelectNode={(destination) =>

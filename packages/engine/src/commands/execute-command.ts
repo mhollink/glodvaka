@@ -12,6 +12,7 @@ import { tryProduce } from "../activities/production-operations";
 import { transitionToTravel } from "../activities/shared/activity-session";
 import { resolveActivity } from "../activities/shared/resolve-activity";
 import { findNearestBank, findShortestRoute } from "../navigation/find-route";
+import { createTravelSession } from "../navigation/standalone-travel";
 import { simulateGame } from "../simulation";
 import type { GameCommand, SimulationResult } from "../simulation-types";
 
@@ -22,9 +23,11 @@ export function executeGameCommand(
   at: number,
 ): SimulationResult {
   const result = simulateGame(state, content, at);
+
   switch (command.type) {
     case "STOP_ACTIVITY":
       return updateActivity(result, null);
+
     case "START_ACTIVITY":
       return updateActivity(
         result,
@@ -35,8 +38,13 @@ export function executeGameCommand(
           command.activityId,
         ),
       );
+
+    case "TRAVEL":
+      return startTravel(result, content, command.nodeId);
+
     case "EQUIP_ITEM":
       assertEquipmentChangeAllowed(result, content);
+
       return updateCharacter(
         result,
         equipItem(result.state.character, command.itemId, content.items),
@@ -44,6 +52,7 @@ export function executeGameCommand(
 
     case "UNEQUIP_ITEM":
       assertEquipmentChangeAllowed(result, content);
+
       return updateCharacter(
         result,
         unequipItem(result.state.character, command.slot, content.items),
@@ -55,9 +64,16 @@ function updateActivity(
   result: SimulationResult,
   session: ActivitySession | null,
 ): SimulationResult {
-  return { ...result, state: { ...result.state, activeActivity: session } };
-}
+  const { standaloneTravel: _travel, ...state } = result.state;
 
+  return {
+    ...result,
+    state: {
+      ...state,
+      activeActivity: session,
+    },
+  };
+}
 function createActivitySession(
   character: Character,
   content: GameContent,
@@ -105,6 +121,31 @@ function requiresBankBeforeActivity(
     case "combat":
       return character.currentHitpoints === 0;
   }
+}
+
+function startTravel(
+  result: SimulationResult,
+  content: GameContent,
+  destinationId: string,
+): SimulationResult {
+  const { character, standaloneTravel } = result.state;
+
+  if (standaloneTravel?.destinationId === destinationId) {
+    return result;
+  }
+
+  const travel = createTravelSession(content, character.nodeId, destinationId);
+
+  if (!travel) return result;
+
+  return {
+    ...result,
+    state: {
+      ...result.state,
+      activeActivity: null,
+      standaloneTravel: travel,
+    },
+  };
 }
 
 function updateCharacter(

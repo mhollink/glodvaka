@@ -19,6 +19,7 @@ export interface GameActions {
 
   startActivity(nodeId: string, activityId: string): void;
   stopActivity(): void;
+  travelTo(nodeId: string): void;
 
   dismissCommandError(): void;
   dismissOfflineReport(): void;
@@ -85,6 +86,7 @@ export function createGameStore(
       });
     },
     stopActivity: () => get().dispatch({ type: "STOP_ACTIVITY" }),
+    travelTo: (nodeId) => get().dispatch({ type: "TRAVEL", nodeId }),
 
     dismissCommandError: () => set({ commandError: null }),
     dismissOfflineReport: () => set({ offlineReport: null }),
