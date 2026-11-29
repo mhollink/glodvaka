@@ -15,6 +15,7 @@ import {
   restockCombatFood,
 } from "../combat/combat-food";
 import { advanceEncounter, createEncounter } from "../combat/encounter";
+import { defeatPlayer } from "../combat/player-defeat";
 import { getPlayerCombatStats } from "../combat/player-stats";
 import { guaranteedDrops } from "../loot/resolve-loot";
 import { tryAddItems } from "../loot/store-loot";
@@ -27,7 +28,6 @@ import {
 } from "./shared/activity-runtime";
 import {
   bankInventoryOrBlock,
-  blockActivity,
   clearCombatProgress,
   travelToBank,
 } from "./shared/activity-session";
@@ -61,7 +61,7 @@ function advanceCombat(
   guaranteed: readonly ItemQuantity[],
 ): void {
   if (runtime.character.currentHitpoints <= 0) {
-    blockActivity(runtime, "PLAYER_DEFEATED");
+    defeatPlayer(runtime, monster);
     return;
   }
 
@@ -113,7 +113,7 @@ function advanceCombat(
       return;
 
     case "player-killed":
-      blockActivity(runtime, "PLAYER_DEFEATED");
+      defeatPlayer(runtime, monster);
       return;
 
     case "food-depleted":

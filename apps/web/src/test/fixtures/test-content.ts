@@ -2,6 +2,7 @@ import type { GameContent } from "@runemark/content";
 
 export const testContent: GameContent = {
   version: "test-content",
+  respawnLocationId: "test-town",
 
   items: {
     "copper-ore": {

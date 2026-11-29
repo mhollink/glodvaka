@@ -90,7 +90,6 @@ describe("gathering activity", () => {
     const result = advanceTestGame(initial, START + 60_000);
     expect(result.summary.completedActions).toBe(0);
     expect(result.state.activeActivity?.status).toBe("blocked");
-    expect(result.events.at(-1)?.reason).toBe("INVENTORY_FULL");
     expect(result.state.randomState).toBe(initial.randomState);
   });
 

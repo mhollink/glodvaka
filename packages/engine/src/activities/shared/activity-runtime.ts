@@ -28,6 +28,7 @@ export interface ActivityRuntime<
   randomState: number;
   readonly summary: ActivitySummary;
   readonly events: GameEvent[];
+  terminated?: true;
 }
 
 export function createActivityRuntime<T extends ActivityDefinition>(
@@ -69,7 +70,7 @@ export function createSimulationResult(
     state: {
       ...original,
       lastSimulatedAt: runtime.until,
-      activeActivity: runtime.session,
+      activeActivity: runtime.terminated ? null : runtime.session,
       character: runtime.character,
       bank: runtime.bank,
       randomState: runtime.randomState,

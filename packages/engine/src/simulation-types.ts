@@ -17,7 +17,7 @@ export interface SimulationSummary {
   readonly itemsBanked: Readonly<Record<string, number>>;
 }
 
-export type GameEvent = {
+export interface ActivityBlockedEvent {
   readonly type: "ACTIVITY_BLOCKED";
   readonly nodeId: string;
   readonly activityId: string;
@@ -26,9 +26,19 @@ export type GameEvent = {
     | "INVENTORY_FULL"
     | "BANK_UNAVAILABLE"
     | "INSUFFICIENT_MATERIALS"
-    | "PLAYER_DEFEATED"
     | "OUT_OF_FOOD";
-};
+}
+
+export interface PlayerDefeatedEvent {
+  readonly type: "PLAYER_DEFEATED";
+  readonly nodeId: string;
+  readonly activityId: string;
+  readonly monsterId: string;
+  readonly timestamp: number;
+  readonly respawnLocationId: string;
+}
+
+export type GameEvent = ActivityBlockedEvent | PlayerDefeatedEvent;
 
 export interface SimulationResult {
   readonly state: GameSave;

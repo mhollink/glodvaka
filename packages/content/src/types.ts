@@ -12,6 +12,7 @@ import type {
 
 export interface GameContent {
   readonly version: string;
+  readonly respawnLocationId: string;
 
   readonly items: Readonly<Record<string, ItemDefinition>>;
   readonly activities: Readonly<Record<string, ActivityDefinition>>;

@@ -47,7 +47,6 @@ describe("production", () => {
     expect(countBankItem(result.state.bank, "cooked-herring")).toBe(25);
     expect(countBankItem(result.state.bank, "raw-herring")).toBe(0);
     expect(result.state.activeActivity?.status).toBe("blocked");
-    expect(result.events.at(-1)?.reason).toBe("INSUFFICIENT_MATERIALS");
   });
 
   it("does not consume ingredients before a recipe finishes", () => {

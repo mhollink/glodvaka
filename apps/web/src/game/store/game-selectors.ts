@@ -127,6 +127,13 @@ export const selectActiveRouteId = (state: GameStore): string | undefined => {
 
 export const selectCommandError = (state: GameStore) => state.commandError;
 
+// Death
+
+export const selectDeathNotice = (state: GameStore) => state.deathNotice;
+
+export const selectDismissDeathNotice = (state: GameStore) =>
+  state.dismissDeathNotice;
+
 // Actions
 
 export const selectDispatch = (state: GameStore) => state.dispatch;

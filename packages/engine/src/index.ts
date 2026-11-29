@@ -16,8 +16,10 @@ export {
   routeDuration,
 } from "./navigation/find-route";
 export type {
+  ActivityBlockedEvent,
   GameCommand,
   GameEvent,
+  PlayerDefeatedEvent,
   SimulationResult,
   SimulationSummary,
 } from "./simulation-types";

@@ -85,7 +85,6 @@ describe("Offline game events", () => {
     ["INVENTORY_FULL", "Your backpack was full"],
     ["BANK_UNAVAILABLE", "No accessible bank could be reached"],
     ["INSUFFICIENT_MATERIALS", "You ran out of the required materials"],
-    ["PLAYER_DEFEATED", "You were defeated during combat"],
   ] as const)("describes %s events", (reason, expected) => {
     const description = describeGameEvent(
       {
@@ -115,5 +114,25 @@ describe("Offline game events", () => {
 
     expect(description).toContain("test-activity");
     expect(description).toContain(testContent.locations["test-town"]?.name);
+  });
+
+  it("describes player defeat and recovery", () => {
+    const description = describeGameEvent(
+      {
+        type: "PLAYER_DEFEATED",
+        nodeId: "test-farm",
+        activityId: "fight-monster",
+        monsterId: "test-monster",
+        respawnLocationId: "test-town",
+        timestamp: 100_000,
+      },
+      testContent,
+    );
+
+    expect(description).toContain("You were defeated");
+    expect(description).toContain("test-monster");
+    expect(description).toContain("recovered in");
+    expect(description).toContain("Test town");
+    expect(description).toContain("Your combat activity has ended.");
   });
 });

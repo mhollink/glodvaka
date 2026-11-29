@@ -349,6 +349,13 @@ describe("game content", () => {
 
       expect(unreachable).toEqual([]);
     });
+
+    it("provides a valid recovery location with a bank", () => {
+      const location = gameContent.locations[gameContent.respawnLocationId];
+
+      expect(location).toBeDefined();
+      expect(location?.facilities).toContain("bank");
+    });
   });
 
   describe("activities", () => {

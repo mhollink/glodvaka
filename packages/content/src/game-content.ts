@@ -19,6 +19,7 @@ import { locations, regions, routes, sites } from "./world";
 
 export const gameContent = buildGameContent({
   version: "0.1.0",
+  respawnLocationId: "eldenvik",
   items,
   lootTables,
   monsters,
@@ -48,6 +49,7 @@ function indexById<T extends { readonly id: string }>(
 
 interface GameContentSources {
   readonly version: string;
+  readonly respawnLocationId: string;
   readonly items: readonly ItemDefinition[];
   readonly lootTables: readonly LootTableDefinition[];
   readonly monsters: readonly MonsterDefinition[];
@@ -62,6 +64,7 @@ interface GameContentSources {
 function buildGameContent(sources: GameContentSources): GameContent {
   return {
     version: sources.version,
+    respawnLocationId: sources.respawnLocationId,
     items: indexById(sources.items),
     lootTables: indexById(sources.lootTables),
     monsters: indexById(sources.monsters),

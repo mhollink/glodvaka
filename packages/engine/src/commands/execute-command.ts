@@ -32,6 +32,10 @@ export function executeGameCommand(
 ): SimulationResult {
   const result = simulateGame(state, content, at);
 
+  if (result.events.some((event) => event.type === "PLAYER_DEFEATED")) {
+    return result;
+  }
+
   switch (command.type) {
     case "STOP_ACTIVITY":
       return updateActivity(result, null);

@@ -179,4 +179,26 @@ describe("Offline level progression", () => {
 
     expect(report?.levelChanges).toEqual(expected);
   });
+
+  it("reports death regardless of the offline duration", () => {
+    const game = createTestGame();
+
+    const result = {
+      ...createSimulationResult(game),
+      events: [
+        {
+          type: "PLAYER_DEFEATED",
+          nodeId: "test-farm",
+          activityId: "fight-monster",
+          monsterId: "test-monster",
+          respawnLocationId: "test-town",
+          timestamp: game.lastSimulatedAt,
+        } as const,
+      ],
+    };
+
+    const report = createOfflineReport(result, 1_000, game.character.skills);
+
+    expect(report?.events).toEqual(result.events);
+  });
 });

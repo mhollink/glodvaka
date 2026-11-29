@@ -155,9 +155,9 @@ export function OfflineProgressDialog() {
 
               {events.map((event) => (
                 <Alert
-                  key={`${event.type}:${event.timestamp}:${event.nodeId}:${event.activityId}:${event.reason}`}
+                  key={`${event.type}:${event.timestamp}:${event.nodeId}:${event.activityId}`}
                   severity={
-                    event.reason === "PLAYER_DEFEATED" ? "error" : "warning"
+                    event.type === "PLAYER_DEFEATED" ? "error" : "warning"
                   }
                 >
                   {describeGameEvent(event, gameContent)}

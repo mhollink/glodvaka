@@ -7,7 +7,7 @@ import {
   findNearestBank,
   findShortestRoute,
 } from "../../navigation/find-route";
-import type { GameEvent } from "../../simulation-types";
+import type { ActivityBlockedEvent } from "../../simulation-types";
 import type { ActivityRuntime } from "./activity-runtime";
 
 export type TravelPhase = "travel-to-bank" | "travel-to-activity";
@@ -36,7 +36,7 @@ export function transitionToTravel(
 
 export function blockActivity(
   runtime: ActivityRuntime,
-  reason: GameEvent["reason"],
+  reason: ActivityBlockedEvent["reason"],
 ): void {
   runtime.session = {
     ...clearCombatProgress(runtime.session),

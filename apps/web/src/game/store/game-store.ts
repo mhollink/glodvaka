@@ -1,7 +1,11 @@
 import type { GameSave } from "@runemark/domain";
-import type { GameCommand, SimulationResult } from "@runemark/engine";
+import type {
+  GameCommand,
+  PlayerDefeatedEvent,
+  SimulationResult,
+} from "@runemark/engine";
 import { createStore } from "zustand/vanilla";
-import type { OfflineReport } from "../runtime/offline-report";
+import type { OfflineReport } from "@/game";
 
 export type GameStatus = "loading" | "ready" | "error";
 
@@ -12,6 +16,7 @@ export interface GameState {
   readonly storageError: string | null;
   readonly commandError: string | null;
   readonly offlineReport: OfflineReport | null;
+  readonly deathNotice: PlayerDefeatedEvent | null;
 }
 
 export interface GameActions {
@@ -23,6 +28,7 @@ export interface GameActions {
 
   dismissCommandError(): void;
   dismissOfflineReport(): void;
+  dismissDeathNotice(): void;
 }
 
 export type GameStore = GameState & GameActions;
@@ -50,6 +56,7 @@ export function createGameStore(
     storageError: null,
     commandError: null,
     offlineReport: null,
+    deathNotice: null,
 
     dispatch: (command) => {
       const { game, status } = get();
@@ -60,9 +67,14 @@ export function createGameStore(
         const at = Math.max(dependencies.now(), game.lastSimulatedAt);
         const result = dependencies.execute(game, command, at);
 
+        const deathNotice = result.events.find(
+          (event) => event.type === "PLAYER_DEFEATED",
+        );
+
         set({
           game: result.state,
           commandError: null,
+          ...(deathNotice ? { deathNotice } : {}),
         });
       } catch (error) {
         set({
@@ -90,6 +102,7 @@ export function createGameStore(
 
     dismissCommandError: () => set({ commandError: null }),
     dismissOfflineReport: () => set({ offlineReport: null }),
+    dismissDeathNotice: () => set({ deathNotice: null }),
   }));
 }
 

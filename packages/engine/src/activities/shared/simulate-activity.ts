@@ -15,12 +15,16 @@ export function simulateActivity<T extends ActivityDefinition>(
 ): void {
   while (
     runtime.cursor < runtime.until &&
-    runtime.session.status === "running"
+    runtime.session.status === "running" &&
+    !runtime.terminated
   ) {
     const previousCursor = runtime.cursor;
     const previousPhase = runtime.session.phase;
+
     advanceActivityPhase(runtime, handler);
+
     if (
+      !runtime.terminated &&
       runtime.session.status === "running" &&
       runtime.cursor === previousCursor &&
       runtime.session.phase === previousPhase

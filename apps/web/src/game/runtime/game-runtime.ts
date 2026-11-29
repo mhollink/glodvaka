@@ -84,11 +84,21 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
         ? createOfflineReport(result, elapsedMs, game.character.skills)
         : null;
 
+      const deathNotice = result.events.find(
+        (event) => event.type === "PLAYER_DEFEATED",
+      );
+
       store.setState({
         game: result.state,
 
         ...(offlineReport ? { offlineReport } : {}),
+
+        ...(deathNotice && !offlineReport ? { deathNotice } : {}),
       });
+
+      if (deathNotice && !reportOfflineProgress) {
+        void save();
+      }
     } catch (error) {
       store.setState({
         status: "error",
@@ -127,6 +137,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     store.setState({
       status: "loading",
       runtimeError: null,
+      deathNotice: null,
     });
 
     try {

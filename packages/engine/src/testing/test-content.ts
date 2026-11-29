@@ -60,6 +60,7 @@ const cookHerring = {
 // Synthetic world for engine tests, independent of production content.
 export const testContent: GameContent = {
   version: "test-content-v1",
+  respawnLocationId: "test-town",
   items: {
     "birch-log": item("birch-log"),
     "copper-ore": item("copper-ore"),

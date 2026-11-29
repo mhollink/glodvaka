@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { Outlet } from "react-router";
 import { ActiveActivity } from "@/features/activities/components/ActiveActivity";
+import { DeathRecoveryDialog } from "@/features/activities/components/DeathRecoveryDialog.tsx";
 import { OfflineProgressDialog } from "@/features/offline-progress/OfflineProgressDialog.tsx";
 import { GameHeader } from "./GameHeader";
 import { GameNavigation } from "./GameNavigation";
@@ -67,6 +68,7 @@ export function GameLayout() {
         </Box>
       </Box>
       <OfflineProgressDialog />
+      <DeathRecoveryDialog />
     </Box>
   );
 }

@@ -27,7 +27,11 @@ export function createOfflineReport(
   elapsedMs: number,
   previousSkills: SkillProgress,
 ): OfflineReport | null {
-  if (elapsedMs < MIN_OFFLINE_DURATION_MS) {
+  const playerDefeated = result.events.some(
+    (event) => event.type === "PLAYER_DEFEATED",
+  );
+
+  if (elapsedMs < MIN_OFFLINE_DURATION_MS && !playerDefeated) {
     return null;
   }
 
