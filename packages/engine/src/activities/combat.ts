@@ -2,6 +2,8 @@ import type { GameContent } from "@runemark/content";
 import {
   availableInventorySlots,
   type CombatActivityDefinition,
+  combatStyleDefinitions,
+  DEFAULT_COMBAT_STYLE,
   type GameSave,
   type ItemQuantity,
   type MonsterDefinition,
@@ -81,7 +83,11 @@ function advanceCombat(
       playerHitpoints: runtime.character.currentHitpoints,
       randomState: runtime.randomState,
     },
-    getPlayerCombatStats(runtime.character, runtime.content.items),
+    getPlayerCombatStats(
+      runtime.character,
+      runtime.content.items,
+      runtime.session.combatStyle ?? DEFAULT_COMBAT_STYLE,
+    ),
     monster.combat,
     remainingSimulationTime(runtime),
     food,
@@ -146,7 +152,9 @@ function awardCombatExperience(
   monster: MonsterDefinition,
 ): void {
   const { maxHitpoints } = monster.combat;
-  awardExperience(runtime, "attack", maxHitpoints * 2);
+  const style = runtime.session.combatStyle ?? DEFAULT_COMBAT_STYLE;
+  const { skillId } = combatStyleDefinitions[style];
+  awardExperience(runtime, skillId, maxHitpoints * 3);
   awardExperience(runtime, "constitution", maxHitpoints);
 }
 

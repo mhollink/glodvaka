@@ -100,8 +100,9 @@ export function SkillOverview({ skill, catalog }: Props) {
         >
           {skill.category === "combat" && (
             <Alert severity="info">
-              Combat currently awards Attack and Constitution experience.
-              Strength and Defense training will be introduced later.
+              Select Controlled to train Attack, Aggressive to train Strength,
+              or Defensive to train Defense. All combat styles also train
+              Constitution.
             </Alert>
           )}
 

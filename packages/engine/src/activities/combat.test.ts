@@ -56,3 +56,75 @@ describe("combat activity", () => {
     expect(chunked).toEqual(direct.state);
   });
 });
+
+describe("Combat style experience", () => {
+  it.each([
+    {
+      style: "controlled",
+      skillId: "attack",
+    },
+    {
+      style: "aggressive",
+      skillId: "strength",
+    },
+    {
+      style: "defensive",
+      skillId: "defense",
+    },
+  ] as const)("trains $skillId when using $style", ({ style, skillId }) => {
+    const initial = createTestGame();
+
+    const started = executeTestCommand(
+      initial,
+      {
+        type: "START_ACTIVITY",
+        nodeId: "test-farm",
+        activityId: "fight-chicken",
+        combatStyle: style,
+      },
+      START,
+    ).state;
+
+    const result = advanceTestGame(started, START + 60_000);
+
+    const kills = result.summary.completedActions;
+
+    expect(kills).toBeGreaterThan(0);
+
+    expect(result.summary.experienceGained).toEqual({
+      [skillId]: kills * 9,
+      constitution: kills * 3,
+    });
+
+    expect(result.state.activeActivity?.combatStyle).toBe(style);
+  });
+
+  it("defaults to controlled combat", () => {
+    const state = executeTestCommand(
+      createTestGame(),
+      {
+        type: "START_ACTIVITY",
+        nodeId: "test-farm",
+        activityId: "fight-chicken",
+      },
+      START,
+    ).state;
+
+    expect(state.activeActivity?.combatStyle).toBe("controlled");
+  });
+
+  it("rejects combat styles for gathering activities", () => {
+    expect(() =>
+      executeTestCommand(
+        createTestGame(),
+        {
+          type: "START_ACTIVITY",
+          nodeId: "test-forest",
+          activityId: "chop-birch",
+          combatStyle: "aggressive",
+        },
+        START,
+      ),
+    ).toThrow(/only be used for combat/);
+  });
+});

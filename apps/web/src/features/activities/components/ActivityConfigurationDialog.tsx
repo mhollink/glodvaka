@@ -9,15 +9,18 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { gameContent } from "@runemark/content";
-import type { CombatFoodConfiguration as FoodConfiguration } from "@runemark/domain";
 import {
+  type CombatStyle,
   countBankItem,
   countInventoryItem,
+  DEFAULT_COMBAT_STYLE,
+  type CombatFoodConfiguration as FoodConfiguration,
   getUnmetSkillRequirements,
   type ItemQuantity,
 } from "@runemark/domain";
 import { getCombatFoodCapacity, guaranteedDrops } from "@runemark/engine";
 import { useState } from "react";
+import { CombatStyleSelector } from "@/features/activities/components/CombatStyleSelector.tsx";
 import {
   selectBackpack,
   selectBackpackCapacity,
@@ -32,7 +35,6 @@ import {
 import { ItemIcon } from "@/shared/components/ItemIcon";
 import type { ActivityCatalogEntry } from "../activity-catalog";
 import { ActivityIcon } from "./ActivityIcon";
-
 import { CombatFoodConfiguration } from "./CombatFoodConfiguration";
 
 interface Props {
@@ -51,6 +53,8 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
   const maxHitpoints = useGameStore(selectMaxHitpoints) ?? 1;
 
   const [food, setFood] = useState<FoodConfiguration>();
+  const [combatStyle, setCombatStyle] =
+    useState<CombatStyle>(DEFAULT_COMBAT_STYLE);
 
   const [nodeId, setNodeId] = useState(
     () =>
@@ -96,7 +100,13 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
       type: "START_ACTIVITY",
       nodeId,
       activityId: activity.id,
-      ...(activity.kind === "combat" && food ? { food } : {}),
+
+      ...(activity.kind === "combat"
+        ? {
+            combatStyle,
+            ...(food ? { food } : {}),
+          }
+        : {}),
     });
 
     onClose();
@@ -179,6 +189,12 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
           {activity.kind === "combat" && (
             <>
               <CombatDetails monsterId={activity.monsterId} />
+
+              <CombatStyleSelector
+                value={combatStyle}
+                monsterId={activity.monsterId}
+                onChange={setCombatStyle}
+              />
 
               <CombatFoodConfiguration
                 value={food}

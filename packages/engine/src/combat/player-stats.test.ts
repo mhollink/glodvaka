@@ -160,3 +160,27 @@ describe("Equipment combat statistics", () => {
     expect(stats.accuracy).toBe(1);
   });
 });
+
+describe("Combat style integration", () => {
+  it("applies styles after calculating skill bonuses", () => {
+    const { character } = createTestGame();
+
+    const trainedCharacter = {
+      ...character,
+      skills: {
+        ...character.skills,
+        strength: experienceForLevel(11),
+      },
+    };
+
+    const base = getPlayerCombatStats(trainedCharacter, testContent.items);
+
+    const aggressive = getPlayerCombatStats(
+      trainedCharacter,
+      testContent.items,
+      "aggressive",
+    );
+
+    expect(aggressive.maxHit).toBeCloseTo(base.maxHit * 1.05);
+  });
+});
