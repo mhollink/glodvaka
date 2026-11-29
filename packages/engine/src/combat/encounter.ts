@@ -1,4 +1,5 @@
 import type { CombatProgress, CombatStats } from "@runemark/domain";
+import { autoEat } from "./auto-eat";
 import { resolveAttack } from "./resolve-attack";
 
 export interface EncounterState {
@@ -7,10 +8,21 @@ export interface EncounterState {
   readonly randomState: number;
 }
 
-export type CombatOutcome = "ongoing" | "monster-killed" | "player-killed";
+export interface EncounterFood {
+  readonly quantity: number;
+  readonly heals: number;
+  readonly autoEatThreshold: number;
+}
+
+export type CombatOutcome =
+  | "ongoing"
+  | "monster-killed"
+  | "player-killed"
+  | "food-depleted";
 
 export interface EncounterResult extends EncounterState {
   readonly consumedMs: number;
+  readonly foodConsumed: number;
   readonly outcome: CombatOutcome;
 }
 
@@ -27,27 +39,72 @@ export function advanceEncounter(
   player: CombatStats,
   monster: CombatStats,
   availableMs: number,
+  food?: EncounterFood,
 ): EncounterResult {
   if (!Number.isSafeInteger(availableMs) || availableMs < 0) {
     throw new RangeError("Invalid encounter duration");
   }
+
   assertAttackTiming(
     player.attackIntervalMs,
     state.progress.playerAttackElapsedMs,
   );
+
   assertAttackTiming(
     monster.attackIntervalMs,
     state.progress.monsterAttackElapsedMs,
   );
 
+  if (
+    food &&
+    (!Number.isSafeInteger(food.quantity) ||
+      food.quantity < 0 ||
+      !Number.isSafeInteger(food.heals) ||
+      food.heals <= 0 ||
+      !Number.isSafeInteger(food.autoEatThreshold) ||
+      food.autoEatThreshold < 1 ||
+      food.autoEatThreshold >= player.maxHitpoints)
+  ) {
+    throw new RangeError("Invalid encounter food configuration");
+  }
+
   let remainingMs = availableMs;
   let playerHitpoints = state.playerHitpoints;
   let randomState = state.randomState;
+  let foodConsumed = 0;
 
   let { monsterHitpoints, playerAttackElapsedMs, monsterAttackElapsedMs } =
     state.progress;
 
-  while (remainingMs > 0 && playerHitpoints > 0 && monsterHitpoints > 0) {
+  function foodDepleted(): boolean {
+    return food !== undefined && foodConsumed >= food.quantity;
+  }
+
+  function eatIfNeeded(): void {
+    if (!food) return;
+
+    const result = autoEat(
+      playerHitpoints,
+      player.maxHitpoints,
+      food.autoEatThreshold,
+      food.heals,
+      food.quantity - foodConsumed,
+    );
+
+    playerHitpoints = result.hitpoints;
+    foodConsumed += result.consumed;
+  }
+
+  if (remainingMs > 0 && monsterHitpoints > 0) {
+    eatIfNeeded();
+  }
+
+  while (
+    remainingMs > 0 &&
+    playerHitpoints > 0 &&
+    monsterHitpoints > 0 &&
+    !foodDepleted()
+  ) {
     const playerRemaining = player.attackIntervalMs - playerAttackElapsedMs;
 
     const monsterRemaining = monster.attackIntervalMs - monsterAttackElapsedMs;
@@ -58,8 +115,7 @@ export function advanceEncounter(
     playerAttackElapsedMs += advance;
     monsterAttackElapsedMs += advance;
 
-    // Player has priority when both attacks occur
-    // at exactly the same timestamp.
+    // Player retains priority on simultaneous attacks.
     if (playerAttackElapsedMs >= player.attackIntervalMs) {
       const attack = applyAttack(
         player,
@@ -70,7 +126,6 @@ export function advanceEncounter(
 
       randomState = attack.randomState;
       playerAttackElapsedMs = 0;
-
       monsterHitpoints = attack.hitpoints;
     }
 
@@ -83,21 +138,26 @@ export function advanceEncounter(
 
       randomState = attack.randomState;
       monsterAttackElapsedMs = 0;
-
       playerHitpoints = attack.hitpoints;
+
+      eatIfNeeded();
     }
   }
+
+  const outcome = determineOutcome(playerHitpoints, monsterHitpoints);
 
   return {
     consumedMs: availableMs - remainingMs,
     playerHitpoints,
     randomState,
+    foodConsumed,
     progress: {
       monsterHitpoints,
       playerAttackElapsedMs,
       monsterAttackElapsedMs,
     },
-    outcome: determineOutcome(playerHitpoints, monsterHitpoints),
+    outcome:
+      outcome === "ongoing" && foodDepleted() ? "food-depleted" : outcome,
   };
 }
 

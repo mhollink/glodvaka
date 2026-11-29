@@ -1,6 +1,6 @@
 import type { IconDefinition } from "../common/icon-definition";
 import type { EquipmentDefinition } from "../equipment/equipment-definition";
-import type {ConsumableDefinition} from "./consumable-definition";
+import type { ConsumableDefinition } from "./consumable-definition";
 
 /** Static game content, referenced by inventory entries using the item's ID. */
 export interface ItemDefinition {

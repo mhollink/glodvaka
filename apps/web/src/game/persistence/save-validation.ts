@@ -1,7 +1,16 @@
 import type { GameContent } from "@runemark/content";
 import type { TravelProgress } from "@runemark/domain";
-import { type GameSave, SAVE_SCHEMA_VERSION } from "@runemark/domain";
-import { isActivityAvailableAtNode } from "@runemark/engine";
+import {
+  type Character,
+  type CombatActivityDefinition,
+  type GameSave,
+  levelForSkill,
+  SAVE_SCHEMA_VERSION,
+} from "@runemark/domain";
+import {
+  getCombatFoodCapacity,
+  isActivityAvailableAtNode,
+} from "@runemark/engine";
 
 const isRecord = (value: unknown): value is Record<string, unknown> => {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
@@ -59,6 +68,39 @@ const isEquipment = (value: unknown, content: GameContent): boolean => {
   return true;
 };
 
+const isCombatFood = (
+  value: unknown,
+  content: GameContent,
+  activity: CombatActivityDefinition,
+  character: Character,
+): boolean => {
+  if (
+    !isRecord(value) ||
+    typeof value.itemId !== "string" ||
+    !Object.hasOwn(content.items, value.itemId) ||
+    !isUnsignedInteger(value.quantity) ||
+    value.quantity === 0 ||
+    !isUnsignedInteger(value.autoEatThreshold) ||
+    value.autoEatThreshold === 0
+  ) {
+    return false;
+  }
+
+  const item = content.items[value.itemId];
+  const food = item?.consumable;
+
+  return (
+    item !== undefined &&
+    !item.stackable &&
+    food?.kind === "food" &&
+    Number.isSafeInteger(food.heals) &&
+    food.heals > 0 &&
+    value.quantity <=
+      getCombatFoodCapacity(content, activity, character.backpack.capacity) &&
+    value.autoEatThreshold < levelForSkill(character.skills, "constitution")
+  );
+};
+
 const isInventory = (value: unknown, content: GameContent): boolean => {
   if (
     !isRecord(value) ||
@@ -104,7 +146,10 @@ const isBank = (value: unknown, content: GameContent): boolean =>
       quantity > 0,
   );
 
-const isCharacter = (value: unknown, content: GameContent): boolean => {
+const isCharacter = (
+  value: unknown,
+  content: GameContent,
+): value is Character => {
   if (!isRecord(value)) return false;
 
   return (
@@ -165,7 +210,11 @@ const isTravelProgress = (
   value.index < value.legs.length &&
   Array.from(value.legs).every((leg: unknown) => isTravelLeg(leg, content));
 
-const isActivitySession = (value: unknown, content: GameContent): boolean => {
+const isActivitySession = (
+  value: unknown,
+  content: GameContent,
+  character: Character,
+): boolean => {
   if (value === null) return true;
 
   if (
@@ -183,6 +232,14 @@ const isActivitySession = (value: unknown, content: GameContent): boolean => {
   if (
     !activity ||
     !isActivityAvailableAtNode(content, value.nodeId, activity)
+  ) {
+    return false;
+  }
+
+  if (
+    value.food !== undefined &&
+    (activity.kind !== "combat" ||
+      !isCombatFood(value.food, content, activity, character))
   ) {
     return false;
   }
@@ -217,7 +274,7 @@ const isActivitySession = (value: unknown, content: GameContent): boolean => {
 const isStandaloneTravel = (
   value: unknown,
   content: GameContent,
-  character: unknown,
+  character: Character,
 ): boolean => {
   if (
     !isRecord(value) ||
@@ -269,7 +326,7 @@ export const isGameSave = (
     value.randomState <= 0xffffffff &&
     isCharacter(value.character, content) &&
     isBank(value.bank, content) &&
-    isActivitySession(value.activeActivity, content) &&
+    isActivitySession(value.activeActivity, content, value.character) &&
     (value.standaloneTravel === undefined ||
       (value.activeActivity === null &&
         isStandaloneTravel(value.standaloneTravel, content, value.character)))

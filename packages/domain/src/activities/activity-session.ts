@@ -1,3 +1,4 @@
+import type { CombatFoodConfiguration } from "../combat/combat-food";
 import type { CombatProgress } from "../combat/combat-progress";
 import type { TravelLeg } from "../world/travel-route";
 
@@ -20,4 +21,5 @@ export interface ActivitySession {
   readonly elapsedMs: number;
   readonly travel: TravelProgress | null;
   readonly combat?: CombatProgress | undefined;
+  readonly food?: CombatFoodConfiguration;
 }

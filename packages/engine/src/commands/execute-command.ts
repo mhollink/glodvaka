@@ -3,6 +3,8 @@ import {
   type ActivityDefinition,
   type ActivitySession,
   type Character,
+  type CombatFoodConfiguration,
+  countInventoryItem,
   type EquipmentTransfer,
   equipItemAtBank,
   type GameSave,
@@ -12,6 +14,7 @@ import {
 import { tryProduce } from "../activities/production-operations";
 import { transitionToTravel } from "../activities/shared/activity-session";
 import { resolveActivity } from "../activities/shared/resolve-activity";
+import { validateCombatFood } from "../combat/combat-food";
 import { getEquipmentAccessError } from "../equipment/equipment-access";
 import { findNearestBank, findShortestRoute } from "../navigation/find-route";
 import { createTravelSession } from "../navigation/standalone-travel";
@@ -38,6 +41,7 @@ export function executeGameCommand(
           content,
           command.nodeId,
           command.activityId,
+          command.food,
         ),
       );
 
@@ -91,6 +95,7 @@ function createActivitySession(
   content: GameContent,
   nodeId: string,
   activityId: string,
+  food?: CombatFoodConfiguration,
 ): ActivitySession {
   const { node, activity } = resolveActivity(content, nodeId, activityId);
   const unmetRequirements = getUnmetSkillRequirements(
@@ -100,7 +105,19 @@ function createActivitySession(
   if (unmetRequirements.length > 0) {
     throw new Error(`Skill requirements not met for ${activity.name}.`);
   }
-  const requiresBank = requiresBankBeforeActivity(character, activity, content);
+  if (food) {
+    if (activity.kind !== "combat") {
+      throw new Error("Food can only be configured for combat activities.");
+    }
+
+    validateCombatFood(character, activity, food, content);
+  }
+  const requiresBank = requiresBankBeforeActivity(
+    character,
+    activity,
+    content,
+    food,
+  );
   const route = requiresBank
     ? findNearestBank(content, character.nodeId)
     : findShortestRoute(content, character.nodeId, node.id);
@@ -112,6 +129,7 @@ function createActivitySession(
     phase: "working",
     elapsedMs: 0,
     travel: null,
+    ...(food ? { food } : {}),
   };
   return transitionToTravel(
     session,
@@ -124,6 +142,7 @@ function requiresBankBeforeActivity(
   character: Character,
   activity: ActivityDefinition,
   content: GameContent,
+  food?: CombatFoodConfiguration,
 ): boolean {
   switch (activity.kind) {
     case "gathering":
@@ -131,7 +150,11 @@ function requiresBankBeforeActivity(
     case "production":
       return tryProduce(character.backpack, activity, content) === null;
     case "combat":
-      return character.currentHitpoints === 0;
+      return (
+        character.currentHitpoints === 0 ||
+        (food !== undefined &&
+          countInventoryItem(character.backpack, food.itemId) !== food.quantity)
+      );
   }
 }
 
