@@ -23,6 +23,41 @@ const isWorldNode = (value: unknown, content: GameContent): value is string =>
   (Object.hasOwn(content.locations, value) ||
     Object.hasOwn(content.sites, value));
 
+const isEquipment = (value: unknown, content: GameContent): boolean => {
+  if (!isRecord(value)) return false;
+
+  const validSlots = Object.entries(value).every(([slot, itemId]) => {
+    if (typeof itemId !== "string" || !Object.hasOwn(content.items, itemId)) {
+      return false;
+    }
+
+    const item = content.items[itemId];
+
+    return (
+      item !== undefined && !item.stackable && item.equipment?.slot === slot
+    );
+  });
+
+  if (!validSlots) return false;
+
+  const mainHandId = value["main-hand"];
+
+  const mainHand =
+    typeof mainHandId === "string"
+      ? content.items[mainHandId]?.equipment
+      : undefined;
+
+  if (
+    mainHand?.kind === "weapon" &&
+    mainHand.hands === 2 &&
+    Object.hasOwn(value, "off-hand")
+  ) {
+    return false;
+  }
+
+  return true;
+};
+
 const isInventory = (value: unknown, content: GameContent): boolean => {
   if (
     !isRecord(value) ||
@@ -84,7 +119,8 @@ const isCharacter = (value: unknown, content: GameContent): boolean => {
       ([skillId, experience]) =>
         Object.hasOwn(content.skills, skillId) && isUnsignedInteger(experience),
     ) &&
-    isInventory(value.backpack, content)
+    isInventory(value.backpack, content) &&
+    isEquipment(value.equipment, content)
   );
 };
 

@@ -3,8 +3,10 @@ import {
   type ActivityDefinition,
   type ActivitySession,
   type Character,
+  equipItem,
   type GameSave,
   getUnmetSkillRequirements,
+  unequipItem,
 } from "@runemark/domain";
 import { tryProduce } from "../activities/production-operations";
 import { transitionToTravel } from "../activities/shared/activity-session";
@@ -32,6 +34,19 @@ export function executeGameCommand(
           command.nodeId,
           command.activityId,
         ),
+      );
+    case "EQUIP_ITEM":
+      assertEquipmentChangeAllowed(result);
+      return updateCharacter(
+        result,
+        equipItem(result.state.character, command.itemId, content.items),
+      );
+
+    case "UNEQUIP_ITEM":
+      assertEquipmentChangeAllowed(result);
+      return updateCharacter(
+        result,
+        unequipItem(result.state.character, command.slot, content.items),
       );
   }
 }
@@ -89,5 +104,24 @@ function requiresBankBeforeActivity(
       return tryProduce(character.backpack, activity, content) === null;
     case "combat":
       return character.currentHitpoints === 0;
+  }
+}
+
+function updateCharacter(
+  result: SimulationResult,
+  character: Character,
+): SimulationResult {
+  return {
+    ...result,
+    state: {
+      ...result.state,
+      character,
+    },
+  };
+}
+
+function assertEquipmentChangeAllowed(result: SimulationResult): void {
+  if (result.state.activeActivity?.status === "running") {
+    throw new Error("Stop your current activity before changing equipment.");
   }
 }

@@ -6,7 +6,6 @@ export const brassLongSword = {
   stackable: false,
   icon: { name: "long-sword", color: "#D5AC70" },
 
-
   equipment: {
     kind: "weapon",
     slot: "main-hand",

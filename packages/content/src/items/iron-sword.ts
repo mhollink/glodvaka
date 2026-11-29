@@ -13,10 +13,8 @@ export const ironSword = {
     attackIntervalMs: 2_500,
     bonuses: {
       maxHit: 3,
-      accuracy: 0.10,
+      accuracy: 0.1,
     },
-    requirements: [
-      {skillId: "attack", level: 15}
-    ]
+    requirements: [{ skillId: "attack", level: 15 }],
   },
 } satisfies ItemDefinition;
