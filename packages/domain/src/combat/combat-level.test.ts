@@ -139,4 +139,17 @@ describe("getCombatLevel", () => {
       ).toBe(50);
     },
   );
+
+  it("returns a valid combat level for extreme weaknesses", () => {
+    expect(
+      getCombatLevel({
+        ...baseStats,
+        defense: {
+          melee: -150,
+          ranged: -150,
+          magic: -150,
+        },
+      }),
+    ).toBe(1);
+  });
 });
