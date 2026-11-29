@@ -1,3 +1,8 @@
+import {
+  levelForSkill,
+  type SkillId,
+  type SkillProgress,
+} from "@runemark/domain";
 import type {
   GameEvent,
   SimulationResult,
@@ -5,15 +10,22 @@ import type {
 } from "@runemark/engine";
 import { MIN_OFFLINE_DURATION_MS } from "./runtime-config";
 
+export interface SkillLevelChange {
+  readonly previousLevel: number;
+  readonly currentLevel: number;
+}
+
 export interface OfflineReport {
   readonly elapsedMs: number;
   readonly summary: SimulationSummary;
   readonly events: readonly GameEvent[];
+  readonly levelChanges: Readonly<Partial<Record<SkillId, SkillLevelChange>>>;
 }
 
 export function createOfflineReport(
   result: SimulationResult,
   elapsedMs: number,
+  previousSkills: SkillProgress,
 ): OfflineReport | null {
   if (elapsedMs < MIN_OFFLINE_DURATION_MS) {
     return null;
@@ -27,6 +39,10 @@ export function createOfflineReport(
     elapsedMs,
     summary: result.summary,
     events: result.events,
+    levelChanges: getLevelChanges(
+      previousSkills,
+      result.state.character.skills,
+    ),
   };
 }
 
@@ -42,5 +58,30 @@ function hasProgress(result: SimulationResult): boolean {
     Object.values(summary.itemsBanked).some((quantity) => quantity > 0) ||
     Object.values(summary.experienceGained).some((exp) => exp > 0) ||
     events.length > 0
+  );
+}
+
+function getLevelChanges(
+  previousSkills: SkillProgress,
+  currentSkills: SkillProgress,
+): Readonly<Partial<Record<SkillId, SkillLevelChange>>> {
+  return Object.fromEntries(
+    Object.keys(currentSkills).flatMap((skillId) => {
+      const previousLevel = levelForSkill(previousSkills, skillId);
+
+      const currentLevel = levelForSkill(currentSkills, skillId);
+
+      return currentLevel > previousLevel
+        ? [
+            [
+              skillId,
+              {
+                previousLevel,
+                currentLevel,
+              },
+            ] as const,
+          ]
+        : [];
+    }),
   );
 }
