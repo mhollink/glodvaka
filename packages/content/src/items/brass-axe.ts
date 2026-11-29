@@ -5,4 +5,10 @@ export const brassAxe = {
   name: "Brass Axe",
   stackable: false,
   icon: { name: "axe", color: "#D5AC70" },
+
+  equipment: {
+    kind: "tool",
+    slot: "tool",
+    skillId: "woodcutting",
+  },
 } satisfies ItemDefinition;

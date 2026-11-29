@@ -5,4 +5,15 @@ export const reinforcedOakShield = {
   name: "Reinforced Oak Shield",
   stackable: false,
   icon: { name: "shield", color: "#BF976B" },
+  equipment: {
+    kind: "wearable",
+    slot: "off-hand",
+    bonuses: {
+      defense: {
+        melee: 12,
+        ranged: 14,
+        magic: -1,
+      },
+    },
+  },
 } satisfies ItemDefinition;

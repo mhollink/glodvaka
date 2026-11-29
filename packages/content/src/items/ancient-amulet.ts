@@ -8,4 +8,16 @@ export const ancientAmulet = {
     name: "amulet",
     color: "#D6BD76",
   },
+  equipment: {
+    kind: "wearable",
+    slot: "neck",
+    bonuses: {
+      maxHit: 2,
+      defense: {
+        melee: 0,
+        ranged: 0,
+        magic: 8,
+      },
+    },
+  },
 } satisfies ItemDefinition;

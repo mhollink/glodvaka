@@ -5,4 +5,16 @@ export const brassMailShirt = {
   name: "Brass Mail Shirt",
   stackable: false,
   icon: { name: "mail", color: "#D5AC70" },
+
+  equipment: {
+    kind: "wearable",
+    slot: "chest",
+    bonuses: {
+      defense: {
+        melee: 8,
+        ranged: 5,
+        magic: -2,
+      },
+    },
+  },
 } satisfies ItemDefinition;
