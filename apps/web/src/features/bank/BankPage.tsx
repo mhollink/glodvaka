@@ -122,7 +122,7 @@ export function BankPage() {
           </Stack>
         </Paper>
 
-        <ItemDetails itemId={selectedItemId} />
+        <ItemDetails itemId={selectedItemId} source="bank" />
       </Box>
     </Stack>
   );

@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
@@ -7,17 +8,32 @@ import { gameContent } from "@runemark/content";
 import {
   countBankItem,
   countInventoryItem,
+  type EquipmentSource,
+  getUnmetSkillRequirements,
   type ItemId,
 } from "@runemark/domain";
 import { LuPackage } from "react-icons/lu";
-import { useGameStore } from "@/game";
+import {
+  selectDispatch,
+  selectEquipment,
+  selectEquipmentAccessError,
+  selectSkills,
+  useGameStore,
+} from "@/game";
+import { EquipmentBonuses } from "./EquipmentBonuses";
 import { ItemIcon } from "./ItemIcon";
 
 interface Props {
   readonly itemId: ItemId | null;
+  readonly source: EquipmentSource;
 }
 
-export function ItemDetails({ itemId }: Props) {
+export function ItemDetails({ itemId, source }: Props) {
+  const dispatch = useGameStore(selectDispatch);
+  const accessError = useGameStore(selectEquipmentAccessError);
+  const skills = useGameStore(selectSkills);
+  const equippedItems = useGameStore(selectEquipment);
+
   const backpackQuantity = useGameStore((state) => {
     const backpack = state.game?.character.backpack;
 
@@ -41,6 +57,25 @@ export function ItemDetails({ itemId }: Props) {
   if (!item) {
     return <EmptyItemDetails />;
   }
+
+  const equipment = item.equipment;
+
+  const alreadyEquipped =
+    equipment !== undefined && equippedItems?.[equipment.slot] === item.id;
+
+  const unmetRequirements = getUnmetSkillRequirements(
+    skills ?? {},
+    equipment?.requirements,
+  );
+
+  const availableQuantity = source === "bank" ? bankQuantity : backpackQuantity;
+
+  const canEquip =
+    equipment !== undefined &&
+    !alreadyEquipped &&
+    accessError === null &&
+    availableQuantity > 0 &&
+    unmetRequirements.length === 0;
 
   return (
     <Paper
@@ -82,6 +117,37 @@ export function ItemDetails({ itemId }: Props) {
 
           <QuantityRow label="Bank" quantity={bankQuantity} />
         </Stack>
+
+        {equipment && (
+          <>
+            <Divider />
+
+            <Typography variant="subtitle2">Equipment statistics</Typography>
+
+            <EquipmentBonuses equipment={equipment} />
+
+            <Button
+              fullWidth
+              variant="contained"
+              disabled={!canEquip}
+              onClick={() =>
+                dispatch({
+                  type: "EQUIP_ITEM",
+                  itemId: item.id,
+                  source,
+                })
+              }
+            >
+              {alreadyEquipped ? "Already equipped" : `Equip from ${source}`}
+            </Button>
+
+            {accessError && !alreadyEquipped && (
+              <Typography variant="caption" color="textSecondary">
+                {accessError}
+              </Typography>
+            )}
+          </>
+        )}
       </Stack>
     </Paper>
   );

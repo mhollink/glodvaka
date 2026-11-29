@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
 import { BankPage } from "@/features/bank/BankPage";
+import { EquipmentPage } from "@/features/equipment/EquipmentPage.tsx";
 import { InventoryPage } from "@/features/inventory/InventoryPage";
 import { SkillsPage } from "@/features/skills/SkillsPage";
 import { WorldPage } from "@/features/world/WorldPage.tsx";
@@ -15,6 +16,7 @@ export function AppRouter() {
         <Route path="skills/:skillId?" element={<SkillsPage />} />
         <Route path="world/:regionId?" element={<WorldPage />} />
         <Route path="inventory" element={<InventoryPage />} />
+        <Route path="equipment" element={<EquipmentPage />} />
         <Route path="bank" element={<BankPage />} />
 
         <Route
