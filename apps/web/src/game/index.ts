@@ -5,6 +5,10 @@ export {
   type SaveManager,
 } from "./persistence/save-manager";
 export type { GameRuntime } from "./runtime/game-runtime";
+export type {
+  OfflineReport,
+  SkillLevelChange,
+} from "./runtime/offline-report";
 export {
   SAVE_INTERVAL_MS,
   SIMULATION_INTERVAL_MS,

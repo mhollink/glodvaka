@@ -14,12 +14,14 @@ import { gameContent } from "@runemark/content";
 import type { IconType } from "react-icons";
 import {
   LuActivity,
+  LuArrowRight,
   LuClock,
   LuCoins,
   LuLandmark,
   LuTrendingUp,
   LuX,
 } from "react-icons/lu";
+import type { OfflineReport, SkillLevelChange } from "@/game";
 import {
   selectDismissOfflineReport,
   selectOfflineReport,
@@ -126,7 +128,10 @@ export function OfflineProgressDialog() {
             />
           </Box>
 
-          <SkillProgression entries={experience} />
+          <SkillProgression
+            entries={experience}
+            levelChanges={report.levelChanges}
+          />
 
           <ItemReport
             title="Items gained"
@@ -230,39 +235,89 @@ function ReportStatistic({
 
 function SkillProgression({
   entries,
+  levelChanges,
 }: {
   readonly entries: readonly ReportEntry[];
+  readonly levelChanges: OfflineReport["levelChanges"];
 }) {
   if (entries.length === 0) return null;
+
+  const totalLevelsGained = Object.values(levelChanges).reduce(
+    (total, change) =>
+      total + (change ? change.currentLevel - change.previousLevel : 0),
+    0,
+  );
 
   return (
     <Stack spacing={1.5}>
       <Divider />
 
-      <Typography variant="subtitle2">Skill progression</Typography>
+      <Stack direction="row" sx={{ alignItems: "center" }}>
+        <Typography variant="subtitle2" sx={{ flex: 1 }}>
+          Skill progression
+        </Typography>
 
-      {entries.map((entry) => (
-        <Stack
-          key={entry.id}
-          direction="row"
-          spacing={1.5}
-          sx={{ alignItems: "center" }}
-        >
-          <SkillIcon skillId={entry.id} size={24} />
-
-          <Typography variant="body2" sx={{ flex: 1 }}>
-            {entry.name}
-          </Typography>
-
+        {totalLevelsGained > 0 && (
           <Typography
-            variant="body2"
+            variant="caption"
             color="success.main"
             sx={{ fontWeight: 600 }}
           >
-            +{entry.quantity.toLocaleString()} XP
+            +{totalLevelsGained} {totalLevelsGained === 1 ? "level" : "levels"}
           </Typography>
-        </Stack>
-      ))}
+        )}
+      </Stack>
+
+      {entries.map((entry) => {
+        const levelChange = levelChanges[entry.id];
+
+        return (
+          <Stack
+            key={entry.id}
+            direction="row"
+            spacing={1.5}
+            sx={{ alignItems: "center" }}
+          >
+            <SkillIcon skillId={entry.id} size={28} />
+
+            <Stack spacing={0} sx={{ flex: 1 }}>
+              <Typography variant="body2">{entry.name}</Typography>
+
+              <Typography variant="caption" color="success.main">
+                +{entry.quantity.toLocaleString()} XP
+              </Typography>
+            </Stack>
+
+            {levelChange && <LevelChange change={levelChange} />}
+          </Stack>
+        );
+      })}
+    </Stack>
+  );
+}
+
+function LevelChange({ change }: { readonly change: SkillLevelChange }) {
+  const gained = change.currentLevel - change.previousLevel;
+
+  return (
+    <Stack spacing={0} sx={{ alignItems: "flex-end" }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+        <Typography variant="body2" color="textSecondary">
+          {change.previousLevel}
+        </Typography>
+
+        <Box sx={{ display: "flex", color: "text.secondary" }}>
+          <LuArrowRight size={14} aria-hidden />
+        </Box>
+
+        <Typography variant="h6" color="success.main" sx={{ fontWeight: 700 }}>
+          {change.currentLevel}
+        </Typography>
+      </Stack>
+
+      <Typography variant="caption" color="success.main">
+        +{gained} {gained === 1 ? "level" : "levels"}
+      </Typography>
     </Stack>
   );
 }

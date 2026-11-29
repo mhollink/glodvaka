@@ -35,6 +35,10 @@ export async function initializeGame(
 
   return {
     game: result.state,
-    offlineReport: createOfflineReport(result, elapsedMs),
+    offlineReport: createOfflineReport(
+      result,
+      elapsedMs,
+      saved.character.skills,
+    ),
   };
 }

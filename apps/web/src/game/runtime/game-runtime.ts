@@ -81,7 +81,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
       const result = dependencies.advance(game, until);
 
       const offlineReport = reportOfflineProgress
-        ? createOfflineReport(result, elapsedMs)
+        ? createOfflineReport(result, elapsedMs, game.character.skills)
         : null;
 
       store.setState({

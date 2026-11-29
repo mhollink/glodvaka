@@ -1,3 +1,4 @@
+import { experienceForLevel, MAX_SKILL_LEVEL } from "@runemark/domain";
 import { describe, expect, it } from "vitest";
 import { createTestGame } from "@/test/fixtures/test-game";
 import { createSimulationResult } from "@/test/fixtures/test-simulation";
@@ -10,13 +11,21 @@ describe("Offline report", () => {
       completedActions: 5,
     });
 
-    expect(createOfflineReport(result, MIN_OFFLINE_DURATION_MS - 1)).toBeNull();
+    expect(
+      createOfflineReport(
+        result,
+        MIN_OFFLINE_DURATION_MS - 1,
+        createTestGame().character.skills,
+      ),
+    ).toBeNull();
   });
 
   it("ignores periods without progress", () => {
     const result = createSimulationResult(createTestGame());
 
-    expect(createOfflineReport(result, 60_000)).toBeNull();
+    expect(
+      createOfflineReport(result, 60_000, createTestGame().character.skills),
+    ).toBeNull();
   });
 
   it("reports completed actions", () => {
@@ -24,9 +33,12 @@ describe("Offline report", () => {
       completedActions: 10,
     });
 
-    expect(createOfflineReport(result, 60_000)).toEqual({
+    expect(
+      createOfflineReport(result, 60_000, createTestGame().character.skills),
+    ).toEqual({
       elapsedMs: 60_000,
       summary: result.summary,
+      levelChanges: {},
       events: [],
     });
   });
@@ -36,7 +48,10 @@ describe("Offline report", () => {
       coinsGained: 25,
     });
 
-    expect(createOfflineReport(result, 60_000)?.summary.coinsGained).toBe(25);
+    expect(
+      createOfflineReport(result, 60_000, createTestGame().character.skills)
+        ?.summary.coinsGained,
+    ).toBe(25);
   });
 
   it("reports bank trips", () => {
@@ -44,7 +59,10 @@ describe("Offline report", () => {
       bankTrips: 2,
     });
 
-    expect(createOfflineReport(result, 60_000)?.summary.bankTrips).toBe(2);
+    expect(
+      createOfflineReport(result, 60_000, createTestGame().character.skills)
+        ?.summary.bankTrips,
+    ).toBe(2);
   });
 
   it("reports experience gains", () => {
@@ -55,7 +73,8 @@ describe("Offline report", () => {
     });
 
     expect(
-      createOfflineReport(result, 60_000)?.summary.experienceGained,
+      createOfflineReport(result, 60_000, createTestGame().character.skills)
+        ?.summary.experienceGained,
     ).toEqual({
       mining: 100,
     });
@@ -76,6 +95,88 @@ describe("Offline report", () => {
       ],
     };
 
-    expect(createOfflineReport(result, 60_000)?.events).toEqual(result.events);
+    expect(
+      createOfflineReport(result, 60_000, createTestGame().character.skills)
+        ?.events,
+    ).toEqual(result.events);
+  });
+});
+
+describe("Offline level progression", () => {
+  it.each([
+    {
+      name: "gains a single level",
+      previousExperience: experienceForLevel(10),
+      currentExperience: experienceForLevel(11),
+      expected: {
+        mining: {
+          previousLevel: 10,
+          currentLevel: 11,
+        },
+      },
+    },
+    {
+      name: "gains multiple levels",
+      previousExperience: experienceForLevel(10),
+      currentExperience: experienceForLevel(15),
+      expected: {
+        mining: {
+          previousLevel: 10,
+          currentLevel: 15,
+        },
+      },
+    },
+    {
+      name: "gains experience without levelling",
+      previousExperience: experienceForLevel(10),
+      currentExperience: experienceForLevel(11) - 1,
+      expected: {},
+    },
+    {
+      name: "reaches the maximum level",
+      previousExperience: experienceForLevel(MAX_SKILL_LEVEL - 1),
+      currentExperience: experienceForLevel(MAX_SKILL_LEVEL) + 100,
+      expected: {
+        mining: {
+          previousLevel: MAX_SKILL_LEVEL - 1,
+          currentLevel: MAX_SKILL_LEVEL,
+        },
+      },
+    },
+    {
+      name: "gains experience beyond the maximum level",
+      previousExperience: experienceForLevel(MAX_SKILL_LEVEL),
+      currentExperience: experienceForLevel(MAX_SKILL_LEVEL) + 100,
+      expected: {},
+    },
+  ])("$name", ({ previousExperience, currentExperience, expected }) => {
+    const game = createTestGame();
+
+    const previousSkills = {
+      ...game.character.skills,
+      mining: previousExperience,
+    };
+
+    const result = createSimulationResult(
+      {
+        ...game,
+        character: {
+          ...game.character,
+          skills: {
+            ...previousSkills,
+            mining: currentExperience,
+          },
+        },
+      },
+      {
+        experienceGained: {
+          mining: currentExperience - previousExperience,
+        },
+      },
+    );
+
+    const report = createOfflineReport(result, 60_000, previousSkills);
+
+    expect(report?.levelChanges).toEqual(expected);
   });
 });
