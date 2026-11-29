@@ -44,6 +44,12 @@ function advanceActivityPhase<T extends ActivityDefinition>(
       return;
     case "working":
       assertActivityNode(runtime);
+      if (!runtime.session.hasStartedWork) {
+        runtime.session = {
+          ...runtime.session,
+          hasStartedWork: true,
+        };
+      }
       handler.advanceWork(runtime);
       return;
   }

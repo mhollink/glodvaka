@@ -227,6 +227,9 @@ const isActivitySession = (
   ) {
     return false;
   }
+  if (value.hasStartedWork !== undefined && value.hasStartedWork !== true) {
+    return false;
+  }
 
   const activity = content.activities[value.activityId];
 

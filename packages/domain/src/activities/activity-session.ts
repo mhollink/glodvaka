@@ -24,4 +24,5 @@ export interface ActivitySession {
   readonly combat?: CombatProgress | undefined;
   readonly combatStyle?: CombatStyle;
   readonly food?: CombatFoodConfiguration;
+  readonly hasStartedWork?: true;
 }

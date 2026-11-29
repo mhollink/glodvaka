@@ -1,59 +1,110 @@
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import LinearProgress from "@mui/material/LinearProgress";
+import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
+import { useTheme } from "@mui/material/styles";
+import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { gameContent } from "@runemark/content";
-import { LuActivity, LuSwords } from "react-icons/lu";
+import { combatStyleDefinitions, DEFAULT_COMBAT_STYLE } from "@runemark/domain";
+import { useState } from "react";
+import { LuActivity, LuChevronDown, LuChevronUp } from "react-icons/lu";
 import { Link } from "react-router";
-import { ActiveTravel } from "@/features/activities/components/ActiveTravel.tsx";
 import {
   selectActiveActivity,
+  selectCharacter,
   selectStandaloneTravel,
   selectStopActivity,
   useGameStore,
 } from "@/game";
-import { GameIcon } from "@/shared/icons/GameIcon";
-import { formatDuration } from "@/shared/utils/format-duration";
-import { getActivityPresentation } from "../activity-presentation";
+import { getActivityTimeline, getNodeName } from "../activity-timeline";
+import { getCombatEncounterPresentation } from "../combat-encounter-presentation";
+import { ActiveTravel } from "./ActiveTravel";
+import { ActivityBackpackStatus } from "./ActivityBackpackStatus";
+import { ActivityIcon } from "./ActivityIcon";
+import { ActivityPhaseProgress } from "./ActivityPhaseProgress";
+import { ActivityTimeline } from "./ActivityTimeline";
+import { CombatEncounter } from "./CombatEncounter";
 
 export function ActiveActivity() {
   const session = useGameStore(selectActiveActivity);
+  const character = useGameStore(selectCharacter);
   const travel = useGameStore(selectStandaloneTravel);
   const stopActivity = useGameStore(selectStopActivity);
+
+  const theme = useTheme();
+  const desktop = useMediaQuery(theme.breakpoints.up("md"));
+
+  const [preferredExpanded, setPreferredExpanded] = useState<boolean | null>(
+    null,
+  );
+
+  const expanded = preferredExpanded ?? desktop;
 
   if (travel) {
     return <ActiveTravel session={travel} onStop={stopActivity} />;
   }
 
-  if (!session) {
+  if (!session || !character) {
     return <IdleActivity />;
   }
 
   const activity = gameContent.activities[session.activityId];
 
-  const node =
-    gameContent.locations[session.nodeId] ?? gameContent.sites[session.nodeId];
+  if (!activity) {
+    return (
+      <Alert
+        severity="error"
+        action={
+          <Button color="inherit" size="small" onClick={stopActivity}>
+            Stop
+          </Button>
+        }
+      >
+        Unknown active activity.
+      </Alert>
+    );
+  }
 
-  const skill =
-    activity && activity.kind !== "combat"
-      ? gameContent.skills[activity.skillId]
-      : undefined;
-
-  const presentation = getActivityPresentation(session, activity);
-
+  const isCombat = activity.kind === "combat";
   const blocked = session.status === "blocked";
-  const traveling =
-    session.phase === "travel-to-bank" ||
-    session.phase === "travel-to-activity";
+
+  const destination = getNodeName(gameContent, session.nodeId);
+
+  const styleName = isCombat
+    ? combatStyleDefinitions[session.combatStyle ?? DEFAULT_COMBAT_STYLE].name
+    : undefined;
+
+  const encounter =
+    activity.kind === "combat"
+      ? getCombatEncounterPresentation(
+          character,
+          session,
+          activity,
+          gameContent,
+        )
+      : null;
+
+  const stages = expanded
+    ? getActivityTimeline(gameContent, session, activity, character.nodeId)
+    : [];
 
   return (
     <Paper
       component="section"
       aria-label="Active activity"
       variant="outlined"
-      sx={{ p: 1.5 }}
+      sx={{
+        p: 1.5,
+        maxHeight: {
+          xs: "45dvh",
+          md: "55dvh",
+        },
+        overflowY: "auto",
+      }}
     >
       <Stack spacing={1.5}>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
@@ -63,22 +114,17 @@ export function ActiveActivity() {
               height: 44,
               borderRadius: 1.5,
               bgcolor: "action.selected",
-              color: "primary.main",
               display: "grid",
               placeItems: "center",
               flexShrink: 0,
             }}
           >
-            {activity?.kind === "combat" ? (
-              <LuSwords size={30} aria-hidden />
-            ) : (
-              <GameIcon icon={skill?.icon} size={30} />
-            )}
+            <ActivityIcon activity={activity} />
           </Box>
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography variant="subtitle2" noWrap sx={{ fontWeight: 600 }}>
-              {activity?.name ?? session.activityId}
+              {activity.name}
             </Typography>
 
             <Typography
@@ -87,9 +133,26 @@ export function ActiveActivity() {
               noWrap
               sx={{ display: "block" }}
             >
-              {node?.name ?? session.nodeId}
+              {destination}
+
+              {styleName && ` · ${styleName}`}
             </Typography>
           </Box>
+
+          <Tooltip title={expanded ? "Collapse activity" : "Expand activity"}>
+            <IconButton
+              size="small"
+              aria-expanded={expanded}
+              aria-label={expanded ? "Collapse activity" : "Expand activity"}
+              onClick={() => setPreferredExpanded(!expanded)}
+            >
+              {expanded ? (
+                <LuChevronUp size={20} />
+              ) : (
+                <LuChevronDown size={20} />
+              )}
+            </IconButton>
+          </Tooltip>
 
           <Button
             variant="outlined"
@@ -101,30 +164,24 @@ export function ActiveActivity() {
           </Button>
         </Stack>
 
-        <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-          <Typography
-            variant="caption"
-            color={blocked ? "warning.main" : "textSecondary"}
-          >
-            {presentation.label}
-          </Typography>
+        {expanded && <ActivityTimeline stages={stages} combat={isCombat} />}
 
-          {presentation.remainingMs !== null && (
-            <Typography variant="caption" color="textSecondary">
-              {traveling ? "Next stop: " : ""}
-              {formatDuration(presentation.remainingMs)}
-              {!traveling && " remaining"}
-            </Typography>
-          )}
-        </Stack>
+        {!encounter && (
+          <ActivityPhaseProgress session={session} activity={activity} />
+        )}
 
-        {presentation.progress !== null && (
-          <LinearProgress
-            variant="determinate"
-            value={presentation.progress}
-            color={session.phase === "working" ? "success" : "primary"}
-            aria-label={presentation.label}
-          />
+        {blocked && (
+          <Alert severity="warning">
+            This activity can no longer continue.
+          </Alert>
+        )}
+
+        {encounter && (
+          <CombatEncounter encounter={encounter} expanded={expanded} />
+        )}
+
+        {expanded && !blocked && (
+          <ActivityBackpackStatus backpack={character.backpack} />
         )}
       </Stack>
     </Paper>
