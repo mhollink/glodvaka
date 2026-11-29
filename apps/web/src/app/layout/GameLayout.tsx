@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { Outlet } from "react-router";
 import { ActiveActivity } from "@/features/activities/components/ActiveActivity";
+import { OfflineProgressDialog } from "@/features/offline-progress/OfflineProgressDialog.tsx";
 import { GameHeader } from "./GameHeader";
 import { GameNavigation } from "./GameNavigation";
 import { GameNotifications } from "./GameNotifications";
@@ -65,6 +66,7 @@ export function GameLayout() {
           <Outlet />
         </Box>
       </Box>
+      <OfflineProgressDialog />
     </Box>
   );
 }

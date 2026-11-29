@@ -3,7 +3,6 @@ import Stack from "@mui/material/Stack";
 import {
   selectCommandError,
   selectDismissCommandError,
-  selectDismissOfflineReport,
   selectOfflineReport,
   selectStorageError,
   useGameStore,
@@ -15,8 +14,6 @@ export function GameNotifications() {
   const offlineReport = useGameStore(selectOfflineReport);
 
   const dismissCommandError = useGameStore(selectDismissCommandError);
-
-  const dismissOfflineReport = useGameStore(selectDismissOfflineReport);
 
   if (!storageError && !commandError && !offlineReport) {
     return null;
@@ -33,14 +30,6 @@ export function GameNotifications() {
       {commandError && (
         <Alert severity="error" onClose={dismissCommandError}>
           {commandError}
-        </Alert>
-      )}
-
-      {offlineReport && (
-        <Alert severity="success" onClose={dismissOfflineReport}>
-          While you were away, you completed{" "}
-          {offlineReport.summary.completedActions} actions and gained{" "}
-          {offlineReport.summary.coinsGained.toLocaleString()} coins.
         </Alert>
       )}
     </Stack>
