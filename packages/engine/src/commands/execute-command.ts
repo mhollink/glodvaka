@@ -36,14 +36,14 @@ export function executeGameCommand(
         ),
       );
     case "EQUIP_ITEM":
-      assertEquipmentChangeAllowed(result);
+      assertEquipmentChangeAllowed(result, content);
       return updateCharacter(
         result,
         equipItem(result.state.character, command.itemId, content.items),
       );
 
     case "UNEQUIP_ITEM":
-      assertEquipmentChangeAllowed(result);
+      assertEquipmentChangeAllowed(result, content);
       return updateCharacter(
         result,
         unequipItem(result.state.character, command.slot, content.items),
@@ -120,8 +120,17 @@ function updateCharacter(
   };
 }
 
-function assertEquipmentChangeAllowed(result: SimulationResult): void {
-  if (result.state.activeActivity?.status === "running") {
+function assertEquipmentChangeAllowed(
+  result: SimulationResult,
+  content: GameContent,
+): void {
+  const { character, activeActivity } = result.state;
+  if (activeActivity?.status === "running") {
     throw new Error("Stop your current activity before changing equipment.");
+  }
+
+  const location = content.locations[character.nodeId];
+  if (!location?.facilities?.includes("bank")) {
+    throw new Error("You must be at a bank to change equipment.");
   }
 }
