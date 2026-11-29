@@ -26,8 +26,9 @@ import { selectNodeId, useGameStore } from "@/game";
 import { WorldGraph } from "./components/WorldGraph";
 import { WorldNodeDetails } from "./components/WorldNodeDetails";
 import { WorldNodeList } from "./components/WorldNodeList";
-import { getRegionLayout } from "./layouts";
+import { getRegionGatewayLayout, getRegionLayout } from "./layouts";
 import {
+  createRegionGateways,
   createRegionGraph,
   getRegionalNodes,
   getWorldNode,
@@ -85,6 +86,16 @@ export function WorldPage() {
         regionId ? getRegionLayout(regionId) : undefined,
       ),
     [nodes, regionId],
+  );
+
+  const gateways = useMemo(
+    () =>
+      createRegionGateways(
+        gameContent,
+        graph,
+        regionId ? getRegionGatewayLayout(regionId) : {},
+      ),
+    [graph, regionId],
   );
 
   const catalog = useMemo(
@@ -201,10 +212,14 @@ export function WorldPage() {
       ) : graph && view === "map" ? (
         <WorldGraph
           graph={graph}
+          gateways={gateways}
           selectedNodeId={selectedNode?.id}
           currentNodeId={currentNodeId}
           activeRouteId={activeRouteId}
           onSelect={selectNode}
+          onSelectGateway={(destination) =>
+            navigate(worldPath(destination.regionId, destination.id))
+          }
         />
       ) : (
         <WorldNodeList

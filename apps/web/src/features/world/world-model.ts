@@ -27,6 +27,15 @@ export interface GraphRoute {
   readonly to: GraphNode;
 }
 
+export interface RegionGateway {
+  readonly route: TravelRouteDefinition;
+  readonly from: GraphNode;
+  readonly destination: WorldNodeDefinition;
+  readonly regionName: string;
+  readonly x: number;
+  readonly y: number;
+}
+
 export interface RegionGraph {
   readonly nodes: readonly GraphNode[];
   readonly routes: readonly GraphRoute[];
@@ -168,4 +177,50 @@ function connectionSortOrder(
   const nodeOrder = destination.kind === "settlement" ? 0 : 1;
 
   return regionOrder + nodeOrder;
+}
+
+export function createRegionGateways(
+  content: GameContent,
+  graph: RegionGraph | null,
+  layout: RegionLayout,
+): readonly RegionGateway[] {
+  if (!graph) return [];
+
+  const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
+
+  return Object.values(content.routes).flatMap((route) => {
+    const from = nodesById.get(route.fromId);
+    const to = nodesById.get(route.toId);
+
+    // Exactly one endpoint must belong to this graph.
+    if (Boolean(from) === Boolean(to)) return [];
+
+    const localNode = from ?? to;
+
+    if (!localNode) return [];
+
+    const destinationId = from ? route.toId : route.fromId;
+    const destination = getWorldNode(content, destinationId);
+    const coordinates = layout[route.id];
+
+    if (
+      !destination ||
+      destination.regionId === localNode.regionId ||
+      !coordinates
+    ) {
+      return [];
+    }
+
+    return [
+      {
+        route,
+        from: localNode,
+        destination,
+        regionName:
+          content.regions[destination.regionId]?.name ?? destination.regionId,
+        x: coordinates[0],
+        y: coordinates[1],
+      },
+    ];
+  });
 }

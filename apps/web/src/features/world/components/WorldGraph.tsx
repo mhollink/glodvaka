@@ -2,10 +2,14 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
+import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
+import type { WorldNodeDefinition } from "@runemark/domain";
+import { LuArrowRight } from "react-icons/lu";
 import type {
   GraphNode,
   GraphRoute,
+  RegionGateway,
   RegionGraph,
   WorldNodeKind,
 } from "../world-model";
@@ -16,6 +20,8 @@ interface Props {
   readonly currentNodeId: string | undefined;
   readonly activeRouteId: string | undefined;
   readonly onSelect: (nodeId: string) => void;
+  readonly gateways: readonly RegionGateway[];
+  readonly onSelectGateway: (destination: WorldNodeDefinition) => void;
 }
 
 const nodeBackgrounds: Readonly<Record<WorldNodeKind, string>> = {
@@ -34,6 +40,8 @@ export function WorldGraph({
   currentNodeId,
   activeRouteId,
   onSelect,
+  gateways,
+  onSelectGateway,
 }: Props) {
   return (
     <Paper variant="outlined" sx={{ overflow: "hidden" }}>
@@ -50,6 +58,7 @@ export function WorldGraph({
         >
           <RouteLayer
             routes={graph.routes}
+            gateways={gateways}
             selectedNodeId={selectedNodeId}
             activeRouteId={activeRouteId}
           />
@@ -61,6 +70,14 @@ export function WorldGraph({
               selected={node.id === selectedNodeId}
               current={node.id === currentNodeId}
               onSelect={() => onSelect(node.id)}
+            />
+          ))}
+
+          {gateways.map((gateway) => (
+            <GatewayMarker
+              key={gateway.route.id}
+              gateway={gateway}
+              onSelect={() => onSelectGateway(gateway.destination)}
             />
           ))}
         </Box>
@@ -75,10 +92,12 @@ interface RouteLayerProps {
   readonly routes: readonly GraphRoute[];
   readonly selectedNodeId: string | undefined;
   readonly activeRouteId: string | undefined;
+  readonly gateways: readonly RegionGateway[];
 }
 
 function RouteLayer({
   routes,
+  gateways,
   selectedNodeId,
   activeRouteId,
 }: RouteLayerProps) {
@@ -118,6 +137,26 @@ function RouteLayer({
               {from.name} to {to.name}: {route.durationMs / 1_000}s
             </title>
           </line>
+        );
+      })}
+
+      {gateways.map(({ route, from, x, y }) => {
+        const active = route.id === activeRouteId;
+        const connected = from.id === selectedNodeId;
+
+        return (
+          <line
+            key={route.id}
+            x1={from.x}
+            y1={from.y}
+            x2={x}
+            y2={y}
+            stroke={active ? "#7EA8DB" : "#BE9AF5"}
+            strokeWidth={active ? 3 : connected ? 2 : 1.5}
+            strokeDasharray={active ? undefined : "5 5"}
+            vectorEffect="non-scaling-stroke"
+            opacity={active || connected ? 1 : 0.7}
+          />
         );
       })}
     </svg>
@@ -201,6 +240,83 @@ function NodeMarker({ node, selected, current, onSelect }: NodeMarkerProps) {
   );
 }
 
+interface GatewayMarkerProps {
+  readonly gateway: RegionGateway;
+  readonly onSelect: () => void;
+}
+
+function GatewayMarker({ gateway, onSelect }: GatewayMarkerProps) {
+  const { destination, regionName, route } = gateway;
+
+  return (
+    <Tooltip
+      title={`${destination.name} · ${regionName} · ${route.durationMs / 1_000}s`}
+      arrow
+    >
+      <ButtonBase
+        onClick={onSelect}
+        aria-label={`View ${destination.name} in ${regionName}`}
+        sx={{
+          position: "absolute",
+          left: `${gateway.x}%`,
+          top: `${gateway.y}%`,
+          transform: "translate(-50%, -50%)",
+          width: 36,
+          height: 30,
+          border: 1.5,
+          borderColor: "secondary.main",
+          borderRadius: 1.5,
+          bgcolor: mapBackground,
+          color: "secondary.main",
+          zIndex: 2,
+
+          "&:hover": {
+            bgcolor: "#304846",
+            zIndex: 4,
+          },
+
+          "&.Mui-focusVisible": {
+            outline: "2px solid",
+            outlineColor: "secondary.main",
+            outlineOffset: 3,
+          },
+        }}
+      >
+        <LuArrowRight size={20} aria-hidden />
+
+        <Stack
+          component="span"
+          spacing={0}
+          sx={{
+            position: "absolute",
+            top: 35,
+            left: "50%",
+            transform: "translateX(-50%)",
+            whiteSpace: "nowrap",
+            bgcolor: mapBackground,
+            px: 0.75,
+            py: 0.25,
+            borderRadius: 0.5,
+          }}
+        >
+          <Typography
+            component="span"
+            variant="caption"
+            color="secondary.main"
+            sx={{ fontWeight: 600 }}
+          >
+            {regionName}
+          </Typography>
+
+          <Typography component="span" variant="caption" color="textSecondary">
+            {destination.name}
+          </Typography>
+        </Stack>
+      </ButtonBase>
+    </Tooltip>
+  );
+}
+
 function GraphLegend() {
   return (
     <Stack
@@ -236,6 +352,19 @@ function GraphLegend() {
             </Typography>
           </Stack>
         ))}
+
+      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+        <Box
+          sx={{
+            display: "flex",
+            color: "secondary.main",
+          }}
+        >
+          <LuArrowRight size={16} aria-hidden />
+        </Box>
+
+        <Typography variant="caption">Regional connection</Typography>
+      </Stack>
 
       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
         <Box
