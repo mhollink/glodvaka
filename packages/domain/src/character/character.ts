@@ -1,3 +1,4 @@
+import { createEquipment, type Equipment } from "../equipment/equipment";
 import { createInventory, type Inventory } from "../inventory/inventory";
 import { assertNonEmptyString } from "../shared/validation";
 import type { SkillDefinition } from "../skills/skill";
@@ -15,6 +16,7 @@ export interface Character {
   readonly coins: number;
   readonly skills: SkillProgress;
   readonly backpack: Inventory;
+  readonly equipment: Equipment;
 }
 
 export interface NewCharacter {
@@ -39,6 +41,7 @@ export function createCharacter(input: NewCharacter): Character {
     coins: 0,
     skills: skills,
     backpack: createInventory(INITIAL_BACKPACK_CAPACITY),
+    equipment: createEquipment(),
   };
 }
 
