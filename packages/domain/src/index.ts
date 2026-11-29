@@ -11,6 +11,7 @@ export * from "./equipment/equipment";
 export * from "./equipment/equipment-definition";
 export * from "./experience/experience-table";
 export * from "./inventory/inventory";
+export * from "./items/consumable-definition";
 export * from "./items/item-definition";
 export * from "./items/item-quantity";
 export * from "./loot/loot-node";

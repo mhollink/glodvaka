@@ -5,4 +5,8 @@ export const cookedBream = {
   name: "Bream",
   stackable: false,
   icon: { name: "fish", color: "#D2AD72" },
+  consumable: {
+    kind: "food",
+    heals: 5,
+  },
 } satisfies ItemDefinition;
