@@ -1,3 +1,4 @@
+import { gameContent } from "@runemark/content";
 import {
   experienceForSkill,
   levelForSkill,
@@ -5,6 +6,7 @@ import {
   type SkillId,
   usedInventorySlots,
 } from "@runemark/domain";
+import { getEquipmentAccessError } from "@runemark/engine";
 import type { GameStore } from "@/game";
 
 // Game
@@ -45,6 +47,16 @@ export const selectMaxHitpoints = (state: GameStore) => {
 
   return character ? maxHitpointsForCharacter(character) : undefined;
 };
+
+// Equipment
+
+export const selectEquipment = (state: GameStore) =>
+  state.game?.character.equipment;
+
+export const selectEquipmentAccessError = (state: GameStore): string | null =>
+  state.game
+    ? getEquipmentAccessError(state.game, gameContent)
+    : "The game is not ready.";
 
 // Currency
 

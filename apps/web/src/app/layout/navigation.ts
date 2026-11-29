@@ -5,6 +5,7 @@ import {
   LuChartNoAxesColumn,
   LuLandmark,
   LuMap,
+  LuShield,
 } from "react-icons/lu";
 
 interface NavigationItem {
@@ -32,6 +33,12 @@ export const navigationItems: readonly NavigationItem[] = [
     mobileLabel: "Bag",
     to: "/inventory",
     icon: LuBackpack,
+  },
+  {
+    label: "Equipment",
+    mobileLabel: "Gear",
+    to: "/equipment",
+    icon: LuShield,
   },
   {
     label: "Bank",

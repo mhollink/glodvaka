@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createBankStorage } from "../bank/bank";
 import { type Character, createCharacter } from "../character/character";
 import {
   addInventoryItem,
@@ -6,6 +7,7 @@ import {
   InventoryCapacityError,
 } from "../inventory/inventory";
 import type { ItemDefinition } from "../items/item-definition";
+import { equipItemAtBank, unequipItemAtBank } from "./bank-equipment";
 import { equipItem, unequipItem } from "./equipment";
 
 const sword = {
@@ -271,5 +273,140 @@ describe("Equipment", () => {
     );
 
     expect(character).toEqual(original);
+  });
+});
+
+describe("Bank equipment", () => {
+  it("equips an item directly from the bank", () => {
+    const character = characterWithItems(1, [ore]);
+
+    const result = equipItemAtBank(
+      character,
+      { items: { [sword.id]: 1 } },
+      sword.id,
+      items,
+      "bank",
+    );
+
+    expect(result.character.equipment).toEqual({
+      "main-hand": sword.id,
+    });
+
+    expect(result.character.backpack).toEqual(character.backpack);
+
+    expect(result.bank.items).toEqual({});
+  });
+
+  it("equips directly from the backpack", () => {
+    const character = characterWithItems(1, [sword]);
+
+    const result = equipItemAtBank(
+      character,
+      createBankStorage(),
+      sword.id,
+      items,
+      "backpack",
+    );
+
+    expect(result.character.equipment).toEqual({
+      "main-hand": sword.id,
+    });
+
+    expect(result.character.backpack.slots).toEqual([]);
+  });
+
+  it("returns displaced equipment to the bank", () => {
+    const initial = characterWithItems(2, [ore, ore]);
+
+    const character = {
+      ...initial,
+      equipment: {
+        "main-hand": sword.id,
+        "off-hand": shield.id,
+      },
+    };
+
+    const result = equipItemAtBank(
+      character,
+      { items: { [greatsword.id]: 1 } },
+      greatsword.id,
+      items,
+      "bank",
+    );
+
+    expect(result.character.equipment).toEqual({
+      "main-hand": greatsword.id,
+    });
+
+    expect(result.bank.items).toEqual({
+      [sword.id]: 1,
+      [shield.id]: 1,
+    });
+
+    expect(result.character.backpack).toEqual(character.backpack);
+  });
+
+  it("unequips into the bank with a full backpack", () => {
+    const character = {
+      ...characterWithItems(1, [ore]),
+      equipment: {
+        "main-hand": sword.id,
+      },
+    };
+
+    const result = unequipItemAtBank(
+      character,
+      createBankStorage(),
+      "main-hand",
+    );
+
+    expect(result.character.equipment).toEqual({});
+
+    expect(result.bank.items).toEqual({
+      [sword.id]: 1,
+    });
+
+    expect(result.character.backpack).toEqual(character.backpack);
+  });
+
+  it("rejects unavailable items in the selected source", () => {
+    const character = characterWithItems(1, [sword]);
+
+    expect(() =>
+      equipItemAtBank(character, createBankStorage(), sword.id, items, "bank"),
+    ).toThrow("Not enough items in bank");
+  });
+
+  it("does not consume another copy of equipped equipment", () => {
+    const character = {
+      ...characterWithItems(1, []),
+      equipment: {
+        "main-hand": sword.id,
+      },
+    };
+
+    const bank = {
+      items: {
+        [sword.id]: 2,
+      },
+    };
+
+    const result = equipItemAtBank(character, bank, sword.id, items);
+
+    expect(result.character).toBe(character);
+    expect(result.bank).toBe(bank);
+  });
+
+  it("does not bypass equipment skill requirements", () => {
+    const character = characterWithItems(1, []);
+
+    expect(() =>
+      equipItemAtBank(
+        character,
+        { items: { [restrictedSword.id]: 1 } },
+        restrictedSword.id,
+        items,
+      ),
+    ).toThrow("Skill requirements not met");
   });
 });

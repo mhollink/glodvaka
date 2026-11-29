@@ -110,7 +110,7 @@ export function InventoryPage() {
           </Stack>
         </Paper>
 
-        <ItemDetails itemId={selectedItemId} />
+        <ItemDetails itemId={selectedItemId} source="backpack" />
       </Box>
     </Stack>
   );
