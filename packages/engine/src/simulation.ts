@@ -5,6 +5,7 @@ import { simulateGathering } from "./activities/gathering";
 import { simulateProduction } from "./activities/production";
 import { createActivitySummary } from "./activities/shared/activity-summary";
 import { resolveActivity } from "./activities/shared/resolve-activity";
+import { simulateStandaloneTravel } from "./navigation/standalone-travel";
 import type { SimulationResult } from "./simulation-types";
 
 export function simulateGame(
@@ -13,28 +14,38 @@ export function simulateGame(
   until: number,
 ): SimulationResult {
   assertSimulationRequest(state, content, until);
-  const session = state.activeActivity;
-  if (
-    until === state.lastSimulatedAt ||
-    !session ||
-    session.status === "blocked"
-  )
+
+  if (until === state.lastSimulatedAt) {
     return createIdleResult(state, until);
+  }
+
+  if (state.standaloneTravel) {
+    return simulateStandaloneTravel(state, content, until);
+  }
+
+  const session = state.activeActivity;
+
+  if (!session || session.status === "blocked") {
+    return createIdleResult(state, until);
+  }
+
   const { node, activity } = resolveActivity(
     content,
     session.nodeId,
     session.activityId,
   );
+
   switch (activity.kind) {
     case "gathering":
       return simulateGathering(state, content, node, activity, until);
+
     case "production":
       return simulateProduction(state, content, node, activity, until);
+
     case "combat":
       return simulateCombat(state, content, node, activity, until);
   }
 }
-
 function assertSimulationRequest(
   state: GameSave,
   content: GameContent,

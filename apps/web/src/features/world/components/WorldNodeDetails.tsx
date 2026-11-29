@@ -21,13 +21,13 @@ import {
 } from "react-icons/lu";
 import type { ActivityCatalogEntry } from "@/features/activities/activity-catalog";
 import { ActivityList } from "@/features/activities/components/ActivityList";
+import { TravelAction } from "@/features/world/components/TravelAction.tsx";
 import { nodePresentation } from "../node-presentation";
 import type { NodeConnection } from "../world-model";
 import { getNodeConnections, type RegionalNode } from "../world-model";
 
 interface Props {
   readonly node: RegionalNode;
-  readonly currentNodeId: string | undefined;
   readonly entries: readonly ActivityCatalogEntry[];
   readonly canStartActivities: boolean;
   readonly onSelectNode: (node: WorldNodeDefinition) => void;
@@ -53,7 +53,6 @@ const facilityPresentation: Readonly<
 
 export function WorldNodeDetails({
   node,
-  currentNodeId,
   entries,
   canStartActivities,
   onSelectNode,
@@ -90,14 +89,7 @@ export function WorldNodeDetails({
               </Typography>
             </Box>
 
-            {node.id === currentNodeId && (
-              <Chip
-                label="Current location"
-                color="primary"
-                variant="outlined"
-                size="small"
-              />
-            )}
+            <TravelAction nodeId={node.id} />
           </Stack>
 
           {facilities.length > 0 && (

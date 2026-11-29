@@ -36,6 +36,10 @@ export type GameCommand =
     }
   | { readonly type: "STOP_ACTIVITY" }
   | {
+      readonly type: "TRAVEL";
+      readonly nodeId: string;
+    }
+  | {
       readonly type: "EQUIP_ITEM";
       readonly itemId: ItemId;
     }

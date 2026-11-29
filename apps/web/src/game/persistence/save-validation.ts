@@ -1,4 +1,5 @@
 import type { GameContent } from "@runemark/content";
+import type { TravelProgress } from "@runemark/domain";
 import { type GameSave, SAVE_SCHEMA_VERSION } from "@runemark/domain";
 import { isActivityAvailableAtNode } from "@runemark/engine";
 
@@ -153,7 +154,10 @@ const isTravelLeg = (value: unknown, content: GameContent): boolean => {
   );
 };
 
-const isTravelProgress = (value: unknown, content: GameContent): boolean =>
+const isTravelProgress = (
+  value: unknown,
+  content: GameContent,
+): value is TravelProgress =>
   isRecord(value) &&
   Array.isArray(value.legs) &&
   value.legs.length > 0 &&
@@ -210,6 +214,46 @@ const isActivitySession = (value: unknown, content: GameContent): boolean => {
   }
 };
 
+const isStandaloneTravel = (
+  value: unknown,
+  content: GameContent,
+  character: unknown,
+): boolean => {
+  if (
+    !isRecord(value) ||
+    !isRecord(character) ||
+    !isWorldNode(value.destinationId, content) ||
+    !isUnsignedInteger(value.elapsedMs) ||
+    !isTravelProgress(value.travel, content)
+  ) {
+    return false;
+  }
+
+  const { legs, index } = value.travel;
+
+  const currentLeg = legs[index];
+  const finalLeg = legs.at(-1);
+
+  if (
+    !currentLeg ||
+    !finalLeg ||
+    currentLeg.fromId !== character.nodeId ||
+    finalLeg.toId !== value.destinationId ||
+    value.elapsedMs >= currentLeg.durationMs
+  ) {
+    return false;
+  }
+
+  return legs.every((leg, legIndex) => {
+    const route = content.routes[leg.routeId];
+
+    return (
+      route?.durationMs === leg.durationMs &&
+      (legIndex === 0 || legs[legIndex - 1]?.toId === leg.fromId)
+    );
+  });
+};
+
 export const isGameSave = (
   value: unknown,
   content: GameContent,
@@ -225,6 +269,9 @@ export const isGameSave = (
     value.randomState <= 0xffffffff &&
     isCharacter(value.character, content) &&
     isBank(value.bank, content) &&
-    isActivitySession(value.activeActivity, content)
+    isActivitySession(value.activeActivity, content) &&
+    (value.standaloneTravel === undefined ||
+      (value.activeActivity === null &&
+        isStandaloneTravel(value.standaloneTravel, content, value.character)))
   );
 };

@@ -24,3 +24,4 @@ export * from "./world/node";
 export * from "./world/region";
 export * from "./world/site";
 export * from "./world/travel-route";
+export * from "./world/travel-session";

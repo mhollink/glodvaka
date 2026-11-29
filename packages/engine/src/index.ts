@@ -26,3 +26,8 @@ export function executeCommand(
 ): SimulationResult {
   return executeGameCommand(state, gameContent, command, at);
 }
+export {
+  findNearestBank,
+  findShortestRoute,
+  routeDuration,
+} from "./navigation/find-route";

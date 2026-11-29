@@ -50,9 +50,7 @@ export function OfflineProgressDialog() {
   );
 
   const gained = getReportEntries(summary.itemsGained, gameContent.items);
-
   const consumed = getReportEntries(summary.itemsConsumed, gameContent.items);
-
   const banked = getReportEntries(summary.itemsBanked, gameContent.items);
 
   const totalExperience = experience.reduce(

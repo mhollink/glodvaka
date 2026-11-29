@@ -5,6 +5,7 @@ import {
   assertNonEmptyString,
   assertNonNegativeSafeInteger,
 } from "../shared/validation";
+import type { TravelSession } from "../world/travel-session";
 
 export const SAVE_SCHEMA_VERSION = 1 as const;
 
@@ -17,6 +18,7 @@ export interface GameSave {
   readonly character: Character;
   readonly bank: BankStorage;
   readonly activeActivity: ActivitySession | null;
+  readonly standaloneTravel?: TravelSession;
 }
 
 export interface NewGameSave {

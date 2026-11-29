@@ -90,6 +90,27 @@ export const selectSkillLevel = (skillId: SkillId) => (state: GameStore) => {
 export const selectActiveActivity = (state: GameStore) =>
   state.game?.activeActivity;
 
+// Travel
+
+export const selectStandaloneTravel = (state: GameStore) =>
+  state.game?.standaloneTravel;
+
+export const selectTravelTo = (state: GameStore) => state.travelTo;
+
+export const selectHasActiveOperation = (state: GameStore): boolean =>
+  state.game?.activeActivity?.status === "running" ||
+  state.game?.standaloneTravel !== undefined;
+
+export const selectActiveRouteId = (state: GameStore): string | undefined => {
+  const travel =
+    state.game?.standaloneTravel?.travel ??
+    (state.game?.activeActivity?.status === "running"
+      ? state.game.activeActivity.travel
+      : null);
+
+  return travel?.legs[travel.index]?.routeId;
+};
+
 // Errors
 
 export const selectCommandError = (state: GameStore) => state.commandError;

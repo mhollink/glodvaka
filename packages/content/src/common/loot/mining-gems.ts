@@ -3,7 +3,7 @@ import type { LootTableDefinition } from "@runemark/domain";
 export const miningGems = {
   id: "mining-gems",
   kind: "conditional",
-  oneIn: 50,
+  oneIn: 250,
   success: {
     kind: "weighted",
     entries: [
