@@ -62,9 +62,26 @@ export function ActivityCard({ entry, skills, active, onConfigure }: Props) {
           </Box>
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-              {activity.name}
-            </Typography>
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                alignItems: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                {activity.name}
+              </Typography>
+
+              {entry.combatLevel !== undefined && (
+                <Chip
+                  label={`Level ${entry.combatLevel}`}
+                  variant="outlined"
+                  size="small"
+                />
+              )}
+            </Stack>
 
             <Typography variant="caption" color="textSecondary">
               {locationLabel}

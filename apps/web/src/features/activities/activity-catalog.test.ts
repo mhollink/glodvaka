@@ -3,6 +3,7 @@ import type { ActivityDefinition, SkillDefinition } from "@runemark/domain";
 import { describe, expect, it } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import {
+  type ActivityCatalogEntry,
   createActivityCatalog,
   getActivitiesAtNode,
   getActivitiesForSkill,
@@ -184,5 +185,42 @@ describe("Activity catalog", () => {
 
   it("returns no activities at an unknown node", () => {
     expect(getActivitiesAtNode(catalog, "unknown-node")).toEqual([]);
+  });
+
+  it("sorts combat activities by combat level and name", () => {
+    const attack: SkillDefinition = {
+      id: "attack",
+      name: "Attack",
+      category: "combat",
+    };
+
+    function combatEntry(id: string, name: string, combatLevel: number) {
+      return {
+        activity: {
+          id,
+          name,
+          kind: "combat",
+          monsterId: id,
+        },
+        nodes: [],
+        combatLevel,
+      } satisfies ActivityCatalogEntry;
+    }
+
+    const entries = [
+      combatEntry("bear", "Bear", 27),
+      combatEntry("wolf", "Wolf", 18),
+      combatEntry("chicken", "Chicken", 3),
+      combatEntry("boar", "Boar", 18),
+    ];
+
+    const result = getActivitiesForSkill(entries, attack);
+
+    expect(result.map(({ activity }) => activity.id)).toEqual([
+      "chicken",
+      "boar",
+      "wolf",
+      "bear",
+    ]);
   });
 });
