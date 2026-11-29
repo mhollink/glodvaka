@@ -4,11 +4,14 @@ import {
   type ActivitySession,
   type Character,
   type CombatFoodConfiguration,
+  type CombatStyle,
   countInventoryItem,
+  DEFAULT_COMBAT_STYLE,
   type EquipmentTransfer,
   equipItemAtBank,
   type GameSave,
   getUnmetSkillRequirements,
+  isCombatStyle,
   unequipItemAtBank,
 } from "@runemark/domain";
 import { tryProduce } from "../activities/production-operations";
@@ -42,6 +45,7 @@ export function executeGameCommand(
           command.nodeId,
           command.activityId,
           command.food,
+          command.combatStyle,
         ),
       );
 
@@ -96,6 +100,7 @@ function createActivitySession(
   nodeId: string,
   activityId: string,
   food?: CombatFoodConfiguration,
+  combatStyle?: CombatStyle,
 ): ActivitySession {
   const { node, activity } = resolveActivity(content, nodeId, activityId);
   const unmetRequirements = getUnmetSkillRequirements(
@@ -111,6 +116,15 @@ function createActivitySession(
     }
 
     validateCombatFood(character, activity, food, content);
+  }
+  if (combatStyle !== undefined) {
+    if (activity.kind !== "combat") {
+      throw new Error("Combat styles can only be used for combat activities.");
+    }
+
+    if (!isCombatStyle(combatStyle)) {
+      throw new Error("Invalid combat style.");
+    }
   }
   const requiresBank = requiresBankBeforeActivity(
     character,
@@ -130,6 +144,9 @@ function createActivitySession(
     elapsedMs: 0,
     travel: null,
     ...(food ? { food } : {}),
+    ...(activity.kind === "combat"
+      ? { combatStyle: combatStyle ?? DEFAULT_COMBAT_STYLE }
+      : {}),
   };
   return transitionToTravel(
     session,

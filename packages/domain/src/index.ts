@@ -6,6 +6,7 @@ export * from "./character/currency";
 export * from "./combat/combat-food";
 export * from "./combat/combat-progress";
 export * from "./combat/combat-stats";
+export * from "./combat/combat-style";
 export * from "./common/icon-definition";
 export * from "./equipment/bank-equipment";
 export * from "./equipment/equipment";

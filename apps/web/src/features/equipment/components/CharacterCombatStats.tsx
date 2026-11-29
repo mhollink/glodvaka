@@ -16,11 +16,15 @@ const percentageFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 1,
 });
 
+const numberFormatter = new Intl.NumberFormat(undefined, {
+  maximumFractionDigits: 2,
+});
+
 function numericStat(
   label: string,
   value: number,
   comparison: number | undefined,
-  format: (value: number) => string = String,
+  format: (value: number) => string = (value) => numberFormatter.format(value),
   lowerIsBetter = false,
 ): StatRow {
   return {

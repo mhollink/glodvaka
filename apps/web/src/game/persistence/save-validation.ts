@@ -1,11 +1,12 @@
 import type { GameContent } from "@runemark/content";
-import type { TravelProgress } from "@runemark/domain";
 import {
   type Character,
   type CombatActivityDefinition,
   type GameSave,
+  isCombatStyle,
   levelForSkill,
   SAVE_SCHEMA_VERSION,
+  type TravelProgress,
 } from "@runemark/domain";
 import {
   getCombatFoodCapacity,
@@ -240,6 +241,13 @@ const isActivitySession = (
     value.food !== undefined &&
     (activity.kind !== "combat" ||
       !isCombatFood(value.food, content, activity, character))
+  ) {
+    return false;
+  }
+
+  if (
+    value.combatStyle !== undefined &&
+    (activity.kind !== "combat" || !isCombatStyle(value.combatStyle))
   ) {
     return false;
   }

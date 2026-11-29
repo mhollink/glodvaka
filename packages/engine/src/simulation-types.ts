@@ -1,5 +1,6 @@
 import type {
   CombatFoodConfiguration,
+  CombatStyle,
   EquipmentSlot,
   EquipmentSource,
   GameSave,
@@ -41,6 +42,7 @@ export type GameCommand =
       readonly nodeId: string;
       readonly activityId: string;
       readonly food?: CombatFoodConfiguration;
+      readonly combatStyle?: CombatStyle;
     }
   | { readonly type: "STOP_ACTIVITY" }
   | {

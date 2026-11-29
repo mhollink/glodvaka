@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { BANKING_DURATION_MS } from "./logistics/config";
 import {
   advanceTestGame,
+  createTestGame,
+  executeTestCommand,
   START,
   startTestActivity,
 } from "./testing/game-fixtures";
@@ -26,6 +28,34 @@ describe("simulation", () => {
       countInventoryItem(direct.state.character.backpack, "birch-log"),
     ).toBe(1);
   });
+
+  it.each(["controlled", "aggressive", "defensive"] as const)(
+    "remains deterministic with the %s style",
+    (combatStyle) => {
+      const initial = executeTestCommand(
+        createTestGame(),
+        {
+          type: "START_ACTIVITY",
+          nodeId: "test-farm",
+          activityId: "fight-chicken",
+          combatStyle,
+        },
+        START,
+      ).state;
+
+      const until = START + 600_000;
+
+      const direct = advanceTestGame(initial, until);
+
+      let chunked = initial;
+
+      for (let at = START + 1_000; at <= until; at += 1_000) {
+        chunked = advanceTestGame(chunked, at).state;
+      }
+
+      expect(chunked).toEqual(direct.state);
+    },
+  );
 });
 
 function freezeRecursively(value: unknown): void {

@@ -1,14 +1,17 @@
 import {
   type Character,
   type CombatStats,
+  type CombatStyle,
   type ItemDefinition,
   levelForSkill,
   maxHitpointsForCharacter,
 } from "@runemark/domain";
+import { applyCombatStyle } from "./apply-combat-style";
 
 export function getPlayerCombatStats(
   character: Character,
   items: Readonly<Record<string, ItemDefinition>>,
+  style?: CombatStyle,
 ): CombatStats {
   const weaponId = character.equipment["main-hand"];
   const weapon = weaponId ? items[weaponId]?.equipment : undefined;
@@ -46,7 +49,7 @@ export function getPlayerCombatStats(
     defense.magic += bonuses?.defense?.magic ?? 0;
   }
 
-  return {
+  const stats = {
     maxHitpoints: maxHitpointsForCharacter(character),
     attackType: weapon?.kind === "weapon" ? weapon.attackType : "melee",
     attackIntervalMs:
@@ -55,4 +58,6 @@ export function getPlayerCombatStats(
     accuracy: Math.max(0, Math.min(1, accuracy)),
     defense,
   };
+
+  return style ? applyCombatStyle(stats, style) : stats;
 }
