@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
+import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { LuHeart, LuSkull } from "react-icons/lu";
 import { ItemIcon } from "@/shared/components/ItemIcon";
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function CombatEncounter({ encounter, expanded }: Props) {
+  const theme = useTheme();
   const { player, monster, food, styleName, preparing } = encounter;
 
   if (!expanded) {
@@ -30,7 +32,7 @@ export function CombatEncounter({ encounter, expanded }: Props) {
           }}
         >
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-            <LuHeart color="#83BA91" size={18} />
+            <LuHeart color={theme.palette.success.main} size={18} />
 
             <Typography variant="body2">
               {player.hitpoints} / {player.stats.maxHitpoints} HP
@@ -46,7 +48,7 @@ export function CombatEncounter({ encounter, expanded }: Props) {
           )}
 
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-            <LuSkull color="#D48080" size={18} />
+            <LuSkull color={theme.palette.error.main} size={18} />
 
             <Typography variant="body2">
               {monster.hitpoints} / {monster.stats.maxHitpoints} HP

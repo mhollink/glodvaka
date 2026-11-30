@@ -13,27 +13,27 @@ export const nodePresentation: Readonly<
 > = {
   settlement: {
     icon: LuHouse,
-    color: "#D5AC70",
+    color: "#C9A46B",
     label: "Settlement",
   },
   gathering: {
     icon: LuTrees,
-    color: "#83BA91",
+    color: "#89B88B",
     label: "Gathering site",
   },
   combat: {
     icon: LuSwords,
-    color: "#D48080",
+    color: "#DC7874",
     label: "Combat site",
   },
   mixed: {
     icon: LuMapPin,
-    color: "#A4B1C2",
+    color: "#B5A89A",
     label: "Mixed activity site",
   },
   site: {
     icon: LuMapPin,
-    color: "#A4B1C2",
+    color: "#B5A89A",
     label: "Activity site",
   },
 };
