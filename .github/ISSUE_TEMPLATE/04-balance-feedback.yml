@@ -1,0 +1,66 @@
+name: Game balance feedback
+description: Suggest adjustments to XP, combat, rewards, travel times, or progression.
+title: "[Balance] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Balance feedback is easiest to evaluate when it includes the current behavior,
+        an example or approximate numbers, and the intended change.
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues for similar balance feedback.
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Balance category
+      options:
+        - Skill experience and leveling
+        - Gathering or production yields
+        - Resource availability and item costs
+        - Combat difficulty and damage
+        - Monster rewards and drops
+        - Travel, banking and automation timing
+        - Equipment and upgrades
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: subject
+    attributes:
+      label: Skill, activity, monster, item or location
+      description: Use the in-game name; IDs are useful but not required.
+      placeholder: "Example: Copper mining at Copper Mine"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behavior
+      description: Include values or estimates when possible (e.g. XP per action, actions per hour, max hit, bank travel time).
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why does this feel unbalanced?
+      description: Explain its effect on choices, progression or difficulty. What are you comparing it with?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested adjustment
+      description: A proposed target or direction is useful. It is also fine to say you are unsure of the right numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Character progression and additional context
+      description: Optional. Include approximate skill levels, gear, available food, numbers or comparisons.

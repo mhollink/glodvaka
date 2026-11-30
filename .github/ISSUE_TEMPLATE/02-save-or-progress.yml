@@ -1,0 +1,97 @@
+name: Save or progress problem
+description: Report missing progress, failed saving, or problems switching tabs and resuming play.
+title: "[Save] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Important:** If progress is missing, avoid clearing browser/site storage, uninstalling the PWA,
+        or overwriting saved data until you have recorded what happened. Recovery is not guaranteed.
+        Do not post private information, access tokens, or unreviewed save files in a public issue.
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues for a similar report.
+          required: true
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: What went wrong?
+      options:
+        - Progress missing after reopening the game
+        - Progress not saved or persisted
+        - Progress or items changed unexpectedly
+        - Problem after switching tabs or selecting Play here
+        - Game cannot load or resume a save
+        - Other save or progress issue
+    validations:
+      required: true
+  - type: textarea
+    id: timeline
+    attributes:
+      label: What happened, in order?
+      description: Include what you were doing before the issue and the first sign of lost or incorrect progress.
+      placeholder: |
+        1. Started activity ...
+        2. Left the game open / closed it / switched tabs ...
+        3. Reopened at ...
+        4. Noticed ...
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: What progress or data is affected?
+      description: Give concrete examples, such as a skill level, item stack or active activity. Approximate values are fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: tab-behavior
+    attributes:
+      label: Tab or window situation
+      options:
+        - Only one game tab or window
+        - Multiple tabs or windows open
+        - Used Play here to move between tabs
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: How are you playing?
+      options:
+        - Browser tab (desktop)
+        - Browser tab (mobile)
+        - Installed PWA (desktop)
+        - Installed PWA (Android)
+        - Other / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: connectivity
+    attributes:
+      label: Connection state
+      options:
+        - Online throughout
+        - Offline throughout
+        - Changed between online and offline
+        - Not sure
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and game version (if known)
+      placeholder: "Browser / OS / version"
+  - type: textarea
+    id: recovery
+    attributes:
+      label: What have you tried so far?
+      description: E.g. reloading, changing tabs, restarting browser, or reinstalling. If you did nothing yet, say so.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional evidence
+      description: Screenshots and sanitized console errors are useful. Please do not publish raw save data without reviewing it.

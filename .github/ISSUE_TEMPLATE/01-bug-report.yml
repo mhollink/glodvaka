@@ -1,0 +1,93 @@
+name: Bug report
+description: Report something in GLÓÐVAKA that does not work as expected.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please search existing issues first.
+        Describe what happened rather than guessing at the cause. Screenshots are welcome.
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues for a similar report.
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Gathering and production
+        - Combat
+        - Inventory and equipment
+        - Banking and travel
+        - Skills and progression
+        - Quests and world content
+        - Offline play and PWA
+        - Interface and accessibility
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain the incorrect behavior and how it affects play.
+      placeholder: "Example: The activity stays on 'Returning to bank' after the inventory fills."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: "Example: The character deposits items and resumes gathering."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the activity, location and relevant equipment or items, if known.
+      placeholder: |
+        1. Start at ...
+        2. Select ...
+        3. Continue until ...
+        4. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: How are you playing?
+      options:
+        - Browser tab (desktop)
+        - Browser tab (mobile)
+        - Installed PWA (desktop)
+        - Installed PWA (Android)
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and game version (if known)
+      description: Example - Firefox on Linux, release v0.2.0. Leave version blank if unavailable.
+      placeholder: "Browser / OS / version"
+  - type: dropdown
+    id: connectivity
+    attributes:
+      label: Connection state when it happened
+      options:
+        - Online
+        - Offline
+        - Switched between online and offline
+        - Not relevant / not sure
+  - type: textarea
+    id: additional
+    attributes:
+      label: Screenshots, logs or additional context
+      description: Drag files into this box if helpful. Remove tokens, personal information or other secrets from logs first.
+      placeholder: "Optional screenshots, error messages, or observations"

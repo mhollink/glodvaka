@@ -1,0 +1,58 @@
+name: Content correction
+description: Report typos, unclear text, incorrect item details, or world and quest inconsistencies.
+title: "[Content] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for in-game text and content errors. If the behavior itself is broken,
+        choose Bug report instead. Avoid posting major quest spoilers in the issue title.
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues for this content problem.
+          required: true
+  - type: dropdown
+    id: content-type
+    attributes:
+      label: Content type
+      options:
+        - Item or equipment
+        - Skill or activity description
+        - Monster or drop information
+        - Location, world or travel details
+        - Quest, dialogue or lore
+        - UI text or translation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where can this be found?
+      description: Name the screen, item, monster, location or quest. Links are welcome.
+      placeholder: "Example: Inventory > Copper ore"
+    validations:
+      required: true
+  - type: textarea
+    id: incorrect
+    attributes:
+      label: What is incorrect or unclear?
+      description: Quote the relevant text if useful, or explain the inconsistency.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: Supply corrected wording or describe the intended behavior. If unsure, explain what should be clarified.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or supporting context
+      description: Optional. Attach a screenshot or link a relevant source.
