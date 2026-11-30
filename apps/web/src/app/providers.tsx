@@ -4,6 +4,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { GameProvider } from "@/game";
 import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
+import { PwaUpdatePrompt } from "@/pwa/PwaUpdatePrompt";
 import { GameRuntimeController } from "./GameRuntimeController";
 import { GameStateGate } from "./GameStateGate";
 import { RuntimeOwnershipGate } from "./RuntimeOwnershipGate";
@@ -26,6 +27,12 @@ export function AppProviders({ coordinator, children }: Props) {
       {ownership.status === "active" ? (
         <GameProvider store={ownership.runtime.store}>
           <GameRuntimeController runtime={ownership.runtime} />
+
+          {import.meta.env.PROD && (
+            <PwaUpdatePrompt
+              prepareUpdate={ownership.runtime.prepareHandover}
+            />
+          )}
 
           {ownership.error && <Alert severity="error">{ownership.error}</Alert>}
 
