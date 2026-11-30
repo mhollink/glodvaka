@@ -20,6 +20,7 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import type { ActivitySource } from "@/analytics/events";
 import { CombatStyleSelector } from "@/features/activities/components/CombatStyleSelector.tsx";
 import {
   selectBackpack,
@@ -38,11 +39,16 @@ import { ActivityIcon } from "./ActivityIcon";
 import { CombatFoodConfiguration } from "./CombatFoodConfiguration";
 
 interface Props {
+  readonly source?: ActivitySource;
   readonly entry: ActivityCatalogEntry;
   readonly onClose: () => void;
 }
 
-export function ActivityConfigurationDialog({ entry, onClose }: Props) {
+export function ActivityConfigurationDialog({
+  entry,
+  source = "unknown",
+  onClose,
+}: Props) {
   const { activity, nodes } = entry;
 
   const dispatch = useGameStore(selectDispatch);
@@ -96,18 +102,21 @@ export function ActivityConfigurationDialog({ entry, onClose }: Props) {
   function handleStart() {
     if (!canStart) return;
 
-    dispatch({
-      type: "START_ACTIVITY",
-      nodeId,
-      activityId: activity.id,
+    dispatch(
+      {
+        type: "START_ACTIVITY",
+        nodeId,
+        activityId: activity.id,
 
-      ...(activity.kind === "combat"
-        ? {
-            combatStyle,
-            ...(food ? { food } : {}),
-          }
-        : {}),
-    });
+        ...(activity.kind === "combat"
+          ? {
+              combatStyle,
+              ...(food ? { food } : {}),
+            }
+          : {}),
+      },
+      source,
+    );
 
     onClose();
   }

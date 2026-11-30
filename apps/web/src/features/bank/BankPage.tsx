@@ -6,16 +6,16 @@ import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { usePostHog } from "@posthog/react";
 import { useMemo, useState } from "react";
 import { LuLandmark, LuSearch } from "react-icons/lu";
+import { useScreenView } from "@/analytics/use-screen-view";
 import { selectBank, useGameStore } from "@/game";
 import { ItemDetails } from "@/shared/components/ItemDetails";
 import { ItemSlot } from "@/shared/components/ItemSlot";
 import { getBankEntries } from "./bank-entries";
 
 export function BankPage() {
-  const posthog = usePostHog();
+  useScreenView("bank");
   const bank = useGameStore(selectBank);
 
   const [query, setQuery] = useState("");
@@ -30,8 +30,6 @@ export function BankPage() {
   if (!bank) return null;
 
   const uniqueItems = Object.keys(bank.items).length;
-
-  posthog.capture("screen_viewed", { screen: "backpack" });
 
   return (
     <Stack spacing={3}>

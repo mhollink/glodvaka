@@ -2,6 +2,7 @@ import Alert from "@mui/material/Alert";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { PostHogProvider } from "@posthog/react";
+import posthog from "posthog-js";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { GameProvider } from "@/game";
 import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
@@ -22,13 +23,7 @@ export function AppProviders({ coordinator, children }: Props) {
   );
 
   return (
-    <PostHogProvider
-      apiKey={import.meta.env.VITE_POSTHOG_PROJECT_TOKEN}
-      options={{
-        api_host: import.meta.env.VITE_POSTHOG_HOST,
-        defaults: "2026-08-30",
-      }}
-    >
+    <PostHogProvider client={posthog}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
 

@@ -14,6 +14,11 @@ export interface InitializeGameDependencies {
 export interface InitializedGame {
   readonly game: GameSave;
   readonly offlineReport: OfflineReport | null;
+  readonly catchUp?: {
+    readonly previous: GameSave;
+    readonly result: SimulationResult;
+    readonly until: number;
+  };
 }
 
 export async function initializeGame(
@@ -35,6 +40,7 @@ export async function initializeGame(
 
   return {
     game: result.state,
+    catchUp: { previous: saved, result, until },
     offlineReport: createOfflineReport(
       result,
       elapsedMs,

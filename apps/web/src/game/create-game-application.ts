@@ -1,5 +1,6 @@
 import { gameContent } from "@glodvaka/content";
 import { advanceGame, executeCommand } from "@glodvaka/engine";
+import { analyticsSink } from "@/analytics/posthog";
 import { createIndexedDbSaveRepository } from "./persistence/indexed-db-save-repository";
 import { createSaveManager } from "./persistence/save-manager";
 import { createInitialGame } from "./runtime/create-initial-game";
@@ -16,5 +17,6 @@ export function createGameApplication() {
     execute: executeCommand,
     createInitialGame,
     saveManager,
+    analytics: analyticsSink,
   });
 }

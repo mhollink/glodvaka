@@ -1,4 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
+import { AnalyticsSettings } from "@/analytics/AnalyticsSettings";
+import { useScreenView } from "@/analytics/use-screen-view";
 import { BankPage } from "@/features/bank/BankPage";
 import { EquipmentPage } from "@/features/equipment/EquipmentPage.tsx";
 import { InventoryPage } from "@/features/inventory/InventoryPage";
@@ -19,25 +21,9 @@ export function AppRouter() {
         <Route path="equipment" element={<EquipmentPage />} />
         <Route path="bank" element={<BankPage />} />
 
-        <Route
-          path="journal"
-          element={
-            <PlaceholderPage
-              title="Journal"
-              description="Track your quests and discoveries."
-            />
-          }
-        />
+        <Route path="journal" element={<JournalPage />} />
 
-        <Route
-          path="settings"
-          element={
-            <PlaceholderPage
-              title="Settings"
-              description="Configure your Glodvaka experience."
-            />
-          }
-        />
+        <Route path="settings" element={<AnalyticsSettings />} />
 
         <Route
           path="*"
@@ -50,5 +36,15 @@ export function AppRouter() {
         />
       </Route>
     </Routes>
+  );
+}
+
+function JournalPage() {
+  useScreenView("journal");
+  return (
+    <PlaceholderPage
+      title="Journal"
+      description="Track your quests and discoveries."
+    />
   );
 }
