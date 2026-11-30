@@ -5,6 +5,7 @@ import type {
   SimulationResult,
 } from "@glodvaka/engine";
 import { createStore } from "zustand/vanilla";
+import type { ActivitySource } from "@/analytics/events";
 import type { OfflineReport } from "@/game";
 
 export type GameStatus = "loading" | "ready" | "error";
@@ -20,7 +21,7 @@ export interface GameState {
 }
 
 export interface GameActions {
-  dispatch(command: GameCommand): void;
+  dispatch(command: GameCommand, source?: ActivitySource): void;
 
   startActivity(nodeId: string, activityId: string): void;
   stopActivity(): void;
@@ -43,7 +44,12 @@ export interface GameStoreDependencies {
     at: number,
   ) => SimulationResult;
 
-  readonly onCommandExecuted?: () => void;
+  readonly onCommandExecuted?: (
+    previous: GameSave,
+    command: GameCommand,
+    result: SimulationResult,
+    source?: ActivitySource,
+  ) => void;
 }
 
 export function createGameStore(
@@ -59,7 +65,7 @@ export function createGameStore(
     offlineReport: null,
     deathNotice: null,
 
-    dispatch: (command) => {
+    dispatch: (command, source) => {
       if (dependencies.canExecute?.() === false) {
         return;
       }
@@ -68,9 +74,10 @@ export function createGameStore(
 
       if (!game || status !== "ready") return;
 
+      let result: SimulationResult;
       try {
         const at = Math.max(dependencies.now(), game.lastSimulatedAt);
-        const result = dependencies.execute(game, command, at);
+        result = dependencies.execute(game, command, at);
 
         const deathNotice = result.events.find(
           (event) => event.type === "PLAYER_DEFEATED",
@@ -92,7 +99,7 @@ export function createGameStore(
         return;
       }
 
-      dependencies.onCommandExecuted?.();
+      dependencies.onCommandExecuted?.(game, command, result, source);
     },
 
     startActivity: (nodeId, activityId) => {

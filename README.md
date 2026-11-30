@@ -110,6 +110,15 @@ Once the application has been loaded and its assets have been cached, it can be 
 
 Bug reports, suggestions and gameplay feedback are welcome through the GitHub issue tracker.
 
+## Privacy
+
+GLÓÐVAKA stores your game progress locally on your device and uses limited, cookieless gameplay analytics to help
+improve the game.
+
+Analytics can be disabled at any time through the in-game settings without affecting gameplay or offline progression.
+
+See [PRIVACY.md](./PRIVACY.md) for information about data collection, storage and your privacy rights.
+
 ## License
 
 The software source code of GLÓÐVAKA is licensed under the [Mozilla Public License 2.0](./LICENSE).

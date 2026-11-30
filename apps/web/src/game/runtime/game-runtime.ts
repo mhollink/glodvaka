@@ -1,4 +1,6 @@
 import type { GameSave } from "@glodvaka/domain";
+import type { AnalyticsSink } from "@/analytics/events";
+import { createRuntimeAnalytics } from "@/analytics/runtime-analytics";
 import type { SaveManager } from "@/game";
 import { createGameStore, type GameStoreDependencies } from "@/game";
 import {
@@ -9,11 +11,13 @@ import { createOfflineReport } from "./offline-report";
 
 export interface GameRuntimeDependencies extends InitializeGameDependencies {
   readonly execute: GameStoreDependencies["execute"];
+  readonly analytics?: AnalyticsSink;
   readonly saveManager: Pick<SaveManager, "load" | "save">;
 }
 
 export function createGameRuntime(dependencies: GameRuntimeDependencies) {
   const { saveManager } = dependencies;
+  const analytics = createRuntimeAnalytics(dependencies.analytics);
 
   let yielding = false;
   let resetting: Promise<void> | undefined;
@@ -25,8 +29,9 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     execute: dependencies.execute,
     canExecute: () => !yielding,
 
-    onCommandExecuted: () => {
+    onCommandExecuted: (previous, command, result, source) => {
       void save();
+      analytics.command(previous, command, result, source);
     },
   });
 
@@ -48,6 +53,10 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
         offlineReport: initialized.offlineReport,
         runtimeError: null,
       });
+      if (initialized.catchUp) {
+        const { previous, result, until } = initialized.catchUp;
+        analytics.advance(previous, result, "load", until);
+      }
     } catch (error) {
       store.setState({
         status: "error",
@@ -67,6 +76,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
 
   function suspend(): void {
     tick();
+    analytics.flush();
     void save();
   }
 
@@ -101,6 +111,13 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
 
         ...(deathNotice && !offlineReport ? { deathNotice } : {}),
       });
+
+      analytics.advance(
+        game,
+        result,
+        reportOfflineProgress ? "resume" : undefined,
+        until,
+      );
 
       if (deathNotice && !reportOfflineProgress) {
         void save();
@@ -158,6 +175,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
       return;
     }
 
+    analytics.flush();
     store.setState({
       status: "loading",
       runtimeError: null,
@@ -202,6 +220,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
         throw new Error("Game is not ready for handover.");
       }
 
+      analytics.flush();
       await saveManager.save(game);
     } catch (error) {
       yielding = false;

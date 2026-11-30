@@ -28,6 +28,7 @@ import { getNodeConnections, type RegionalNode } from "../world-model";
 
 interface Props {
   readonly node: RegionalNode;
+  readonly source: "map" | "list";
   readonly entries: readonly ActivityCatalogEntry[];
   readonly canStartActivities: boolean;
   readonly onSelectNode: (node: WorldNodeDefinition) => void;
@@ -53,6 +54,7 @@ const facilityPresentation: Readonly<
 
 export function WorldNodeDetails({
   node,
+  source,
   entries,
   canStartActivities,
   onSelectNode,
@@ -135,7 +137,7 @@ export function WorldNodeDetails({
           No activities are currently available at this location.
         </Alert>
       ) : (
-        <ActivityList key={node.id} entries={entries} />
+        <ActivityList key={node.id} entries={entries} source={source} />
       )}
     </Stack>
   );

@@ -4,9 +4,9 @@ import { getPlayerCombatStats } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { usePostHog } from "@posthog/react";
 import { useState } from "react";
 import { LuShield } from "react-icons/lu";
+import { useScreenView } from "@/analytics/use-screen-view";
 import {
   selectBank,
   selectCharacter,
@@ -19,7 +19,7 @@ import { EquipmentGrid } from "./components/EquipmentGrid";
 import { EquipmentSelectionDialog } from "./components/EquipmentSelectionDialog";
 
 export function EquipmentPage() {
-  const posthog = usePostHog();
+  useScreenView("equipment");
   const character = useGameStore(selectCharacter);
   const bank = useGameStore(selectBank);
 
@@ -30,8 +30,6 @@ export function EquipmentPage() {
   if (!character || !bank) return null;
 
   const stats = getPlayerCombatStats(character, gameContent.items);
-
-  posthog.capture("screen_viewed", { screen: "equipment" });
 
   return (
     <Stack spacing={3}>

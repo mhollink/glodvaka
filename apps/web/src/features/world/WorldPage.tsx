@@ -10,7 +10,6 @@ import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { usePostHog } from "@posthog/react";
 import { useMemo, useState } from "react";
 import { LuList, LuLocateFixed, LuMap } from "react-icons/lu";
 import {
@@ -19,6 +18,7 @@ import {
   useParams,
   useSearchParams,
 } from "react-router";
+import { useScreenView } from "@/analytics/use-screen-view";
 import {
   createActivityCatalog,
   getActivitiesAtNode,
@@ -47,7 +47,6 @@ function worldPath(regionId: string, nodeId?: string): string {
 }
 
 export function WorldPage() {
-  const posthog = usePostHog();
   const navigate = useNavigate();
   const { regionId } = useParams();
   const [searchParams] = useSearchParams();
@@ -114,6 +113,17 @@ export function WorldPage() {
     nodes.find((node) => node.id === currentNodeId) ??
     nodes[0];
 
+  const viewedNodeId = nodes.find(
+    (node) => node.id === searchParams.get("node"),
+  )?.id;
+  useScreenView(
+    region ? "world" : undefined,
+    undefined,
+    region?.id,
+    viewedNodeId,
+    view,
+  );
+
   if (!defaultRegion) {
     return <Alert severity="info">No regions are currently defined.</Alert>;
   }
@@ -127,12 +137,6 @@ export function WorldPage() {
 
     navigate(worldPath(region.id, nodeId));
   }
-
-  posthog.capture("screen_viewed", {
-    screen: "world",
-    regionId: regionId,
-    nodeId: selectedNode.id,
-  });
 
   return (
     <Stack spacing={3}>
@@ -242,6 +246,7 @@ export function WorldPage() {
       {selectedNode && (
         <WorldNodeDetails
           node={selectedNode}
+          source={view}
           entries={getActivitiesAtNode(catalog, selectedNode.id)}
           canStartActivities={region.id === currentNode?.regionId}
           onSelectNode={(destination) =>

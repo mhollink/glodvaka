@@ -106,7 +106,7 @@ export function SkillOverview({ skill, catalog }: Props) {
             </Alert>
           )}
 
-          <ActivityList entries={entries} />
+          <ActivityList entries={entries} source="skills" />
         </Stack>
       ) : (
         <Box

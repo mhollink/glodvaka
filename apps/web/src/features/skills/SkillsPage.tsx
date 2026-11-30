@@ -1,9 +1,9 @@
 import { gameContent } from "@glodvaka/content";
 import type { CombatStyle } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
-import { usePostHog } from "@posthog/react";
 import { useMemo } from "react";
 import { Navigate, useParams } from "react-router";
+import { useScreenView } from "@/analytics/use-screen-view";
 import { createActivityCatalog } from "@/features/activities/activity-catalog";
 import { selectActiveActivity, selectNodeId, useGameStore } from "@/game";
 import { SkillNavigation } from "./components/SkillNavigation";
@@ -13,7 +13,6 @@ export function SkillsPage() {
   const { skillId } = useParams();
   const nodeId = useGameStore(selectNodeId);
   const activitySession = useGameStore(selectActiveActivity);
-  const posthog = usePostHog();
 
   const getCurrentSkillId = (): string | null => {
     if (!activitySession?.activityId) return "fishing";
@@ -44,15 +43,12 @@ export function SkillsPage() {
 
   const selectedSkill = skillId ? gameContent.skills[skillId] : undefined;
 
+  useScreenView(selectedSkill ? "skills" : undefined, selectedSkill?.id);
+
   if (!selectedSkill) {
     const currentSkillId = getCurrentSkillId();
     return <Navigate to={`/skills/${currentSkillId}`} replace />;
   }
-
-  posthog.capture("screen_viewed", {
-    screen: "skills",
-    skillId: selectedSkill,
-  });
 
   return (
     <Box

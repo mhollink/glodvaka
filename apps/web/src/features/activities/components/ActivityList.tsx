@@ -1,16 +1,18 @@
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import { useState } from "react";
+import type { ActivitySource } from "@/analytics/events";
 import { selectSkills, useGameStore } from "@/game";
 import type { ActivityCatalogEntry } from "../activity-catalog";
 import { ActivityCard } from "./ActivityCard";
 import { ActivityConfigurationDialog } from "./ActivityConfigurationDialog";
 
 interface Props {
+  readonly source?: ActivitySource;
   readonly entries: readonly ActivityCatalogEntry[];
 }
 
-export function ActivityList({ entries }: Props) {
+export function ActivityList({ entries, source = "unknown" }: Props) {
   const skills = useGameStore(selectSkills);
 
   const activeActivityId = useGameStore((state) => {
@@ -60,6 +62,7 @@ export function ActivityList({ entries }: Props) {
         <ActivityConfigurationDialog
           key={selected.activity.id}
           entry={selected}
+          source={source}
           onClose={() => setSelectedId(null)}
         />
       )}
