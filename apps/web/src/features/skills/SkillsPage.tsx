@@ -1,19 +1,33 @@
-import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import { gameContent } from "@runemark/content";
 import { useMemo } from "react";
 import { Navigate, useParams } from "react-router";
 import { createActivityCatalog } from "@/features/activities/activity-catalog";
-import { selectNodeId, useGameStore } from "@/game";
+import { selectActiveActivity, selectNodeId, useGameStore } from "@/game";
 import { SkillNavigation } from "./components/SkillNavigation";
 import { SkillOverview } from "./components/SkillOverview";
-
-const defaultSkill =
-  gameContent.skills.mining ?? Object.values(gameContent.skills)[0];
+import type {CombatStyle} from "@runemark/domain";
 
 export function SkillsPage() {
   const { skillId } = useParams();
   const nodeId = useGameStore(selectNodeId);
+  const activitySession = useGameStore(selectActiveActivity);
+
+  const getCurrentSkillId = (): string | null => {
+    if (!activitySession?.activityId) return null;
+    const activity = gameContent.activities[activitySession.activityId];
+    if (activity.kind === "combat") {
+      const style = activitySession.combatStyle;
+      const skillMap: Record<CombatStyle, string> = {
+        controlled: "attack",
+        aggressive: "strength",
+        defensive: "defense"
+      }
+      return skillMap[style] ?? "constitution";
+    } else {
+      return activity.skillId;
+    }
+  };
 
   const node = nodeId
     ? (gameContent.locations[nodeId] ?? gameContent.sites[nodeId])
@@ -28,12 +42,9 @@ export function SkillsPage() {
 
   const selectedSkill = skillId ? gameContent.skills[skillId] : undefined;
 
-  if (!defaultSkill) {
-    return <Alert severity="info">No skills are currently defined.</Alert>;
-  }
-
   if (!selectedSkill) {
-    return <Navigate to={`/skills/${defaultSkill.id}`} replace />;
+    const currentSkillId = getCurrentSkillId();
+    return <Navigate to={`/skills/${currentSkillId}`} replace />;
   }
 
   return (
