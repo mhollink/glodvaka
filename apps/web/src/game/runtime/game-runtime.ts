@@ -15,11 +15,15 @@ export interface GameRuntimeDependencies extends InitializeGameDependencies {
 export function createGameRuntime(dependencies: GameRuntimeDependencies) {
   const { saveManager } = dependencies;
 
+  let yielding = false;
+  let resetting: Promise<void> | undefined;
+
   let initialization: Promise<void> | undefined;
 
   const store = createGameStore({
     now: dependencies.now,
     execute: dependencies.execute,
+    canExecute: () => !yielding,
 
     onCommandExecuted: () => {
       void save();
@@ -67,6 +71,8 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
   }
 
   function advance(reportOfflineProgress: boolean): void {
+    if (yielding) return;
+
     const { game, status } = store.getState();
 
     if (!game || status !== "ready") return;
@@ -108,6 +114,8 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
   }
 
   async function save(): Promise<void> {
+    if (yielding) return;
+
     const { game, status } = store.getState();
 
     if (!game || status !== "ready") return;
@@ -129,7 +137,23 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     }
   }
 
-  async function reset(): Promise<void> {
+  function reset(): Promise<void> {
+    if (yielding) {
+      return Promise.resolve();
+    }
+
+    if (resetting) {
+      return resetting;
+    }
+
+    resetting = resetRuntime().finally(() => {
+      resetting = undefined;
+    });
+
+    return resetting;
+  }
+
+  async function resetRuntime(): Promise<void> {
     if (store.getState().status === "loading") {
       return;
     }
@@ -161,6 +185,30 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     }
   }
 
+  async function prepareHandover(): Promise<void> {
+    if (yielding) {
+      throw new Error("Runtime handover already in progress.");
+    }
+
+    yielding = true;
+
+    try {
+      await initialize();
+      await resetting;
+
+      const { game, status } = store.getState();
+
+      if (!game || status !== "ready") {
+        throw new Error("Game is not ready for handover.");
+      }
+
+      await saveManager.save(game);
+    } catch (error) {
+      yielding = false;
+      throw error;
+    }
+  }
+
   return {
     store,
     initialize,
@@ -169,6 +217,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     suspend,
     save,
     reset,
+    prepareHandover,
   };
 }
 

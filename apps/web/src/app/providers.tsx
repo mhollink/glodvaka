@@ -1,23 +1,46 @@
+import Alert from "@mui/material/Alert";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
-import { type PropsWithChildren, useState } from "react";
-import { createGameApplication, GameProvider } from "@/game";
+import { type PropsWithChildren, useSyncExternalStore } from "react";
+import { GameProvider } from "@/game";
+import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
 import { GameRuntimeController } from "./GameRuntimeController";
 import { GameStateGate } from "./GameStateGate";
+import { RuntimeOwnershipGate } from "./RuntimeOwnershipGate";
 import { theme } from "./theme/theme";
 
-export function AppProviders({ children }: PropsWithChildren) {
-  const [runtime] = useState(createGameApplication);
+type Props = PropsWithChildren<{
+  readonly coordinator: RuntimeCoordinator;
+}>;
+
+export function AppProviders({ coordinator, children }: Props) {
+  const ownership = useSyncExternalStore(
+    coordinator.subscribe,
+    coordinator.getSnapshot,
+  );
 
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
 
-      <GameProvider store={runtime.store}>
-        <GameRuntimeController runtime={runtime} />
+      {ownership.status === "active" ? (
+        <GameProvider store={ownership.runtime.store}>
+          <GameRuntimeController runtime={ownership.runtime} />
 
-        <GameStateGate onReset={runtime.reset}>{children}</GameStateGate>
-      </GameProvider>
+          {ownership.error && <Alert severity="error">{ownership.error}</Alert>}
+
+          <GameStateGate onReset={ownership.runtime.reset}>
+            {children}
+          </GameStateGate>
+        </GameProvider>
+      ) : (
+        <RuntimeOwnershipGate
+          ownership={ownership}
+          onPlayHere={() => {
+            void coordinator.playHere();
+          }}
+        />
+      )}
     </ThemeProvider>
   );
 }
