@@ -10,6 +10,7 @@ import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { usePostHog } from "@posthog/react";
 import { useMemo, useState } from "react";
 import { LuList, LuLocateFixed, LuMap } from "react-icons/lu";
 import {
@@ -46,6 +47,7 @@ function worldPath(regionId: string, nodeId?: string): string {
 }
 
 export function WorldPage() {
+  const posthog = usePostHog();
   const navigate = useNavigate();
   const { regionId } = useParams();
   const [searchParams] = useSearchParams();
@@ -125,6 +127,13 @@ export function WorldPage() {
 
     navigate(worldPath(region.id, nodeId));
   }
+
+  posthog.capture("screen_viewed", {
+    screen: "world",
+    regionId: regionId,
+    nodeId: selectedNode.id,
+  });
+
   return (
     <Stack spacing={3}>
       <Stack

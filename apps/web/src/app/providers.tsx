@@ -1,6 +1,7 @@
 import Alert from "@mui/material/Alert";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
+import { PostHogProvider } from "@posthog/react";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { GameProvider } from "@/game";
 import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
@@ -21,33 +22,43 @@ export function AppProviders({ coordinator, children }: Props) {
   );
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <PostHogProvider
+      apiKey={import.meta.env.VITE_POSTHOG_PROJECT_TOKEN}
+      options={{
+        api_host: import.meta.env.VITE_POSTHOG_HOST,
+        defaults: "2026-08-30",
+      }}
+    >
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
 
-      {ownership.status === "active" ? (
-        <GameProvider store={ownership.runtime.store}>
-          <GameRuntimeController runtime={ownership.runtime} />
+        {ownership.status === "active" ? (
+          <GameProvider store={ownership.runtime.store}>
+            <GameRuntimeController runtime={ownership.runtime} />
 
-          {import.meta.env.PROD && (
-            <PwaUpdatePrompt
-              prepareUpdate={ownership.runtime.prepareHandover}
-            />
-          )}
+            {import.meta.env.PROD && (
+              <PwaUpdatePrompt
+                prepareUpdate={ownership.runtime.prepareHandover}
+              />
+            )}
 
-          {ownership.error && <Alert severity="error">{ownership.error}</Alert>}
+            {ownership.error && (
+              <Alert severity="error">{ownership.error}</Alert>
+            )}
 
-          <GameStateGate onReset={ownership.runtime.reset}>
-            {children}
-          </GameStateGate>
-        </GameProvider>
-      ) : (
-        <RuntimeOwnershipGate
-          ownership={ownership}
-          onPlayHere={() => {
-            void coordinator.playHere();
-          }}
-        />
-      )}
-    </ThemeProvider>
+            <GameStateGate onReset={ownership.runtime.reset}>
+              {children}
+            </GameStateGate>
+          </GameProvider>
+        ) : (
+          <RuntimeOwnershipGate
+            ownership={ownership}
+            onPlayHere={() => {
+              void coordinator.playHere();
+            }}
+          />
+        )}
+      </ThemeProvider>
+    </PostHogProvider>
   );
 }

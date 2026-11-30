@@ -4,6 +4,7 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { usePostHog } from "@posthog/react";
 import { useMemo, useState } from "react";
 import { LuBackpack } from "react-icons/lu";
 import { selectBackpack, useGameStore } from "@/game";
@@ -12,6 +13,7 @@ import { ItemSlot } from "@/shared/components/ItemSlot";
 import { createBackpackSlots } from "./inventory-slots";
 
 export function InventoryPage() {
+  const posthog = usePostHog();
   const backpack = useGameStore(selectBackpack);
 
   const [selectedItemId, setSelectedItemId] = useState<ItemId | null>(null);
@@ -27,6 +29,8 @@ export function InventoryPage() {
   const capacity = backpack.capacity;
 
   const progress = capacity > 0 ? (usedSlots / capacity) * 100 : 0;
+
+  posthog.capture("screen_viewed", { screen: "backpack" });
 
   return (
     <Stack spacing={3}>
