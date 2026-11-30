@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   addInventoryItem,
   availableInventorySlots,
@@ -11,7 +11,7 @@ import {
   maxHitpointsForCharacter,
   removeInventoryItem,
   withdrawBankItem,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type { ActivityRuntime } from "../activities/shared/activity-runtime";
 import { blockActivity } from "../activities/shared/activity-session";
 import { incrementQuantity } from "../activities/shared/activity-summary";

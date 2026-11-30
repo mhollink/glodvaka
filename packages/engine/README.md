@@ -1,6 +1,6 @@
-# @runemark/engine
+# @glodvaka/engine
 
-A deterministic, platform-independent simulation engine for Runemark. The engine
+A deterministic, platform-independent simulation engine for Glodvaka. The engine
 advances game state using absolute Unix timestamps in milliseconds and has no
 dependency on React, browser storage, or platform-specific timers.
 
@@ -18,8 +18,8 @@ shared activity lifecycle coordinates time advancement, travel, banking, phase
 transitions, experience, and simulation reporting. Activity-specific restocking
 can run after the common banking operation.
 
-Static definitions come from `@runemark/content`; immutable state operations and
-models come from `@runemark/domain`. The internal `simulateGame` and
+Static definitions come from `@glodvaka/content`; immutable state operations and
+models come from `@glodvaka/domain`. The internal `simulateGame` and
 `executeGameCommand` functions accept content explicitly for test fixtures.
 
 ## Simulation guarantees

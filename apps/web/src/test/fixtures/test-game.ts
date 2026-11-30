@@ -2,7 +2,7 @@ import {
   createCharacter,
   createGameSave,
   type GameSave,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export const TEST_TIMESTAMP = 1_790_000_000_000;
 

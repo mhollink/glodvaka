@@ -1,4 +1,4 @@
-import type { ActivityDefinition } from "@runemark/domain";
+import type { ActivityDefinition } from "@glodvaka/domain";
 import { advanceBanking } from "../../logistics/banking";
 import { advanceTravel } from "../../navigation/travel";
 import type { ActivityRuntime } from "./activity-runtime";

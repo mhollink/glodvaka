@@ -5,7 +5,7 @@ import type {
   EquipmentSource,
   GameSave,
   ItemId,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export interface SimulationSummary {
   readonly completedActions: number;

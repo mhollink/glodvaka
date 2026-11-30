@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { GameSave } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { GameSave } from "@glodvaka/domain";
 import { simulateCombat } from "./activities/combat";
 import { simulateGathering } from "./activities/gathering";
 import { simulateProduction } from "./activities/production";

@@ -1,4 +1,4 @@
-import type { ActivityDefinition } from "@runemark/domain";
+import type { ActivityDefinition } from "@glodvaka/domain";
 
 /// Combat
 import { fightBlackBear } from "./combat/fight-black-bear";

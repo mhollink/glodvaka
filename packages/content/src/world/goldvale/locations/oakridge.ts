@@ -1,4 +1,4 @@
-import type { LocationDefinition } from "@runemark/domain";
+import type { LocationDefinition } from "@glodvaka/domain";
 import { goldvale } from "../region";
 
 export const oakridge = {

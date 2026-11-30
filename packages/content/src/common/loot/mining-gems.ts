@@ -1,4 +1,4 @@
-import type { LootTableDefinition } from "@runemark/domain";
+import type { LootTableDefinition } from "@glodvaka/domain";
 
 export const miningGems = {
   id: "mining-gems",

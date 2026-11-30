@@ -1,12 +1,12 @@
+import { gameContent } from "@glodvaka/content";
+import type { TravelSession } from "@glodvaka/domain";
+import { routeDuration } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import LinearProgress from "@mui/material/LinearProgress";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import type { TravelSession } from "@runemark/domain";
-import { routeDuration } from "@runemark/engine";
 import { LuFootprints } from "react-icons/lu";
 import { formatDuration } from "@/shared/utils/format-duration";
 

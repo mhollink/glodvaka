@@ -3,7 +3,7 @@ import type {
   ItemDefinition,
   ItemId,
   ItemQuantity,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export function getBankEntries(
   bank: BankStorage,

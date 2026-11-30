@@ -1,4 +1,4 @@
-import type { ProductionActivityDefinition } from "@runemark/domain";
+import type { ProductionActivityDefinition } from "@glodvaka/domain";
 
 export const craftReinforcedOakShield = {
   id: "craft-reinforced-oak-shield",

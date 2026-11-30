@@ -1,4 +1,4 @@
-import { countBankItem, countInventoryItem } from "@runemark/domain";
+import { countBankItem, countInventoryItem } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { BANKING_DURATION_MS } from "./logistics/config";
 import {

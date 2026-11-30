@@ -1,5 +1,5 @@
-import { gameContent } from "@runemark/content";
-import { advanceGame, executeCommand } from "@runemark/engine";
+import { gameContent } from "@glodvaka/content";
+import { advanceGame, executeCommand } from "@glodvaka/engine";
 import { createIndexedDbSaveRepository } from "./persistence/indexed-db-save-repository";
 import { createSaveManager } from "./persistence/save-manager";
 import { createInitialGame } from "./runtime/create-initial-game";

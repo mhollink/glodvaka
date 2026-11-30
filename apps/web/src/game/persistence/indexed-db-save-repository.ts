@@ -1,7 +1,7 @@
 import { createStore, del, get, set } from "idb-keyval";
 import type { GameSaveRepository } from "./save-repository";
 
-const DATABASE_NAME = "runemark";
+const DATABASE_NAME = "glodvaka";
 const STORE_NAME = "saves";
 const SAVE_KEY = "primary";
 

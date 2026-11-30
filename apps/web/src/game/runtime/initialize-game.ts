@@ -1,5 +1,5 @@
-import type { GameSave } from "@runemark/domain";
-import type { SimulationResult } from "@runemark/engine";
+import type { GameSave } from "@glodvaka/domain";
+import type { SimulationResult } from "@glodvaka/engine";
 import type { SaveManager } from "@/game";
 import { createOfflineReport, type OfflineReport } from "./offline-report";
 

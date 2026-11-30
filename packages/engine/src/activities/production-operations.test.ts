@@ -1,7 +1,7 @@
 import {
   createInventory,
   type ProductionActivityDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { testContent } from "../testing/test-content";
 import { tryProduce, withdrawProductionBatch } from "./production-operations";

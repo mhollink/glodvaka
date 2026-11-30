@@ -1,4 +1,4 @@
-import type { CombatStats } from "@runemark/domain";
+import type { CombatStats } from "@glodvaka/domain";
 import { nextRandom } from "../loot/random";
 
 export interface AttackResult {

@@ -1,3 +1,4 @@
+import { gameContent } from "@glodvaka/content";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -9,7 +10,6 @@ import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { gameContent } from "@runemark/content";
 import { useMemo, useState } from "react";
 import { LuList, LuLocateFixed, LuMap } from "react-icons/lu";
 import {

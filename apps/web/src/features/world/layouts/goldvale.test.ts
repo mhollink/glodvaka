@@ -1,4 +1,4 @@
-import { gameContent } from "@runemark/content";
+import { gameContent } from "@glodvaka/content";
 import { describe, expect, it } from "vitest";
 import { getRegionalNodes } from "../world-model";
 import { goldvaleCoordinates } from "./goldvale";

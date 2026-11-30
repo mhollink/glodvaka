@@ -1,4 +1,4 @@
-import type { RegionDefinition } from "@runemark/domain";
+import type { RegionDefinition } from "@glodvaka/domain";
 
 export const goldvale = {
   id: "goldvale",

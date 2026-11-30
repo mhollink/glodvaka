@@ -1,8 +1,8 @@
+import { gameContent } from "@glodvaka/content";
+import { findShortestRoute, routeDuration } from "@glodvaka/engine";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
-import { gameContent } from "@runemark/content";
-import { findShortestRoute, routeDuration } from "@runemark/engine";
 import { useMemo } from "react";
 import { LuFootprints } from "react-icons/lu";
 import {

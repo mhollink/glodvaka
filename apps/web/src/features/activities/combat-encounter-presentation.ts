@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   type ActivitySession,
   type Character,
@@ -7,8 +7,8 @@ import {
   combatStyleDefinitions,
   countInventoryItem,
   DEFAULT_COMBAT_STYLE,
-} from "@runemark/domain";
-import { getPlayerCombatStats } from "@runemark/engine";
+} from "@glodvaka/domain";
+import { getPlayerCombatStats } from "@glodvaka/engine";
 
 export interface AttackTimer {
   readonly intervalMs: number;

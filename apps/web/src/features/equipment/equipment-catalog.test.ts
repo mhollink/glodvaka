@@ -2,7 +2,7 @@ import {
   addInventoryItem,
   createInventory,
   type ItemDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { createTestGame } from "@/test/fixtures/test-game";
 import { getEquipmentOptions } from "./equipment-catalog";

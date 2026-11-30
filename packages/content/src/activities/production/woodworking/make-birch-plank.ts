@@ -1,4 +1,4 @@
-import type { ProductionActivityDefinition } from "@runemark/domain";
+import type { ProductionActivityDefinition } from "@glodvaka/domain";
 
 export const craftBirchPlank = {
   id: "craft-birch-plank",

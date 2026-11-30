@@ -1,5 +1,5 @@
-import { gameContent } from "@runemark/content";
-import type { GameSave } from "@runemark/domain";
+import { gameContent } from "@glodvaka/content";
+import type { GameSave } from "@glodvaka/domain";
 import { executeGameCommand } from "./commands/execute-command";
 import { simulateGame } from "./simulation";
 import type { GameCommand, SimulationResult } from "./simulation-types";

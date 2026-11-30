@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { TravelLeg } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { TravelLeg } from "@glodvaka/domain";
 
 export function findShortestRoute(
   content: GameContent,

@@ -1,5 +1,5 @@
-import type { GameSave } from "@runemark/domain";
-import type { GameCommand } from "@runemark/engine";
+import type { GameSave } from "@glodvaka/domain";
+import type { GameCommand } from "@glodvaka/engine";
 import { describe, expect, it, vi } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import { createTestGame, TEST_TIMESTAMP } from "@/test/fixtures/test-game";

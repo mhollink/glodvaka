@@ -1,7 +1,7 @@
+import { type Inventory, usedInventorySlots } from "@glodvaka/domain";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { type Inventory, usedInventorySlots } from "@runemark/domain";
 import { LuBackpack } from "react-icons/lu";
 
 export function ActivityBackpackStatus({

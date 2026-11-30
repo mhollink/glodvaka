@@ -1,5 +1,5 @@
 {
-  "name": "@runemark/engine",
+  "name": "@glodvaka/engine",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@runemark/domain": "workspace:*",
-    "@runemark/content": "workspace:*"
+    "@glodvaka/domain": "workspace:*",
+    "@glodvaka/content": "workspace:*"
   }
 }

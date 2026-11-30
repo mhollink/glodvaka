@@ -1,11 +1,11 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   availableInventorySlots,
   type GameSave,
   type GatheringActivityDefinition,
   type ItemQuantity,
   type WorldNodeDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { guaranteedDrops } from "../loot/resolve-loot";
 import { tryAddItems } from "../loot/store-loot";
 import type { SimulationResult } from "../simulation-types";

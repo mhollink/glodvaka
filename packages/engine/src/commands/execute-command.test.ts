@@ -2,7 +2,7 @@ import {
   countBankItem,
   countInventoryItem,
   experienceForLevel,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import {
   advanceTestGame,

@@ -1,4 +1,4 @@
-import { addCoins, type LootNode } from "@runemark/domain";
+import { addCoins, type LootNode } from "@glodvaka/domain";
 import { resolveLoot } from "../../loot/resolve-loot";
 import { storeLoot } from "../../loot/store-loot";
 import type { ActivityRuntime } from "./activity-runtime";

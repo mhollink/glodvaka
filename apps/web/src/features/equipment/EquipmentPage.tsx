@@ -1,9 +1,9 @@
+import { gameContent } from "@glodvaka/content";
+import type { EquipmentSlot } from "@glodvaka/domain";
+import { getPlayerCombatStats } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import type { EquipmentSlot } from "@runemark/domain";
-import { getPlayerCombatStats } from "@runemark/engine";
 import { useState } from "react";
 import { LuShield } from "react-icons/lu";
 import {

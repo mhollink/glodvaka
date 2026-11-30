@@ -1,4 +1,4 @@
-import type { CombatActivityDefinition } from "@runemark/domain";
+import type { CombatActivityDefinition } from "@glodvaka/domain";
 
 export const fightChicken = {
   id: "fight-chicken",

@@ -3,7 +3,7 @@ import {
   type ItemQuantity,
   maxHitpointsForCharacter,
   type SkillId,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type { ActivityRuntime } from "./activity-runtime";
 
 export interface ActivitySummary {

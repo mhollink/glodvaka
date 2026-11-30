@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { GameSave } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { GameSave } from "@glodvaka/domain";
 
 export function getEquipmentAccessError(
   state: GameSave,

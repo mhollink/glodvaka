@@ -2,7 +2,7 @@ import {
   createInventory,
   depositInventory,
   maxHitpointsForCharacter,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type { ActivityRuntime } from "../activities/shared/activity-runtime";
 import { recordItems } from "../activities/shared/activity-summary";
 import { advancePhaseTime } from "../activities/shared/activity-time";

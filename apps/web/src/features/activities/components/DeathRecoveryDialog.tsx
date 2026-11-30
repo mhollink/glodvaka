@@ -1,3 +1,4 @@
+import { gameContent } from "@glodvaka/content";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -8,7 +9,6 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
 import { LuHeart, LuHouse, LuSkull } from "react-icons/lu";
 import {
   selectDeathNotice,

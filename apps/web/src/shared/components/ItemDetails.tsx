@@ -1,17 +1,17 @@
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
+import { gameContent } from "@glodvaka/content";
 import {
   countBankItem,
   countInventoryItem,
   type EquipmentSource,
   getUnmetSkillRequirements,
   type ItemId,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Divider from "@mui/material/Divider";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { LuPackage } from "react-icons/lu";
 import {
   selectDispatch,

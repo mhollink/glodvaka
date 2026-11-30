@@ -1,4 +1,4 @@
-import type { SkillDefinition } from "@runemark/domain";
+import type { SkillDefinition } from "@glodvaka/domain";
 
 import { attack } from "./combat/attack";
 import { constitution } from "./combat/constitution";

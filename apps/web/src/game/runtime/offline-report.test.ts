@@ -1,4 +1,4 @@
-import { experienceForLevel, MAX_SKILL_LEVEL } from "@runemark/domain";
+import { experienceForLevel, MAX_SKILL_LEVEL } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { createTestGame } from "@/test/fixtures/test-game";
 import { createSimulationResult } from "@/test/fixtures/test-simulation";

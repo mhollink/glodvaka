@@ -1,9 +1,9 @@
+import { gameContent } from "@glodvaka/content";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
 import {
   LuBackpack,
   LuCoins,
@@ -21,7 +21,7 @@ import {
   selectUsedBackpackSlots,
   useGameStore,
 } from "@/game";
-import { RunemarkLogo } from "@/shared/components/RunemarkLogo";
+import { GlodvakaLogo } from "@/shared/components/GlodvakaLogo";
 import { StatIndicator } from "@/shared/components/StatIndicator";
 
 export function GameHeader() {
@@ -75,7 +75,7 @@ function Brand() {
       to="/skills"
       direction="row"
       spacing={1}
-      aria-label="Runemark home"
+      aria-label="Glodvaka home"
       sx={{
         gridArea: "brand",
         alignItems: "center",
@@ -83,7 +83,7 @@ function Brand() {
         textDecoration: "none",
       }}
     >
-      <RunemarkLogo size={36} />
+      <GlodvakaLogo size={36} />
 
       <Typography
         variant="h6"
@@ -93,7 +93,7 @@ function Brand() {
           display: { xs: "none", sm: "block" },
         }}
       >
-        RUNEMARK
+        GLÓÐVAKA
       </Typography>
     </Stack>
   );

@@ -1,4 +1,4 @@
-import type { Inventory, InventorySlot } from "@runemark/domain";
+import type { Inventory, InventorySlot } from "@glodvaka/domain";
 
 export interface BackpackSlot {
   readonly id: string;

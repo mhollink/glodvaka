@@ -5,7 +5,7 @@ import {
   type ItemDefinition,
   levelForSkill,
   maxHitpointsForCharacter,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { applyCombatStyle } from "./apply-combat-style";
 
 export function getPlayerCombatStats(

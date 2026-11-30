@@ -2,7 +2,7 @@ import {
   type CombatStats,
   type CombatStyle,
   combatStyleDefinitions,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export function applyCombatStyle(
   stats: CombatStats,

@@ -1,11 +1,11 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   addInventoryItem,
   type CombatFoodConfiguration,
   countBankItem,
   countInventoryItem,
   type ItemDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import {
   advanceTestGame,

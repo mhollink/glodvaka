@@ -1,9 +1,9 @@
-import { gameContent } from "@runemark/content";
+import { gameContent } from "@glodvaka/content";
 import {
   createCharacter,
   createGameSave,
   type GameSave,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export function createInitialGame(): GameSave {
   return createGameSave({

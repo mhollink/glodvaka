@@ -1,14 +1,14 @@
+import { gameContent } from "@glodvaka/content";
+import {
+  type Equipment,
+  type EquipmentSlot,
+  hasTwoHandedWeapon,
+} from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import {
-  type Equipment,
-  type EquipmentSlot,
-  hasTwoHandedWeapon,
-} from "@runemark/domain";
 import { LuLock } from "react-icons/lu";
 import { ItemIcon } from "@/shared/components/ItemIcon";
 import { equipmentSlotOrder, equipmentSlots } from "../equipment-slots";

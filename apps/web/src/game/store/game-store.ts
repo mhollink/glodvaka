@@ -1,9 +1,9 @@
-import type { GameSave } from "@runemark/domain";
+import type { GameSave } from "@glodvaka/domain";
 import type {
   GameCommand,
   PlayerDefeatedEvent,
   SimulationResult,
-} from "@runemark/engine";
+} from "@glodvaka/engine";
 import { createStore } from "zustand/vanilla";
 import type { OfflineReport } from "@/game";
 

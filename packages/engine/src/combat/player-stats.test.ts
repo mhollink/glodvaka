@@ -1,4 +1,4 @@
-import { experienceForLevel, type ItemDefinition } from "@runemark/domain";
+import { experienceForLevel, type ItemDefinition } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { createTestGame } from "../testing/game-fixtures";
 import { testContent } from "../testing/test-content";

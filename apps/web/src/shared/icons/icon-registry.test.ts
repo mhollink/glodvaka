@@ -1,4 +1,4 @@
-import { gameContent } from "@runemark/content";
+import { gameContent } from "@glodvaka/content";
 import { LuPackage } from "react-icons/lu";
 import { describe, expect, it } from "vitest";
 import { isRegisteredIcon, resolveIcon } from "./icon-registry";

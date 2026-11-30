@@ -1,3 +1,9 @@
+import { gameContent } from "@glodvaka/content";
+import {
+  countBankItem,
+  countInventoryItem,
+  type CombatFoodConfiguration as FoodConfiguration,
+} from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
@@ -6,12 +12,6 @@ import Slider from "@mui/material/Slider";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import {
-  countBankItem,
-  countInventoryItem,
-  type CombatFoodConfiguration as FoodConfiguration,
-} from "@runemark/domain";
 import {
   selectBackpack,
   selectBank,

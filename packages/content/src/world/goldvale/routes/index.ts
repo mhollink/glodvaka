@@ -1,4 +1,4 @@
-import type { TravelRouteDefinition } from "@runemark/domain";
+import type { TravelRouteDefinition } from "@glodvaka/domain";
 import { eldenvikRoutes } from "./eldenvik";
 import { greenhollowRoutes } from "./greenhollow";
 import { oakridgeRoutes } from "./oakridge";

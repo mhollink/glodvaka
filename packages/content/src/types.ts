@@ -8,7 +8,7 @@ import type {
   RegionDefinition,
   SkillDefinition,
   TravelRouteDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export interface GameContent {
   readonly version: string;

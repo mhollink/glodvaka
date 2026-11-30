@@ -1,4 +1,4 @@
-export function RunemarkLogo({ size = 40 }: { readonly size?: number }) {
+export function GlodvakaLogo({ size = 40 }: { readonly size?: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

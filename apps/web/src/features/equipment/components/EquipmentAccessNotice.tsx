@@ -1,9 +1,9 @@
+import { gameContent } from "@glodvaka/content";
+import { findNearestBank, routeDuration } from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import { findNearestBank, routeDuration } from "@runemark/engine";
 import { useMemo } from "react";
 import { LuFootprints } from "react-icons/lu";
 import {

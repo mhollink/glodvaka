@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { Character, TravelProgress } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { Character, TravelProgress } from "@glodvaka/domain";
 import type { ActivityRuntime } from "../activities/shared/activity-runtime";
 import { phaseAfterTravel } from "../activities/shared/activity-session";
 

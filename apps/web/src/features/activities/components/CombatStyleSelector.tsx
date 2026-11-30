@@ -1,15 +1,15 @@
+import { gameContent } from "@glodvaka/content";
+import {
+  COMBAT_STYLES,
+  type CombatStyle,
+  combatStyleDefinitions,
+} from "@glodvaka/domain";
+import { getPlayerCombatStats } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import {
-  COMBAT_STYLES,
-  type CombatStyle,
-  combatStyleDefinitions,
-} from "@runemark/domain";
-import { getPlayerCombatStats } from "@runemark/engine";
 import { CombatStatRows } from "@/features/equipment/components/CharacterCombatStats";
 import { selectCharacter, useGameStore } from "@/game";
 import { SkillIcon } from "@/shared/components/SkillIcon";

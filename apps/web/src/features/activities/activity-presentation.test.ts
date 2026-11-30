@@ -1,5 +1,5 @@
-import type { ActivityDefinition, ActivitySession } from "@runemark/domain";
-import { BANKING_DURATION_MS } from "@runemark/engine";
+import type { ActivityDefinition, ActivitySession } from "@glodvaka/domain";
+import { BANKING_DURATION_MS } from "@glodvaka/engine";
 import { describe, expect, it } from "vitest";
 import { getActivityPresentation } from "./activity-presentation";
 

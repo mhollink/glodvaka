@@ -1,5 +1,5 @@
-import type { GameSave } from "@runemark/domain";
-import type { SimulationResult, SimulationSummary } from "@runemark/engine";
+import type { GameSave } from "@glodvaka/domain";
+import type { SimulationResult, SimulationSummary } from "@glodvaka/engine";
 
 export function createSimulationResult(
   state: GameSave,

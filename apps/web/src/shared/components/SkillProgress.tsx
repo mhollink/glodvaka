@@ -1,10 +1,10 @@
-import LinearProgress from "@mui/material/LinearProgress";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import {
   experienceUntilNextLevel,
   progressTowardsNextLevel,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
+import LinearProgress from "@mui/material/LinearProgress";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 
 interface Props {
   readonly experience: number;

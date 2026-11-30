@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   type BankStorage,
   countBankItem,
@@ -9,7 +9,7 @@ import {
   type ProductionActivityDefinition,
   removeInventoryItem,
   withdrawBankItem,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { addItemQuantity } from "../loot/store-loot";
 
 export function hasBankIngredients(

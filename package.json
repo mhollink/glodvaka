@@ -1,10 +1,10 @@
 {
-  "name": "runemark",
+  "name": "glodvaka",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @runemark/web dev",
-    "build": "pnpm --filter @runemark/web build",
+    "dev": "pnpm --filter @glodvaka/web dev",
+    "build": "pnpm --filter @glodvaka/web build",
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "vitest run",
     "check": "biome ci .",

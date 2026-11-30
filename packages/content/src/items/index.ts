@@ -1,4 +1,4 @@
-import type { ItemDefinition } from "@runemark/domain";
+import type { ItemDefinition } from "@glodvaka/domain";
 import { ancientAmulet } from "./ancient-amulet";
 import { arrow } from "./arrow";
 import { arrowShaft } from "./arrow-shaft";

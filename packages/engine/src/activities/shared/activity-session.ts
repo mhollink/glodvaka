@@ -2,7 +2,7 @@ import type {
   ActivityPhase,
   ActivitySession,
   TravelLeg,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import {
   findNearestBank,
   findShortestRoute,

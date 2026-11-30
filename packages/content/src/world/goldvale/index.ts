@@ -1,4 +1,4 @@
-import type { RegionalContent } from "@runemark/domain";
+import type { RegionalContent } from "@glodvaka/domain";
 import { locations } from "./locations";
 import { goldvale } from "./region";
 import { routes } from "./routes";

@@ -1,4 +1,4 @@
-import type { ActivitySiteDefinition } from "@runemark/domain";
+import type { ActivitySiteDefinition } from "@glodvaka/domain";
 import { goldvale } from "../region";
 
 export const oakridgeWoods = {

@@ -2,7 +2,7 @@ import {
   type LootNode,
   MAX_SKILL_LEVEL,
   MIN_SKILL_LEVEL,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { gameContent } from "./index";
 

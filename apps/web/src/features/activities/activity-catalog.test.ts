@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { ActivityDefinition, SkillDefinition } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { ActivityDefinition, SkillDefinition } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import {

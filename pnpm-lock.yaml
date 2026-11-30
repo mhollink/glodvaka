@@ -194,13 +194,13 @@ importers:
       '@mui/material':
         specifier: ^9.6.0
         version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@runemark/content':
+      '@glodvaka/content':
         specifier: workspace:*
         version: link:../../packages/content
-      '@runemark/domain':
+      '@glodvaka/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      '@runemark/engine':
+      '@glodvaka/engine':
         specifier: workspace:*
         version: link:../../packages/engine
       idb-keyval:
@@ -246,7 +246,7 @@ importers:
 
   packages/content:
     dependencies:
-      '@runemark/domain':
+      '@glodvaka/domain':
         specifier: workspace:*
         version: link:../domain
 
@@ -254,10 +254,10 @@ importers:
 
   packages/engine:
     dependencies:
-      '@runemark/content':
+      '@glodvaka/content':
         specifier: workspace:*
         version: link:../content
-      '@runemark/domain':
+      '@glodvaka/domain':
         specifier: workspace:*
         version: link:../domain
 

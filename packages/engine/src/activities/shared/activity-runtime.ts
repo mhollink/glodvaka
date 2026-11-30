@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import type {
   ActivityDefinition,
   ActivitySession,
@@ -6,7 +6,7 @@ import type {
   Character,
   GameSave,
   WorldNodeDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type { GameEvent, SimulationResult } from "../../simulation-types";
 import {
   type ActivitySummary,

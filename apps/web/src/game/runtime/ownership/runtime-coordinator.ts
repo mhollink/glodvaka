@@ -1,7 +1,7 @@
 import type { GameRuntime } from "../game-runtime";
 import type { RuntimeOwnership } from "./runtime-ownership";
 
-const LOCK_NAME = "runemark:primary-runtime";
+const LOCK_NAME = "glodvaka:primary-runtime";
 const TAKEOVER_REQUESTED = "TAKEOVER_REQUESTED";
 const TAKEOVER_TIMEOUT_MS = 10_000;
 
