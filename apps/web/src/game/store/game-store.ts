@@ -35,6 +35,7 @@ export type GameStore = GameState & GameActions;
 
 export interface GameStoreDependencies {
   readonly now: () => number;
+  readonly canExecute?: () => boolean;
 
   readonly execute: (
     game: GameSave,
@@ -59,6 +60,10 @@ export function createGameStore(
     deathNotice: null,
 
     dispatch: (command) => {
+      if (dependencies.canExecute?.() === false) {
+        return;
+      }
+
       const { game, status } = get();
 
       if (!game || status !== "ready") return;

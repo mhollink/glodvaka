@@ -1,12 +1,12 @@
 import Box from "@mui/material/Box";
 import { gameContent } from "@runemark/content";
+import type { CombatStyle } from "@runemark/domain";
 import { useMemo } from "react";
 import { Navigate, useParams } from "react-router";
 import { createActivityCatalog } from "@/features/activities/activity-catalog";
 import { selectActiveActivity, selectNodeId, useGameStore } from "@/game";
 import { SkillNavigation } from "./components/SkillNavigation";
 import { SkillOverview } from "./components/SkillOverview";
-import type {CombatStyle} from "@runemark/domain";
 
 export function SkillsPage() {
   const { skillId } = useParams();
@@ -21,9 +21,9 @@ export function SkillsPage() {
       const skillMap: Record<CombatStyle, string> = {
         controlled: "attack",
         aggressive: "strength",
-        defensive: "defense"
-      }
-      return skillMap[style] ?? "constitution";
+        defensive: "defense",
+      };
+      return style ? skillMap[style] : "constitution";
     } else {
       return activity.skillId;
     }
