@@ -1,4 +1,4 @@
-import type { CombatStats } from "@runemark/domain";
+import type { CombatStats } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { applyCombatStyle } from "./apply-combat-style";
 

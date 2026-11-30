@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   availableInventorySlots,
   type CombatActivityDefinition,
@@ -8,7 +8,7 @@ import {
   type ItemQuantity,
   type MonsterDefinition,
   type WorldNodeDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import {
   consumeCombatFood,
   getEncounterFood,

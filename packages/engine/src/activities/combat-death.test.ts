@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import { addInventoryItem, maxHitpointsForCharacter } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import { addInventoryItem, maxHitpointsForCharacter } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import {
   advanceTestGame,

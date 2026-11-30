@@ -1,4 +1,4 @@
-import type { RegionalContent } from "@runemark/domain";
+import type { RegionalContent } from "@glodvaka/domain";
 
 export const ashenfieldsRegion = {
   region: {

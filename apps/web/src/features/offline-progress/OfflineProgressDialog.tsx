@@ -1,3 +1,4 @@
+import { gameContent } from "@glodvaka/content";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -10,7 +11,6 @@ import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
 import type { IconType } from "react-icons";
 import {
   LuActivity,

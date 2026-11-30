@@ -1,3 +1,4 @@
+import { levelForExperience, type SkillDefinition } from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
@@ -5,7 +6,6 @@ import Stack from "@mui/material/Stack";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
-import { levelForExperience, type SkillDefinition } from "@runemark/domain";
 import { useState } from "react";
 import {
   type ActivityCatalogEntry,

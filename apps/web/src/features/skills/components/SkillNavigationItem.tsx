@@ -1,8 +1,8 @@
+import { levelForExperience, type SkillDefinition } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import ListItemButton from "@mui/material/ListItemButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { levelForExperience, type SkillDefinition } from "@runemark/domain";
 import { Link } from "react-router";
 import { selectSkillExperience, useGameStore } from "@/game";
 import { SkillIcon } from "@/shared/components/SkillIcon";

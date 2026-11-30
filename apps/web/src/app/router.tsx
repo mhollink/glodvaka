@@ -34,7 +34,7 @@ export function AppRouter() {
           element={
             <PlaceholderPage
               title="Settings"
-              description="Configure your Runemark experience."
+              description="Configure your Glodvaka experience."
             />
           }
         />

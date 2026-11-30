@@ -1,9 +1,9 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import type {
   GatheringActivityDefinition,
   ItemDefinition,
   ProductionActivityDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 function item(id: string, stackable = false): ItemDefinition {
   return { id, name: id, stackable };

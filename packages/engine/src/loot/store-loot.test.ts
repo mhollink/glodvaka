@@ -1,4 +1,4 @@
-import { createInventory } from "@runemark/domain";
+import { createInventory } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { testContent } from "../testing/test-content";
 import { storeLoot, tryAddItems } from "./store-loot";

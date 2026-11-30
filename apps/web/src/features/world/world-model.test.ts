@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { TravelRouteDefinition } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { TravelRouteDefinition } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import type { RegionLayout } from "./layouts";

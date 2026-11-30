@@ -1,4 +1,4 @@
-import type { TravelRouteDefinition } from "@runemark/domain";
+import type { TravelRouteDefinition } from "@glodvaka/domain";
 
 export const sunmeadRoutes = [
   {

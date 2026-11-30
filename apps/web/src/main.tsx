@@ -23,7 +23,7 @@ if (!navigator.locks || typeof BroadcastChannel === "undefined") {
 } else {
   const coordinator = createRuntimeCoordinator({
     locks: navigator.locks,
-    channel: new BroadcastChannel("runemark:runtime"),
+    channel: new BroadcastChannel("glodvaka:runtime"),
     createRuntime: createGameApplication,
   });
 

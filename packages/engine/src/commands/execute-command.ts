@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   type ActivityDefinition,
   type ActivitySession,
@@ -13,7 +13,7 @@ import {
   getUnmetSkillRequirements,
   isCombatStyle,
   unequipItemAtBank,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { tryProduce } from "../activities/production-operations";
 import { transitionToTravel } from "../activities/shared/activity-session";
 import { resolveActivity } from "../activities/shared/resolve-activity";

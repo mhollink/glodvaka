@@ -7,7 +7,7 @@ import {
   getUnmetSkillRequirements,
   type ItemDefinition,
   type SkillRequirement,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export interface EquipmentOption {
   readonly item: ItemDefinition;

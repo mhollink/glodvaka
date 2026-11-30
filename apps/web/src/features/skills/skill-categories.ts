@@ -1,5 +1,5 @@
-import { gameContent } from "@runemark/content";
-import type { SkillCategory } from "@runemark/domain";
+import { gameContent } from "@glodvaka/content";
+import type { SkillCategory } from "@glodvaka/domain";
 
 interface CategoryDefinition {
   readonly id: SkillCategory;

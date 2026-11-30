@@ -1,4 +1,4 @@
-import type { GameSave } from "@runemark/domain";
+import type { GameSave } from "@glodvaka/domain";
 import type { SaveManager } from "@/game";
 import { createGameStore, type GameStoreDependencies } from "@/game";
 import {

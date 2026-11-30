@@ -6,7 +6,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { PropsWithChildren } from "react";
 import { selectGameStatus, selectRuntimeError, useGameStore } from "@/game";
-import { RunemarkLogo } from "@/shared/components/RunemarkLogo";
+import { GlodvakaLogo } from "@/shared/components/GlodvakaLogo";
 
 type Props = PropsWithChildren<{
   readonly onReset: () => Promise<void>;
@@ -20,7 +20,7 @@ export function GameStateGate({ children, onReset }: Props) {
     return (
       <CenteredScreen>
         <Box sx={{ color: "primary.main" }}>
-          <RunemarkLogo size={96} />
+          <GlodvakaLogo size={96} />
         </Box>
 
         <CircularProgress size={24} />
@@ -33,7 +33,7 @@ export function GameStateGate({ children, onReset }: Props) {
   if (status === "error") {
     return (
       <CenteredScreen>
-        <Typography variant="h5">Unable to load Runemark</Typography>
+        <Typography variant="h5">Unable to load Glodvaka</Typography>
 
         <Alert severity="error">{runtimeError}</Alert>
 

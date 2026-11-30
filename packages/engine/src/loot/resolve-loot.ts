@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { ItemQuantity, LootNode } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { ItemQuantity, LootNode } from "@glodvaka/domain";
 import { nextRandom } from "./random";
 
 export interface LootResolution {

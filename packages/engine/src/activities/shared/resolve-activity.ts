@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { ActivityDefinition, WorldNodeDefinition } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { ActivityDefinition, WorldNodeDefinition } from "@glodvaka/domain";
 
 export interface ResolvedActivity {
   readonly node: WorldNodeDefinition;

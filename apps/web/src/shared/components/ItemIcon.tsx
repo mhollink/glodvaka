@@ -1,5 +1,5 @@
-import { gameContent } from "@runemark/content";
-import type { ItemId } from "@runemark/domain";
+import { gameContent } from "@glodvaka/content";
+import type { ItemId } from "@glodvaka/domain";
 import { GameIcon } from "../icons/GameIcon";
 
 interface Props {

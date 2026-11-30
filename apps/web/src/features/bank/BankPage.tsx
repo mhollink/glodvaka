@@ -1,11 +1,11 @@
+import { gameContent } from "@glodvaka/content";
+import type { ItemId } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import InputAdornment from "@mui/material/InputAdornment";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import type { ItemId } from "@runemark/domain";
 import { useMemo, useState } from "react";
 import { LuLandmark, LuSearch } from "react-icons/lu";
 import { selectBank, useGameStore } from "@/game";

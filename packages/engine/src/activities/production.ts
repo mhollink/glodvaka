@@ -1,9 +1,9 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import type {
   GameSave,
   ProductionActivityDefinition,
   WorldNodeDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type { SimulationResult } from "../simulation-types";
 import {
   hasBankIngredients,

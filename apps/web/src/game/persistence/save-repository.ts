@@ -1,4 +1,4 @@
-import type { GameSave } from "@runemark/domain";
+import type { GameSave } from "@glodvaka/domain";
 
 export interface GameSaveRepository {
   load(): Promise<unknown>;

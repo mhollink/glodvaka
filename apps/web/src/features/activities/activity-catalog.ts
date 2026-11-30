@@ -1,12 +1,12 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   type ActivityDefinition,
   getCombatLevel,
   type SkillDefinition,
   type SkillId,
   type WorldNodeDefinition,
-} from "@runemark/domain";
-import { isActivityAvailableAtNode } from "@runemark/engine";
+} from "@glodvaka/domain";
+import { isActivityAvailableAtNode } from "@glodvaka/engine";
 
 export interface ActivityCatalogEntry {
   readonly activity: ActivityDefinition;

@@ -1,4 +1,4 @@
-import type { ActivitySiteDefinition } from "@runemark/domain";
+import type { ActivitySiteDefinition } from "@glodvaka/domain";
 import { copperMine } from "./copper-mine";
 import { eldenRiver } from "./elden-river";
 import { greenwood } from "./greenwood";

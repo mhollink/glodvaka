@@ -1,3 +1,5 @@
+import { gameContent } from "@glodvaka/content";
+import type { LocationFacility, WorldNodeDefinition } from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
@@ -5,8 +7,6 @@ import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import type { LocationFacility, WorldNodeDefinition } from "@runemark/domain";
 import type { IconType } from "react-icons";
 import {
   LuAnvil,

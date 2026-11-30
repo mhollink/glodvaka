@@ -1,4 +1,4 @@
-import type { GatheringActivityDefinition } from "@runemark/domain";
+import type { GatheringActivityDefinition } from "@glodvaka/domain";
 
 export const chopBirch = {
   id: "chop-birch",

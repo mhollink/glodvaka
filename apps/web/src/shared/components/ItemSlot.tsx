@@ -1,9 +1,9 @@
+import { gameContent } from "@glodvaka/content";
+import type { ItemId, ItemQuantity } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import type { ItemId, ItemQuantity } from "@runemark/domain";
 import { ItemIcon } from "./ItemIcon";
 
 interface Props {

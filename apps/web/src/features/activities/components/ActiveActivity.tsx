@@ -1,3 +1,5 @@
+import { gameContent } from "@glodvaka/content";
+import { combatStyleDefinitions, DEFAULT_COMBAT_STYLE } from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -8,8 +10,6 @@ import { useTheme } from "@mui/material/styles";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { gameContent } from "@runemark/content";
-import { combatStyleDefinitions, DEFAULT_COMBAT_STYLE } from "@runemark/domain";
 import { useState } from "react";
 import { LuActivity, LuChevronDown, LuChevronUp } from "react-icons/lu";
 import { Link } from "react-router";

@@ -2,7 +2,7 @@ import {
   type CombatActivityDefinition,
   type MonsterDefinition,
   maxHitpointsForCharacter,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type { ActivityRuntime } from "../activities/shared/activity-runtime";
 
 export function defeatPlayer(

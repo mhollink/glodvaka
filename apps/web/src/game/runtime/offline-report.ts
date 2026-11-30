@@ -2,12 +2,12 @@ import {
   levelForSkill,
   type SkillId,
   type SkillProgress,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import type {
   GameEvent,
   SimulationResult,
   SimulationSummary,
-} from "@runemark/engine";
+} from "@glodvaka/engine";
 import { MIN_OFFLINE_DURATION_MS } from "./runtime-config";
 
 export interface SkillLevelChange {

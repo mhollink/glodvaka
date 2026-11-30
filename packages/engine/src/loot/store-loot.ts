@@ -1,11 +1,11 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   addInventoryItem,
   type Inventory,
   InventoryCapacityError,
   type ItemId,
   type ItemQuantity,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 
 export interface StoredLoot {
   readonly inventory: Inventory;

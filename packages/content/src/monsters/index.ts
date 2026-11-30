@@ -1,4 +1,4 @@
-import type { MonsterDefinition } from "@runemark/domain";
+import type { MonsterDefinition } from "@glodvaka/domain";
 import { blackBear } from "./black-bear";
 import { chicken } from "./chicken";
 import { cow } from "./cow";

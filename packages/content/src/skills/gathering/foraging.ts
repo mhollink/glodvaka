@@ -1,4 +1,4 @@
-import type { SkillDefinition } from "@runemark/domain";
+import type { SkillDefinition } from "@glodvaka/domain";
 import { skillColors } from "../skill-colors";
 
 export const foraging = {

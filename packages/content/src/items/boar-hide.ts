@@ -1,4 +1,4 @@
-import type { ItemDefinition } from "@runemark/domain";
+import type { ItemDefinition } from "@glodvaka/domain";
 
 export const boarHide = {
   id: "boar-hide",

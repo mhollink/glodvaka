@@ -1,4 +1,4 @@
-import type { BankStorage, ItemDefinition } from "@runemark/domain";
+import type { BankStorage, ItemDefinition } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { getBankEntries } from "./bank-entries";
 

@@ -8,7 +8,7 @@ import type {
   RegionDefinition,
   SkillDefinition,
   TravelRouteDefinition,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { activities } from "./activities";
 import { lootTables } from "./common/loot";
 import { items } from "./items";

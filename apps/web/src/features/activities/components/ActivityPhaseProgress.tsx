@@ -1,8 +1,8 @@
+import { gameContent } from "@glodvaka/content";
+import type { ActivityDefinition, ActivitySession } from "@glodvaka/domain";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import type { ActivityDefinition, ActivitySession } from "@runemark/domain";
 import { formatDuration } from "@/shared/utils/format-duration";
 import { getActivityPresentation } from "../activity-presentation";
 import { getJourneyProgress, getNodeName } from "../activity-timeline";

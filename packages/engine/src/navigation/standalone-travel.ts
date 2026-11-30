@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { GameSave, TravelSession } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { GameSave, TravelSession } from "@glodvaka/domain";
 import { createActivitySummary } from "../activities/shared/activity-summary";
 import type { SimulationResult } from "../simulation-types";
 import { findShortestRoute } from "./find-route";

@@ -1,4 +1,4 @@
-import type { RegionalContent } from "@runemark/domain";
+import type { RegionalContent } from "@glodvaka/domain";
 import { ashenfieldsRegion } from "./ashenfields";
 import { regionConnections } from "./connections";
 import { eldermoorRegion } from "./eldenmoor";

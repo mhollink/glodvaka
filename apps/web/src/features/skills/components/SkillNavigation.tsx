@@ -1,3 +1,4 @@
+import type { SkillDefinition } from "@glodvaka/domain";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -8,7 +9,6 @@ import List from "@mui/material/List";
 import NativeSelect from "@mui/material/NativeSelect";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-import type { SkillDefinition } from "@runemark/domain";
 import { LuChevronDown } from "react-icons/lu";
 import { useNavigate } from "react-router";
 import { skillCategories } from "../skill-categories";

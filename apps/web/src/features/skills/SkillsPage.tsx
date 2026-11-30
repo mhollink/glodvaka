@@ -1,6 +1,6 @@
+import { gameContent } from "@glodvaka/content";
+import type { CombatStyle } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
-import { gameContent } from "@runemark/content";
-import type { CombatStyle } from "@runemark/domain";
 import { useMemo } from "react";
 import { Navigate, useParams } from "react-router";
 import { createActivityCatalog } from "@/features/activities/activity-catalog";

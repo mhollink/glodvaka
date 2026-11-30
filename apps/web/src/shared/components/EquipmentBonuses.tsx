@@ -1,10 +1,10 @@
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
+import { gameContent } from "@glodvaka/content";
 import {
   type EquipmentDefinition,
   getUnmetSkillRequirements,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { selectSkills, useGameStore } from "@/game";
 import { SkillIcon } from "./SkillIcon";
 

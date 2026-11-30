@@ -1,12 +1,12 @@
-import { gameContent } from "@runemark/content";
+import { gameContent } from "@glodvaka/content";
 import {
   experienceForSkill,
   levelForSkill,
   maxHitpointsForCharacter,
   type SkillId,
   usedInventorySlots,
-} from "@runemark/domain";
-import { getEquipmentAccessError } from "@runemark/engine";
+} from "@glodvaka/domain";
+import { getEquipmentAccessError } from "@glodvaka/engine";
 import type { GameStore } from "@/game";
 
 // Game

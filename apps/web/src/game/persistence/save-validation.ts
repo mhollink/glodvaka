@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   type Character,
   type CombatActivityDefinition,
@@ -7,11 +7,11 @@ import {
   levelForSkill,
   SAVE_SCHEMA_VERSION,
   type TravelProgress,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import {
   getCombatFoodCapacity,
   isActivityAvailableAtNode,
-} from "@runemark/engine";
+} from "@glodvaka/engine";
 
 const isRecord = (value: unknown): value is Record<string, unknown> => {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {

@@ -1,4 +1,4 @@
-import type { ItemId, LootNode } from "@runemark/domain";
+import type { ItemId, LootNode } from "@glodvaka/domain";
 
 export function fixedDrop(itemId: ItemId, quantity = 1): LootNode {
   return { kind: "fixed", drops: [{ itemId, quantity }] };

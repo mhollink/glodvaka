@@ -1,10 +1,10 @@
-import type { GameContent } from "@runemark/content";
-import type { ActivityDefinition, ActivitySession } from "@runemark/domain";
+import type { GameContent } from "@glodvaka/content";
+import type { ActivityDefinition, ActivitySession } from "@glodvaka/domain";
 import {
   findNearestBank,
   guaranteedDrops,
   routeDuration,
-} from "@runemark/engine";
+} from "@glodvaka/engine";
 
 export type ActivityStageId =
   | "outbound"

@@ -1,9 +1,9 @@
+import { type ItemId, usedInventorySlots } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import LinearProgress from "@mui/material/LinearProgress";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { type ItemId, usedInventorySlots } from "@runemark/domain";
 import { useMemo, useState } from "react";
 import { LuBackpack } from "react-icons/lu";
 import { selectBackpack, useGameStore } from "@/game";

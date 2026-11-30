@@ -1,4 +1,4 @@
-import type { MonsterDefinition } from "@runemark/domain";
+import type { MonsterDefinition } from "@glodvaka/domain";
 import {
   currencyRange,
   fixedDrop,

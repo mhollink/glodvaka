@@ -1,10 +1,10 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import {
   createCharacter,
   createGameSave,
   createInventory,
   type GameSave,
-} from "@runemark/domain";
+} from "@glodvaka/domain";
 import { executeGameCommand } from "../commands/execute-command";
 import { simulateGame } from "../simulation";
 import type { GameCommand } from "../simulation-types";

@@ -1,4 +1,4 @@
-import type { GameContent } from "@runemark/content";
+import type { GameContent } from "@glodvaka/content";
 import { describe, expect, it } from "vitest";
 import { testContent } from "../testing/test-content";
 import { findNearestBank, findShortestRoute } from "./find-route";

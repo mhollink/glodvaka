@@ -1,10 +1,10 @@
+import type { SkillDefinition } from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import type { SkillDefinition } from "@runemark/domain";
 import { LuCheck, LuLock } from "react-icons/lu";
 import {
   type ActivityCatalogEntry,

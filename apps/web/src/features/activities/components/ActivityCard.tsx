@@ -1,14 +1,14 @@
+import { gameContent } from "@glodvaka/content";
+import {
+  getUnmetSkillRequirements,
+  type SkillProgress,
+} from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { gameContent } from "@runemark/content";
-import {
-  getUnmetSkillRequirements,
-  type SkillProgress,
-} from "@runemark/domain";
 import { LuChevronRight, LuLock } from "react-icons/lu";
 import type { ActivityCatalogEntry } from "../activity-catalog";
 import { ActivityIcon } from "./ActivityIcon";

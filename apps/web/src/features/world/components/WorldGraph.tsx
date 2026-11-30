@@ -1,10 +1,10 @@
+import type { WorldNodeDefinition } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import type { WorldNodeDefinition } from "@runemark/domain";
 import { LuArrowRight } from "react-icons/lu";
 import type {
   GraphNode,

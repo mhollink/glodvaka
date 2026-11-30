@@ -1,5 +1,5 @@
-import type { GameContent } from "@runemark/content";
-import type { ActivityBlockedEvent, GameEvent } from "@runemark/engine";
+import type { GameContent } from "@glodvaka/content";
+import type { ActivityBlockedEvent, GameEvent } from "@glodvaka/engine";
 
 export interface ReportEntry {
   readonly id: string;

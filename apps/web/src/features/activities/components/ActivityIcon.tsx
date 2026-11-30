@@ -1,6 +1,6 @@
-import { gameContent } from "@runemark/content";
-import type { ActivityDefinition } from "@runemark/domain";
-import { guaranteedDrops } from "@runemark/engine";
+import { gameContent } from "@glodvaka/content";
+import type { ActivityDefinition } from "@glodvaka/domain";
+import { guaranteedDrops } from "@glodvaka/engine";
 import { LuSwords } from "react-icons/lu";
 import { ItemIcon } from "@/shared/components/ItemIcon";
 import { SkillIcon } from "@/shared/components/SkillIcon";

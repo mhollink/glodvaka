@@ -1,4 +1,4 @@
-import type { IconDefinition } from "@runemark/domain";
+import type { IconDefinition } from "@glodvaka/domain";
 import { resolveIcon } from "./icon-registry";
 
 interface Props {

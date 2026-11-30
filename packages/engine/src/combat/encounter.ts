@@ -1,4 +1,4 @@
-import type { CombatProgress, CombatStats } from "@runemark/domain";
+import type { CombatProgress, CombatStats } from "@glodvaka/domain";
 import { autoEat } from "./auto-eat";
 import { resolveAttack } from "./resolve-attack";
 

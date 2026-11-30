@@ -1,4 +1,4 @@
-import type { EquipmentSlot } from "@runemark/domain";
+import type { EquipmentSlot } from "@glodvaka/domain";
 import type { IconType } from "react-icons";
 import { GiTrousers } from "react-icons/gi";
 import {

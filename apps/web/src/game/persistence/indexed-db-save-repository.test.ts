@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createTestGame } from "@/test/fixtures/test-game";
 import { createIndexedDbSaveRepository } from "./indexed-db-save-repository";
 
-const databaseName = "runemark-test";
+const databaseName = "glodvaka-test";
 
 const repository = createIndexedDbSaveRepository(databaseName);
 

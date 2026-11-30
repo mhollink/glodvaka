@@ -1,4 +1,4 @@
-import type { GameSave } from "@runemark/domain";
+import type { GameSave } from "@glodvaka/domain";
 import { describe, expect, it, vi } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import { createTestGame } from "@/test/fixtures/test-game";
