@@ -4,29 +4,44 @@ export const theme = createTheme({
   palette: {
     mode: "dark",
     primary: {
-      main: "#7ea8db",
+      main: "#FFAD40",
+      light: "#FFD085",
+      dark: "#C87925",
+      contrastText: "#151311",
     },
     secondary: {
-      main: "#BE9AF5",
+      main: "#C98B68",
+      light: "#E4B49A",
+      dark: "#996247",
+      contrastText: "#151311",
     },
     success: {
-      main: "#83ba91",
+      main: "#89B88B",
     },
     warning: {
-      main: "#d5ac70",
+      main: "#E3C06A",
     },
     error: {
-      main: "#d48080",
+      main: "#DC7874",
+    },
+    info: {
+      main: "#83B2D3",
     },
     background: {
-      default: "#111720",
-      paper: "#1c2531",
+      default: "#151311",
+      paper: "#211E1B",
     },
     text: {
-      primary: "#e5edf7",
-      secondary: "#a4b1c2",
+      primary: "#F1E8DC",
+      secondary: "#B5A89A",
+      disabled: "#80766C",
     },
-    divider: "#344151",
+    divider: "#403830",
+    action: {
+      hover: "rgba(255, 173, 64, 0.06)",
+      selected: "rgba(255, 173, 64, 0.12)",
+      focus: "rgba(255, 173, 64, 0.18)",
+    },
   },
 
   shape: {

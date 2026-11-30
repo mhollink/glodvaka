@@ -1,8 +1,9 @@
 import type { SkillDefinition } from "@runemark/domain";
+import { skillColors } from "../skill-colors";
 
 export const attack = {
   id: "attack",
   name: "Attack",
   category: "combat",
-  icon: { name: "swords", color: "#D48080" },
+  icon: { name: "swords", color: skillColors.combat },
 } satisfies SkillDefinition;

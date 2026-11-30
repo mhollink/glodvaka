@@ -25,14 +25,14 @@ interface Props {
 }
 
 const nodeBackgrounds: Readonly<Record<WorldNodeKind, string>> = {
-  settlement: "#D5AC70",
-  gathering: "#83BA91",
-  combat: "#D48080",
+  settlement: "#C9A46B",
+  gathering: "#89B88B",
+  combat: "#DC7874",
   mixed: "linear-gradient(90deg, #83BA91 50%, #D48080 50%)",
-  site: "#A4B1C2",
+  site: "#B5A89A",
 };
-const mapBackground = "#16232B";
-const playerLocationColor = "#BE9AF5";
+const mapBackground = "#211E1B";
+const playerLocationColor = "#91B9C1";
 
 export function WorldGraph({
   graph,
@@ -51,9 +51,9 @@ export function WorldGraph({
             position: "relative",
             minWidth: 840,
             height: 640,
-            bgcolor: "#16232B",
+            bgcolor: mapBackground,
             backgroundImage:
-              "radial-gradient(circle at 48% 45%, #223638, transparent 70%)",
+              "radial-gradient(circle at 48% 45%, #393027, transparent 70%)",
           }}
         >
           <RouteLayer
@@ -119,7 +119,7 @@ function RouteLayer({
         const connected =
           from.id === selectedNodeId || to.id === selectedNodeId;
 
-        const stroke = active ? "#7EA8DB" : connected ? "#D5AC70" : "#657B7A";
+        const stroke = active ? "#FFAD40" : connected ? "#C9A46B" : "#766A5D";
 
         return (
           <line
@@ -151,7 +151,7 @@ function RouteLayer({
             y1={from.y}
             x2={x}
             y2={y}
-            stroke={active ? "#7EA8DB" : "#BE9AF5"}
+            stroke={active ? "#FFAD40" : "#C98B68"}
             strokeWidth={active ? 3 : connected ? 2 : 1.5}
             strokeDasharray={active ? undefined : "5 5"}
             vectorEffect="non-scaling-stroke"
@@ -187,19 +187,19 @@ function NodeMarker({ node, selected, current, onSelect }: NodeMarkerProps) {
         height: 36,
         borderRadius: "50%",
         zIndex: selected ? 3 : current ? 2 : 1,
-        bgcolor: "#16232B",
+        bgcolor: mapBackground,
 
-        outline: selected ? "2px solid #E5EDF7" : "none",
+        outline: selected ? "2px solid #F1E8DC" : "none",
 
         outlineOffset: 3,
 
         "&:hover": {
-          bgcolor: "#304846",
+          bgcolor: "#40352A",
           zIndex: 4,
         },
 
         "&.Mui-focusVisible": {
-          outline: "3px solid #7EA8DB",
+          outline: "3px solid #FFAD40",
           outlineOffset: 3,
         },
       }}
@@ -226,11 +226,11 @@ function NodeMarker({ node, selected, current, onSelect }: NodeMarkerProps) {
           left: "50%",
           transform: "translateX(-50%)",
           whiteSpace: "nowrap",
-          bgcolor: "#16232B",
+          bgcolor: mapBackground,
           px: 0.75,
           py: 0.25,
           borderRadius: 0.5,
-          color: selected ? "text.primary" : "#D5E0E0",
+          color: selected ? "text.primary" : "#D8CBB9",
           fontWeight: selected ? 700 : 500,
         }}
       >
@@ -271,7 +271,7 @@ function GatewayMarker({ gateway, onSelect }: GatewayMarkerProps) {
           zIndex: 2,
 
           "&:hover": {
-            bgcolor: "#304846",
+            bgcolor: "#40352A",
             zIndex: 4,
           },
 
