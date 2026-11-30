@@ -14,7 +14,7 @@ export function SkillsPage() {
   const activitySession = useGameStore(selectActiveActivity);
 
   const getCurrentSkillId = (): string | null => {
-    if (!activitySession?.activityId) return null;
+    if (!activitySession?.activityId) return "fishing";
     const activity = gameContent.activities[activitySession.activityId];
     if (activity.kind === "combat") {
       const style = activitySession.combatStyle;
