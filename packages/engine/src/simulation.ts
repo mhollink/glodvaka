@@ -13,7 +13,7 @@ export function simulateGame(
   content: GameContent,
   until: number,
 ): SimulationResult {
-  assertSimulationRequest(state, content, until);
+  assertSimulationRequest(state, until);
 
   if (until === state.lastSimulatedAt) {
     return createIdleResult(state, until);
@@ -46,15 +46,9 @@ export function simulateGame(
       return simulateCombat(state, content, node, activity, until);
   }
 }
-function assertSimulationRequest(
-  state: GameSave,
-  content: GameContent,
-  until: number,
-): void {
+function assertSimulationRequest(state: GameSave, until: number): void {
   if (!Number.isSafeInteger(until) || until < state.lastSimulatedAt)
     throw new RangeError("Invalid simulation timestamp");
-  if (state.contentVersion !== content.version)
-    throw new Error("Content version mismatch");
 }
 
 function createIdleResult(state: GameSave, until: number): SimulationResult {
