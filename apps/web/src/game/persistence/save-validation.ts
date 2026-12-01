@@ -330,7 +330,6 @@ export const isGameSave = (
 
   return (
     value.schemaVersion === SAVE_SCHEMA_VERSION &&
-    value.contentVersion === content.version &&
     isNonEmptyString(value.id) &&
     isUnsignedInteger(value.lastSimulatedAt) &&
     isUnsignedInteger(value.randomState) &&

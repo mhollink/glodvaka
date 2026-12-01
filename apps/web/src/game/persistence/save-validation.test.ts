@@ -24,13 +24,13 @@ describe("Save validation", () => {
     expect(isGameSave(game, testContent)).toBe(false);
   });
 
-  it("rejects an incompatible content version", () => {
+  it("does not reject an newer content versions", () => {
     const game = {
       ...createTestGame(),
-      contentVersion: "unknown-version",
+      contentVersion: "new-version",
     };
 
-    expect(isGameSave(game, testContent)).toBe(false);
+    expect(isGameSave(game, testContent)).toBe(true);
   });
 
   it.each([-1, 0.5, NaN, Infinity])(
