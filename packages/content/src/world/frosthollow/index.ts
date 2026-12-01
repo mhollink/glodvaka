@@ -1,18 +1,12 @@
 import type { RegionalContent } from "@glodvaka/domain";
+import { locations } from "./locations";
+import { frosthollow } from "./region";
+import { routes } from "./routes";
+import { sites } from "./sites";
 
 export const frosthollowRegion = {
-  region: {
-    id: "frosthollow",
-    name: "Frosthollow",
-  },
-  locations: [
-    {
-      id: "stormvale",
-      name: "Stormvale",
-      regionId: "frosthollow",
-      facilities: ["bank"],
-    },
-  ],
-  sites: [],
-  routes: [],
+  region: frosthollow,
+  locations,
+  sites,
+  routes,
 } satisfies RegionalContent;

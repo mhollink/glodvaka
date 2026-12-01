@@ -1,18 +1,12 @@
 import type { RegionalContent } from "@glodvaka/domain";
+import { locations } from "./locations";
+import { ironridge } from "./region";
+import { routes } from "./routes";
+import { sites } from "./sites";
 
 export const ironridgeRegion = {
-  region: {
-    id: "ironridge",
-    name: "Ironridge",
-  },
-  locations: [
-    {
-      id: "stonehelm",
-      name: "Stonehelm",
-      regionId: "ironridge",
-      facilities: ["bank"],
-    },
-  ],
-  sites: [],
-  routes: [],
+  region: ironridge,
+  locations,
+  sites,
+  routes,
 } satisfies RegionalContent;
