@@ -27,6 +27,17 @@ describe("Save manager", () => {
     await expect(manager.load()).resolves.toEqual(game);
   });
 
+  it("loads a save from an older content release", async () => {
+    const game = {
+      ...createTestGame(),
+      contentVersion: "0.1.0",
+    };
+
+    const { manager } = setup(game);
+
+    await expect(manager.load()).resolves.toEqual(game);
+  });
+
   it("persists a game", async () => {
     const { manager } = setup();
     const game = createTestGame();

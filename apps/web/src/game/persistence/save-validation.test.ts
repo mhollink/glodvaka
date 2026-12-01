@@ -24,7 +24,7 @@ describe("Save validation", () => {
     expect(isGameSave(game, testContent)).toBe(false);
   });
 
-  it("does not reject an newer content versions", () => {
+  it("accepts saves with a different content version", () => {
     const game = {
       ...createTestGame(),
       contentVersion: "new-version",

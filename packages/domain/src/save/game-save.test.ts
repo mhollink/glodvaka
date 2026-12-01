@@ -29,7 +29,6 @@ describe("Character and GameSave", () => {
   it("creates a versioned save with unlimited bank storage", () => {
     const save = createGameSave({
       id: "save-1",
-      contentVersion: "0.1.0",
       lastSimulatedAt: 1_790_000_000_000,
       randomState: 12345,
       character,

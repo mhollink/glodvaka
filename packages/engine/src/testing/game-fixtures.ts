@@ -21,7 +21,6 @@ export function createTestGame(content = testContent): GameSave {
   });
   return createGameSave({
     id: "test-save",
-    contentVersion: content.version,
     lastSimulatedAt: START,
     randomState: 42,
     character: { ...character, backpack: createInventory(10) },

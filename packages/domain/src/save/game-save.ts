@@ -12,7 +12,6 @@ export const SAVE_SCHEMA_VERSION = 1 as const;
 export interface GameSave {
   readonly schemaVersion: typeof SAVE_SCHEMA_VERSION;
   readonly id: string;
-  readonly contentVersion: string;
   readonly lastSimulatedAt: number;
   readonly randomState: number;
   readonly character: Character;
@@ -23,7 +22,6 @@ export interface GameSave {
 
 export interface NewGameSave {
   readonly id: string;
-  readonly contentVersion: string;
   readonly lastSimulatedAt: number;
   readonly randomState: number;
   readonly character: Character;
@@ -31,7 +29,6 @@ export interface NewGameSave {
 
 export function createGameSave(input: NewGameSave): GameSave {
   assertNonEmptyString(input.id, "Save ID");
-  assertNonEmptyString(input.contentVersion, "Content version");
   assertNonNegativeSafeInteger(
     input.lastSimulatedAt,
     "Last simulated timestamp",
@@ -44,7 +41,6 @@ export function createGameSave(input: NewGameSave): GameSave {
   return {
     schemaVersion: SAVE_SCHEMA_VERSION,
     id: input.id,
-    contentVersion: input.contentVersion,
     lastSimulatedAt: input.lastSimulatedAt,
     randomState: input.randomState,
     character: input.character,
