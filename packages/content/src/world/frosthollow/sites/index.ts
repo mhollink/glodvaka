@@ -1,5 +1,5 @@
 import type { ActivitySiteDefinition } from "@glodvaka/domain";
-import { reimwoodForest } from "./reimwood-forest";
+import { rimewoodForest } from "./rimewood-forest";
 import { silverpeakFjord } from "./silverpeak-fjord";
 import { silverpeakMine } from "./silverpeak-mine";
 import { winterdeepMine } from "./winterdeep-mine";
@@ -7,6 +7,6 @@ import { winterdeepMine } from "./winterdeep-mine";
 export const sites = [
   winterdeepMine,
   silverpeakMine,
-  reimwoodForest,
+  rimewoodForest,
   silverpeakFjord,
 ] satisfies ActivitySiteDefinition[];

@@ -13,15 +13,32 @@ import { fightWildBoar } from "./combat/fight-wild-boar";
 import { fightZombie } from "./combat/fight-zombie";
 /// Fishing
 import { catchBream } from "./gathering/fishing/catch-bream";
+import { catchCod } from "./gathering/fishing/catch-cod";
+import { catchEldorm } from "./gathering/fishing/catch-eldorm";
+import { catchFlounder } from "./gathering/fishing/catch-flounder";
+import { catchHalibut } from "./gathering/fishing/catch-halibut";
 import { catchHerring } from "./gathering/fishing/catch-herring";
+import { catchIskarr } from "./gathering/fishing/catch-iskarr";
 import { catchPike } from "./gathering/fishing/catch-pike";
+import { catchSalmon } from "./gathering/fishing/catch-salmon";
+import { catchTrout } from "./gathering/fishing/catch-trout";
+import { gatherAshcap } from "./gathering/foraging/gather-ashcap";
 /// Foraging
 import { gatherBilberries } from "./gathering/foraging/gather-bilberries";
+import { gatherBlackbriarBerries } from "./gathering/foraging/gather-blackbriar-berries";
+import { gatherChanterelle } from "./gathering/foraging/gather-chanterelle";
+import { gatherCloudberries } from "./gathering/foraging/gather-cloudberries";
+import { gatherDulse } from "./gathering/foraging/gather-dulse";
 import { gatherElderberries } from "./gathering/foraging/gather-elderberries";
+import { gatherHuldrasCrown } from "./gathering/foraging/gather-huldras-crown";
+import { gatherKelp } from "./gathering/foraging/gather-kelp";
+import { gatherMooncap } from "./gathering/foraging/gather-mooncap";
+import { gatherMorel } from "./gathering/foraging/gather-morel";
+import { gatherSeaLettuce } from "./gathering/foraging/gather-sea-lettuce";
 import { gatherWheat } from "./gathering/foraging/gather-wheat";
+/// Mining
 import { mineBlackIron } from "./gathering/mining/mine-black-iron";
 import { mineCoal } from "./gathering/mining/mine-coal";
-/// Mining
 import { mineCopper } from "./gathering/mining/mine-copper";
 import { mineEmbersteel } from "./gathering/mining/mine-embersteel";
 import { mineFrostsilver } from "./gathering/mining/mine-frostsilver";
@@ -76,9 +93,26 @@ export const activities = [
   catchBream,
   catchHerring,
   catchPike,
+  catchTrout,
+  catchSalmon,
+  catchIskarr,
+  catchHalibut,
+  catchFlounder,
+  catchEldorm,
+  catchCod,
   gatherBilberries,
   gatherElderberries,
   gatherWheat,
+  gatherSeaLettuce,
+  gatherMorel,
+  gatherMooncap,
+  gatherHuldrasCrown,
+  gatherDulse,
+  gatherCloudberries,
+  gatherChanterelle,
+  gatherBlackbriarBerries,
+  gatherAshcap,
+  gatherKelp,
   mineCopper,
   mineEmbersteel,
   mineFrostsilver,
