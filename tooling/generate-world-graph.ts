@@ -1,4 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { gameContent } from "../packages/content/src";
 import {
   findShortestRoute,
@@ -175,6 +176,15 @@ const directory = "generated/world";
 const filename = `${directory}/${regionId ?? "world"}`;
 
 mkdirSync(directory, { recursive: true });
+
 writeFileSync(`${filename}.dot`, dot);
 
+execFileSync(
+    "neato",
+    ["-Tpng", "-Gdpi=150", `${filename}.dot`, "-o", `${filename}.png`],
+    { stdio: "inherit" },
+);
+
 console.log(`${selectedNodes.length} nodes, ${selectedRoutes.length} routes`);
+console.log(`Generated ${filename}.dot`);
+console.log(`Generated ${filename}.png`);
