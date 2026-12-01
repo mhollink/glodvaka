@@ -12,5 +12,5 @@ export const reykdalRoutes = [
     fromId: "reykdal",
     toId: "ashenfields-cinderbloom-hollow",
     durationMs: 12_500,
-  }
+  },
 ] satisfies TravelRouteDefinition[];

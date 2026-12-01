@@ -9,5 +9,5 @@ export const ironridgePositions = {
   "ironridge-coal-mine": [31, 12],
   "ironridge-ironwood-grove": [21, 4.5],
   "ironridge-stonebriar-hills": [26, 10],
-  "ironridge-stonepine-woods": [30.5, 4.5],
+  "ironridge-stonepine-woods": [30.5, 3],
 } satisfies Record<string, readonly [number, number]>;

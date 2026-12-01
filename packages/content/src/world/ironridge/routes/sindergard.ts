@@ -17,6 +17,6 @@ export const sindergardRoutes = [
     id: "sindergard-to-stonepine-woods",
     fromId: "sindergard",
     toId: "ironridge-stonepine-woods",
-    durationMs: 5_000,
+    durationMs: 10_000,
   },
 ] satisfies TravelRouteDefinition[];
