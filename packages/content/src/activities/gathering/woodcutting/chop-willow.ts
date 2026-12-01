@@ -3,7 +3,7 @@ import type { GatheringActivityDefinition } from "@glodvaka/domain";
 export const chopWillow = {
   id: "chop-willow",
   kind: "gathering",
-  name: "Chop Willow trees",
+  name: "Chop Willow Trees",
   skillId: "woodcutting",
   durationMs: 10000,
   experiencePerAction: 14,

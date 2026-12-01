@@ -1,18 +1,12 @@
 import type { RegionalContent } from "@glodvaka/domain";
+import { locations } from "./locations";
+import { westshore } from "./region";
+import { routes } from "./routes";
+import { sites } from "./sites";
 
 export const westshoreRegion = {
-  region: {
-    id: "westshore",
-    name: "Westshore",
-  },
-  locations: [
-    {
-      id: "northport",
-      name: "Northport",
-      regionId: "westshore",
-      facilities: ["bank"],
-    },
-  ],
-  sites: [],
-  routes: [],
+  region: westshore,
+  locations,
+  sites,
+  routes,
 } satisfies RegionalContent;

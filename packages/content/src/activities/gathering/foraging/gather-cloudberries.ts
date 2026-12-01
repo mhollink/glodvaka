@@ -1,0 +1,20 @@
+import type { GatheringActivityDefinition } from "@glodvaka/domain";
+
+export const gatherCloudberries = {
+  id: "gather-cloudberries",
+  kind: "gathering",
+  name: "Gather Cloudberries",
+  skillId: "foraging",
+  durationMs: 6_000,
+  experiencePerAction: 5,
+  requirements: [{ skillId: "foraging", level: 25 }],
+  rewards: {
+    kind: "all",
+    rewards: [
+      {
+        kind: "fixed",
+        drops: [{ itemId: "cloudberries", quantity: 1 }],
+      },
+    ],
+  },
+} satisfies GatheringActivityDefinition;

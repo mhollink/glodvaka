@@ -7,7 +7,7 @@ export const catchBream = {
   skillId: "fishing",
   durationMs: 10_000,
   experiencePerAction: 12,
-  requirements: [{ skillId: "fishing", level: 5 }],
+  requirements: [{ skillId: "fishing", level: 1 }],
   rewards: {
     kind: "fixed",
     drops: [{ itemId: "raw-bream", quantity: 1 }],

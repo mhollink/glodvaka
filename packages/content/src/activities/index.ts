@@ -19,14 +19,23 @@ import { catchPike } from "./gathering/fishing/catch-pike";
 import { gatherBilberries } from "./gathering/foraging/gather-bilberries";
 import { gatherElderberries } from "./gathering/foraging/gather-elderberries";
 import { gatherWheat } from "./gathering/foraging/gather-wheat";
+import { mineBlackIron } from "./gathering/mining/mine-black-iron";
+import { mineCoal } from "./gathering/mining/mine-coal";
 /// Mining
 import { mineCopper } from "./gathering/mining/mine-copper";
+import { mineEmbersteel } from "./gathering/mining/mine-embersteel";
+import { mineFrostsilver } from "./gathering/mining/mine-frostsilver";
 import { mineIron } from "./gathering/mining/mine-iron";
+import { mineSilverOre } from "./gathering/mining/mine-silver";
 import { mineZinc } from "./gathering/mining/mine-zinc";
 /// Woodcutting
 import { chopBirch } from "./gathering/woodcutting/chop-birch";
+import { chopElderwood } from "./gathering/woodcutting/chop-elderwood";
+import { chopIronwood } from "./gathering/woodcutting/chop-ironwood";
 import { chopOak } from "./gathering/woodcutting/chop-oak";
+import { chopPine } from "./gathering/woodcutting/chop-pine";
 import { chopWillow } from "./gathering/woodcutting/chop-willow";
+import { chopYew } from "./gathering/woodcutting/chop-yew";
 /// Cooking
 import { bakeBread } from "./production/cooking/bake-bread";
 import { cookBearMeat } from "./production/cooking/cook-bear-meat";
@@ -71,11 +80,20 @@ export const activities = [
   gatherElderberries,
   gatherWheat,
   mineCopper,
+  mineEmbersteel,
+  mineFrostsilver,
+  mineCoal,
+  mineSilverOre,
+  mineBlackIron,
   mineZinc,
   mineIron,
   chopBirch,
   chopOak,
   chopWillow,
+  chopIronwood,
+  chopElderwood,
+  chopYew,
+  chopPine,
   bakeBread,
   cookBearMeat,
   cookBeef,
