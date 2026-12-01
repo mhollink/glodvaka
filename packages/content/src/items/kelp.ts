@@ -1,0 +1,8 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const kelp = {
+  id: "kelp",
+  name: "Kelp",
+  stackable: false,
+  icon: { name: "sprout", color: "#677A40" },
+} satisfies ItemDefinition;

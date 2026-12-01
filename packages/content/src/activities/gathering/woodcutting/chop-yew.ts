@@ -10,6 +10,6 @@ export const chopYew = {
   requirements: [{ skillId: "woodcutting", level: 50 }],
   rewards: {
     kind: "fixed",
-    drops: [{ itemId: "pine-log", quantity: 1 }],
+    drops: [{ itemId: "yew-log", quantity: 1 }],
   },
 } satisfies GatheringActivityDefinition;

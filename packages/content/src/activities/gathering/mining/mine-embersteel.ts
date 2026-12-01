@@ -7,7 +7,7 @@ export const mineEmbersteel = {
   skillId: "mining",
   durationMs: 40_000,
   experiencePerAction: 50,
-  requirements: [{ skillId: "mining", level: 60 }],
+  requirements: [{ skillId: "mining", level: 75 }],
   rewards: {
     kind: "all",
     rewards: [
