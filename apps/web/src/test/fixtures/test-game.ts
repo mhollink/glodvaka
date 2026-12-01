@@ -9,7 +9,6 @@ export const TEST_TIMESTAMP = 1_790_000_000_000;
 export function createTestGame(): GameSave {
   return createGameSave({
     id: "test-save",
-    contentVersion: "test-content",
     lastSimulatedAt: TEST_TIMESTAMP,
     randomState: 42,
 

@@ -8,7 +8,6 @@ import {
 export function createInitialGame(): GameSave {
   return createGameSave({
     id: crypto.randomUUID(),
-    contentVersion: gameContent.version,
     lastSimulatedAt: Date.now(),
     randomState: crypto.getRandomValues(new Uint32Array(1))[0] ?? 1,
 
