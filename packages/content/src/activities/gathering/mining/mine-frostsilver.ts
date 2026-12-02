@@ -5,8 +5,8 @@ export const mineFrostsilver = {
   kind: "gathering",
   name: "Mine Frostsilver Ore",
   skillId: "mining",
-  durationMs: 40_000,
-  experiencePerAction: 50,
+  durationMs: 45_000,
+  experiencePerAction: 120,
   requirements: [{ skillId: "mining", level: 60 }],
   rewards: {
     kind: "all",

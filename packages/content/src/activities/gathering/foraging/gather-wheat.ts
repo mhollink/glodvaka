@@ -6,7 +6,7 @@ export const gatherWheat = {
   name: "Gather Wheat",
   skillId: "foraging",
   durationMs: 6_000,
-  experiencePerAction: 5,
+  experiencePerAction: 3,
   requirements: [{ skillId: "foraging", level: 1 }],
   rewards: {
     kind: "all",

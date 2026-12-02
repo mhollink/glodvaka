@@ -5,8 +5,8 @@ export const gatherSeaLettuce = {
   kind: "gathering",
   name: "Gather Sea Lettuce",
   skillId: "foraging",
-  durationMs: 6_000,
-  experiencePerAction: 5,
+  durationMs: 8_000,
+  experiencePerAction: 6,
   requirements: [{ skillId: "foraging", level: 10 }],
   rewards: {
     kind: "all",

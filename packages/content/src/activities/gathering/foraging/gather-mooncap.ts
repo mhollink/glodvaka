@@ -5,8 +5,8 @@ export const gatherMooncap = {
   kind: "gathering",
   name: "Gather Mooncap",
   skillId: "foraging",
-  durationMs: 6_000,
-  experiencePerAction: 5,
+  durationMs: 30_000,
+  experiencePerAction: 80,
   requirements: [{ skillId: "foraging", level: 60 }],
   rewards: {
     kind: "all",

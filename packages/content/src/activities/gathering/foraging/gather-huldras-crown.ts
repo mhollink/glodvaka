@@ -5,8 +5,8 @@ export const gatherHuldrasCrown = {
   kind: "gathering",
   name: "Gather Huldra's Crown",
   skillId: "foraging",
-  durationMs: 6_000,
-  experiencePerAction: 5,
+  durationMs: 45_000,
+  experiencePerAction: 165,
   requirements: [{ skillId: "foraging", level: 75 }],
   rewards: {
     kind: "all",

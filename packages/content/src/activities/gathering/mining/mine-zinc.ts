@@ -5,8 +5,8 @@ export const mineZinc = {
   kind: "gathering",
   name: "Mine Zinc Ore",
   skillId: "mining",
-  durationMs: 7500,
-  experiencePerAction: 6,
+  durationMs: 10_000,
+  experiencePerAction: 5,
   requirements: [{ skillId: "mining", level: 1 }],
   rewards: {
     kind: "all",
