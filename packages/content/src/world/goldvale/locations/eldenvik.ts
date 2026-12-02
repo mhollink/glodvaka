@@ -5,5 +5,5 @@ export const eldenvik = {
   id: "eldenvik",
   name: "Eldenvik",
   regionId: goldvale.id,
-  facilities: ["bank", "hearth", "forge", "workshop", "loom"],
+  facilities: ["bank", "hearth"],
 } satisfies LocationDefinition;

@@ -5,5 +5,5 @@ export const skjoldvik = {
   id: "skjoldvik",
   name: "Skjoldvik",
   regionId: westshore.id,
-  facilities: ["bank"],
+  facilities: ["tavern", "brewery"],
 } satisfies LocationDefinition;

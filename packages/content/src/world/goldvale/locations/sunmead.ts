@@ -5,5 +5,5 @@ export const sunmead = {
   id: "sunmead",
   name: "Sunmead",
   regionId: goldvale.id,
-  facilities: ["bank", "mill", "loom", "tannery"],
+  facilities: ["bank", "mill"],
 } satisfies LocationDefinition;

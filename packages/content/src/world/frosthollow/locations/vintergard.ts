@@ -5,5 +5,5 @@ export const vintergard = {
   id: "vintergard",
   name: "Vintergard",
   regionId: frosthollow.id,
-  facilities: ["bank"],
+  facilities: ["hearth", "forge"],
 } satisfies LocationDefinition;

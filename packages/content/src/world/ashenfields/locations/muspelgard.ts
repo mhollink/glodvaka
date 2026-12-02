@@ -5,5 +5,5 @@ export const muspelgard = {
   id: "muspelgard",
   name: "Muspelgard",
   regionId: ashenfields.id,
-  facilities: ["bank"],
+  facilities: ["forge", "runeforge"],
 } satisfies LocationDefinition;

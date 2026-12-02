@@ -5,5 +5,5 @@ export const grjotvik = {
   id: "grjotvik",
   name: "Grjotvik",
   regionId: ironridge.id,
-  facilities: ["bank"],
+  facilities: ["bank", "kiln"],
 } satisfies LocationDefinition;

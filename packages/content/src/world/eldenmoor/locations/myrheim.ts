@@ -5,5 +5,5 @@ export const myrheim = {
   id: "myrheim",
   name: "Myrheim",
   regionId: eldermoor.id,
-  facilities: ["bank"],
+  facilities: ["bank", "sawmill"],
 } satisfies LocationDefinition;
