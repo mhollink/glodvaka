@@ -1,0 +1,15 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const hunterStew = {
+  id: "hunter-stew",
+  name: "Hunter Stew",
+  stackable: false,
+  icon: {
+    name: "cooking-pot",
+    color: "#C79562",
+  },
+  consumable: {
+    kind: "food",
+    heals: 20,
+  },
+} satisfies ItemDefinition;

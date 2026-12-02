@@ -1,0 +1,15 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const iskarrFeast = {
+  id: "iskarr-feast",
+  name: "Iskarr Feast",
+  stackable: false,
+  icon: {
+    name: "cooking-pot",
+    color: "#C79562",
+  },
+  consumable: {
+    kind: "food",
+    heals: 38,
+  },
+} satisfies ItemDefinition;

@@ -5,10 +5,25 @@ export const cookBream = {
   kind: "production",
   name: "Cook Bream",
   skillId: "cooking",
-  durationMs: 8_000,
-  experiencePerAction: 10,
+  durationMs: 8000,
+  experiencePerAction: 7,
   requiredFacility: ["hearth"],
-  requirements: [{ skillId: "cooking", level: 5 }],
-  inputs: [{ itemId: "raw-bream", quantity: 1 }],
-  outputs: [{ itemId: "cooked-bream", quantity: 1 }],
+  requirements: [
+    {
+      skillId: "cooking",
+      level: 5,
+    },
+  ],
+  inputs: [
+    {
+      itemId: "raw-bream",
+      quantity: 1,
+    },
+  ],
+  outputs: [
+    {
+      itemId: "cooked-bream",
+      quantity: 1,
+    },
+  ],
 } satisfies ProductionActivityDefinition;
