@@ -9,14 +9,21 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { IconType } from "react-icons";
 import {
+  LuAmphora,
   LuAnvil,
   LuArrowRight,
+  LuBeer,
+  LuChurch,
+  LuCookingPot,
   LuFlame,
   LuHammer,
+  LuHop,
   LuLandmark,
   LuLayers,
   LuLogs,
-  LuShovel,
+  LuScissors,
+  LuSparkles,
+  LuStore,
   LuWheat,
 } from "react-icons/lu";
 import type { ActivityCatalogEntry } from "@/features/activities/activity-catalog";
@@ -48,10 +55,16 @@ const facilityPresentation: Readonly<
   sawmill: { label: "Sawmill", icon: LuLogs },
   mill: { label: "Mill", icon: LuWheat },
   workshop: { label: "Workshop", icon: LuHammer },
-  tannery: { label: "Tannery", icon: LuShovel },
+  tannery: { label: "Tannery", icon: LuScissors },
   loom: { label: "Loom", icon: LuLayers },
+  altar: { label: "Altar", icon: LuChurch },
+  brewery: { label: "Brewery", icon: LuHop },
+  kiln: { label: "Kiln", icon: LuAmphora },
+  marketplace: { label: "Marketplace", icon: LuStore },
+  runeforge: { label: "Runeforge", icon: LuSparkles },
+  smokehouse: { label: "Smokehouse", icon: LuCookingPot },
+  tavern: { label: "Tavern", icon: LuBeer },
 };
-
 export function WorldNodeDetails({
   node,
   source,
