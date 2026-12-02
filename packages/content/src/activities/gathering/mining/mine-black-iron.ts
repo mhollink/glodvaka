@@ -6,7 +6,7 @@ export const mineBlackIron = {
   name: "Mine Black Iron Ore",
   skillId: "mining",
   durationMs: 40_000,
-  experiencePerAction: 50,
+  experiencePerAction: 80,
   requirements: [{ skillId: "mining", level: 50 }],
   rewards: {
     kind: "all",

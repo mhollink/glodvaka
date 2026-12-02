@@ -5,8 +5,8 @@ export const mineEmbersteel = {
   kind: "gathering",
   name: "Mine Embersteel Ore",
   skillId: "mining",
-  durationMs: 40_000,
-  experiencePerAction: 50,
+  durationMs: 60_000,
+  experiencePerAction: 220,
   requirements: [{ skillId: "mining", level: 75 }],
   rewards: {
     kind: "all",

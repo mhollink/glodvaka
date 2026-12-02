@@ -5,8 +5,8 @@ export const gatherAshcap = {
   kind: "gathering",
   name: "Gather Ashcap",
   skillId: "foraging",
-  durationMs: 6_000,
-  experiencePerAction: 5,
+  durationMs: 20_000,
+  experiencePerAction: 40,
   requirements: [{ skillId: "foraging", level: 50 }],
   rewards: {
     kind: "all",

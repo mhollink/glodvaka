@@ -5,7 +5,7 @@ export const catchFlounder = {
   kind: "gathering",
   name: "Catch Flounder",
   skillId: "fishing",
-  durationMs: 7_000,
+  durationMs: 10_000,
   experiencePerAction: 5,
   requirements: [{ skillId: "fishing", level: 1 }],
   rewards: {

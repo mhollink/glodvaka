@@ -5,8 +5,8 @@ export const gatherBlackbriarBerries = {
   kind: "gathering",
   name: "Gather Blackbriar Berries",
   skillId: "foraging",
-  durationMs: 6_000,
-  experiencePerAction: 5,
+  durationMs: 15_000,
+  experiencePerAction: 24,
   requirements: [{ skillId: "foraging", level: 40 }],
   rewards: {
     kind: "all",

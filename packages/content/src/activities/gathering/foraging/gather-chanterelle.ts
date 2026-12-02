@@ -5,8 +5,8 @@ export const gatherChanterelle = {
   kind: "gathering",
   name: "Gather Chanterelle",
   skillId: "foraging",
-  durationMs: 6_000,
-  experiencePerAction: 5,
+  durationMs: 12_000,
+  experiencePerAction: 10,
   requirements: [{ skillId: "foraging", level: 15 }],
   rewards: {
     kind: "all",

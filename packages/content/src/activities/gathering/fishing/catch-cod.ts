@@ -5,8 +5,8 @@ export const catchCod = {
   kind: "gathering",
   name: "Catch Cod",
   skillId: "fishing",
-  durationMs: 15_000,
-  experiencePerAction: 23,
+  durationMs: 24_000,
+  experiencePerAction: 30,
   requirements: [{ skillId: "fishing", level: 30 }],
   rewards: {
     kind: "fixed",
