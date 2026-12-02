@@ -36,9 +36,9 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
 
   if (!skills) return null;
 
-  const playerCombatLevel = getCombatLevel(
-    getPlayerCombatStats(character, gameContent.items),
-  );
+  const playerCombatLevel = character
+    ? getCombatLevel(getPlayerCombatStats(character, gameContent.items))
+    : 0;
 
   const visibleEntries = getVisibleActivities(entries, skills);
   const selected = visibleEntries.find(
