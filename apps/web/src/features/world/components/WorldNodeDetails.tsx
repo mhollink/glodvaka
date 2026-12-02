@@ -37,7 +37,6 @@ interface Props {
   readonly node: RegionalNode;
   readonly source: "map" | "list";
   readonly entries: readonly ActivityCatalogEntry[];
-  readonly canStartActivities: boolean;
   readonly onSelectNode: (node: WorldNodeDefinition) => void;
 }
 
@@ -69,7 +68,6 @@ export function WorldNodeDetails({
   node,
   source,
   entries,
-  canStartActivities,
   onSelectNode,
 }: Props) {
   const facilities = gameContent.locations[node.id]?.facilities ?? [];
@@ -141,11 +139,7 @@ export function WorldNodeDetails({
         Available activities
       </Typography>
 
-      {!canStartActivities ? (
-        <Alert severity="info">
-          Starting activities in other regions is not available yet.
-        </Alert>
-      ) : entries.length === 0 ? (
+      {entries.length === 0 ? (
         <Alert severity="info">
           No activities are currently available at this location.
         </Alert>

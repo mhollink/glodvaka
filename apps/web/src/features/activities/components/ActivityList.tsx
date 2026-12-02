@@ -3,7 +3,10 @@ import Stack from "@mui/material/Stack";
 import { useState } from "react";
 import type { ActivitySource } from "@/analytics/events";
 import { selectSkills, useGameStore } from "@/game";
-import type { ActivityCatalogEntry } from "../activity-catalog";
+import {
+  type ActivityCatalogEntry,
+  getVisibleActivities,
+} from "../activity-catalog";
 import { ActivityCard } from "./ActivityCard";
 import { ActivityConfigurationDialog } from "./ActivityConfigurationDialog";
 
@@ -29,14 +32,19 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const selected = entries.find((entry) => entry.activity.id === selectedId);
-
   if (!skills) return null;
 
-  if (entries.length === 0) {
+  const visibleEntries = getVisibleActivities(entries, skills);
+  const selected = visibleEntries.find(
+    (entry) => entry.activity.id === selectedId,
+  );
+
+  if (visibleEntries.length === 0) {
     return (
       <Alert severity="info">
-        No activities are currently defined for this skill.
+        {source === "skills"
+          ? "No activities available yet. Check the Unlocks tab for level requirements."
+          : "No activities are currently available at this location."}
       </Alert>
     );
   }
@@ -44,7 +52,7 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
   return (
     <>
       <Stack spacing={1.5}>
-        {entries.map((entry) => (
+        {visibleEntries.map((entry) => (
           <ActivityCard
             key={entry.activity.id}
             entry={entry}

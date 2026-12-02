@@ -34,7 +34,10 @@ import {
   useGameStore,
 } from "@/game";
 import { ItemIcon } from "@/shared/components/ItemIcon";
-import type { ActivityCatalogEntry } from "../activity-catalog";
+import {
+  type ActivityCatalogEntry,
+  getDefaultActivityNodeId,
+} from "../activity-catalog";
 import { ActivityIcon } from "./ActivityIcon";
 import { CombatFoodConfiguration } from "./CombatFoodConfiguration";
 
@@ -62,9 +65,8 @@ export function ActivityConfigurationDialog({
   const [combatStyle, setCombatStyle] =
     useState<CombatStyle>(DEFAULT_COMBAT_STYLE);
 
-  const [nodeId, setNodeId] = useState(
-    () =>
-      nodes.find((node) => node.id === currentNodeId)?.id ?? nodes[0]?.id ?? "",
+  const [nodeId, setNodeId] = useState(() =>
+    getDefaultActivityNodeId(gameContent, nodes, currentNodeId),
   );
 
   const alreadyRunning = useGameStore((state) => {
@@ -148,7 +150,8 @@ export function ActivityConfigurationDialog({
           >
             {nodes.map((node) => (
               <MenuItem key={node.id} value={node.id}>
-                {node.name}
+                {node.name} ·{" "}
+                {gameContent.regions[node.regionId]?.name ?? node.regionId}
               </MenuItem>
             ))}
           </TextField>

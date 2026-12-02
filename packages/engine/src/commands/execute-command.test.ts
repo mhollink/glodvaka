@@ -36,6 +36,65 @@ describe("game commands", () => {
     expect(result.summary.completedActions).toBe(0);
   });
 
+  it("starts and performs an activity across a regional boundary", () => {
+    const content = {
+      ...testContent,
+      regions: {
+        ...testContent.regions,
+        remote: { id: "remote", name: "Remote Region" },
+      },
+      locations: {
+        ...testContent.locations,
+        "remote-bank": {
+          id: "remote-bank",
+          name: "Remote Bank",
+          regionId: "remote",
+          facilities: ["bank" as const],
+        },
+      },
+      sites: {
+        ...testContent.sites,
+        "remote-forest": {
+          id: "remote-forest",
+          name: "Remote Forest",
+          regionId: "remote",
+          activityIds: ["chop-birch"],
+        },
+      },
+      routes: {
+        ...testContent.routes,
+        "remote-route": {
+          id: "remote-route",
+          fromId: "test-town",
+          toId: "remote-forest",
+          durationMs: 30_000,
+        },
+        "remote-bank-route": {
+          id: "remote-bank-route",
+          fromId: "remote-forest",
+          toId: "remote-bank",
+          durationMs: 5_000,
+        },
+      },
+    };
+    const initial = startTestActivity(
+      "remote-forest",
+      "chop-birch",
+      createTestGame(content),
+      content,
+    );
+    expect(initial.activeActivity?.phase).toBe("travel-to-activity");
+    const result = advanceTestGame(initial, START + 35_000, content);
+    expect(result.state.character.nodeId).toBe("remote-forest");
+    expect(result.summary.completedActions).toBe(1);
+
+    const full = advanceTestGame(result.state, START + 80_000, content);
+    expect(full.state.activeActivity?.phase).toBe("travel-to-bank");
+    expect(full.state.activeActivity?.travel?.legs.at(-1)?.toId).toBe(
+      "remote-bank",
+    );
+  });
+
   it("can stop during an unfinished banking operation", () => {
     const initial = startTestActivity("test-forest", "chop-birch");
     const banking = advanceTestGame(initial, START + 65_000);

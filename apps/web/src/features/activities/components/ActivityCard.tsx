@@ -31,7 +31,7 @@ export function ActivityCard({ entry, skills, active, onConfigure }: Props) {
 
   const locationLabel =
     nodes.length === 0
-      ? "No locations in this region"
+      ? "No activity locations"
       : nodes.length === 1
         ? nodes[0]?.name
         : `${nodes.length} available locations`;

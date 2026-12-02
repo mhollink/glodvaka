@@ -1,5 +1,9 @@
 import type { GameContent } from "@glodvaka/content";
-import type { ActivityDefinition, SkillDefinition } from "@glodvaka/domain";
+import {
+  type ActivityDefinition,
+  experienceForLevel,
+  type SkillDefinition,
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { testContent } from "@/test/fixtures/test-content";
 import {
@@ -8,6 +12,8 @@ import {
   getActivitiesAtNode,
   getActivitiesForSkill,
   getActivityRequiredLevel,
+  getDefaultActivityNodeId,
+  getVisibleActivities,
 } from "./activity-catalog";
 
 const mining = {
@@ -114,12 +120,15 @@ const content: GameContent = {
 };
 
 describe("Activity catalog", () => {
-  const catalog = createActivityCatalog(content, "test-region");
+  const catalog = createActivityCatalog(content);
 
-  it("finds gathering locations within the selected region", () => {
+  it("finds gathering locations across regions", () => {
     const entry = catalog.find(({ activity }) => activity.id === "mine-copper");
 
-    expect(entry?.nodes.map((node) => node.id)).toEqual(["test-mine"]);
+    expect(entry?.nodes.map((node) => node.id)).toEqual([
+      "distant-mine",
+      "test-mine",
+    ]);
   });
 
   it("finds production locations by facility", () => {
@@ -130,10 +139,56 @@ describe("Activity catalog", () => {
     expect(entry?.nodes.map((node) => node.id)).toEqual(["test-forge"]);
   });
 
-  it("retains activities unavailable in the current region", () => {
+  it("finds activities exclusive to another region", () => {
     const entry = catalog.find(({ activity }) => activity.id === "mine-iron");
+    expect(entry?.nodes.map((node) => node.id)).toEqual(["distant-mine"]);
+  });
 
-    expect(entry?.nodes).toEqual([]);
+  it("hides locked gathering activities without modifying the catalog", () => {
+    const entries = getActivitiesForSkill(catalog, mining);
+    expect(
+      getVisibleActivities(entries, { mining: 0 }).map(
+        ({ activity }) => activity.id,
+      ),
+    ).toEqual(["mine-copper"]);
+    expect(entries.map(({ activity }) => activity.id)).toEqual([
+      "mine-copper",
+      "mine-iron",
+    ]);
+  });
+
+  it("reveals gathering activities at their required level", () => {
+    const entries = getActivitiesForSkill(catalog, mining);
+    expect(
+      getVisibleActivities(entries, {
+        mining: experienceForLevel(15),
+      }).map(({ activity }) => activity.id),
+    ).toEqual(["mine-copper", "mine-iron"]);
+  });
+
+  it("defaults to a reachable node instead of the first alphabetical node", () => {
+    const entry = catalog.find(({ activity }) => activity.id === "mine-copper");
+    if (!entry) throw new Error("Missing gathering activity");
+    const routedContent: GameContent = {
+      ...content,
+      routes: {
+        nearby: {
+          id: "nearby",
+          fromId: "test-town",
+          toId: "test-mine",
+          durationMs: 5_000,
+        },
+        distant: {
+          id: "distant",
+          fromId: "test-town",
+          toId: "distant-mine",
+          durationMs: 30_000,
+        },
+      },
+    };
+    expect(
+      getDefaultActivityNodeId(routedContent, entry.nodes, "test-town"),
+    ).toBe("test-mine");
   });
 
   it("filters and sorts activities by skill and required level", () => {

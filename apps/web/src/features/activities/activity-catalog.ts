@@ -2,11 +2,17 @@ import type { GameContent } from "@glodvaka/content";
 import {
   type ActivityDefinition,
   getCombatLevel,
+  getUnmetSkillRequirements,
   type SkillDefinition,
   type SkillId,
+  type SkillProgress,
   type WorldNodeDefinition,
 } from "@glodvaka/domain";
-import { isActivityAvailableAtNode } from "@glodvaka/engine";
+import {
+  findShortestRoute,
+  isActivityAvailableAtNode,
+  routeDuration,
+} from "@glodvaka/engine";
 
 export interface ActivityCatalogEntry {
   readonly activity: ActivityDefinition;
@@ -16,12 +22,11 @@ export interface ActivityCatalogEntry {
 
 export function createActivityCatalog(
   content: GameContent,
-  regionId: string,
 ): readonly ActivityCatalogEntry[] {
   const nodes = [
     ...Object.values(content.locations),
     ...Object.values(content.sites),
-  ].filter((node) => node.regionId === regionId);
+  ];
 
   return Object.values(content.activities).map((activity) => {
     const combatLevel = getActivityCombatLevel(activity, content);
@@ -34,6 +39,42 @@ export function createActivityCatalog(
       ...(combatLevel !== undefined ? { combatLevel } : {}),
     };
   });
+}
+
+export function getVisibleActivities(
+  entries: readonly ActivityCatalogEntry[],
+  skills: SkillProgress,
+): readonly ActivityCatalogEntry[] {
+  return entries.filter(
+    ({ activity, nodes }) =>
+      nodes.length > 0 &&
+      (activity.kind === "combat" ||
+        getUnmetSkillRequirements(skills, activity.requirements).length === 0),
+  );
+}
+
+export function getDefaultActivityNodeId(
+  content: GameContent,
+  nodes: readonly WorldNodeDefinition[],
+  currentNodeId: string | undefined,
+): string {
+  if (!currentNodeId) return nodes[0]?.id ?? "";
+
+  let closestId = "";
+  let shortestDuration = Infinity;
+
+  for (const node of nodes) {
+    const route = findShortestRoute(content, currentNodeId, node.id);
+    if (route === null) continue;
+
+    const duration = routeDuration(route);
+    if (duration < shortestDuration) {
+      closestId = node.id;
+      shortestDuration = duration;
+    }
+  }
+
+  return closestId || nodes[0]?.id || "";
 }
 
 export function getActivityRequiredLevel(

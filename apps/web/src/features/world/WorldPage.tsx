@@ -99,10 +99,7 @@ export function WorldPage() {
     [graph, regionId],
   );
 
-  const catalog = useMemo(
-    () => (regionId ? createActivityCatalog(gameContent, regionId) : []),
-    [regionId],
-  );
+  const catalog = useMemo(() => createActivityCatalog(gameContent), []);
 
   const [preferredView, setPreferredView] = useState<WorldView | null>(null);
 
@@ -248,7 +245,6 @@ export function WorldPage() {
           node={selectedNode}
           source={view}
           entries={getActivitiesAtNode(catalog, selectedNode.id)}
-          canStartActivities={region.id === currentNode?.regionId}
           onSelectNode={(destination) =>
             navigate(worldPath(destination.regionId, destination.id))
           }

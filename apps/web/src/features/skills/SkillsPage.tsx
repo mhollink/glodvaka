@@ -5,13 +5,12 @@ import { useMemo } from "react";
 import { Navigate, useParams } from "react-router";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { createActivityCatalog } from "@/features/activities/activity-catalog";
-import { selectActiveActivity, selectNodeId, useGameStore } from "@/game";
+import { selectActiveActivity, useGameStore } from "@/game";
 import { SkillNavigation } from "./components/SkillNavigation";
 import { SkillOverview } from "./components/SkillOverview";
 
 export function SkillsPage() {
   const { skillId } = useParams();
-  const nodeId = useGameStore(selectNodeId);
   const activitySession = useGameStore(selectActiveActivity);
 
   const getCurrentSkillId = (): string | null => {
@@ -30,16 +29,7 @@ export function SkillsPage() {
     }
   };
 
-  const node = nodeId
-    ? (gameContent.locations[nodeId] ?? gameContent.sites[nodeId])
-    : undefined;
-
-  const regionId = node?.regionId;
-
-  const catalog = useMemo(
-    () => (regionId ? createActivityCatalog(gameContent, regionId) : []),
-    [regionId],
-  );
+  const catalog = useMemo(() => createActivityCatalog(gameContent), []);
 
   const selectedSkill = skillId ? gameContent.skills[skillId] : undefined;
 
@@ -65,7 +55,7 @@ export function SkillsPage() {
       <SkillNavigation selectedSkill={selectedSkill} />
 
       <SkillOverview
-        key={`${selectedSkill.id}:${regionId}`}
+        key={selectedSkill.id}
         skill={selectedSkill}
         catalog={catalog}
       />
