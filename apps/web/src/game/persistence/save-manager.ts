@@ -1,5 +1,10 @@
 import type { GameContent } from "@glodvaka/content";
 import type { GameSave } from "@glodvaka/domain";
+import {
+  getRecoveryNotice,
+  reconcileGameSave,
+  type SaveRecoveryNotice,
+} from "@/game/persistence/save-reconciliation.ts";
 import type { GameSaveRepository } from "./save-repository";
 import { isGameSave } from "./save-validation";
 
@@ -20,7 +25,9 @@ export function createSaveManager(
     return result;
   };
 
-  const load = (): Promise<GameSave | null> =>
+  const load = (
+    onRecovery?: (notice: SaveRecoveryNotice) => void,
+  ): Promise<GameSave | null> =>
     enqueue(async () => {
       const value = await repository.load();
 
@@ -28,11 +35,23 @@ export function createSaveManager(
         return null;
       }
 
-      if (!isGameSave(value, content)) {
+      const reconciled = reconcileGameSave(value, content);
+
+      if (!isGameSave(reconciled, content)) {
         throw new Error("The saved game is invalid or incompatible.");
       }
 
-      return value;
+      if (reconciled !== value) {
+        await repository.save(reconciled);
+
+        const notice = getRecoveryNotice(value, reconciled);
+
+        if (notice) {
+          onRecovery?.(notice);
+        }
+      }
+
+      return reconciled;
     });
 
   const save = (game: GameSave): Promise<void> =>

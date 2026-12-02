@@ -51,6 +51,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
         game: initialized.game,
         status: "ready",
         offlineReport: initialized.offlineReport,
+        recoveryNotice: initialized.recoveryNotice,
         runtimeError: null,
       });
       if (initialized.catchUp) {
