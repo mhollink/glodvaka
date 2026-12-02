@@ -5,7 +5,7 @@ export const chopOak = {
   kind: "gathering",
   name: "Chop Oak Trees",
   skillId: "woodcutting",
-  durationMs: 8000,
+  durationMs: 12_000,
   experiencePerAction: 10,
   requirements: [{ skillId: "woodcutting", level: 15 }],
   rewards: {
