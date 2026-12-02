@@ -12,6 +12,11 @@ export const ashenfieldsCoordinates = {
   "ashenfields-cinderbloom-hollow": [13, 45],
   "ashenfields-smouldering-pool": [25, 73],
   "ashenfields-surtr-hollow": [79, 78],
+
+  // Combat expansion
+  "ashenfields-cinder-wastes": [66, 49],
+  "ashenfields-scorched-citadel": [8, 66],
+  "ashenfields-eternal-crucible": [10, 87],
 } as const;
 
 export const ashenfieldsGatewayCoordinates = {
