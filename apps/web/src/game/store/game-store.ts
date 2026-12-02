@@ -7,6 +7,7 @@ import type {
 import { createStore } from "zustand/vanilla";
 import type { ActivitySource } from "@/analytics/events";
 import type { OfflineReport } from "@/game";
+import type { SaveRecoveryNotice } from "@/game/persistence/save-reconciliation.ts";
 
 export type GameStatus = "loading" | "ready" | "error";
 
@@ -17,6 +18,7 @@ export interface GameState {
   readonly storageError: string | null;
   readonly commandError: string | null;
   readonly offlineReport: OfflineReport | null;
+  readonly recoveryNotice: SaveRecoveryNotice | null;
   readonly deathNotice: PlayerDefeatedEvent | null;
 }
 
@@ -29,6 +31,7 @@ export interface GameActions {
 
   dismissCommandError(): void;
   dismissOfflineReport(): void;
+  dismissRecoveryNotice(): void;
   dismissDeathNotice(): void;
 }
 
@@ -63,6 +66,7 @@ export function createGameStore(
     storageError: null,
     commandError: null,
     offlineReport: null,
+    recoveryNotice: null,
     deathNotice: null,
 
     dispatch: (command, source) => {
@@ -114,6 +118,7 @@ export function createGameStore(
 
     dismissCommandError: () => set({ commandError: null }),
     dismissOfflineReport: () => set({ offlineReport: null }),
+    dismissRecoveryNotice: () => set({ recoveryNotice: null }),
     dismissDeathNotice: () => set({ deathNotice: null }),
   }));
 }

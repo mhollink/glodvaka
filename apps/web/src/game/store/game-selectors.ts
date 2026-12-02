@@ -21,6 +21,13 @@ export const selectRuntimeError = (state: GameStore) => state.runtimeError;
 
 export const selectStorageError = (state: GameStore) => state.storageError;
 
+/// Save recovery
+
+export const selectRecoveryNotice = (state: GameStore) => state.recoveryNotice;
+
+export const selectDismissRecoveryNotice = (state: GameStore) =>
+  state.dismissRecoveryNotice;
+
 // Offline progression
 
 export const selectOfflineReport = (state: GameStore) => state.offlineReport;
