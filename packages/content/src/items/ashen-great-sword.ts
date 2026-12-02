@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const ashenGreatSword = {
+  id: "ashen-great-sword",
+  name: "Ashen Great Sword",
+  stackable: false,
+  icon: { name: "long-sword", color: "#D85D39" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 2,
+    attackType: "melee",
+    attackIntervalMs: 3600,
+    bonuses: { maxHit: 45, accuracy: 0.06 },
+    requirements: [{ skillId: "attack", level: 75 }],
+  },
+} satisfies ItemDefinition;

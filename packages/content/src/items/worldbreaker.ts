@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const worldbreaker = {
+  id: "worldbreaker",
+  name: "Worldbreaker",
+  stackable: false,
+  icon: { name: "long-sword", color: "#F28B45" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 2,
+    attackType: "melee",
+    attackIntervalMs: 3600,
+    bonuses: { maxHit: 54, accuracy: 0.08 },
+    requirements: [{ skillId: "attack", level: 85 }],
+  },
+} satisfies ItemDefinition;

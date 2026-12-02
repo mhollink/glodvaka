@@ -1,0 +1,14 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const woodlandAmulet = {
+  id: "woodland-amulet",
+  name: "Woodland Amulet",
+  stackable: false,
+  icon: { name: "amulet", color: "#91AD70" },
+  equipment: {
+    kind: "wearable",
+    slot: "neck",
+    bonuses: { defense: { melee: 8, ranged: 12, magic: 16 } },
+    requirements: [{ skillId: "defense", level: 55 }],
+  },
+} satisfies ItemDefinition;

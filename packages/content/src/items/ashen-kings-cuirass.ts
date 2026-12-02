@@ -1,0 +1,14 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const ashenKingsCuirass = {
+  id: "ashen-kings-cuirass",
+  name: "Ashen King’s Cuirass",
+  stackable: false,
+  icon: { name: "mail", color: "#F28B45" },
+  equipment: {
+    kind: "wearable",
+    slot: "chest",
+    bonuses: { defense: { melee: 100, ranged: 80, magic: 5 } },
+    requirements: [{ skillId: "defense", level: 85 }],
+  },
+} satisfies ItemDefinition;

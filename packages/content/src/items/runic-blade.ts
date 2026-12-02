@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const runicBlade = {
+  id: "runic-blade",
+  name: "Runic Blade",
+  stackable: false,
+  icon: { name: "sword", color: "#A995C2" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 1,
+    attackType: "melee",
+    attackIntervalMs: 3000,
+    bonuses: { maxHit: 38, accuracy: 0.12 },
+    requirements: [{ skillId: "attack", level: 70 }],
+  },
+} satisfies ItemDefinition;

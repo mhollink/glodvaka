@@ -5,5 +5,9 @@ export const surtrHollow = {
   id: "ashenfields-surtr-hollow",
   name: "Surtr's Hollow",
   regionId: ashenfields.id,
-  activityIds: ["mine-embersteel"],
+  activityIds: [
+    "mine-embersteel",
+    "fight-fire-jotunn",
+    "fight-infernal-guardian",
+  ],
 } satisfies ActivitySiteDefinition;
