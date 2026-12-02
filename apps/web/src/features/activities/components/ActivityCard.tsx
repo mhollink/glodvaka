@@ -10,17 +10,31 @@ import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { LuChevronRight, LuLock } from "react-icons/lu";
+import { getCombatDifficulty } from "@/features/activities/combat-difficulty.ts";
 import type { ActivityCatalogEntry } from "../activity-catalog";
 import { ActivityIcon } from "./ActivityIcon";
 
 interface Props {
   readonly entry: ActivityCatalogEntry;
   readonly skills: SkillProgress;
+  readonly playerCombatLevel: number;
   readonly active: boolean;
   readonly onConfigure: () => void;
 }
 
-export function ActivityCard({ entry, skills, active, onConfigure }: Props) {
+const difficultyColors = {
+  easy: "success",
+  moderate: "warning",
+  hard: "error",
+} as const;
+
+export function ActivityCard({
+  entry,
+  skills,
+  playerCombatLevel,
+  active,
+  onConfigure,
+}: Props) {
   const { activity, nodes } = entry;
 
   const unmet = getUnmetSkillRequirements(skills, activity.requirements);
@@ -77,6 +91,11 @@ export function ActivityCard({ entry, skills, active, onConfigure }: Props) {
               {entry.combatLevel !== undefined && (
                 <Chip
                   label={`Level ${entry.combatLevel}`}
+                  color={
+                    difficultyColors[
+                      getCombatDifficulty(playerCombatLevel, entry.combatLevel)
+                    ]
+                  }
                   variant="outlined"
                   size="small"
                 />

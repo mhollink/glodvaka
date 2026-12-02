@@ -1,8 +1,11 @@
+import { gameContent } from "@glodvaka/content";
+import { getCombatLevel } from "@glodvaka/domain";
+import { getPlayerCombatStats } from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import { useState } from "react";
 import type { ActivitySource } from "@/analytics/events";
-import { selectSkills, useGameStore } from "@/game";
+import { selectCharacter, selectSkills, useGameStore } from "@/game";
 import {
   type ActivityCatalogEntry,
   getVisibleActivities,
@@ -17,22 +20,25 @@ interface Props {
 
 export function ActivityList({ entries, source = "unknown" }: Props) {
   const skills = useGameStore(selectSkills);
+  const character = useGameStore(selectCharacter);
 
   const activeActivityId = useGameStore((state) => {
     const activity = state.game?.activeActivity;
-
     return activity?.status === "running" ? activity.activityId : undefined;
   });
 
   const activeNodeId = useGameStore((state) => {
     const activity = state.game?.activeActivity;
-
     return activity?.status === "running" ? activity.nodeId : undefined;
   });
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   if (!skills) return null;
+
+  const playerCombatLevel = getCombatLevel(
+    getPlayerCombatStats(character, gameContent.items),
+  );
 
   const visibleEntries = getVisibleActivities(entries, skills);
   const selected = visibleEntries.find(
@@ -57,6 +63,7 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
             key={entry.activity.id}
             entry={entry}
             skills={skills}
+            playerCombatLevel={playerCombatLevel}
             active={
               activeActivityId === entry.activity.id &&
               entry.nodes.some((node) => node.id === activeNodeId)
