@@ -6,7 +6,7 @@ export const makeBrassIngots = {
   name: "Make Brass Ingots",
   skillId: "smithing",
   durationMs: 20_000,
-  experiencePerAction: 10,
+  experiencePerAction: 13,
   requiredFacility: ["forge"],
   requirements: [{ skillId: "smithing", level: 1 }],
   inputs: [

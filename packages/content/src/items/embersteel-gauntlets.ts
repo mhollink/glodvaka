@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const embersteelGauntlets = {
+  id: "embersteel-gauntlets",
+  name: "Embersteel Gauntlets",
+  stackable: false,
+  icon: { name: "mail", color: "#D85D39" },
+  equipment: {
+    kind: "wearable",
+    slot: "gloves",
+    bonuses: {
+      defense: { melee: 17, ranged: 11, magic: -4 },
+    },
+    requirements: [{ skillId: "defense", level: 75 }],
+  },
+} satisfies ItemDefinition;

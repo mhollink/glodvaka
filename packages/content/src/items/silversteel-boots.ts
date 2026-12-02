@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const silversteelBoots = {
+  id: "silversteel-boots",
+  name: "Silversteel Boots",
+  stackable: false,
+  icon: { name: "boots", color: "#D3DCEB" },
+  equipment: {
+    kind: "wearable",
+    slot: "boots",
+    bonuses: {
+      defense: { melee: 8, ranged: 6, magic: 4 },
+    },
+    requirements: [{ skillId: "defense", level: 40 }],
+  },
+} satisfies ItemDefinition;

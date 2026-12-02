@@ -1,0 +1,15 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const brassMailLeggings = {
+  id: "brass-mail-leggings",
+  name: "Brass Mail Leggings",
+  stackable: false,
+  icon: { name: "mail", color: "#D5AC70" },
+  equipment: {
+    kind: "wearable",
+    slot: "legs",
+    bonuses: {
+      defense: { melee: 5, ranged: 4, magic: -2 },
+    },
+  },
+} satisfies ItemDefinition;

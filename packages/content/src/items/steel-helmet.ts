@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const steelHelmet = {
+  id: "steel-helmet",
+  name: "Steel Open Helm",
+  stackable: false,
+  icon: { name: "helmet", color: "#8997A6" },
+  equipment: {
+    kind: "wearable",
+    slot: "head",
+    bonuses: {
+      defense: { melee: 12, ranged: 8, magic: -3 },
+    },
+    requirements: [{ skillId: "defense", level: 30 }],
+  },
+} satisfies ItemDefinition;

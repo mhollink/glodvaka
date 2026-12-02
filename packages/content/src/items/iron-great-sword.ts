@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const ironGreatSword = {
+  id: "iron-great-sword",
+  name: "Iron Great Sword",
+  stackable: false,
+  icon: { name: "long-sword", color: "#AAB8CA" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 2,
+    attackType: "melee",
+    attackIntervalMs: 3_600,
+    bonuses: { maxHit: 9, accuracy: 0.05 },
+    requirements: [{ skillId: "attack", level: 15 }],
+  },
+} satisfies ItemDefinition;

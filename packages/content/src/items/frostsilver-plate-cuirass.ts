@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const frostsilverPlateCuirass = {
+  id: "frostsilver-plate-cuirass",
+  name: "Frostsilver Plate Cuirass",
+  stackable: false,
+  icon: { name: "mail", color: "#A8D9EE" },
+  equipment: {
+    kind: "wearable",
+    slot: "chest",
+    bonuses: {
+      defense: { melee: 72, ranged: 55, magic: -17 },
+    },
+    requirements: [{ skillId: "defense", level: 60 }],
+  },
+} satisfies ItemDefinition;

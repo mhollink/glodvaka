@@ -3,12 +3,12 @@ import type { ProductionActivityDefinition } from "@glodvaka/domain";
 export const smithBrassHelmet = {
   id: "smith-brass-helmet",
   kind: "production",
-  name: "Create Brass Helmet",
+  name: "Create Brass Open Helm",
   skillId: "smithing",
-  durationMs: 30_000,
-  experiencePerAction: 45,
+  durationMs: 25_000,
+  experiencePerAction: 18,
   requiredFacility: ["forge"],
-  requirements: [{ skillId: "smithing", level: 10 }],
-  inputs: [{ itemId: "brass-ingot", quantity: 3 }],
+  requirements: [{ skillId: "smithing", level: 4 }],
+  inputs: [{ itemId: "brass-ingot", quantity: 2 }],
   outputs: [{ itemId: "brass-helmet", quantity: 1 }],
 } satisfies ProductionActivityDefinition;

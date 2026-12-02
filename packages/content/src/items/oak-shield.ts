@@ -9,11 +9,7 @@ export const oakShield = {
     kind: "wearable",
     slot: "off-hand",
     bonuses: {
-      defense: {
-        melee: 7,
-        ranged: 9,
-        magic: 0,
-      },
+      defense: { melee: 7, ranged: 9, magic: 0 },
     },
   },
 } satisfies ItemDefinition;

@@ -6,7 +6,7 @@ export const smithBrassAxe = {
   name: "Create Brass Axe",
   skillId: "smithing",
   durationMs: 30_000,
-  experiencePerAction: 30,
+  experiencePerAction: 21,
   requiredFacility: ["forge"],
   requirements: [{ skillId: "smithing", level: 3 }],
   inputs: [{ itemId: "brass-ingot", quantity: 2 }],

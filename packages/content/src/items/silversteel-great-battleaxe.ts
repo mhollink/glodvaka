@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const silversteelGreatBattleaxe = {
+  id: "silversteel-great-battleaxe",
+  name: "Silversteel Great Battleaxe",
+  stackable: false,
+  icon: { name: "axe", color: "#D3DCEB" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 2,
+    attackType: "melee",
+    attackIntervalMs: 4_500,
+    bonuses: { maxHit: 36, accuracy: -0.04 },
+    requirements: [{ skillId: "attack", level: 40 }],
+  },
+} satisfies ItemDefinition;

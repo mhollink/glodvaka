@@ -9,11 +9,7 @@ export const ironMailShirt = {
     kind: "wearable",
     slot: "chest",
     bonuses: {
-      defense: {
-        melee: 15,
-        ranged: 10,
-        magic: -4,
-      },
+      defense: { melee: 15, ranged: 10, magic: -4 },
     },
     requirements: [{ skillId: "defense", level: 15 }],
   },

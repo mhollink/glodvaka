@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const blackIronLongSword = {
+  id: "black-iron-long-sword",
+  name: "Black Iron Long Sword",
+  stackable: false,
+  icon: { name: "long-sword", color: "#4D515C" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 1,
+    attackType: "melee",
+    attackIntervalMs: 3_000,
+    bonuses: { maxHit: 17, accuracy: 0.075 },
+    requirements: [{ skillId: "attack", level: 50 }],
+  },
+} satisfies ItemDefinition;
