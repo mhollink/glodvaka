@@ -5,6 +5,8 @@ import { arrow } from "./arrow";
 import { arrowShaft } from "./arrow-shaft";
 import { ashcap } from "./ashcap";
 import { ashcapHunterStew } from "./ashcap-hunter-stew";
+import { ashenGreatSword } from "./ashen-great-sword";
+import { ashenKingsCuirass } from "./ashen-kings-cuirass";
 import { bearClaw } from "./bear-claw";
 import { bearPelt } from "./bear-pelt";
 import { beefStew } from "./beef-stew";
@@ -75,6 +77,7 @@ import { cookedSalmon } from "./cooked-salmon";
 import { cookedTrout } from "./cooked-trout";
 import { copperOre } from "./copper-ore";
 import { cowhide } from "./cowhide";
+import { drownedAmulet } from "./drowned-amulet";
 import { dulse } from "./dulse";
 import { dulseFishBroth } from "./dulse-fish-broth";
 import { elderberries } from "./elderberries";
@@ -97,8 +100,11 @@ import { embersteelOre } from "./embersteel-ore";
 import { embersteelPlateCuirass } from "./embersteel-plate-cuirass";
 import { embersteelPlateGreaves } from "./embersteel-plate-greaves";
 import { embersteelSword } from "./embersteel-sword";
+import { eternalEmber } from "./eternal-ember";
 import { feather } from "./feather";
 import { flour } from "./flour";
+import { frostboundGreatShield } from "./frostbound-great-shield";
+import { frostboundRing } from "./frostbound-ring";
 import { frostsilverBattleaxe } from "./frostsilver-battleaxe";
 import { frostsilverBoots } from "./frostsilver-boots";
 import { frostsilverFullHelm } from "./frostsilver-full-helm";
@@ -115,9 +121,11 @@ import { frostsilverPlateCuirass } from "./frostsilver-plate-cuirass";
 import { frostsilverPlateGreaves } from "./frostsilver-plate-greaves";
 import { frostsilverSword } from "./frostsilver-sword";
 import { halibutFeast } from "./halibut-feast";
+import { heartOfWinter } from "./heart-of-winter";
 import { huldrasCrown } from "./huldras-crown";
 import { huldrasFeast } from "./huldras-feast";
 import { hunterStew } from "./hunter-stew";
+import { infernalCuirass } from "./infernal-cuirass";
 import { ironBattleaxe } from "./iron-battleaxe";
 import { ironBoots } from "./iron-boots";
 import { ironFullHelm } from "./iron-full-helm";
@@ -137,11 +145,13 @@ import { ironwoodLog } from "./ironwood-log";
 import { ironwoodPlank } from "./ironwood-plank";
 import { ironwoodShield } from "./ironwood-shield";
 import { iskarrFeast } from "./iskarr-feast";
+import { jotunnBattleaxe } from "./jotunn-battleaxe";
 import { kelp } from "./kelp";
 import { leatherBoots } from "./leather-boots";
 import { mooncap } from "./mooncap";
 import { mooncapStew } from "./mooncap-stew";
 import { morel } from "./morel";
+import { mountainKingsGreatBattleaxe } from "./mountain-kings-great-battleaxe";
 import { oakLog } from "./oak-log";
 import { oakPlank } from "./oak-plank";
 import { oakShield } from "./oak-shield";
@@ -150,6 +160,7 @@ import { pineLog } from "./pine-log";
 import { pinePlank } from "./pine-plank";
 import { pineShield } from "./pine-shield";
 import { porkAndMorelStew } from "./pork-and-morel-stew";
+import { raidersRing } from "./raiders-ring";
 import { rawBearMeat } from "./raw-bear-meat";
 import { rawBeef } from "./raw-beef";
 import { rawBream } from "./raw-bream";
@@ -172,6 +183,8 @@ import { reinforcedPineShield } from "./reinforced-pine-shield";
 import { reinforcedWillowShield } from "./reinforced-willow-shield";
 import { reinforcedYewShield } from "./reinforced-yew-shield";
 import { runeFragment } from "./rune-fragment";
+import { runicBlade } from "./runic-blade";
+import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
 import { seaLettuce } from "./sea-lettuce";
 import { silverOre } from "./silver-ore";
@@ -189,6 +202,7 @@ import { silversteelMailShirt } from "./silversteel-mail-shirt";
 import { silversteelPlateCuirass } from "./silversteel-plate-cuirass";
 import { silversteelPlateGreaves } from "./silversteel-plate-greaves";
 import { silversteelSword } from "./silversteel-sword";
+import { spiderSilk } from "./spider-silk";
 import { steelBattleaxe } from "./steel-battleaxe";
 import { steelBoots } from "./steel-boots";
 import { steelFullHelm } from "./steel-full-helm";
@@ -203,6 +217,8 @@ import { steelMailShirt } from "./steel-mail-shirt";
 import { steelPlateCuirass } from "./steel-plate-cuirass";
 import { steelPlateGreaves } from "./steel-plate-greaves";
 import { steelSword } from "./steel-sword";
+import { stoneheartRing } from "./stoneheart-ring";
+import { trollHide } from "./troll-hide";
 import { uncutRuby } from "./uncut-ruby";
 import { uncutSapphire } from "./uncut-sapphire";
 import { wheat } from "./wheat";
@@ -211,11 +227,12 @@ import { willowPlank } from "./willow-plank";
 import { willowShield } from "./willow-shield";
 import { wolfFang } from "./wolf-fang";
 import { wolfPelt } from "./wolf-pelt";
+import { woodlandAmulet } from "./woodland-amulet";
+import { worldbreaker } from "./worldbreaker";
 import { yewLog } from "./yew-log";
 import { yewPlank } from "./yew-plank";
 import { yewShield } from "./yew-shield";
 import { zincOre } from "./zinc-ore";
-
 export const items = [
   ashcapHunterStew,
   beefStew,
@@ -432,4 +449,22 @@ export const items = [
   yewPlank,
   yewShield,
   zincOre,
+  spiderSilk,
+  trollHide,
+  runicCore,
+  eternalEmber,
+  raidersRing,
+  drownedAmulet,
+  frostboundRing,
+  woodlandAmulet,
+  jotunnBattleaxe,
+  runicBlade,
+  ashenGreatSword,
+  infernalCuirass,
+  mountainKingsGreatBattleaxe,
+  stoneheartRing,
+  heartOfWinter,
+  frostboundGreatShield,
+  worldbreaker,
+  ashenKingsCuirass,
 ] satisfies ItemDefinition[];

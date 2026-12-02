@@ -1,0 +1,34 @@
+import type { MonsterDefinition } from "@glodvaka/domain";
+import { currencyRange, fixedDrop } from "../common/loot/loot-builders";
+
+export const ashenWarlord = {
+  id: "ashen-warlord",
+  name: "Ashen Warlord",
+  combat: {
+    maxHitpoints: 100,
+    attackType: "melee",
+    attackIntervalMs: 3500,
+    maxHit: 24,
+    accuracy: 0.9,
+    defense: { melee: 77, ranged: 56, magic: -14 },
+  },
+  loot: {
+    kind: "all",
+    rewards: [
+      fixedDrop("bones"),
+      currencyRange(75, 150),
+      {
+        kind: "conditional",
+        oneIn: 512,
+        success: fixedDrop("ashen-great-sword"),
+        failure: { kind: "nothing" },
+      },
+      {
+        kind: "conditional",
+        oneIn: 12,
+        success: fixedDrop("embersteel-ingot"),
+        failure: { kind: "nothing" },
+      },
+    ],
+  },
+} satisfies MonsterDefinition;

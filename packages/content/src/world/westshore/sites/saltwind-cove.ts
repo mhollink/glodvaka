@@ -8,6 +8,7 @@ export const saltwindCove = {
     "catch-cod",
     "gather-dulse",
     "gather-sea-lettuce",
+    "fight-giant-crab",
   ],
   id: "westshore-saltwater-cove",
   name: "Saltwind Cove",

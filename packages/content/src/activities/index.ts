@@ -1,13 +1,48 @@
 import type { ActivityDefinition } from "@glodvaka/domain";
-
+import { fightAncientFrostJotunn } from "./combat/fight-ancient-frost-jotunn";
+import { fightAncientTreant } from "./combat/fight-ancient-treant";
+import { fightAshHound } from "./combat/fight-ash-hound";
+import { fightAshenMarksman } from "./combat/fight-ashen-marksman";
+import { fightAshenWarlord } from "./combat/fight-ashen-warlord";
+import { fightAshenWarrior } from "./combat/fight-ashen-warrior";
 import { fightBlackBear } from "./combat/fight-black-bear";
+import { fightCaveTroll } from "./combat/fight-cave-troll";
 import { fightChicken } from "./combat/fight-chicken";
+import { fightCinderElemental } from "./combat/fight-cinder-elemental";
+import { fightCoastalRaider } from "./combat/fight-coastal-raider";
+import { fightCorruptedWolf } from "./combat/fight-corrupted-wolf";
 import { fightCow } from "./combat/fight-cow";
 import { fightDraugar } from "./combat/fight-draugar";
+import { fightDrownedSeer } from "./combat/fight-drowned-seer";
+import { fightDrownedWarrior } from "./combat/fight-drowned-warrior";
+import { fightFireJotunn } from "./combat/fight-fire-jotunn";
+import { fightForestSpider } from "./combat/fight-forest-spider";
+import { fightForestWraith } from "./combat/fight-forest-wraith";
+import { fightFrostJotunn } from "./combat/fight-frost-jotunn";
+import { fightFrostWolf } from "./combat/fight-frost-wolf";
+import { fightFrostWraith } from "./combat/fight-frost-wraith";
+import { fightGiantCrab } from "./combat/fight-giant-crab";
+import { fightGiantSpider } from "./combat/fight-giant-spider";
 import { fightGreyWolf } from "./combat/fight-grey-wolf";
+import { fightGrjotarr } from "./combat/fight-grjotarr";
+import { fightHrimnir } from "./combat/fight-hrimnir";
+import { fightHuldra } from "./combat/fight-huldra";
+import { fightIceTroll } from "./combat/fight-ice-troll";
+import { fightInfernalGuardian } from "./combat/fight-infernal-guardian";
+import { fightMountainBandit } from "./combat/fight-mountain-bandit";
+import { fightMountainBear } from "./combat/fight-mountain-bear";
+import { fightMountainWolf } from "./combat/fight-mountain-wolf";
 import { fightOutlaw } from "./combat/fight-outlaw";
 import { fightOutlawLeader } from "./combat/fight-outlaw-leader";
+import { fightRaiderArcher } from "./combat/fight-raider-archer";
+import { fightRaiderCaptain } from "./combat/fight-raider-captain";
+import { fightRogueMiner } from "./combat/fight-rogue-miner";
+import { fightRuneGuardian } from "./combat/fight-rune-guardian";
 import { fightSkeleton } from "./combat/fight-skeleton";
+import { fightSnowBear } from "./combat/fight-snow-bear";
+import { fightStoneGolem } from "./combat/fight-stone-golem";
+import { fightThornGuardian } from "./combat/fight-thorn-guardian";
+import { fightVarkadr } from "./combat/fight-varkadr";
 import { fightWildBoar } from "./combat/fight-wild-boar";
 import { fightZombie } from "./combat/fight-zombie";
 import { catchBream } from "./gathering/fishing/catch-bream";
@@ -204,7 +239,6 @@ import { craftOakPlank } from "./production/woodworking/make-oak-plank";
 import { craftPinePlank } from "./production/woodworking/make-pine-plank";
 import { craftWillowPlank } from "./production/woodworking/make-willow-plank";
 import { craftYewPlank } from "./production/woodworking/make-yew-plank";
-
 export const activities = [
   cookAshcapHunterStew,
   cookBeefStew,
@@ -410,4 +444,40 @@ export const activities = [
   craftElderwoodPlank,
   craftElderwoodShield,
   craftReinforcedElderwoodShield,
+  fightForestSpider,
+  fightGiantSpider,
+  fightMountainWolf,
+  fightMountainBear,
+  fightRogueMiner,
+  fightMountainBandit,
+  fightCaveTroll,
+  fightStoneGolem,
+  fightGiantCrab,
+  fightCoastalRaider,
+  fightRaiderArcher,
+  fightRaiderCaptain,
+  fightDrownedWarrior,
+  fightDrownedSeer,
+  fightFrostWolf,
+  fightSnowBear,
+  fightIceTroll,
+  fightFrostWraith,
+  fightFrostJotunn,
+  fightAncientFrostJotunn,
+  fightCorruptedWolf,
+  fightForestWraith,
+  fightHuldra,
+  fightThornGuardian,
+  fightAncientTreant,
+  fightRuneGuardian,
+  fightAshHound,
+  fightCinderElemental,
+  fightAshenWarrior,
+  fightAshenMarksman,
+  fightAshenWarlord,
+  fightFireJotunn,
+  fightInfernalGuardian,
+  fightGrjotarr,
+  fightHrimnir,
+  fightVarkadr,
 ] satisfies ActivityDefinition[];
