@@ -10,6 +10,12 @@ export const ironridgeCoordinates = {
   "ironridge-ironwood-grove": [13, 67],
   "ironridge-stonebriar-hills": [50, 27],
   "ironridge-stonepine-woods": [76, 73],
+
+  // Combat expansion
+  "ironridge-cragfang-pass": [44, 88],
+  "ironridge-broken-pick-mine": [92, 43],
+  "ironridge-stonehall-ruins": [38, 13],
+  "ironridge-forgotten-forge": [8, 51],
 } as const;
 
 export const ironridgeGatewayCoordinates = {

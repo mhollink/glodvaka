@@ -13,6 +13,10 @@ export const westshoreCoordinates = {
   "westshore-saltwater-cove": [29, 16],
   "westshore-greywater-coast": [13, 35],
   "westshore-silverstream": [87, 39],
+
+  // Combat expansion
+  "westshore-raiders-landing": [41, 32],
+  "westshore-drowned-barrow": [59, 7],
 } as const;
 
 export const westshoreGatewayCoordinates = {

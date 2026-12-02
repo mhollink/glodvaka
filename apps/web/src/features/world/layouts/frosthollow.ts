@@ -11,6 +11,11 @@ export const frosthollowCoordinates = {
   "frosthollow-silver-mine": [59, 12],
   "frosthollow-rimewood-forest": [17, 62],
   "frosthollow-silverpeak-fjord": [87, 72],
+
+  // Combat expansion
+  "frosthollow-winterfang-cavern": [19, 85],
+  "frosthollow-jotuns-rest": [83, 14],
+  "frosthollow-frozen-throne": [54, 88],
 } as const;
 
 export const frosthollowGatewayCoordinates = {

@@ -12,6 +12,10 @@ export const eldermoorCoordinates = {
   "eldermoor-duskgrove": [18, 55],
   "eldermoor-mosswater": [38, 34],
   "eldermoor-stillwater": [67, 67],
+
+  // Combat expansion
+  "eldermoor-hollowroot-sanctuary": [46, 77],
+  "eldermoor-forgotten-circle": [88, 67],
 } as const;
 
 export const eldermoorGatewayCoordinates = {
