@@ -5,5 +5,5 @@ export const yggard = {
   id: "yggard",
   name: "Yggard",
   regionId: eldermoor.id,
-  facilities: ["bank"],
+  facilities: ["tavern", "altar"],
 } satisfies LocationDefinition;

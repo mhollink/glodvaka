@@ -5,5 +5,5 @@ export const riverbend = {
   id: "riverbend",
   name: "Riverbend",
   regionId: goldvale.id,
-  facilities: ["bank", "forge"],
+  facilities: ["forge"],
 } satisfies LocationDefinition;

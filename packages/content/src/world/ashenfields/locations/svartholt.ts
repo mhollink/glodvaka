@@ -5,5 +5,5 @@ export const svartholt = {
   id: "svartholt",
   name: "Svartholt",
   regionId: ashenfields.id,
-  facilities: ["bank"],
+  facilities: ["altar"],
 } satisfies LocationDefinition;

@@ -5,5 +5,5 @@ export const alvheim = {
   id: "alvheim",
   name: "Alvheim",
   regionId: eldermoor.id,
-  facilities: ["bank"],
+  facilities: ["bank", "runeforge"],
 } satisfies LocationDefinition;
