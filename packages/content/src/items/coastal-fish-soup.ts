@@ -1,0 +1,15 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const coastalFishSoup = {
+  id: "coastal-fish-soup",
+  name: "Coastal Fish Soup",
+  stackable: false,
+  icon: {
+    name: "cooking-pot",
+    color: "#C79562",
+  },
+  consumable: {
+    kind: "food",
+    heals: 10,
+  },
+} satisfies ItemDefinition;

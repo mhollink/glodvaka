@@ -48,6 +48,7 @@ function estimateTrainingDays(
 const cases = [
   { skill: "smithing", gathering: "mining", minDays: 19, maxDays: 21 },
   { skill: "woodworking", gathering: "woodcutting", minDays: 18, maxDays: 21 },
+  { skill: "cooking", gathering: "fishing", minDays: 18, maxDays: 22 },
 ] as const;
 
 describe.each(cases)(

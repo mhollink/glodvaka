@@ -49,14 +49,39 @@ import { chopPine } from "./gathering/woodcutting/chop-pine";
 import { chopWillow } from "./gathering/woodcutting/chop-willow";
 import { chopYew } from "./gathering/woodcutting/chop-yew";
 import { bakeBread } from "./production/cooking/bake-bread";
+import { cookAshcapHunterStew } from "./production/cooking/cook-ashcap-hunter-stew";
 import { cookBearMeat } from "./production/cooking/cook-bear-meat";
 import { cookBeef } from "./production/cooking/cook-beef";
+import { cookBeefStew } from "./production/cooking/cook-beef-stew";
+import { cookBilberryBread } from "./production/cooking/cook-bilberry-bread";
+import { cookBlackbriarPie } from "./production/cooking/cook-blackbriar-pie";
 import { cookBream } from "./production/cooking/cook-bream";
+import { cookChanterelleSoup } from "./production/cooking/cook-chanterelle-soup";
 import { cookChicken } from "./production/cooking/cook-chicken";
+import { cookChickenFlatbread } from "./production/cooking/cook-chicken-flatbread";
+import { cookCloudberryPie } from "./production/cooking/cook-cloudberry-pie";
+import { cookCoastalFishSoup } from "./production/cooking/cook-coastal-fish-soup";
+import { cookCod } from "./production/cooking/cook-cod";
+import { cookCodChowder } from "./production/cooking/cook-cod-chowder";
+import { cookDulseFishBroth } from "./production/cooking/cook-dulse-fish-broth";
 import { cookElderberries } from "./production/cooking/cook-elderberries";
+import { cookEldorm } from "./production/cooking/cook-eldorm";
+import { cookEldormGrandFeast } from "./production/cooking/cook-eldorm-grand-feast";
+import { cookFlounder } from "./production/cooking/cook-flounder";
+import { cookHalibut } from "./production/cooking/cook-halibut";
+import { cookHalibutFeast } from "./production/cooking/cook-halibut-feast";
 import { cookHerring } from "./production/cooking/cook-herring";
+import { cookHuldrasFeast } from "./production/cooking/cook-huldras-feast";
+import { cookHunterStew } from "./production/cooking/cook-hunter-stew";
+import { cookIskarr } from "./production/cooking/cook-iskarr";
+import { cookIskarrFeast } from "./production/cooking/cook-iskarr-feast";
+import { cookMooncapStew } from "./production/cooking/cook-mooncap-stew";
 import { cookPike } from "./production/cooking/cook-pike";
 import { cookPork } from "./production/cooking/cook-pork";
+import { cookPorkAndMorelStew } from "./production/cooking/cook-pork-and-morel-stew";
+import { cookSalmon } from "./production/cooking/cook-salmon";
+import { cookSalmonAndKelp } from "./production/cooking/cook-salmon-and-kelp";
+import { cookTrout } from "./production/cooking/cook-trout";
 import { millFlour } from "./production/cooking/mill-flour";
 import { makeBlackIronIngots } from "./production/smithing/make-black-iron-ingots";
 import { makeBrassIngots } from "./production/smithing/make-brass-ingots";
@@ -181,6 +206,31 @@ import { craftWillowPlank } from "./production/woodworking/make-willow-plank";
 import { craftYewPlank } from "./production/woodworking/make-yew-plank";
 
 export const activities = [
+  cookAshcapHunterStew,
+  cookBeefStew,
+  cookBilberryBread,
+  cookBlackbriarPie,
+  cookChanterelleSoup,
+  cookChickenFlatbread,
+  cookCloudberryPie,
+  cookCoastalFishSoup,
+  cookCod,
+  cookCodChowder,
+  cookDulseFishBroth,
+  cookEldorm,
+  cookEldormGrandFeast,
+  cookFlounder,
+  cookHalibut,
+  cookHalibutFeast,
+  cookHuldrasFeast,
+  cookHunterStew,
+  cookIskarr,
+  cookIskarrFeast,
+  cookMooncapStew,
+  cookPorkAndMorelStew,
+  cookSalmon,
+  cookSalmonAndKelp,
+  cookTrout,
   fightBlackBear,
   fightChicken,
   fightCow,

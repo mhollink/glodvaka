@@ -1,0 +1,15 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const porkAndMorelStew = {
+  id: "pork-and-morel-stew",
+  name: "Pork And Morel Stew",
+  stackable: false,
+  icon: {
+    name: "cooking-pot",
+    color: "#C79562",
+  },
+  consumable: {
+    kind: "food",
+    heals: 22,
+  },
+} satisfies ItemDefinition;

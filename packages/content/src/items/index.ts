@@ -1,11 +1,15 @@
 import type { ItemDefinition } from "@glodvaka/domain";
+
 import { ancientAmulet } from "./ancient-amulet";
 import { arrow } from "./arrow";
 import { arrowShaft } from "./arrow-shaft";
 import { ashcap } from "./ashcap";
+import { ashcapHunterStew } from "./ashcap-hunter-stew";
 import { bearClaw } from "./bear-claw";
 import { bearPelt } from "./bear-pelt";
+import { beefStew } from "./beef-stew";
 import { bilberries } from "./bilberries";
+import { bilberryBread } from "./bilberry-bread";
 import { birchLog } from "./birch-log";
 import { birchPlank } from "./birch-plank";
 import { birchShield } from "./birch-shield";
@@ -25,6 +29,7 @@ import { blackIronPlateCuirass } from "./black-iron-plate-cuirass";
 import { blackIronPlateGreaves } from "./black-iron-plate-greaves";
 import { blackIronSword } from "./black-iron-sword";
 import { blackbriarBerries } from "./blackbriar-berries";
+import { blackbriarPie } from "./blackbriar-pie";
 import { boarHide } from "./boar-hide";
 import { boarTusk } from "./boar-tusk";
 import { bones } from "./bones";
@@ -45,24 +50,38 @@ import { brassPlateGreaves } from "./brass-plate-greaves";
 import { brassSword } from "./brass-sword";
 import { bread } from "./bread";
 import { chanterelle } from "./chanterelle";
+import { chanterelleSoup } from "./chanterelle-soup";
+import { chickenFlatbread } from "./chicken-flatbread";
 import { clothScraps } from "./cloth-scraps";
 import { cloudberries } from "./cloudberries";
+import { cloudberryPie } from "./cloudberry-pie";
 import { coal } from "./coal";
+import { coastalFishSoup } from "./coastal-fish-soup";
+import { codChowder } from "./cod-chowder";
 import { cookedBearMeat } from "./cooked-bear-meat";
 import { cookedBeef } from "./cooked-beef";
 import { cookedBream } from "./cooked-bream";
 import { cookedChicken } from "./cooked-chicken";
+import { cookedCod } from "./cooked-cod";
 import { cookedElderberries } from "./cooked-elderberries";
+import { cookedEldorm } from "./cooked-eldorm";
+import { cookedFlounder } from "./cooked-flounder";
+import { cookedHalibut } from "./cooked-halibut";
 import { cookedHerring } from "./cooked-herring";
+import { cookedIskarr } from "./cooked-iskarr";
 import { cookedPike } from "./cooked-pike";
 import { cookedPork } from "./cooked-pork";
+import { cookedSalmon } from "./cooked-salmon";
+import { cookedTrout } from "./cooked-trout";
 import { copperOre } from "./copper-ore";
 import { cowhide } from "./cowhide";
 import { dulse } from "./dulse";
+import { dulseFishBroth } from "./dulse-fish-broth";
 import { elderberries } from "./elderberries";
 import { elderwoodLog } from "./elderwood-log";
 import { elderwoodPlank } from "./elderwood-plank";
 import { elderwoodShield } from "./elderwood-shield";
+import { eldormGrandFeast } from "./eldorm-grand-feast";
 import { embersteelBattleaxe } from "./embersteel-battleaxe";
 import { embersteelBoots } from "./embersteel-boots";
 import { embersteelFullHelm } from "./embersteel-full-helm";
@@ -95,7 +114,10 @@ import { frostsilverOre } from "./frostsilver-ore";
 import { frostsilverPlateCuirass } from "./frostsilver-plate-cuirass";
 import { frostsilverPlateGreaves } from "./frostsilver-plate-greaves";
 import { frostsilverSword } from "./frostsilver-sword";
+import { halibutFeast } from "./halibut-feast";
 import { huldrasCrown } from "./huldras-crown";
+import { huldrasFeast } from "./huldras-feast";
+import { hunterStew } from "./hunter-stew";
 import { ironBattleaxe } from "./iron-battleaxe";
 import { ironBoots } from "./iron-boots";
 import { ironFullHelm } from "./iron-full-helm";
@@ -114,9 +136,11 @@ import { ironSword } from "./iron-sword";
 import { ironwoodLog } from "./ironwood-log";
 import { ironwoodPlank } from "./ironwood-plank";
 import { ironwoodShield } from "./ironwood-shield";
+import { iskarrFeast } from "./iskarr-feast";
 import { kelp } from "./kelp";
 import { leatherBoots } from "./leather-boots";
 import { mooncap } from "./mooncap";
+import { mooncapStew } from "./mooncap-stew";
 import { morel } from "./morel";
 import { oakLog } from "./oak-log";
 import { oakPlank } from "./oak-plank";
@@ -125,6 +149,7 @@ import { outlawSignetRing } from "./outlaw-signet-ring";
 import { pineLog } from "./pine-log";
 import { pinePlank } from "./pine-plank";
 import { pineShield } from "./pine-shield";
+import { porkAndMorelStew } from "./pork-and-morel-stew";
 import { rawBearMeat } from "./raw-bear-meat";
 import { rawBeef } from "./raw-beef";
 import { rawBream } from "./raw-bream";
@@ -147,6 +172,7 @@ import { reinforcedPineShield } from "./reinforced-pine-shield";
 import { reinforcedWillowShield } from "./reinforced-willow-shield";
 import { reinforcedYewShield } from "./reinforced-yew-shield";
 import { runeFragment } from "./rune-fragment";
+import { salmonAndKelp } from "./salmon-and-kelp";
 import { seaLettuce } from "./sea-lettuce";
 import { silverOre } from "./silver-ore";
 import { silversteelBattleaxe } from "./silversteel-battleaxe";
@@ -191,6 +217,31 @@ import { yewShield } from "./yew-shield";
 import { zincOre } from "./zinc-ore";
 
 export const items = [
+  ashcapHunterStew,
+  beefStew,
+  bilberryBread,
+  blackbriarPie,
+  chanterelleSoup,
+  chickenFlatbread,
+  cloudberryPie,
+  coastalFishSoup,
+  codChowder,
+  cookedCod,
+  cookedEldorm,
+  cookedFlounder,
+  cookedHalibut,
+  cookedIskarr,
+  cookedSalmon,
+  cookedTrout,
+  dulseFishBroth,
+  eldormGrandFeast,
+  halibutFeast,
+  huldrasFeast,
+  hunterStew,
+  iskarrFeast,
+  mooncapStew,
+  porkAndMorelStew,
+  salmonAndKelp,
   ancientAmulet,
   arrow,
   arrowShaft,
