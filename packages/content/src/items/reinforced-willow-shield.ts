@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const reinforcedWillowShield = {
+  id: "reinforced-willow-shield",
+  name: "Reinforced Willow Shield",
+  stackable: false,
+  icon: { name: "shield", color: "#98AC72" },
+  equipment: {
+    kind: "wearable",
+    slot: "off-hand",
+    bonuses: {
+      defense: { melee: 17, ranged: 20, magic: -1 },
+    },
+    requirements: [{ skillId: "defense", level: 15 }],
+  },
+} satisfies ItemDefinition;

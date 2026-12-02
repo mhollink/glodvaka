@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const reinforcedYewShield = {
+  id: "reinforced-yew-shield",
+  name: "Reinforced Yew Shield",
+  stackable: false,
+  icon: { name: "shield", color: "#A46145" },
+  equipment: {
+    kind: "wearable",
+    slot: "off-hand",
+    bonuses: {
+      defense: { melee: 36, ranged: 41, magic: -4 },
+    },
+    requirements: [{ skillId: "defense", level: 50 }],
+  },
+} satisfies ItemDefinition;

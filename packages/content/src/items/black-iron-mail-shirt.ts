@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const blackIronMailShirt = {
+  id: "black-iron-mail-shirt",
+  name: "Black Iron Mail Shirt",
+  stackable: false,
+  icon: { name: "mail", color: "#4D515C" },
+  equipment: {
+    kind: "wearable",
+    slot: "chest",
+    bonuses: {
+      defense: { melee: 39, ranged: 26, magic: -11 },
+    },
+    requirements: [{ skillId: "defense", level: 50 }],
+  },
+} satisfies ItemDefinition;

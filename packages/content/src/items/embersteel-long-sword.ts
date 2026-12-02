@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const embersteelLongSword = {
+  id: "embersteel-long-sword",
+  name: "Embersteel Long Sword",
+  stackable: false,
+  icon: { name: "long-sword", color: "#D85D39" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 1,
+    attackType: "melee",
+    attackIntervalMs: 3_000,
+    bonuses: { maxHit: 27, accuracy: 0.075 },
+    requirements: [{ skillId: "attack", level: 75 }],
+  },
+} satisfies ItemDefinition;

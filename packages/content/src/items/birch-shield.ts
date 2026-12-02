@@ -9,10 +9,7 @@ export const birchShield = {
     kind: "wearable",
     slot: "off-hand",
     bonuses: {
-      defense: {
-        melee: 4,
-        ranged: 6,
-      },
+      defense: { melee: 4, ranged: 6, magic: 0 },
     },
   },
 } satisfies ItemDefinition;

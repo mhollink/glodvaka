@@ -5,8 +5,8 @@ export const craftReinforcedOakShield = {
   kind: "production",
   name: "Craft Reinforced Oak Shield",
   skillId: "woodworking",
-  durationMs: 60_000,
-  experiencePerAction: 55,
+  durationMs: 40_000,
+  experiencePerAction: 52,
   requiredFacility: ["workshop"],
   requirements: [{ skillId: "woodworking", level: 20 }],
   inputs: [

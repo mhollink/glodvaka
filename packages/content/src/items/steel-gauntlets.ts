@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const steelGauntlets = {
+  id: "steel-gauntlets",
+  name: "Steel Gauntlets",
+  stackable: false,
+  icon: { name: "mail", color: "#8997A6" },
+  equipment: {
+    kind: "wearable",
+    slot: "gloves",
+    bonuses: {
+      defense: { melee: 6, ranged: 4, magic: -2 },
+    },
+    requirements: [{ skillId: "defense", level: 30 }],
+  },
+} satisfies ItemDefinition;

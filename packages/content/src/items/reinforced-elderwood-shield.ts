@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const reinforcedElderwoodShield = {
+  id: "reinforced-elderwood-shield",
+  name: "Reinforced Elderwood Shield",
+  stackable: false,
+  icon: { name: "shield", color: "#A995C2" },
+  equipment: {
+    kind: "wearable",
+    slot: "off-hand",
+    bonuses: {
+      defense: { melee: 65, ranged: 72, magic: -6 },
+    },
+    requirements: [{ skillId: "defense", level: 75 }],
+  },
+} satisfies ItemDefinition;

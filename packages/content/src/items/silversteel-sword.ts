@@ -1,0 +1,17 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const silversteelSword = {
+  id: "silversteel-sword",
+  name: "Silversteel Short Sword",
+  stackable: false,
+  icon: { name: "sword", color: "#D3DCEB" },
+  equipment: {
+    kind: "weapon",
+    slot: "main-hand",
+    hands: 1,
+    attackType: "melee",
+    attackIntervalMs: 2_500,
+    bonuses: { maxHit: 8, accuracy: 0.1 },
+    requirements: [{ skillId: "attack", level: 40 }],
+  },
+} satisfies ItemDefinition;

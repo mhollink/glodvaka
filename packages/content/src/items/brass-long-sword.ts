@@ -5,16 +5,12 @@ export const brassLongSword = {
   name: "Brass Long Sword",
   stackable: false,
   icon: { name: "long-sword", color: "#D5AC70" },
-
   equipment: {
     kind: "weapon",
     slot: "main-hand",
-    hands: 2,
+    hands: 1,
     attackType: "melee",
-    attackIntervalMs: 3_500,
-    bonuses: {
-      maxHit: 3,
-      accuracy: 0.05,
-    },
+    attackIntervalMs: 3_000,
+    bonuses: { maxHit: 2, accuracy: 0.025 },
   },
 } satisfies ItemDefinition;

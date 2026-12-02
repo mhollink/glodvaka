@@ -1,0 +1,16 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const embersteelFullHelm = {
+  id: "embersteel-full-helm",
+  name: "Embersteel Full Helm",
+  stackable: false,
+  icon: { name: "helmet", color: "#D85D39" },
+  equipment: {
+    kind: "wearable",
+    slot: "head",
+    bonuses: {
+      defense: { melee: 51, ranged: 38, magic: -21 },
+    },
+    requirements: [{ skillId: "defense", level: 75 }],
+  },
+} satisfies ItemDefinition;
