@@ -191,16 +191,50 @@ describe("Combat encounter food", () => {
     expect(result.progress.monsterAttackElapsedMs).toBe(0);
   });
 
-  it("ends the encounter after consuming the last food", () => {
-    const result = advanceEncounter(createState(), player, monster, 60_000, {
-      ...food,
-      quantity: 1,
-    });
+  it("continues fighting after the last food until the auto-eat threshold", () => {
+    const initial = { ...createState(), playerHitpoints: 5 };
+    const playerUnableToHit = { ...player, accuracy: 0 };
+    const lastFood = { ...food, quantity: 1, autoEatThreshold: 5 };
+
+    const afterEating = advanceEncounter(
+      initial,
+      playerUnableToHit,
+      monster,
+      3_000,
+      lastFood,
+    );
+
+    expect(afterEating.outcome).toBe("ongoing");
+    expect(afterEating.foodConsumed).toBe(1);
+    expect(afterEating.playerHitpoints).toBe(8);
+
+    const depleted = advanceEncounter(
+      afterEating,
+      playerUnableToHit,
+      monster,
+      9_000,
+      { ...lastFood, quantity: 0 },
+    );
+
+    expect(depleted.outcome).toBe("food-depleted");
+    expect(depleted.consumedMs).toBe(9_000);
+    expect(depleted.foodConsumed).toBe(0);
+    expect(depleted.playerHitpoints).toBe(5);
+  });
+
+  it("stops immediately if the final food cannot heal above the threshold", () => {
+    const result = advanceEncounter(
+      { ...createState(), playerHitpoints: 1 },
+      player,
+      monster,
+      60_000,
+      { ...food, quantity: 1, autoEatThreshold: 5 },
+    );
 
     expect(result.outcome).toBe("food-depleted");
-    expect(result.consumedMs).toBe(3_000);
+    expect(result.consumedMs).toBe(0);
     expect(result.foodConsumed).toBe(1);
-    expect(result.playerHitpoints).toBe(10);
+    expect(result.playerHitpoints).toBe(5);
   });
 
   it("does not eat after receiving lethal damage", () => {

@@ -77,7 +77,11 @@ export function advanceEncounter(
     state.progress;
 
   function foodDepleted(): boolean {
-    return food !== undefined && foodConsumed >= food.quantity;
+    return (
+      food !== undefined &&
+      foodConsumed >= food.quantity &&
+      playerHitpoints <= food.autoEatThreshold
+    );
   }
 
   function eatIfNeeded(): void {
