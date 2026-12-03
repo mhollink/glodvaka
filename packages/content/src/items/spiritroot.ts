@@ -4,5 +4,5 @@ export const spiritroot = {
   id: "spiritroot",
   name: "Spiritroot",
   stackable: false,
-  icon: { name: "sprout", color: "#A88A71" },
+  icon: { name: "leafy-green", color: "#A88A71" },
 } satisfies ItemDefinition;
