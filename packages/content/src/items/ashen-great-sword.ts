@@ -4,7 +4,7 @@ export const ashenGreatSword = {
   id: "ashen-great-sword",
   name: "Ashen Great Sword",
   stackable: false,
-  icon: { name: "long-sword", color: "#D85D39" },
+  icon: { name: "great-sword", color: "#D85D39" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

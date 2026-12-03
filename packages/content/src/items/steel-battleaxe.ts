@@ -4,7 +4,7 @@ export const steelBattleaxe = {
   id: "steel-battleaxe",
   name: "Steel Battleaxe",
   stackable: false,
-  icon: { name: "axe", color: "#8997A6" },
+  icon: { name: "battleaxe", color: "#8997A6" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

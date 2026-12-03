@@ -4,7 +4,7 @@ export const frostsilverBattleaxe = {
   id: "frostsilver-battleaxe",
   name: "Frostsilver Battleaxe",
   stackable: false,
-  icon: { name: "axe", color: "#A8D9EE" },
+  icon: { name: "battleaxe", color: "#A8D9EE" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

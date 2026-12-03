@@ -4,7 +4,7 @@ export const worldbreaker = {
   id: "worldbreaker",
   name: "Worldbreaker",
   stackable: false,
-  icon: { name: "long-sword", color: "#F28B45" },
+  icon: { name: "great-sword", color: "#F28B45" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

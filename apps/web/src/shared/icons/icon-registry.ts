@@ -90,8 +90,8 @@ const iconRegistry: Readonly<Record<string, IconType>> = {
 
   // Equipment
   arrow: GiArrowFlights,
-  axe: GiBattleAxe,
-  "great-axe": GiSharpAxe,
+  battleaxe: GiBattleAxe,
+  "great-battleaxe": GiSharpAxe,
   sword: LuSword,
   "long-sword": GiBroadsword,
   "great-sword": GiTwoHandedSword,

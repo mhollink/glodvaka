@@ -4,7 +4,7 @@ export const mountainKingsGreatBattleaxe = {
   id: "mountain-kings-great-battleaxe",
   name: "Mountain King’s Great Battleaxe",
   stackable: false,
-  icon: { name: "axe", color: "#9A9186" },
+  icon: { name: "great-battleaxe", color: "#9A9186" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",
