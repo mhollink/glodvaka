@@ -11,6 +11,7 @@ export const embersteelPickaxe = {
     kind: "tool",
     slot: "tool",
     skillId: "mining",
+    tier: 7,
     requirements: [{ skillId: "mining", level: 75 }],
   },
 } satisfies ItemDefinition;

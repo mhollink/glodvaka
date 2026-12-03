@@ -54,6 +54,7 @@ const axe = {
     kind: "tool",
     slot: "tool",
     skillId: "woodcutting",
+    tier: 1,
   },
 } satisfies ItemDefinition;
 

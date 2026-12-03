@@ -11,6 +11,7 @@ export const silversteelPickaxe = {
     kind: "tool",
     slot: "tool",
     skillId: "mining",
+    tier: 4,
     requirements: [{ skillId: "mining", level: 40 }],
   },
 } satisfies ItemDefinition;

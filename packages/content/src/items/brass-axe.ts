@@ -12,6 +12,7 @@ export const brassAxe = {
     kind: "tool",
     slot: "tool",
     skillId: "woodcutting",
+    tier: 1,
     requirements: [{ skillId: "woodcutting", level: 1 }],
   },
 } satisfies ItemDefinition;
