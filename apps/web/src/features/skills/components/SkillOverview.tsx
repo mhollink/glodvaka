@@ -114,7 +114,7 @@ export function SkillOverview({ skill, catalog }: Props) {
           id="skill-unlocks-panel"
           aria-labelledby="skill-unlocks-tab"
         >
-          <SkillUnlocks skill={skill} level={level} catalog={catalog} />
+          <SkillUnlocks skill={skill} level={level} />
         </Box>
       )}
     </Stack>

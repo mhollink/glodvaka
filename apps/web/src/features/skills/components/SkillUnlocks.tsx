@@ -1,3 +1,4 @@
+import { gameContent } from "@glodvaka/content";
 import type { SkillDefinition } from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -9,46 +10,32 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { LuCheck, LuInfo, LuLock } from "react-icons/lu";
-import {
-  type ActivityCatalogEntry,
-  getActivityRequiredLevel,
-} from "@/features/activities/activity-catalog";
 import { ActivityIcon } from "@/features/activities/components/ActivityIcon";
 import {
   ContentInformationDialog,
   type ContentReference,
 } from "@/features/content-information/ContentInformationDialog";
+import {
+  getSkillUnlocks,
+  getUnlockName,
+} from "@/features/skills/skill-unlocks.ts";
+import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
 
 interface Props {
   readonly skill: SkillDefinition;
   readonly level: number;
-  readonly catalog: readonly ActivityCatalogEntry[];
 }
 
-export function SkillUnlocks({ skill, level, catalog }: Props) {
+export function SkillUnlocks({ skill, level }: Props) {
   const [selectedInfo, setSelectedInfo] = useState<ContentReference | null>(
     null,
   );
-  const unlocks = catalog
-    .filter(({ activity }) =>
-      activity.requirements?.some(
-        (requirement) => requirement.skillId === skill.id,
-      ),
-    )
-    .map(({ activity }) => ({
-      activity,
-      requiredLevel: getActivityRequiredLevel(activity, skill.id),
-    }))
-    .sort(
-      (first, second) =>
-        first.requiredLevel - second.requiredLevel ||
-        first.activity.name.localeCompare(second.activity.name),
-    );
+  const unlocks = getSkillUnlocks(gameContent, skill.id);
 
   if (unlocks.length === 0) {
     return (
       <Alert severity="info">
-        No level-based activity unlocks are currently defined.
+        No level-based unlocks are currently defined.
       </Alert>
     );
   }
@@ -56,11 +43,21 @@ export function SkillUnlocks({ skill, level, catalog }: Props) {
   return (
     <>
       <Stack spacing={1}>
-        {unlocks.map(({ activity, requiredLevel }) => {
+        {unlocks.map((unlock) => {
+          const { requiredLevel } = unlock;
           const reached = level >= requiredLevel;
 
+          const name = getUnlockName(unlock);
+
+          const id =
+            unlock.kind === "activity" ? unlock.activity.id : unlock.item.id;
+
           return (
-            <Paper key={activity.id} variant="outlined" sx={{ p: 1.5 }}>
+            <Paper
+              key={`${unlock.kind}:${id}`}
+              variant="outlined"
+              sx={{ p: 1.5 }}
+            >
               <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                 <Chip
                   label={`Lv. ${requiredLevel}`}
@@ -70,10 +67,14 @@ export function SkillUnlocks({ skill, level, catalog }: Props) {
                   sx={{ minWidth: 65 }}
                 />
 
-                <ActivityIcon activity={activity} size={28} />
+                {unlock.kind === "activity" ? (
+                  <ActivityIcon activity={unlock.activity} size={28} />
+                ) : (
+                  <ItemIcon itemId={unlock.item.id} size={28} />
+                )}
 
                 <Box sx={{ flex: 1 }}>
-                  <Typography variant="body2">{activity.name}</Typography>
+                  <Typography variant="body2">{name}</Typography>
 
                   <Typography variant="caption" color="textSecondary">
                     {reached
@@ -82,14 +83,14 @@ export function SkillUnlocks({ skill, level, catalog }: Props) {
                   </Typography>
                 </Box>
 
-                <Tooltip title="View activity information">
+                <Tooltip title={`View ${name} information`}>
                   <IconButton
                     size="small"
-                    aria-label={`View information about ${activity.name}`}
+                    aria-label={`View information about ${name}`}
                     onClick={() =>
                       setSelectedInfo({
-                        kind: "activity",
-                        id: activity.id,
+                        kind: unlock.kind,
+                        id,
                       })
                     }
                   >
