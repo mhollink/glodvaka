@@ -9,6 +9,7 @@ import {
 import { guaranteedDrops } from "../loot/resolve-loot";
 import { tryAddItems } from "../loot/store-loot";
 import type { SimulationResult } from "../simulation-types";
+import { getEffectiveActivityDuration } from "./gathering-speed";
 import { collectLoot } from "./shared/activity-loot";
 import {
   type ActivityRuntime,
@@ -45,7 +46,12 @@ function advanceGathering(
     bankInventoryOrBlock(runtime);
     return;
   }
-  if (!advancePhaseTime(runtime, runtime.activity.durationMs)) return;
+  const durationMs = getEffectiveActivityDuration(
+    runtime.activity,
+    runtime.character.equipment,
+    runtime.content.items,
+  );
+  if (!advancePhaseTime(runtime, durationMs)) return;
   completeGathering(runtime);
   if (!canGather(runtime, guaranteed)) bankInventoryOrBlock(runtime);
 }
