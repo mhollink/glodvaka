@@ -11,5 +11,6 @@ export const brassMailLeggings = {
     bonuses: {
       defense: { melee: 5, ranged: 4, magic: -2 },
     },
+    requirements: [{ skillId: "defense", level: 1 }],
   },
 } satisfies ItemDefinition;

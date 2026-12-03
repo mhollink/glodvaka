@@ -11,5 +11,6 @@ export const brassPlateCuirass = {
     bonuses: {
       defense: { melee: 11, ranged: 9, magic: -5 },
     },
+    requirements: [{ skillId: "defense", level: 1 }],
   },
 } satisfies ItemDefinition;

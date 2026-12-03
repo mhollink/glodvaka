@@ -4,7 +4,7 @@ export const brassGreatBattleaxe = {
   id: "brass-great-battleaxe",
   name: "Brass Great Battleaxe",
   stackable: false,
-  icon: { name: "axe", color: "#D5AC70" },
+  icon: { name: "great-axe", color: "#D5AC70" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",
@@ -12,5 +12,6 @@ export const brassGreatBattleaxe = {
     attackType: "melee",
     attackIntervalMs: 4_500,
     bonuses: { maxHit: 7, accuracy: -0.09 },
+    requirements: [{ skillId: "attack", level: 1 }],
   },
 } satisfies ItemDefinition;

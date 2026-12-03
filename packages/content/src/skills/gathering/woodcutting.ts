@@ -5,5 +5,5 @@ export const woodcutting = {
   id: "woodcutting",
   name: "Woodcutting",
   category: "gathering",
-  icon: { name: "axe", color: skillColors.gathering },
+  icon: { name: "woodcutting", color: skillColors.gathering },
 } satisfies SkillDefinition;

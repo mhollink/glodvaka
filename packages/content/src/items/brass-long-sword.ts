@@ -12,5 +12,6 @@ export const brassLongSword = {
     attackType: "melee",
     attackIntervalMs: 3_000,
     bonuses: { maxHit: 2, accuracy: 0.025 },
+    requirements: [{ skillId: "attack", level: 1 }],
   },
 } satisfies ItemDefinition;
