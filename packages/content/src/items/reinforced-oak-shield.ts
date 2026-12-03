@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedOakShield = {
   id: "reinforced-oak-shield",
+  description:
+    "Bound and reinforced oak, built to hold firm beneath repeated blows.",
   name: "Reinforced Oak Shield",
   stackable: false,
   icon: { name: "shield", color: "#BF976B" },

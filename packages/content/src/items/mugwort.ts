@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mugwort = {
   id: "mugwort",
+  description:
+    "A bitter, aromatic herb once hung beside doors to keep uneasy dreams away.",
   name: "Mugwort",
   stackable: false,
   icon: { name: "leafy-green", color: "#81966A" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronSword = {
   id: "black-iron-sword",
+  description:
+    "A reliable sword of smoke-dark black iron, made for the hand rather than the display rack. Its dark edge seems to swallow the last light of day.",
   name: "Black Iron Short Sword",
   stackable: false,
   icon: { name: "sword", color: "#4D515C" },

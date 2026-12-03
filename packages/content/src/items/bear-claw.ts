@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bearClaw = {
   id: "bear-claw",
+  description:
+    "A heavy, curved claw that tells its own story of close encounters.",
   name: "Bear Claw",
   stackable: true,
   icon: { name: "claw", color: "#BCA58D" },

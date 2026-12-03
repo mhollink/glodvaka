@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassMailLeggings = {
   id: "brass-mail-leggings",
+  description:
+    "Interlocked rings of warm golden brass, draped to protect without stealing every step. A warm brass gleam catches at every rivet.",
   name: "Brass Mail Leggings",
   stackable: false,
   icon: { name: "mail-legs", color: "#D5AC70" },

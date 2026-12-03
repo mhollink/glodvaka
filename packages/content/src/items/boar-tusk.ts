@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const boarTusk = {
   id: "boar-tusk",
+  description:
+    "A wickedly curved tusk, polished by roots, stone, and ill-advised challengers.",
   name: "Boar Tusk",
   stackable: false,
   icon: { name: "fang", color: "#DCC9A8" },

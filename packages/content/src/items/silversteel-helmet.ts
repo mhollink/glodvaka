@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelHelmet = {
   id: "silversteel-helmet",
+  description:
+    "A straightforward helmet of pale silversteel, plain enough to trust in a hard fight. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Open Helm",
   stackable: false,
   icon: { name: "helm", color: "#D3DCEB" },

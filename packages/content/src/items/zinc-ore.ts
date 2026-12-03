@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const zincOre = {
   id: "zinc-ore",
+  description:
+    "Dull grey ore that hides its worth until the furnace works its craft.",
   name: "Zinc Ore",
   stackable: false,
   icon: { name: "ore", color: "#B0BFC5" },

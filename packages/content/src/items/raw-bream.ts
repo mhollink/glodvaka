@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawBream = {
   id: "raw-bream",
+  description: "A silver-scaled freshwater bream, still smelling of the reeds.",
   name: "Raw Bream",
   stackable: false,
   icon: { name: "fish", color: "#C4BD93" },

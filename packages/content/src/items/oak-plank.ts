@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const oakPlank = {
   id: "oak-plank",
+  description:
+    "Solid oak boards, dependable foundations for any careful craftsman.",
   name: "Oak Plank",
   stackable: false,
   icon: { name: "plank", color: "#BF976B" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const raidersRing = {
   id: "raiders-ring",
+  description:
+    "A rough ring taken from a raider, marked by salt, steel, and hard bargains.",
   name: "Raider’s Ring",
   stackable: false,
   icon: { name: "ring", color: "#B5A06D" },

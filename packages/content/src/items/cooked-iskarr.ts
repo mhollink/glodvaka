@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedIskarr = {
   id: "cooked-iskarr",
+  description: "A warming portion of Iskarr, delicate despite its icy origins.",
   name: "Iskarr",
   stackable: false,
   icon: {

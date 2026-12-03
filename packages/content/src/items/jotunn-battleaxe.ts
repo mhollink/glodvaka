@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const jotunnBattleaxe = {
   id: "jotunn-battleaxe",
+  description:
+    "An axe of giant proportions, its battered edge recalling battles beneath frozen skies.",
   name: "Jötunn’s Battleaxe",
   stackable: false,
   icon: { name: "jotunn-axe", color: "#A8D9EE" },

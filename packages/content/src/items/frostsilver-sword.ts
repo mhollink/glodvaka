@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverSword = {
   id: "frostsilver-sword",
+  description:
+    "A reliable sword of ice-bright frostsilver, made for the hand rather than the display rack. Its pale edge glitters like moonlight across frozen water.",
   name: "Frostsilver Short Sword",
   stackable: false,
   icon: { name: "sword", color: "#A8D9EE" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverGauntlets = {
   id: "frostsilver-gauntlets",
+  description:
+    "Articulated gauntlets of ice-bright frostsilver, fitted for a firm grip when courage wavers. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Gauntlets",
   stackable: false,
   icon: { name: "gloves", color: "#A8D9EE" },

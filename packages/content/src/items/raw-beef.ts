@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawBeef = {
   id: "raw-beef",
+  description: "Fresh, marbled beef waiting for the hearth's steady heat.",
   name: "Raw Beef",
   stackable: false,
   icon: { name: "meat", color: "#D17C7C" },

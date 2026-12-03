@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedWillowShield = {
   id: "reinforced-willow-shield",
+  description:
+    "Willow wood strengthened by careful bindings, where flexibility meets resolve.",
   name: "Reinforced Willow Shield",
   stackable: false,
   icon: { name: "shield", color: "#98AC72" },

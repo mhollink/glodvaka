@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const outlawSignetRing = {
   id: "outlaw-signet-ring",
+  description:
+    "A stolen-looking signet with its crest worn nearly beyond recognition.",
   name: "Outlaw Signet Ring",
   stackable: false,
   icon: { name: "ring", color: "#D6BD76" },

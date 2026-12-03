@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bilberries = {
   id: "bilberries",
+  description:
+    "Small woodland berries with a dark stain and a pleasantly sharp bite.",
   name: "Bilberries",
   stackable: false,
   icon: { name: "berries", color: "#8291D2" },

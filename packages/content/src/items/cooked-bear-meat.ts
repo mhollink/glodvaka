@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedBearMeat = {
   id: "cooked-bear-meat",
+  description:
+    "Roasted bear meat, rich and smoky enough to warm a freezing camp.",
   name: "Bear Meat",
   stackable: false,
   icon: { name: "meat", color: "#B88255" },

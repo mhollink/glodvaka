@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutJasper = {
   id: "uncut-jasper",
+  description:
+    "A banded stone, earthy and warm, with patterns like distant hills.",
   name: "Uncut Jasper",
   stackable: false,
   icon: { name: "uncut", color: "#C28C57" },

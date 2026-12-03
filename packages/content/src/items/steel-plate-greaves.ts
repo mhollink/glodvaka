@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelPlateGreaves = {
   id: "steel-plate-greaves",
+  description:
+    "Shaped greaves of well-tempered steel, guarding each step across unfriendly ground. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Plate Greaves",
   stackable: false,
   icon: { name: "plate-legs", color: "#8997A6" },

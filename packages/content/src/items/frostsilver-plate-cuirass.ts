@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverPlateCuirass = {
   id: "frostsilver-plate-cuirass",
+  description:
+    "A breastplate of shaped ice-bright frostsilver, fitted to stand between its wearer and the world. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Plate Cuirass",
   stackable: false,
   icon: { name: "plate-body", color: "#A8D9EE" },

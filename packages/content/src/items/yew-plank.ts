@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yewPlank = {
   id: "yew-plank",
+  description: "Dark-streaked yew boards, cut from unusually stubborn timber.",
   name: "Yew Plank",
   stackable: false,
   icon: { name: "plank", color: "#A46145" },

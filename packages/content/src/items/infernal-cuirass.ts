@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const infernalCuirass = {
   id: "infernal-cuirass",
+  description:
+    "A formidable breastplate darkened by heat, its seams glowing like buried coals.",
   name: "Infernal Cuirass",
   stackable: false,
   icon: { name: "plate-body", color: "#D85D39" },

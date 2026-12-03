@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutGarnet = {
   id: "uncut-garnet",
+  description:
+    "A rough red gem that catches firelight like the last glow of sunset.",
   name: "Uncut Garnet",
   stackable: false,
   icon: { name: "uncut", color: "#A54C62" },

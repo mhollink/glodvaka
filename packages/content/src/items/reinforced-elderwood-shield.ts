@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedElderwoodShield = {
   id: "reinforced-elderwood-shield",
+  description:
+    "Reinforced elderwood, carrying the stillness of the oldest groves into battle.",
   name: "Reinforced Elderwood Shield",
   stackable: false,
   icon: { name: "shield", color: "#A995C2" },

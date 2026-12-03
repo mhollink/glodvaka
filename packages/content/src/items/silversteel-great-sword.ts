@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelGreatSword = {
   id: "silversteel-great-sword",
+  description:
+    "An imposing greatsword of pale silversteel, its long edge made to command space. Silver-bright lines give the edge an almost ceremonial grace.",
   name: "Silversteel Great Sword",
   stackable: false,
   icon: { name: "great-sword", color: "#D3DCEB" },

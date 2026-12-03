@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelPlateGreaves = {
   id: "silversteel-plate-greaves",
+  description:
+    "Shaped greaves of pale silversteel, guarding each step across unfriendly ground. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Plate Greaves",
   stackable: false,
   icon: { name: "plate-legs", color: "#D3DCEB" },

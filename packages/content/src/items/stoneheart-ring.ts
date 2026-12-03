@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const stoneheartRing = {
   id: "stoneheart-ring",
+  description:
+    "A weathered ring with a stony centre, steady and unyielding in the hand.",
   name: "Stoneheart Ring",
   stackable: false,
   icon: { name: "ring", color: "#9A9186" },

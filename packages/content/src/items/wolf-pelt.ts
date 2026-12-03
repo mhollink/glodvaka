@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const wolfPelt = {
   id: "wolf-pelt",
+  description:
+    "Grey fur fit for northern nights, still bristling with the wild.",
   name: "Wolf Pelt",
   stackable: false,
   icon: { name: "hide", color: "#B09A80" },

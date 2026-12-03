@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const kelp = {
   id: "kelp",
+  description:
+    "Long ribbons of seaweed, tough from a lifetime of wrestling with the tide.",
   name: "Kelp",
   stackable: false,
   icon: { name: "sprout", color: "#677A40" },

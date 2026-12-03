@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const woodlandAmulet = {
   id: "woodland-amulet",
+  description:
+    "A charm of leaves and old wood, carrying the hush of deep forest paths.",
   name: "Woodland Amulet",
   stackable: false,
   icon: { name: "amulet", color: "#91AD70" },

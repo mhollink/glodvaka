@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const pineShield = {
   id: "pine-shield",
+  description: "A light pine shield, sturdy enough to face a rough road.",
   name: "Pine Shield",
   stackable: false,
   icon: { name: "shield", color: "#D3AB74" },

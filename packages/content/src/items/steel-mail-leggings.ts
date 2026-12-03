@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelMailLeggings = {
   id: "steel-mail-leggings",
+  description:
+    "Interlocked rings of well-tempered steel, draped to protect without stealing every step. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Mail Leggings",
   stackable: false,
   icon: { name: "mail-legs", color: "#8997A6" },

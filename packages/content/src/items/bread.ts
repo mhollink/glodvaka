@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bread = {
   id: "bread",
+  description:
+    "A hearty, golden loaf. Simple comforts travel farther than grand promises.",
   name: "Bread",
   stackable: false,
   icon: { name: "bread", color: "#D6A269" },

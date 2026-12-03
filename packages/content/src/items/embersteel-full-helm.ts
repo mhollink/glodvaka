@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelFullHelm = {
   id: "embersteel-full-helm",
+  description:
+    "A closed helm of ember-red embersteel, turning the world into a narrow view beyond its visor. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Full Helm",
   stackable: false,
   icon: { name: "full-helm", color: "#D85D39" },

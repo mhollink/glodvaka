@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const chickenFlatbread = {
   id: "chicken-flatbread",
+  description:
+    "Warm flatbread wrapped around roasted chicken, made for eating by the road.",
   name: "Chicken Flatbread",
   stackable: false,
   icon: {

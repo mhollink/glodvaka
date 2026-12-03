@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const porkAndMorelStew = {
   id: "pork-and-morel-stew",
+  description:
+    "Rich pork and earthy morels simmered slowly for those who have earned their rest.",
   name: "Pork And Morel Stew",
   stackable: false,
   icon: {

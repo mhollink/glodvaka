@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelPlateCuirass = {
   id: "silversteel-plate-cuirass",
+  description:
+    "A breastplate of shaped pale silversteel, fitted to stand between its wearer and the world. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Plate Cuirass",
   stackable: false,
   icon: { name: "plate-body", color: "#D3DCEB" },

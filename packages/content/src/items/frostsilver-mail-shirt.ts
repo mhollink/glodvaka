@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverMailShirt = {
   id: "frostsilver-mail-shirt",
+  description:
+    "A shirt of carefully linked ice-bright frostsilver, a thousand small pieces working as one. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Mail Shirt",
   stackable: false,
   icon: { name: "mail-shirt", color: "#A8D9EE" },

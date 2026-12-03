@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelBoots = {
   id: "steel-boots",
+  description:
+    "Heavy boots trimmed with well-tempered steel, ready for miles of stone and mud. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Boots",
   stackable: false,
   icon: { name: "boots", color: "#8997A6" },

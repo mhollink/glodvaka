@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverIngot = {
   id: "frostsilver-ingot",
+  description:
+    "A solid ingot of ice-bright frostsilver, the promise of future craft held in the hand. It gleams like ice hidden in the heart of the mountain.",
   name: "Frostsilver Ingot",
   stackable: false,
   icon: { name: "ingot", color: "#A8D9EE" },

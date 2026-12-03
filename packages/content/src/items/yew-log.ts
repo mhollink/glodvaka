@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yewLog = {
   id: "yew-log",
+  description: "Dense yew timber with reddish heartwood and a long memory.",
   name: "Yew Log",
   stackable: false,
   icon: { name: "log", color: "#A46145" },

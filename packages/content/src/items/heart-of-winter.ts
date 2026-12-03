@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const heartOfWinter = {
   id: "heart-of-winter",
+  description:
+    "An icy relic that seems to carry the silence of the far northern wastes.",
   name: "Heart of Winter",
   stackable: false,
   icon: { name: "wintersheart", color: "#A8D9EE" },

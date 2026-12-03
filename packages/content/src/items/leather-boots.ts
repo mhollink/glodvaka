@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const leatherBoots = {
   id: "leather-boots",
+  description:
+    "Worn but dependable boots, softened by roads that never quite end.",
   name: "Leather Boots",
   stackable: false,
   icon: { name: "boots", color: "#BC8B61" },

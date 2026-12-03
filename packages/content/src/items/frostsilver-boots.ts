@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverBoots = {
   id: "frostsilver-boots",
+  description:
+    "Heavy boots trimmed with ice-bright frostsilver, ready for miles of stone and mud. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Boots",
   stackable: false,
   icon: { name: "boots", color: "#A8D9EE" },

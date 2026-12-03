@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedPineShield = {
   id: "reinforced-pine-shield",
+  description:
+    "A pine shield strengthened with fittings for journeys beyond the treeline.",
   name: "Reinforced Pine Shield",
   stackable: false,
   icon: { name: "shield", color: "#D3AB74" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironMailShirt = {
   id: "iron-mail-shirt",
+  description:
+    "A shirt of carefully linked dark forged iron, a thousand small pieces working as one. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Mail Shirt",
   stackable: false,
   icon: { name: "mail-shirt", color: "#AAB8CA" },

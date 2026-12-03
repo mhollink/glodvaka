@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelFullHelm = {
   id: "steel-full-helm",
+  description:
+    "A closed helm of well-tempered steel, turning the world into a narrow view beyond its visor. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Full Helm",
   stackable: false,
   icon: { name: "full-helm", color: "#8997A6" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedIronwoodShield = {
   id: "reinforced-ironwood-shield",
+  description:
+    "Ironwood braced and bound, made for those who refuse to yield ground.",
   name: "Reinforced Ironwood Shield",
   stackable: false,
   icon: { name: "shield", color: "#635A50" },

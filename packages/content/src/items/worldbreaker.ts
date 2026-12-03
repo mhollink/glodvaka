@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const worldbreaker = {
   id: "worldbreaker",
+  description:
+    "A legendary weapon whose very name is spoken more quietly than most.",
   name: "Worldbreaker",
   stackable: false,
   icon: { name: "worldbreaker", color: "#F28B45" },

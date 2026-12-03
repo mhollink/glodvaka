@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronGreatSword = {
   id: "black-iron-great-sword",
+  description:
+    "An imposing greatsword of smoke-dark black iron, its long edge made to command space. Its dark edge seems to swallow the last light of day.",
   name: "Black Iron Great Sword",
   stackable: false,
   icon: { name: "great-sword", color: "#4D515C" },

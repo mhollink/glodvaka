@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mountainKingsGreatBattleaxe = {
   id: "mountain-kings-great-battleaxe",
+  description:
+    "A colossal axe that looks less forged than hewn from a mountain's fury.",
   name: "Mountain King’s Great Battleaxe",
   stackable: false,
   icon: { name: "great-battleaxe", color: "#9A9186" },

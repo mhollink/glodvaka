@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const runicBlade = {
   id: "runic-blade",
+  description:
+    "A blade etched with old runes, each mark a promise its maker no longer explains.",
   name: "Runic Blade",
   stackable: false,
   icon: { name: "runic-blade", color: "#A995C2" },

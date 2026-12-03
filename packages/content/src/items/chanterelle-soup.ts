@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const chanterelleSoup = {
   id: "chanterelle-soup",
+  description:
+    "Golden chanterelles steeped into a velvety soup with the scent of autumn woods.",
   name: "Chanterelle Soup",
   stackable: false,
   icon: {

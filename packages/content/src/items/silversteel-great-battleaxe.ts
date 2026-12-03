@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelGreatBattleaxe = {
   id: "silversteel-great-battleaxe",
+  description:
+    "A towering two-handed battleaxe of pale silversteel, impossible to mistake for a woodsman's tool. Silver-bright lines give the edge an almost ceremonial grace.",
   name: "Silversteel Great Battleaxe",
   stackable: false,
   icon: { name: "great-battleaxe", color: "#D3DCEB" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedElderberries = {
   id: "cooked-elderberries",
+  description:
+    "Elderberries softened over gentle heat, their sharpness mellowed into dark sweetness.",
   name: "Cooked Elderberries",
   stackable: false,
   icon: { name: "berries-bowl", color: "#B789BE" },

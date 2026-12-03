@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassFullHelm = {
   id: "brass-full-helm",
+  description:
+    "A closed helm of warm golden brass, turning the world into a narrow view beyond its visor. A warm brass gleam catches at every rivet.",
   name: "Brass Full Helm",
   stackable: false,
   icon: { name: "full-helm", color: "#D5AC70" },

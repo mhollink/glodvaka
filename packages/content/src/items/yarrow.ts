@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yarrow = {
   id: "yarrow",
+  description:
+    "A hardy roadside herb long gathered by wanderers and field healers.",
   name: "Yarrow",
   stackable: false,
   icon: { name: "leafy-green", color: "#B9BF79" },

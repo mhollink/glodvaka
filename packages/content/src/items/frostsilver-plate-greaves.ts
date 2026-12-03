@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverPlateGreaves = {
   id: "frostsilver-plate-greaves",
+  description:
+    "Shaped greaves of ice-bright frostsilver, guarding each step across unfriendly ground. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Plate Greaves",
   stackable: false,
   icon: { name: "plate-legs", color: "#A8D9EE" },

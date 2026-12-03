@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const codChowder = {
   id: "cod-chowder",
+  description:
+    "Chunks of cod in a thick, comforting chowder, best eaten out of the wind.",
   name: "Cod Chowder",
   stackable: false,
   icon: {

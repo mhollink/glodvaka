@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const pinePlank = {
   id: "pine-plank",
+  description: "Pale pine boards, their fresh-cut grain still smelling of sap.",
   name: "Pine Plank",
   stackable: false,
   icon: { name: "plank", color: "#D3AB74" },

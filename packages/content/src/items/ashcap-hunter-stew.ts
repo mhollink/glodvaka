@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ashcapHunterStew = {
   id: "ashcap-hunter-stew",
+  description:
+    "A hunter's warming pot, where earthy ashcaps meet the spoils of the wild.",
   name: "Ashcap Hunter Stew",
   stackable: false,
   icon: {

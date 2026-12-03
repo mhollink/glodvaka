@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironPlateCuirass = {
   id: "iron-plate-cuirass",
+  description:
+    "A breastplate of shaped dark forged iron, fitted to stand between its wearer and the world. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Plate Cuirass",
   stackable: false,
   icon: { name: "plate-body", color: "#AAB8CA" },

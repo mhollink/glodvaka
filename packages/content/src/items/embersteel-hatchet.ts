@@ -3,7 +3,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 export const embersteelHatchet = {
   id: "embersteel-hatchet",
   name: "Embersteel Hatchet",
-  description: "A woodcutting tool. Speed bonuses are not yet active.",
+  description:
+    "A compact hatchet with a ember-red embersteel head, made for long days among the trees. Speed bonuses are not yet active.",
   stackable: false,
   icon: { name: "hatchet", color: "#D85D39" },
   equipment: {

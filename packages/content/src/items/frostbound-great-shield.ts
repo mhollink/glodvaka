@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostboundGreatShield = {
   id: "frostbound-great-shield",
+  description:
+    "An immense shield rimed with unnatural cold, made to face the fiercest winter.",
   name: "Frostbound Great Shield",
   stackable: false,
   icon: { name: "frostbound-shield", color: "#A8D9EE" },

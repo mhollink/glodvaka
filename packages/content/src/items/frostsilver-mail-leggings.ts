@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverMailLeggings = {
   id: "frostsilver-mail-leggings",
+  description:
+    "Interlocked rings of ice-bright frostsilver, draped to protect without stealing every step. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Mail Leggings",
   stackable: false,
   icon: { name: "mail-legs", color: "#A8D9EE" },

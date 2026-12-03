@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassPlateCuirass = {
   id: "brass-plate-cuirass",
+  description:
+    "A breastplate of shaped warm golden brass, fitted to stand between its wearer and the world. A warm brass gleam catches at every rivet.",
   name: "Brass Plate Cuirass",
   stackable: false,
   icon: { name: "plate-body", color: "#D5AC70" },

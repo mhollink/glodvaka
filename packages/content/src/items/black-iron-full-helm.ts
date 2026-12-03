@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronFullHelm = {
   id: "black-iron-full-helm",
+  description:
+    "A closed helm of smoke-dark black iron, turning the world into a narrow view beyond its visor. Soot-dark plates give it a grim and unyielding look.",
   name: "Black Iron Full Helm",
   stackable: false,
   icon: { name: "full-helm", color: "#4D515C" },

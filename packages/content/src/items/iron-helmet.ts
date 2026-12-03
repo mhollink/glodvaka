@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironHelmet = {
   id: "iron-helmet",
+  description:
+    "A straightforward helmet of dark forged iron, plain enough to trust in a hard fight. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Open Helm",
   stackable: false,
   icon: { name: "helm", color: "#AAB8CA" },

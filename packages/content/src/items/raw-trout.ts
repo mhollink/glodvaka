@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawTrout = {
   id: "raw-trout",
+  description: "A speckled river trout, swift even in the coldest streams.",
   name: "Raw Trout",
   stackable: false,
   icon: { name: "fish", color: "#91A99B" },

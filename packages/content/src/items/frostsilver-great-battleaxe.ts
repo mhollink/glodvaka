@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverGreatBattleaxe = {
   id: "frostsilver-great-battleaxe",
+  description:
+    "A towering two-handed battleaxe of ice-bright frostsilver, impossible to mistake for a woodsman's tool. Its pale edge glitters like moonlight across frozen water.",
   name: "Frostsilver Great Battleaxe",
   stackable: false,
   icon: { name: "great-battleaxe", color: "#A8D9EE" },

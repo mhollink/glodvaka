@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const oakShield = {
   id: "oak-shield",
+  description: "A broad oak shield with deep grain and reassuring weight.",
   name: "Oak Shield",
   stackable: false,
   icon: { name: "shield", color: "#AD8257" },

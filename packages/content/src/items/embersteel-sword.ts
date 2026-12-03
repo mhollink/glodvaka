@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelSword = {
   id: "embersteel-sword",
+  description:
+    "A reliable sword of ember-red embersteel, made for the hand rather than the display rack. Red glints linger along the edge like the last embers of a fire.",
   name: "Embersteel Short Sword",
   stackable: false,
   icon: { name: "sword", color: "#D85D39" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const elderwoodPlank = {
   id: "elderwood-plank",
+  description:
+    "Elderwood boards with patterns that seem almost deliberately drawn.",
   name: "Elderwood Plank",
   stackable: false,
   icon: { name: "plank", color: "#A995C2" },

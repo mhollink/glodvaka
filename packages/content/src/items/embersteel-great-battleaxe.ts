@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelGreatBattleaxe = {
   id: "embersteel-great-battleaxe",
+  description:
+    "A towering two-handed battleaxe of ember-red embersteel, impossible to mistake for a woodsman's tool. Red glints linger along the edge like the last embers of a fire.",
   name: "Embersteel Great Battleaxe",
   stackable: false,
   icon: { name: "great-battleaxe", color: "#D85D39" },

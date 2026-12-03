@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassGauntlets = {
   id: "brass-gauntlets",
+  description:
+    "Articulated gauntlets of warm golden brass, fitted for a firm grip when courage wavers. A warm brass gleam catches at every rivet.",
   name: "Brass Gauntlets",
   stackable: false,
   icon: { name: "gloves", color: "#D5AC70" },

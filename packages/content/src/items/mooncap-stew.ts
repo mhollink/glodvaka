@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mooncapStew = {
   id: "mooncap-stew",
+  description:
+    "A pale mushroom stew with a delicate aroma and a hint of midnight mystery.",
   name: "Mooncap Stew",
   stackable: false,
   icon: {

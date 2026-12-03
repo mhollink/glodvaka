@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedPike = {
   id: "cooked-pike",
+  description:
+    "Firm, savoury pike, best served hot after a cold riverside vigil.",
   name: "Pike",
   stackable: false,
   icon: { name: "fish", color: "#B5A46F" },

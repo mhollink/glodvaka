@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelIngot = {
   id: "embersteel-ingot",
+  description:
+    "A solid ingot of ember-red embersteel, the promise of future craft held in the hand. Its smouldering colour seems reluctant to leave the furnace.",
   name: "Embersteel Ingot",
   stackable: false,
   icon: { name: "ingot", color: "#D85D39" },

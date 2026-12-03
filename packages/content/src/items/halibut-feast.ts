@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const halibutFeast = {
   id: "halibut-feast",
+  description:
+    "A generous halibut meal made for crowded tables and stories after sundown.",
   name: "Halibut Feast",
   stackable: false,
   icon: {

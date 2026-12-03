@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const hunterStew = {
   id: "hunter-stew",
+  description:
+    "A thick stew made from the day's hunt, best shared around a smoky hearth.",
   name: "Hunter Stew",
   stackable: false,
   icon: {

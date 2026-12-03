@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bearPelt = {
   id: "bear-pelt",
+  description:
+    "Thick, coarse fur that still seems to hold the warmth of the beast.",
   name: "Bear Pelt",
   stackable: false,
   icon: { name: "hide", color: "#9B7159" },

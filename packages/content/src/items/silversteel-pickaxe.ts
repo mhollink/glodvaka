@@ -3,7 +3,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 export const silversteelPickaxe = {
   id: "silversteel-pickaxe",
   name: "Silversteel Pickaxe",
-  description: "A mining tool. Speed bonuses are not yet active.",
+  description:
+    "A stout pickaxe tipped with pale silversteel, ready to challenge stone and stubborn veins. Speed bonuses are not yet active.",
   stackable: false,
   icon: { name: "pickaxe", color: "#D3DCEB" },
   equipment: {

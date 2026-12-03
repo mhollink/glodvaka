@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const dulseFishBroth = {
   id: "dulse-fish-broth",
+  description:
+    "A humble bowl of fish and red seaweed, rich with the taste of the shore.",
   name: "Dulse Fish Broth",
   stackable: false,
   icon: {

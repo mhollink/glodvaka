@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelPlateCuirass = {
   id: "steel-plate-cuirass",
+  description:
+    "A breastplate of shaped well-tempered steel, fitted to stand between its wearer and the world. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Plate Cuirass",
   stackable: false,
   icon: { name: "plate-body", color: "#8997A6" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronGreatBattleaxe = {
   id: "black-iron-great-battleaxe",
+  description:
+    "A towering two-handed battleaxe of smoke-dark black iron, impossible to mistake for a woodsman's tool. Its dark edge seems to swallow the last light of day.",
   name: "Black Iron Great Battleaxe",
   stackable: false,
   icon: { name: "great-battleaxe", color: "#4D515C" },

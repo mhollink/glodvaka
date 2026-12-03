@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const feather = {
   id: "feather",
+  description:
+    "A light feather, proof that even the smallest creature leaves something behind.",
   name: "Feather",
   stackable: true,
   icon: { name: "feather", color: "#E2DFD1" },

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassGreatBattleaxe = {
   id: "brass-great-battleaxe",
+  description:
+    "A towering two-handed battleaxe of warm golden brass, impossible to mistake for a woodsman's tool. Its golden surface shines brighter than its owner might wish.",
   name: "Brass Great Battleaxe",
   stackable: false,
   icon: { name: "great-battleaxe", color: "#D5AC70" },

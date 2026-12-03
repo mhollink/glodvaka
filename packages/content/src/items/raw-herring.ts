@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawHerring = {
   id: "raw-herring",
+  description: "A slender, silver herring, one of the sea's humbler gifts.",
   name: "Raw Herring",
   stackable: false,
   icon: { name: "fish", color: "#9AB9D1" },

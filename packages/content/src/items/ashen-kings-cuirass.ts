@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ashenKingsCuirass = {
   id: "ashen-kings-cuirass",
+  description:
+    "Royal armour blackened by fire, still carrying the pride of a fallen throne.",
   name: "Ashen King’s Cuirass",
   stackable: false,
   icon: { name: "ashenking-armor", color: "#F28B45" },

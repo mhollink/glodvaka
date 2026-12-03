@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedEldorm = {
   id: "cooked-eldorm",
+  description:
+    "A rare Eldorm prepared over the fire, its flesh rich and aromatic.",
   name: "Eldorm",
   stackable: false,
   icon: {
