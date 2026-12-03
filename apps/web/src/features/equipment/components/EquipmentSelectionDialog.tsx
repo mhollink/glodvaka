@@ -18,6 +18,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import { ContentInformationDialog } from "@/features/content-information/ContentInformationDialog";
 import {
   selectCommandError,
   selectDismissCommandError,
@@ -56,6 +57,7 @@ export function EquipmentSelectionDialog({
   const [selectedId, setSelectedId] = useState(
     () => equippedId ?? options[0]?.item.id,
   );
+  const [infoItemId, setInfoItemId] = useState<string | null>(null);
 
   const selected = options.find((option) => option.item.id === selectedId);
 
@@ -232,12 +234,23 @@ export function EquipmentSelectionDialog({
           </Button>
         )}
 
+        {selectedId && (
+          <Button onClick={() => setInfoItemId(selectedId)}>
+            Item information
+          </Button>
+        )}
         <Button onClick={onClose}>Done</Button>
 
         <Button variant="contained" disabled={!canEquip} onClick={handleEquip}>
           {selected?.equipped ? "Equipped" : "Equip"}
         </Button>
       </DialogActions>
+      {infoItemId && (
+        <ContentInformationDialog
+          reference={{ kind: "item", id: infoItemId }}
+          onClose={() => setInfoItemId(null)}
+        />
+      )}
     </Dialog>
   );
 }

@@ -5,6 +5,10 @@ import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import { useState } from "react";
 import type { ActivitySource } from "@/analytics/events";
+import {
+  ContentInformationDialog,
+  type ContentReference,
+} from "@/features/content-information/ContentInformationDialog";
 import { selectCharacter, selectSkills, useGameStore } from "@/game";
 import {
   type ActivityCatalogEntry,
@@ -33,6 +37,9 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
   });
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedInfo, setSelectedInfo] = useState<ContentReference | null>(
+    null,
+  );
 
   if (!skills) return null;
 
@@ -68,6 +75,9 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
               activeActivityId === entry.activity.id &&
               entry.nodes.some((node) => node.id === activeNodeId)
             }
+            onInfo={() =>
+              setSelectedInfo({ kind: "activity", id: entry.activity.id })
+            }
             onConfigure={() => setSelectedId(entry.activity.id)}
           />
         ))}
@@ -79,6 +89,13 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
           entry={selected}
           source={source}
           onClose={() => setSelectedId(null)}
+        />
+      )}
+      {selectedInfo && (
+        <ContentInformationDialog
+          key={`${selectedInfo.kind}:${selectedInfo.id}`}
+          reference={selectedInfo}
+          onClose={() => setSelectedInfo(null)}
         />
       )}
     </>

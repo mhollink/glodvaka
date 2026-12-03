@@ -172,6 +172,39 @@ function expectUnchanged(game: GameSave, currentContent: GameContent): void {
 }
 
 describe("Save reconciliation", () => {
+  it("merges previously separate bones into one slot without losing any", () => {
+    const bonesContent: GameContent = {
+      ...content,
+      items: {
+        ...content.items,
+        bones: { id: "bones", name: "Bones", stackable: true },
+      },
+    };
+    const initial = workingGame();
+    const oldSave = {
+      ...initial,
+      character: {
+        ...initial.character,
+        backpack: {
+          ...initial.character.backpack,
+          slots: [
+            { itemId: "bones", quantity: 1 },
+            { itemId: "copper-ore", quantity: 1 },
+            { itemId: "bones", quantity: 1 },
+            { itemId: "bones", quantity: 1 },
+          ],
+        },
+      },
+    };
+    const reconciled = reconcileGameSave(oldSave, bonesContent);
+    expect(isGameSave(reconciled, bonesContent)).toBe(true);
+    expect((reconciled as GameSave).character.backpack.slots).toEqual([
+      { itemId: "bones", quantity: 3 },
+      { itemId: "copper-ore", quantity: 1 },
+    ]);
+    expect(reconcileGameSave(reconciled, bonesContent)).toBe(reconciled);
+  });
+
   it("preserves an idle save", () => {
     expectUnchanged(createTestGame(), content);
   });

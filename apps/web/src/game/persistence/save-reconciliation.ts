@@ -5,6 +5,60 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Existing unstacked slots must be merged before strict save validation. */
+function consolidateStackableInventory(
+  value: unknown,
+  content: GameContent,
+): unknown {
+  if (!isRecord(value) || !isRecord(value.character)) return value;
+  const character = value.character;
+  if (!isRecord(character.backpack)) return value;
+  const backpack = character.backpack;
+  if (!Array.isArray(backpack.slots)) return value;
+
+  const slots: Record<string, unknown>[] = [];
+  const stackIndices = new Map<string, number>();
+  let changed = false;
+
+  for (const rawSlot of backpack.slots) {
+    if (
+      !isRecord(rawSlot) ||
+      typeof rawSlot.itemId !== "string" ||
+      typeof rawSlot.quantity !== "number" ||
+      !Number.isSafeInteger(rawSlot.quantity) ||
+      rawSlot.quantity <= 0
+    )
+      return value;
+
+    const item = content.items[rawSlot.itemId];
+    if (!item?.stackable) {
+      slots.push(rawSlot);
+      continue;
+    }
+
+    const index = stackIndices.get(rawSlot.itemId);
+    if (index === undefined) {
+      stackIndices.set(rawSlot.itemId, slots.length);
+      slots.push(rawSlot);
+      continue;
+    }
+
+    const existing = slots[index];
+    if (!existing || typeof existing.quantity !== "number") return value;
+    const total = existing.quantity + rawSlot.quantity;
+    if (!Number.isSafeInteger(total)) return value;
+    slots[index] = { ...existing, quantity: total };
+    changed = true;
+  }
+
+  return changed
+    ? {
+        ...value,
+        character: { ...character, backpack: { ...backpack, slots } },
+      }
+    : value;
+}
+
 function isWorldNode(content: GameContent, nodeId: string): boolean {
   return (
     Object.hasOwn(content.locations, nodeId) ||
@@ -57,6 +111,16 @@ function travelDestination(travel: unknown): string | undefined {
 }
 
 export function reconcileGameSave(
+  value: unknown,
+  content: GameContent,
+): unknown {
+  return reconcileOperationalSave(
+    consolidateStackableInventory(value, content),
+    content,
+  );
+}
+
+function reconcileOperationalSave(
   value: unknown,
   content: GameContent,
 ): unknown {

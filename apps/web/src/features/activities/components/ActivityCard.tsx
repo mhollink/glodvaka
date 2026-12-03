@@ -19,6 +19,7 @@ interface Props {
   readonly skills: SkillProgress;
   readonly playerCombatLevel: number;
   readonly active: boolean;
+  readonly onInfo: () => void;
   readonly onConfigure: () => void;
 }
 
@@ -33,6 +34,7 @@ export function ActivityCard({
   skills,
   playerCombatLevel,
   active,
+  onInfo,
   onConfigure,
 }: Props) {
   const { activity, nodes } = entry;
@@ -142,6 +144,10 @@ export function ActivityCard({
               );
             })}
           </Box>
+
+          <Button size="small" variant="text" onClick={onInfo}>
+            {activity.kind === "combat" ? "Loot & info" : "Information"}
+          </Button>
 
           <Button
             size="small"
