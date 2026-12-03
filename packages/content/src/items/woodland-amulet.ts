@@ -9,6 +9,6 @@ export const woodlandAmulet = {
     kind: "wearable",
     slot: "neck",
     bonuses: { defense: { melee: 8, ranged: 12, magic: 16 } },
-    requirements: [{ skillId: "defense", level: 55 }],
+    requirements: [{ skillId: "constitution", level: 60 }],
   },
 } satisfies ItemDefinition;

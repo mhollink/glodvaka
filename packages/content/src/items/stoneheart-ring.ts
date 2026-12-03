@@ -9,6 +9,5 @@ export const stoneheartRing = {
     kind: "wearable",
     slot: "ring",
     bonuses: { defense: { melee: 24, ranged: 16, magic: 5 } },
-    requirements: [{ skillId: "defense", level: 75 }],
   },
 } satisfies ItemDefinition;

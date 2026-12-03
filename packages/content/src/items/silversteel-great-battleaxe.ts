@@ -12,6 +12,9 @@ export const silversteelGreatBattleaxe = {
     attackType: "melee",
     attackIntervalMs: 4_500,
     bonuses: { maxHit: 36, accuracy: -0.04 },
-    requirements: [{ skillId: "attack", level: 40 }],
+    requirements: [
+      { skillId: "attack", level: 40 },
+      { skillId: "strength", level: 40 },
+    ],
   },
 } satisfies ItemDefinition;

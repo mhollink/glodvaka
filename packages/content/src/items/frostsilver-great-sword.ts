@@ -12,6 +12,9 @@ export const frostsilverGreatSword = {
     attackType: "melee",
     attackIntervalMs: 3_600,
     bonuses: { maxHit: 35, accuracy: 0.05 },
-    requirements: [{ skillId: "attack", level: 60 }],
+    requirements: [
+      { skillId: "attack", level: 60 },
+      { skillId: "strength", level: 60 },
+    ],
   },
 } satisfies ItemDefinition;

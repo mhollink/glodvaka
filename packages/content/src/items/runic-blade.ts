@@ -4,7 +4,7 @@ export const runicBlade = {
   id: "runic-blade",
   name: "Runic Blade",
   stackable: false,
-  icon: { name: "sword", color: "#A995C2" },
+  icon: { name: "runic-blade", color: "#A995C2" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

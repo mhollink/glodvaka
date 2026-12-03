@@ -19,5 +19,6 @@ export const ancientAmulet = {
         magic: 8,
       },
     },
+    requirements: [{ skillId: "constitution", level: 30 }],
   },
 } satisfies ItemDefinition;

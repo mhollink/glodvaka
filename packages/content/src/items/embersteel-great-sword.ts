@@ -12,6 +12,9 @@ export const embersteelGreatSword = {
     attackType: "melee",
     attackIntervalMs: 3_600,
     bonuses: { maxHit: 43, accuracy: 0.05 },
-    requirements: [{ skillId: "attack", level: 75 }],
+    requirements: [
+      { skillId: "attack", level: 75 },
+      { skillId: "strength", level: 75 },
+    ],
   },
 } satisfies ItemDefinition;

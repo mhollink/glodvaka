@@ -4,7 +4,7 @@ export const frostboundGreatShield = {
   id: "frostbound-great-shield",
   name: "Frostbound Great Shield",
   stackable: false,
-  icon: { name: "shield", color: "#A8D9EE" },
+  icon: { name: "frostbound-shield", color: "#A8D9EE" },
   equipment: {
     kind: "wearable",
     slot: "off-hand",

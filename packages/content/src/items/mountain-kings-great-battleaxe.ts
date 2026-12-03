@@ -12,6 +12,9 @@ export const mountainKingsGreatBattleaxe = {
     attackType: "melee",
     attackIntervalMs: 4500,
     bonuses: { maxHit: 59, accuracy: 0.02 },
-    requirements: [{ skillId: "attack", level: 75 }],
+    requirements: [
+      { skillId: "attack", level: 75 },
+      { skillId: "strength", level: 75 },
+    ],
   },
 } satisfies ItemDefinition;
