@@ -4,5 +4,5 @@ export const uncutEmberstone = {
   id: "uncut-emberstone",
   name: "Uncut Emberstone",
   stackable: false,
-  icon: { name: "gem", color: "#E88B50" },
+  icon: { name: "uncut", color: "#E88B50" },
 } satisfies ItemDefinition;

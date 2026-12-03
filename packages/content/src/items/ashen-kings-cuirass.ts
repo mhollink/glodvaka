@@ -4,7 +4,7 @@ export const ashenKingsCuirass = {
   id: "ashen-kings-cuirass",
   name: "Ashen King’s Cuirass",
   stackable: false,
-  icon: { name: "mail", color: "#F28B45" },
+  icon: { name: "plate-body", color: "#F28B45" },
   equipment: {
     kind: "wearable",
     slot: "chest",

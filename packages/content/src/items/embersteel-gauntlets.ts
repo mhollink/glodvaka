@@ -4,7 +4,7 @@ export const embersteelGauntlets = {
   id: "embersteel-gauntlets",
   name: "Embersteel Gauntlets",
   stackable: false,
-  icon: { name: "mail", color: "#D85D39" },
+  icon: { name: "gloves", color: "#D85D39" },
   equipment: {
     kind: "wearable",
     slot: "gloves",

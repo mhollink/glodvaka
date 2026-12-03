@@ -4,7 +4,7 @@ export const silversteelFullHelm = {
   id: "silversteel-full-helm",
   name: "Silversteel Full Helm",
   stackable: false,
-  icon: { name: "helmet", color: "#D3DCEB" },
+  icon: { name: "full-helm", color: "#D3DCEB" },
   equipment: {
     kind: "wearable",
     slot: "head",

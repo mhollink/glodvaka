@@ -4,7 +4,7 @@ export const blackIronPlateGreaves = {
   id: "black-iron-plate-greaves",
   name: "Black Iron Plate Greaves",
   stackable: false,
-  icon: { name: "mail", color: "#4D515C" },
+  icon: { name: "mail-legs", color: "#4D515C" },
   equipment: {
     kind: "wearable",
     slot: "legs",

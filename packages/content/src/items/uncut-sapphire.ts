@@ -4,5 +4,5 @@ export const uncutSapphire = {
   id: "uncut-sapphire",
   name: "Uncut Sapphire",
   stackable: false,
-  icon: { name: "gem", color: "#729FE4" },
+  icon: { name: "uncut", color: "#729FE4" },
 } satisfies ItemDefinition;

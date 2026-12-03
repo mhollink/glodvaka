@@ -4,7 +4,7 @@ export const embersteelPlateGreaves = {
   id: "embersteel-plate-greaves",
   name: "Embersteel Plate Greaves",
   stackable: false,
-  icon: { name: "mail", color: "#D85D39" },
+  icon: { name: "plate-legs", color: "#D85D39" },
   equipment: {
     kind: "wearable",
     slot: "legs",

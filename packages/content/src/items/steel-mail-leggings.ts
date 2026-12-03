@@ -4,7 +4,7 @@ export const steelMailLeggings = {
   id: "steel-mail-leggings",
   name: "Steel Mail Leggings",
   stackable: false,
-  icon: { name: "mail", color: "#8997A6" },
+  icon: { name: "mail-legs", color: "#8997A6" },
   equipment: {
     kind: "wearable",
     slot: "legs",

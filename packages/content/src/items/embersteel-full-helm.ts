@@ -4,7 +4,7 @@ export const embersteelFullHelm = {
   id: "embersteel-full-helm",
   name: "Embersteel Full Helm",
   stackable: false,
-  icon: { name: "helmet", color: "#D85D39" },
+  icon: { name: "full-helm", color: "#D85D39" },
   equipment: {
     kind: "wearable",
     slot: "head",
