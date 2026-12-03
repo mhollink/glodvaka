@@ -1,0 +1,15 @@
+import type { ItemDefinition } from "@glodvaka/domain";
+
+export const steelHatchet = {
+  id: "steel-hatchet",
+  name: "Steel Hatchet",
+  description: "A woodcutting tool. Speed bonuses are not yet active.",
+  stackable: false,
+  icon: { name: "hatchet", color: "#8997A6" },
+  equipment: {
+    kind: "tool",
+    slot: "tool",
+    skillId: "woodcutting",
+    requirements: [{ skillId: "woodcutting", level: 30 }],
+  },
+} satisfies ItemDefinition;

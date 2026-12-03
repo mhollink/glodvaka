@@ -2,7 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassAxe = {
   id: "brass-axe",
-  name: "Brass Axe",
+  name: "Brass Hatchet",
+  description: "A woodcutting tool. Speed bonuses are not yet active.",
   stackable: false,
   icon: { name: "hatchet", color: "#D5AC70" },
 
@@ -10,9 +11,6 @@ export const brassAxe = {
     kind: "tool",
     slot: "tool",
     skillId: "woodcutting",
-    requirements: [
-      { skillId: "attack", level: 1 },
-      { skillId: "woodcutting", level: 1 },
-    ],
+    requirements: [{ skillId: "woodcutting", level: 1 }],
   },
 } satisfies ItemDefinition;
