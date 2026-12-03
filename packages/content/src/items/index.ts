@@ -85,6 +85,7 @@ import { elderwoodLog } from "./elderwood-log";
 import { elderwoodPlank } from "./elderwood-plank";
 import { elderwoodShield } from "./elderwood-shield";
 import { eldormGrandFeast } from "./eldorm-grand-feast";
+import { emberbloom } from "./emberbloom";
 import { embersteelBattleaxe } from "./embersteel-battleaxe";
 import { embersteelBoots } from "./embersteel-boots";
 import { embersteelFullHelm } from "./embersteel-full-helm";
@@ -122,6 +123,7 @@ import { frostsilverPlateGreaves } from "./frostsilver-plate-greaves";
 import { frostsilverSword } from "./frostsilver-sword";
 import { halibutFeast } from "./halibut-feast";
 import { heartOfWinter } from "./heart-of-winter";
+import { hrimleaf } from "./hrimleaf";
 import { huldrasCrown } from "./huldras-crown";
 import { huldrasFeast } from "./huldras-feast";
 import { hunterStew } from "./hunter-stew";
@@ -150,8 +152,10 @@ import { kelp } from "./kelp";
 import { leatherBoots } from "./leather-boots";
 import { mooncap } from "./mooncap";
 import { mooncapStew } from "./mooncap-stew";
+import { moonwort } from "./moonwort";
 import { morel } from "./morel";
 import { mountainKingsGreatBattleaxe } from "./mountain-kings-great-battleaxe";
+import { mugwort } from "./mugwort";
 import { oakLog } from "./oak-log";
 import { oakPlank } from "./oak-plank";
 import { oakShield } from "./oak-shield";
@@ -182,12 +186,14 @@ import { reinforcedOakShield } from "./reinforced-oak-shield";
 import { reinforcedPineShield } from "./reinforced-pine-shield";
 import { reinforcedWillowShield } from "./reinforced-willow-shield";
 import { reinforcedYewShield } from "./reinforced-yew-shield";
+import { rootOfYggdrasil } from "./root-of-yggdrasil";
 import { runeFragment } from "./rune-fragment";
 import { runicBlade } from "./runic-blade";
 import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
 import { seaLettuce } from "./sea-lettuce";
 import { silverOre } from "./silver-ore";
+import { silverleaf } from "./silverleaf";
 import { silversteelBattleaxe } from "./silversteel-battleaxe";
 import { silversteelBoots } from "./silversteel-boots";
 import { silversteelFullHelm } from "./silversteel-full-helm";
@@ -203,6 +209,7 @@ import { silversteelPlateCuirass } from "./silversteel-plate-cuirass";
 import { silversteelPlateGreaves } from "./silversteel-plate-greaves";
 import { silversteelSword } from "./silversteel-sword";
 import { spiderSilk } from "./spider-silk";
+import { spiritroot } from "./spiritroot";
 import { steelBattleaxe } from "./steel-battleaxe";
 import { steelBoots } from "./steel-boots";
 import { steelFullHelm } from "./steel-full-helm";
@@ -219,8 +226,15 @@ import { steelPlateGreaves } from "./steel-plate-greaves";
 import { steelSword } from "./steel-sword";
 import { stoneheartRing } from "./stoneheart-ring";
 import { trollHide } from "./troll-hide";
+import { uncutAmethyst } from "./uncut-amethyst";
+import { uncutEmberstone } from "./uncut-emberstone";
+import { uncutEmerald } from "./uncut-emerald";
+import { uncutGarnet } from "./uncut-garnet";
+import { uncutHrimstone } from "./uncut-hrimstone";
+import { uncutJasper } from "./uncut-jasper";
 import { uncutRuby } from "./uncut-ruby";
 import { uncutSapphire } from "./uncut-sapphire";
+import { valerian } from "./valerian";
 import { wheat } from "./wheat";
 import { willowLog } from "./willow-log";
 import { willowPlank } from "./willow-plank";
@@ -229,6 +243,7 @@ import { wolfFang } from "./wolf-fang";
 import { wolfPelt } from "./wolf-pelt";
 import { woodlandAmulet } from "./woodland-amulet";
 import { worldbreaker } from "./worldbreaker";
+import { yarrow } from "./yarrow";
 import { yewLog } from "./yew-log";
 import { yewPlank } from "./yew-plank";
 import { yewShield } from "./yew-shield";
@@ -467,4 +482,19 @@ export const items = [
   frostboundGreatShield,
   worldbreaker,
   ashenKingsCuirass,
+  uncutGarnet,
+  uncutJasper,
+  uncutEmerald,
+  uncutAmethyst,
+  uncutHrimstone,
+  uncutEmberstone,
+  yarrow,
+  mugwort,
+  valerian,
+  silverleaf,
+  moonwort,
+  spiritroot,
+  hrimleaf,
+  emberbloom,
+  rootOfYggdrasil,
 ] satisfies ItemDefinition[];

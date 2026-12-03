@@ -12,6 +12,10 @@ export const gatherBlackbriarBerries = {
     kind: "all",
     rewards: [
       {
+        kind: "table",
+        tableId: "foraging-herbs",
+      },
+      {
         kind: "fixed",
         drops: [{ itemId: "blackbriar-berries", quantity: 1 }],
       },

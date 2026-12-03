@@ -12,6 +12,10 @@ export const gatherChanterelle = {
     kind: "all",
     rewards: [
       {
+        kind: "table",
+        tableId: "foraging-herbs",
+      },
+      {
         kind: "fixed",
         drops: [{ itemId: "chanterelle", quantity: 1 }],
       },

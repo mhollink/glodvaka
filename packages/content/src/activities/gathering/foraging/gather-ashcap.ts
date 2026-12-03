@@ -12,6 +12,10 @@ export const gatherAshcap = {
     kind: "all",
     rewards: [
       {
+        kind: "table",
+        tableId: "foraging-herbs",
+      },
+      {
         kind: "fixed",
         drops: [{ itemId: "ashcap", quantity: 1 }],
       },

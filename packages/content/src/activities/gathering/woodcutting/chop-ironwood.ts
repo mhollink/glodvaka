@@ -9,7 +9,16 @@ export const chopIronwood = {
   experiencePerAction: 120,
   requirements: [{ skillId: "woodcutting", level: 60 }],
   rewards: {
-    kind: "fixed",
-    drops: [{ itemId: "ironwood-log", quantity: 1 }],
+    kind: "all",
+    rewards: [
+      {
+        kind: "table",
+        tableId: "woodcutting-roots",
+      },
+      {
+        kind: "fixed",
+        drops: [{ itemId: "ironwood-log", quantity: 1 }],
+      },
+    ],
   },
 } satisfies GatheringActivityDefinition;

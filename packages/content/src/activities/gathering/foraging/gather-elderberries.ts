@@ -12,6 +12,10 @@ export const gatherElderberries = {
     kind: "all",
     rewards: [
       {
+        kind: "table",
+        tableId: "foraging-herbs",
+      },
+      {
         kind: "fixed",
         drops: [{ itemId: "elderberries", quantity: 1 }],
       },

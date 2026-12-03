@@ -12,6 +12,10 @@ export const gatherMorel = {
     kind: "all",
     rewards: [
       {
+        kind: "table",
+        tableId: "foraging-herbs",
+      },
+      {
         kind: "fixed",
         drops: [{ itemId: "morel", quantity: 1 }],
       },

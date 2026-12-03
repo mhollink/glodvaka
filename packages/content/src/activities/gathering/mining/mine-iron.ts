@@ -12,8 +12,10 @@ export const mineIron = {
     kind: "all",
     rewards: [
       {
-        kind: "table",
-        tableId: "mining-gems",
+        kind: "conditional",
+        oneIn: 150,
+        success: { kind: "table", tableId: "mining-gems" },
+        failure: { kind: "nothing" },
       },
       {
         kind: "fixed",
