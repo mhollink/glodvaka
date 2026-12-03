@@ -119,13 +119,7 @@ function ContentBody({
 }) {
   switch (reference.kind) {
     case "item":
-      return (
-        <ItemInformation
-          itemId={reference.id}
-          skills={skills}
-          navigate={navigate}
-        />
-      );
+      return <ItemInformation itemId={reference.id} navigate={navigate} />;
     case "monster":
       return (
         <MonsterInformation monsterId={reference.id} navigate={navigate} />
@@ -326,11 +320,9 @@ function ItemQuantities({
 
 function ItemInformation({
   itemId,
-  skills,
   navigate,
 }: {
   readonly itemId: ItemId;
-  readonly skills: SkillProgress;
   readonly navigate: Navigate;
 }) {
   const item = gameContent.items[itemId];
@@ -356,14 +348,7 @@ function ItemInformation({
         <>
           <Divider />
           <Section title="Equipment">
-            <Typography variant="body2">
-              {item.equipment.kind} · {item.equipment.slot}
-            </Typography>
             <EquipmentBonuses equipment={item.equipment} />
-            <Requirements
-              requirements={item.equipment.requirements}
-              skills={skills}
-            />
           </Section>
         </>
       )}
