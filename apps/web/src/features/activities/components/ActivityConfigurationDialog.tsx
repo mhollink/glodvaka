@@ -200,8 +200,6 @@ export function ActivityConfigurationDialog({
 
           {activity.kind === "combat" && (
             <>
-              <CombatDetails monsterId={activity.monsterId} />
-
               <CombatStyleSelector
                 value={combatStyle}
                 monsterId={activity.monsterId}
@@ -330,35 +328,6 @@ function RequiredMaterials({ items }: ItemListProps) {
           </Stack>
         );
       })}
-    </Stack>
-  );
-}
-
-function CombatDetails({ monsterId }: { readonly monsterId: string }) {
-  const monster = gameContent.monsters[monsterId];
-
-  if (!monster) return null;
-
-  return (
-    <Stack spacing={1}>
-      <Typography variant="subtitle2">{monster.name}</Typography>
-
-      <Typography variant="body2" color="textSecondary">
-        Hitpoints: {monster.combat.maxHitpoints}
-      </Typography>
-
-      <Typography variant="body2" color="textSecondary">
-        Maximum hit: {monster.combat.maxHit}
-      </Typography>
-
-      <Typography variant="body2" color="textSecondary">
-        Attack interval: {monster.combat.attackIntervalMs / 1_000}s
-      </Typography>
-
-      <RewardList
-        title="Guaranteed loot"
-        items={guaranteedDrops(monster.loot, gameContent)}
-      />
     </Stack>
   );
 }
