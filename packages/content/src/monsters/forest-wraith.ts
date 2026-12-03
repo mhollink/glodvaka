@@ -22,6 +22,12 @@ export const forestWraith = {
         success: fixedDrop("rune-fragment"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 128,
+        success: fixedDrop("silversteel-hatchet"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

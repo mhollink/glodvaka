@@ -24,6 +24,12 @@ export const iceTroll = {
         success: fixedDrop("frostsilver-ore"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 128,
+        success: fixedDrop("frostsilver-pickaxe"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

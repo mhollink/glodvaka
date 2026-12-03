@@ -29,6 +29,12 @@ export const raiderCaptain = {
         success: fixedDrop("iron-ingot"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 64,
+        success: fixedDrop("steel-hatchet"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

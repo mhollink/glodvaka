@@ -23,6 +23,12 @@ export const rogueMiner = {
         success: fixedDrop("iron-ore"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 32,
+        success: fixedDrop("iron-pickaxe"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

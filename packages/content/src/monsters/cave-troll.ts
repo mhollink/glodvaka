@@ -24,6 +24,12 @@ export const caveTroll = {
         success: fixedDrop("black-iron-ore"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 128,
+        success: fixedDrop("black-iron-pickaxe"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

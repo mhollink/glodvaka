@@ -23,6 +23,12 @@ export const coastalRaider = {
         success: fixedDrop("raw-herring"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 64,
+        success: fixedDrop("iron-hatchet"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

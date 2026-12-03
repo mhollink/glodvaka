@@ -29,6 +29,12 @@ export const ashenWarlord = {
         success: fixedDrop("embersteel-ingot"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 256,
+        success: fixedDrop("embersteel-hatchet"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

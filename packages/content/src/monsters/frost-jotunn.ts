@@ -29,6 +29,12 @@ export const frostJotunn = {
         success: fixedDrop("frostsilver-ingot"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 128,
+        success: fixedDrop("frostsilver-hatchet"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

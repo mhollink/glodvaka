@@ -23,6 +23,12 @@ export const fireJotunn = {
         success: fixedDrop("embersteel-ingot"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 256,
+        success: fixedDrop("embersteel-pickaxe"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;
