@@ -11,7 +11,7 @@ export const makeFrostsilverIngots = {
   requirements: [{ skillId: "smithing", level: 60 }],
   inputs: [
     { itemId: "frostsilver-ore", quantity: 1 },
-    { itemId: "silver-ore", quantity: 1 },
+    { itemId: "coal", quantity: 3 },
   ],
   outputs: [{ itemId: "frostsilver-ingot", quantity: 1 }],
 } satisfies ProductionActivityDefinition;

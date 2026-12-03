@@ -9,6 +9,6 @@ export const drownedAmulet = {
     kind: "wearable",
     slot: "neck",
     bonuses: { defense: { melee: 3, ranged: 5, magic: 15 } },
-    requirements: [{ skillId: "defense", level: 35 }],
+    requirements: [{ skillId: "constitution", level: 45 }],
   },
 } satisfies ItemDefinition;

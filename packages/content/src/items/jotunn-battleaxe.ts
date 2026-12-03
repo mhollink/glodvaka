@@ -4,7 +4,7 @@ export const jotunnBattleaxe = {
   id: "jotunn-battleaxe",
   name: "Jötunn’s Battleaxe",
   stackable: false,
-  icon: { name: "battleaxe", color: "#A8D9EE" },
+  icon: { name: "jotunn-axe", color: "#A8D9EE" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

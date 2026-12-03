@@ -10,7 +10,7 @@ export const makeSteelIngots = {
   requiredFacility: ["forge"],
   requirements: [{ skillId: "smithing", level: 30 }],
   inputs: [
-    { itemId: "iron-ingot", quantity: 1 },
+    { itemId: "iron-ore", quantity: 1 },
     { itemId: "coal", quantity: 1 },
   ],
   outputs: [{ itemId: "steel-ingot", quantity: 1 }],

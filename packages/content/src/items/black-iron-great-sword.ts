@@ -12,6 +12,9 @@ export const blackIronGreatSword = {
     attackType: "melee",
     attackIntervalMs: 3_600,
     bonuses: { maxHit: 29, accuracy: 0.05 },
-    requirements: [{ skillId: "attack", level: 50 }],
+    requirements: [
+      { skillId: "attack", level: 50 },
+      { skillId: "strength", level: 50 },
+    ],
   },
 } satisfies ItemDefinition;

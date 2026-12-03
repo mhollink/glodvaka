@@ -12,6 +12,9 @@ export const embersteelGreatBattleaxe = {
     attackType: "melee",
     attackIntervalMs: 4_500,
     bonuses: { maxHit: 68, accuracy: -0.04 },
-    requirements: [{ skillId: "attack", level: 75 }],
+    requirements: [
+      { skillId: "attack", level: 75 },
+      { skillId: "strength", level: 75 },
+    ],
   },
 } satisfies ItemDefinition;

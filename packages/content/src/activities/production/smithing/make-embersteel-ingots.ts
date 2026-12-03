@@ -11,7 +11,7 @@ export const makeEmbersteelIngots = {
   requirements: [{ skillId: "smithing", level: 75 }],
   inputs: [
     { itemId: "embersteel-ore", quantity: 1 },
-    { itemId: "coal", quantity: 2 },
+    { itemId: "coal", quantity: 3 },
   ],
   outputs: [{ itemId: "embersteel-ingot", quantity: 1 }],
 } satisfies ProductionActivityDefinition;

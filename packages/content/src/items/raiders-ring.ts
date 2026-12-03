@@ -9,6 +9,5 @@ export const raidersRing = {
     kind: "wearable",
     slot: "ring",
     bonuses: { defense: { melee: 4, ranged: 8, magic: 0 }, accuracy: 0.08 },
-    requirements: [{ skillId: "defense", level: 25 }],
   },
 } satisfies ItemDefinition;

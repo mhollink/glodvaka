@@ -12,6 +12,9 @@ export const ashenGreatSword = {
     attackType: "melee",
     attackIntervalMs: 3600,
     bonuses: { maxHit: 45, accuracy: 0.06 },
-    requirements: [{ skillId: "attack", level: 75 }],
+    requirements: [
+      { skillId: "attack", level: 75 },
+      { skillId: "strength", level: 75 },
+    ],
   },
 } satisfies ItemDefinition;
