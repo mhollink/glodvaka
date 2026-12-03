@@ -1,5 +1,9 @@
 import { gameContent } from "@glodvaka/content";
-import type { ActivityDefinition, ActivitySession } from "@glodvaka/domain";
+import type {
+  ActivityDefinition,
+  ActivitySession,
+  Equipment,
+} from "@glodvaka/domain";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -10,21 +14,16 @@ import { getJourneyProgress, getNodeName } from "../activity-timeline";
 interface Props {
   readonly session: ActivitySession;
   readonly activity: ActivityDefinition;
+  readonly equipment: Equipment;
 }
 
-export function ActivityPhaseProgress({ session, activity }: Props) {
-  const presentation = getActivityPresentation(session, activity);
-
+export function ActivityPhaseProgress({ session, activity, equipment }: Props) {
+  const presentation = getActivityPresentation(session, activity, equipment);
   const journey = getJourneyProgress(session);
-
   const progress = journey?.progress ?? presentation.progress;
-
   const remainingMs = journey?.remainingMs ?? presentation.remainingMs;
-
   const destination = session.travel?.legs.at(-1)?.toId;
-
   const nextStop = session.travel?.legs[session.travel.index]?.toId;
-
   const restocking =
     activity.kind === "production" ||
     (activity.kind === "combat" && !!session.food);

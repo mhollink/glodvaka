@@ -71,6 +71,7 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
             entry={entry}
             skills={skills}
             playerCombatLevel={playerCombatLevel}
+            equipment={character?.equipment ?? {}}
             active={
               activeActivityId === entry.activity.id &&
               entry.nodes.some((node) => node.id === activeNodeId)

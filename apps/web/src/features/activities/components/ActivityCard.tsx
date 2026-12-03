@@ -1,22 +1,30 @@
 import { gameContent } from "@glodvaka/content";
 import {
+  type Equipment,
   getUnmetSkillRequirements,
   type SkillProgress,
 } from "@glodvaka/domain";
+import {
+  getEffectiveActivityDuration,
+  getGatheringSpeedMultiplier,
+} from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
+import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { LuChevronRight, LuLock } from "react-icons/lu";
 import { getCombatDifficulty } from "@/features/activities/combat-difficulty.ts";
+import { formatActionDuration } from "@/shared/utils/format-duration.ts";
 import type { ActivityCatalogEntry } from "../activity-catalog";
 import { ActivityIcon } from "./ActivityIcon";
 
 interface Props {
   readonly entry: ActivityCatalogEntry;
   readonly skills: SkillProgress;
+  readonly equipment: Equipment;
   readonly playerCombatLevel: number;
   readonly active: boolean;
   readonly onInfo: () => void;
@@ -34,6 +42,7 @@ export function ActivityCard({
   skills,
   playerCombatLevel,
   active,
+  equipment,
   onInfo,
   onConfigure,
 }: Props) {
@@ -119,7 +128,9 @@ export function ActivityCard({
           )}
         </Stack>
 
-        <ActivityStatistics entry={entry} />
+        <ActivityStatistics entry={entry} equipment={equipment} />
+
+        <Divider />
 
         <Stack
           direction="row"
@@ -166,11 +177,12 @@ export function ActivityCard({
   );
 }
 
-function ActivityStatistics({
-  entry,
-}: {
+interface ActivityStatisticsProps {
   readonly entry: ActivityCatalogEntry;
-}) {
+  readonly equipment: Equipment;
+}
+
+function ActivityStatistics({ entry, equipment }: ActivityStatisticsProps) {
   const { activity } = entry;
 
   if (activity.kind === "combat") {
@@ -185,13 +197,51 @@ function ActivityStatistics({
     );
   }
 
-  return (
-    <Stack direction="row" spacing={2}>
-      <Typography variant="body2" color="textSecondary">
-        {activity.durationMs / 1_000}s per action
-      </Typography>
+  const durationMs = getEffectiveActivityDuration(
+    activity,
+    equipment,
+    gameContent.items,
+  );
 
-      <Typography variant="body2" color="success.main">
+  const speedMultiplier = getGatheringSpeedMultiplier(
+    activity,
+    equipment,
+    gameContent.items,
+  );
+
+  const boosted = durationMs < activity.durationMs;
+
+  return (
+    <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+        {boosted && (
+          <Typography
+            variant="body2"
+            color="textSecondary"
+            sx={{ textDecoration: "line-through" }}
+          >
+            {formatActionDuration(activity.durationMs)}
+          </Typography>
+        )}
+
+        <Typography
+          variant="body2"
+          color={boosted ? "success" : "textSecondary"}
+        >
+          {formatActionDuration(durationMs)} per action
+        </Typography>
+
+        {boosted && (
+          <Chip
+            size="small"
+            variant="outlined"
+            color="success"
+            label={`+${((speedMultiplier - 1) * 100).toFixed(2)}%`}
+          />
+        )}
+      </Stack>
+
+      <Typography variant="body2" color="success">
         +{activity.experiencePerAction} XP
       </Typography>
     </Stack>

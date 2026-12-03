@@ -8,7 +8,11 @@ import {
   getUnmetSkillRequirements,
   type ItemQuantity,
 } from "@glodvaka/domain";
-import { getCombatFoodCapacity, guaranteedDrops } from "@glodvaka/engine";
+import {
+  getCombatFoodCapacity,
+  getEffectiveActivityDuration,
+  guaranteedDrops,
+} from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -27,6 +31,7 @@ import {
   selectBackpackCapacity,
   selectBank,
   selectDispatch,
+  selectEquipment,
   selectHasActiveOperation,
   selectMaxHitpoints,
   selectNodeId,
@@ -34,6 +39,7 @@ import {
   useGameStore,
 } from "@/game";
 import { ItemIcon } from "@/shared/components/ItemIcon";
+import { formatActionDuration } from "@/shared/utils/format-duration.ts";
 import {
   type ActivityCatalogEntry,
   getDefaultActivityNodeId,
@@ -60,6 +66,7 @@ export function ActivityConfigurationDialog({
   const skills = useGameStore(selectSkills);
   const backpackCapacity = useGameStore(selectBackpackCapacity) ?? 0;
   const maxHitpoints = useGameStore(selectMaxHitpoints) ?? 1;
+  const equipment = useGameStore(selectEquipment) ?? {};
 
   const [food, setFood] = useState<FoodConfiguration>();
   const [combatStyle, setCombatStyle] =
@@ -164,7 +171,13 @@ export function ActivityConfigurationDialog({
                 </Typography>
 
                 <Typography variant="h6">
-                  {activity.durationMs / 1_000}s
+                  {formatActionDuration(
+                    getEffectiveActivityDuration(
+                      activity,
+                      equipment,
+                      gameContent.items,
+                    ),
+                  )}
                 </Typography>
               </Stack>
 
