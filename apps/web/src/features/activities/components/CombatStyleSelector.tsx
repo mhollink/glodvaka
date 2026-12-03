@@ -4,13 +4,10 @@ import {
   type CombatStyle,
   combatStyleDefinitions,
 } from "@glodvaka/domain";
-import { getPlayerCombatStats } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { CombatStatRows } from "@/features/equipment/components/CharacterCombatStats";
 import { selectCharacter, useGameStore } from "@/game";
 import { SkillIcon } from "@/shared/components/SkillIcon";
 
@@ -34,18 +31,8 @@ export function CombatStyleSelector({ value, monsterId, onChange }: Props) {
   const selectedStyle = combatStyleDefinitions[value];
   const monster = gameContent.monsters[monsterId];
 
-  const baseStats = getPlayerCombatStats(character, gameContent.items);
-
-  const effectiveStats = getPlayerCombatStats(
-    character,
-    gameContent.items,
-    value,
-  );
-
   return (
     <Stack spacing={2.5}>
-      <Divider />
-
       <Stack spacing={0.5}>
         <Typography variant="subtitle2">Combat style</Typography>
 
@@ -65,9 +52,7 @@ export function CombatStyleSelector({ value, monsterId, onChange }: Props) {
       >
         {COMBAT_STYLES.map((style) => {
           const definition = combatStyleDefinitions[style];
-
           const selected = value === style;
-
           const percentage = Math.round((definition.multiplier - 1) * 100);
 
           const skillName =
@@ -119,12 +104,6 @@ export function CombatStyleSelector({ value, monsterId, onChange }: Props) {
           );
         })}
       </Box>
-
-      <Stack spacing={1.5}>
-        <Typography variant="subtitle2">Effective combat statistics</Typography>
-
-        <CombatStatRows stats={baseStats} comparison={effectiveStats} />
-      </Stack>
 
       {monster && (
         <Stack

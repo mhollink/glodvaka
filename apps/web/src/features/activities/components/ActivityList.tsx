@@ -75,9 +75,16 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
               activeActivityId === entry.activity.id &&
               entry.nodes.some((node) => node.id === activeNodeId)
             }
-            onInfo={() =>
-              setSelectedInfo({ kind: "activity", id: entry.activity.id })
-            }
+            onInfo={() => {
+              if (entry.activity.kind === "combat") {
+                setSelectedInfo({
+                  kind: "monster",
+                  id: entry.activity.monsterId,
+                });
+              } else {
+                setSelectedInfo({ kind: "activity", id: entry.activity.id });
+              }
+            }}
             onConfigure={() => setSelectedId(entry.activity.id)}
           />
         ))}
