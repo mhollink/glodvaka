@@ -4,7 +4,7 @@ export const embersteelGreatBattleaxe = {
   id: "embersteel-great-battleaxe",
   name: "Embersteel Great Battleaxe",
   stackable: false,
-  icon: { name: "axe", color: "#D85D39" },
+  icon: { name: "great-battleaxe", color: "#D85D39" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",

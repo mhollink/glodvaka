@@ -4,7 +4,7 @@ export const ironGreatSword = {
   id: "iron-great-sword",
   name: "Iron Great Sword",
   stackable: false,
-  icon: { name: "long-sword", color: "#AAB8CA" },
+  icon: { name: "great-sword", color: "#AAB8CA" },
   equipment: {
     kind: "weapon",
     slot: "main-hand",
