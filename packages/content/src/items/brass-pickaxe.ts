@@ -4,7 +4,7 @@ export const brassPickaxe = {
   id: "brass-pickaxe",
   name: "Brass Pickaxe",
   description:
-    "A stout pickaxe tipped with warm golden brass, ready to challenge stone and stubborn veins. Speed bonuses are not yet active.",
+    "A stout pickaxe tipped with warm golden brass, ready to challenge stone and stubborn veins.",
   stackable: false,
   icon: { name: "pickaxe", color: "#D5AC70" },
 

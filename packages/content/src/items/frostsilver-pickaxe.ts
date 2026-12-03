@@ -4,7 +4,7 @@ export const frostsilverPickaxe = {
   id: "frostsilver-pickaxe",
   name: "Frostsilver Pickaxe",
   description:
-    "A stout pickaxe tipped with ice-bright frostsilver, ready to challenge stone and stubborn veins. Speed bonuses are not yet active.",
+    "A stout pickaxe tipped with ice-bright frostsilver, ready to challenge stone and stubborn veins.",
   stackable: false,
   icon: { name: "pickaxe", color: "#A8D9EE" },
   equipment: {

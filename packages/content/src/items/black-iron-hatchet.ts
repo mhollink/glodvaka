@@ -4,7 +4,7 @@ export const blackIronHatchet = {
   id: "black-iron-hatchet",
   name: "Black Iron Hatchet",
   description:
-    "A compact hatchet with a smoke-dark black iron head, made for long days among the trees. Speed bonuses are not yet active.",
+    "A compact hatchet with a smoke-dark black iron head, made for long days among the trees.",
   stackable: false,
   icon: { name: "hatchet", color: "#4D515C" },
   equipment: {

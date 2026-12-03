@@ -4,7 +4,7 @@ export const embersteelPickaxe = {
   id: "embersteel-pickaxe",
   name: "Embersteel Pickaxe",
   description:
-    "A stout pickaxe tipped with ember-red embersteel, ready to challenge stone and stubborn veins. Speed bonuses are not yet active.",
+    "A stout pickaxe tipped with ember-red embersteel, ready to challenge stone and stubborn veins.",
   stackable: false,
   icon: { name: "pickaxe", color: "#D85D39" },
   equipment: {

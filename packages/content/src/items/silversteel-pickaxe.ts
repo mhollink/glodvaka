@@ -4,7 +4,7 @@ export const silversteelPickaxe = {
   id: "silversteel-pickaxe",
   name: "Silversteel Pickaxe",
   description:
-    "A stout pickaxe tipped with pale silversteel, ready to challenge stone and stubborn veins. Speed bonuses are not yet active.",
+    "A stout pickaxe tipped with pale silversteel, ready to challenge stone and stubborn veins.",
   stackable: false,
   icon: { name: "pickaxe", color: "#D3DCEB" },
   equipment: {
