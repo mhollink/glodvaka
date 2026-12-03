@@ -7,7 +7,7 @@ export const chopBirch = {
   skillId: "woodcutting",
   durationMs: 10_000,
   experiencePerAction: 5,
-
+  requirements: [{ skillId: "woodcutting", level: 1 }],
   rewards: {
     kind: "all",
     rewards: [
