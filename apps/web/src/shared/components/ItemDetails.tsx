@@ -12,7 +12,9 @@ import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { useState } from "react";
 import { LuPackage } from "react-icons/lu";
+import { ContentInformationDialog } from "@/features/content-information/ContentInformationDialog.tsx";
 import {
   selectDispatch,
   selectEquipment,
@@ -33,6 +35,7 @@ export function ItemDetails({ itemId, source }: Props) {
   const accessError = useGameStore(selectEquipmentAccessError);
   const skills = useGameStore(selectSkills);
   const equippedItems = useGameStore(selectEquipment);
+  const [informationOpen, setInformationOpen] = useState(false);
 
   const backpackQuantity = useGameStore((state) => {
     const backpack = state.game?.character.backpack;
@@ -104,9 +107,7 @@ export function ItemDetails({ itemId, source }: Props) {
           </Typography>
 
           <Typography variant="caption" color="textSecondary">
-            {item.stackable
-              ? "Stackable in backpack"
-              : "Non-stackable in backpack"}
+            {item.description}
           </Typography>
         </Stack>
 
@@ -117,6 +118,16 @@ export function ItemDetails({ itemId, source }: Props) {
 
           <QuantityRow label="Bank" quantity={bankQuantity} />
         </Stack>
+
+        <Button variant="outlined" onClick={() => setInformationOpen(true)}>
+          Sources & uses
+        </Button>
+        {informationOpen && (
+          <ContentInformationDialog
+            reference={{ kind: "item", id: item.id }}
+            onClose={() => setInformationOpen(false)}
+          />
+        )}
 
         {equipment && (
           <>

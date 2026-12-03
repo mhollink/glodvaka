@@ -6,6 +6,7 @@ import type { ConsumableDefinition } from "./consumable-definition";
 export interface ItemDefinition {
   readonly id: string;
   readonly name: string;
+  readonly description?: string;
   readonly stackable: boolean;
   readonly icon?: IconDefinition;
   readonly equipment?: EquipmentDefinition;
