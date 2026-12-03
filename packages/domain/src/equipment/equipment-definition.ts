@@ -46,6 +46,7 @@ export interface ToolEquipmentDefinition extends BaseEquipmentDefinition {
   readonly kind: "tool";
   readonly slot: "tool";
   readonly skillId: SkillId;
+  readonly tier: number;
 }
 
 export type EquipmentDefinition =

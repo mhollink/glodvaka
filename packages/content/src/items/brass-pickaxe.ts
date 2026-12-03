@@ -12,6 +12,7 @@ export const brassPickaxe = {
     kind: "tool",
     slot: "tool",
     skillId: "mining",
+    tier: 1,
     requirements: [{ skillId: "mining", level: 1 }],
   },
 } satisfies ItemDefinition;
