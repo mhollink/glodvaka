@@ -12,6 +12,7 @@ import { bearPelt } from "./bear-pelt";
 import { beefStew } from "./beef-stew";
 import { bilberries } from "./bilberries";
 import { bilberryBread } from "./bilberry-bread";
+import { birchHandle } from "./birch-handle";
 import { birchLog } from "./birch-log";
 import { birchPlank } from "./birch-plank";
 import { birchShield } from "./birch-shield";
@@ -21,12 +22,14 @@ import { blackIronFullHelm } from "./black-iron-full-helm";
 import { blackIronGauntlets } from "./black-iron-gauntlets";
 import { blackIronGreatBattleaxe } from "./black-iron-great-battleaxe";
 import { blackIronGreatSword } from "./black-iron-great-sword";
+import { blackIronHatchet } from "./black-iron-hatchet";
 import { blackIronHelmet } from "./black-iron-helmet";
 import { blackIronIngot } from "./black-iron-ingot";
 import { blackIronLongSword } from "./black-iron-long-sword";
 import { blackIronMailLeggings } from "./black-iron-mail-leggings";
 import { blackIronMailShirt } from "./black-iron-mail-shirt";
 import { blackIronOre } from "./black-iron-ore";
+import { blackIronPickaxe } from "./black-iron-pickaxe";
 import { blackIronPlateCuirass } from "./black-iron-plate-cuirass";
 import { blackIronPlateGreaves } from "./black-iron-plate-greaves";
 import { blackIronSword } from "./black-iron-sword";
@@ -47,6 +50,7 @@ import { brassIngot } from "./brass-ingot";
 import { brassLongSword } from "./brass-long-sword";
 import { brassMailLeggings } from "./brass-mail-leggings";
 import { brassMailShirt } from "./brass-mail-shirt";
+import { brassPickaxe } from "./brass-pickaxe";
 import { brassPlateCuirass } from "./brass-plate-cuirass";
 import { brassPlateGreaves } from "./brass-plate-greaves";
 import { brassSword } from "./brass-sword";
@@ -81,6 +85,7 @@ import { drownedAmulet } from "./drowned-amulet";
 import { dulse } from "./dulse";
 import { dulseFishBroth } from "./dulse-fish-broth";
 import { elderberries } from "./elderberries";
+import { elderwoodHandle } from "./elderwood-handle";
 import { elderwoodLog } from "./elderwood-log";
 import { elderwoodPlank } from "./elderwood-plank";
 import { elderwoodShield } from "./elderwood-shield";
@@ -92,12 +97,14 @@ import { embersteelFullHelm } from "./embersteel-full-helm";
 import { embersteelGauntlets } from "./embersteel-gauntlets";
 import { embersteelGreatBattleaxe } from "./embersteel-great-battleaxe";
 import { embersteelGreatSword } from "./embersteel-great-sword";
+import { embersteelHatchet } from "./embersteel-hatchet";
 import { embersteelHelmet } from "./embersteel-helmet";
 import { embersteelIngot } from "./embersteel-ingot";
 import { embersteelLongSword } from "./embersteel-long-sword";
 import { embersteelMailLeggings } from "./embersteel-mail-leggings";
 import { embersteelMailShirt } from "./embersteel-mail-shirt";
 import { embersteelOre } from "./embersteel-ore";
+import { embersteelPickaxe } from "./embersteel-pickaxe";
 import { embersteelPlateCuirass } from "./embersteel-plate-cuirass";
 import { embersteelPlateGreaves } from "./embersteel-plate-greaves";
 import { embersteelSword } from "./embersteel-sword";
@@ -112,12 +119,14 @@ import { frostsilverFullHelm } from "./frostsilver-full-helm";
 import { frostsilverGauntlets } from "./frostsilver-gauntlets";
 import { frostsilverGreatBattleaxe } from "./frostsilver-great-battleaxe";
 import { frostsilverGreatSword } from "./frostsilver-great-sword";
+import { frostsilverHatchet } from "./frostsilver-hatchet";
 import { frostsilverHelmet } from "./frostsilver-helmet";
 import { frostsilverIngot } from "./frostsilver-ingot";
 import { frostsilverLongSword } from "./frostsilver-long-sword";
 import { frostsilverMailLeggings } from "./frostsilver-mail-leggings";
 import { frostsilverMailShirt } from "./frostsilver-mail-shirt";
 import { frostsilverOre } from "./frostsilver-ore";
+import { frostsilverPickaxe } from "./frostsilver-pickaxe";
 import { frostsilverPlateCuirass } from "./frostsilver-plate-cuirass";
 import { frostsilverPlateGreaves } from "./frostsilver-plate-greaves";
 import { frostsilverSword } from "./frostsilver-sword";
@@ -134,15 +143,18 @@ import { ironFullHelm } from "./iron-full-helm";
 import { ironGauntlets } from "./iron-gauntlets";
 import { ironGreatBattleaxe } from "./iron-great-battleaxe";
 import { ironGreatSword } from "./iron-great-sword";
+import { ironHatchet } from "./iron-hatchet";
 import { ironHelmet } from "./iron-helmet";
 import { ironIngot } from "./iron-ingot";
 import { ironLongSword } from "./iron-long-sword";
 import { ironMailLeggings } from "./iron-mail-leggings";
 import { ironMailShirt } from "./iron-mail-shirt";
 import { ironOre } from "./iron-ore";
+import { ironPickaxe } from "./iron-pickaxe";
 import { ironPlateCuirass } from "./iron-plate-cuirass";
 import { ironPlateGreaves } from "./iron-plate-greaves";
 import { ironSword } from "./iron-sword";
+import { ironwoodHandle } from "./ironwood-handle";
 import { ironwoodLog } from "./ironwood-log";
 import { ironwoodPlank } from "./ironwood-plank";
 import { ironwoodShield } from "./ironwood-shield";
@@ -156,10 +168,12 @@ import { moonwort } from "./moonwort";
 import { morel } from "./morel";
 import { mountainKingsGreatBattleaxe } from "./mountain-kings-great-battleaxe";
 import { mugwort } from "./mugwort";
+import { oakHandle } from "./oak-handle";
 import { oakLog } from "./oak-log";
 import { oakPlank } from "./oak-plank";
 import { oakShield } from "./oak-shield";
 import { outlawSignetRing } from "./outlaw-signet-ring";
+import { pineHandle } from "./pine-handle";
 import { pineLog } from "./pine-log";
 import { pinePlank } from "./pine-plank";
 import { pineShield } from "./pine-shield";
@@ -200,11 +214,13 @@ import { silversteelFullHelm } from "./silversteel-full-helm";
 import { silversteelGauntlets } from "./silversteel-gauntlets";
 import { silversteelGreatBattleaxe } from "./silversteel-great-battleaxe";
 import { silversteelGreatSword } from "./silversteel-great-sword";
+import { silversteelHatchet } from "./silversteel-hatchet";
 import { silversteelHelmet } from "./silversteel-helmet";
 import { silversteelIngot } from "./silversteel-ingot";
 import { silversteelLongSword } from "./silversteel-long-sword";
 import { silversteelMailLeggings } from "./silversteel-mail-leggings";
 import { silversteelMailShirt } from "./silversteel-mail-shirt";
+import { silversteelPickaxe } from "./silversteel-pickaxe";
 import { silversteelPlateCuirass } from "./silversteel-plate-cuirass";
 import { silversteelPlateGreaves } from "./silversteel-plate-greaves";
 import { silversteelSword } from "./silversteel-sword";
@@ -216,11 +232,13 @@ import { steelFullHelm } from "./steel-full-helm";
 import { steelGauntlets } from "./steel-gauntlets";
 import { steelGreatBattleaxe } from "./steel-great-battleaxe";
 import { steelGreatSword } from "./steel-great-sword";
+import { steelHatchet } from "./steel-hatchet";
 import { steelHelmet } from "./steel-helmet";
 import { steelIngot } from "./steel-ingot";
 import { steelLongSword } from "./steel-long-sword";
 import { steelMailLeggings } from "./steel-mail-leggings";
 import { steelMailShirt } from "./steel-mail-shirt";
+import { steelPickaxe } from "./steel-pickaxe";
 import { steelPlateCuirass } from "./steel-plate-cuirass";
 import { steelPlateGreaves } from "./steel-plate-greaves";
 import { steelSword } from "./steel-sword";
@@ -236,6 +254,7 @@ import { uncutRuby } from "./uncut-ruby";
 import { uncutSapphire } from "./uncut-sapphire";
 import { valerian } from "./valerian";
 import { wheat } from "./wheat";
+import { willowHandle } from "./willow-handle";
 import { willowLog } from "./willow-log";
 import { willowPlank } from "./willow-plank";
 import { willowShield } from "./willow-shield";
@@ -244,6 +263,7 @@ import { wolfPelt } from "./wolf-pelt";
 import { woodlandAmulet } from "./woodland-amulet";
 import { worldbreaker } from "./worldbreaker";
 import { yarrow } from "./yarrow";
+import { yewHandle } from "./yew-handle";
 import { yewLog } from "./yew-log";
 import { yewPlank } from "./yew-plank";
 import { yewShield } from "./yew-shield";
@@ -498,4 +518,24 @@ export const items = [
   hrimleaf,
   emberbloom,
   rootOfYggdrasil,
+  birchHandle,
+  brassPickaxe,
+  oakHandle,
+  ironPickaxe,
+  ironHatchet,
+  willowHandle,
+  steelPickaxe,
+  steelHatchet,
+  pineHandle,
+  silversteelPickaxe,
+  silversteelHatchet,
+  yewHandle,
+  blackIronPickaxe,
+  blackIronHatchet,
+  ironwoodHandle,
+  frostsilverPickaxe,
+  frostsilverHatchet,
+  elderwoodHandle,
+  embersteelPickaxe,
+  embersteelHatchet,
 ] satisfies ItemDefinition[];

@@ -131,10 +131,12 @@ import { smithBlackIronFullHelm } from "./production/smithing/smith-black-iron-f
 import { smithBlackIronGauntlets } from "./production/smithing/smith-black-iron-gauntlets";
 import { smithBlackIronGreatBattleaxe } from "./production/smithing/smith-black-iron-great-battleaxe";
 import { smithBlackIronGreatSword } from "./production/smithing/smith-black-iron-great-sword";
+import { smithBlackIronHatchet } from "./production/smithing/smith-black-iron-hatchet";
 import { smithBlackIronHelmet } from "./production/smithing/smith-black-iron-helmet";
 import { smithBlackIronLongSword } from "./production/smithing/smith-black-iron-long-sword";
 import { smithBlackIronMailLeggings } from "./production/smithing/smith-black-iron-mail-leggings";
 import { smithBlackIronMailShirt } from "./production/smithing/smith-black-iron-mail-shirt";
+import { smithBlackIronPickaxe } from "./production/smithing/smith-black-iron-pickaxe";
 import { smithBlackIronPlateCuirass } from "./production/smithing/smith-black-iron-plate-cuirass";
 import { smithBlackIronPlateGreaves } from "./production/smithing/smith-black-iron-plate-greaves";
 import { smithBlackIronSword } from "./production/smithing/smith-black-iron-sword";
@@ -149,6 +151,7 @@ import { smithBrassHelmet } from "./production/smithing/smith-brass-helmet";
 import { smithBrassLongSword } from "./production/smithing/smith-brass-long-sword";
 import { smithBrassMailLeggings } from "./production/smithing/smith-brass-mail-leggings";
 import { smithBrassMailShirt } from "./production/smithing/smith-brass-mail-shirt";
+import { smithBrassPickaxe } from "./production/smithing/smith-brass-pickaxe";
 import { smithBrassPlateCuirass } from "./production/smithing/smith-brass-plate-cuirass";
 import { smithBrassPlateGreaves } from "./production/smithing/smith-brass-plate-greaves";
 import { smithBrassSword } from "./production/smithing/smith-brass-sword";
@@ -158,10 +161,12 @@ import { smithEmbersteelFullHelm } from "./production/smithing/smith-embersteel-
 import { smithEmbersteelGauntlets } from "./production/smithing/smith-embersteel-gauntlets";
 import { smithEmbersteelGreatBattleaxe } from "./production/smithing/smith-embersteel-great-battleaxe";
 import { smithEmbersteelGreatSword } from "./production/smithing/smith-embersteel-great-sword";
+import { smithEmbersteelHatchet } from "./production/smithing/smith-embersteel-hatchet";
 import { smithEmbersteelHelmet } from "./production/smithing/smith-embersteel-helmet";
 import { smithEmbersteelLongSword } from "./production/smithing/smith-embersteel-long-sword";
 import { smithEmbersteelMailLeggings } from "./production/smithing/smith-embersteel-mail-leggings";
 import { smithEmbersteelMailShirt } from "./production/smithing/smith-embersteel-mail-shirt";
+import { smithEmbersteelPickaxe } from "./production/smithing/smith-embersteel-pickaxe";
 import { smithEmbersteelPlateCuirass } from "./production/smithing/smith-embersteel-plate-cuirass";
 import { smithEmbersteelPlateGreaves } from "./production/smithing/smith-embersteel-plate-greaves";
 import { smithEmbersteelSword } from "./production/smithing/smith-embersteel-sword";
@@ -171,10 +176,12 @@ import { smithFrostsilverFullHelm } from "./production/smithing/smith-frostsilve
 import { smithFrostsilverGauntlets } from "./production/smithing/smith-frostsilver-gauntlets";
 import { smithFrostsilverGreatBattleaxe } from "./production/smithing/smith-frostsilver-great-battleaxe";
 import { smithFrostsilverGreatSword } from "./production/smithing/smith-frostsilver-great-sword";
+import { smithFrostsilverHatchet } from "./production/smithing/smith-frostsilver-hatchet";
 import { smithFrostsilverHelmet } from "./production/smithing/smith-frostsilver-helmet";
 import { smithFrostsilverLongSword } from "./production/smithing/smith-frostsilver-long-sword";
 import { smithFrostsilverMailLeggings } from "./production/smithing/smith-frostsilver-mail-leggings";
 import { smithFrostsilverMailShirt } from "./production/smithing/smith-frostsilver-mail-shirt";
+import { smithFrostsilverPickaxe } from "./production/smithing/smith-frostsilver-pickaxe";
 import { smithFrostsilverPlateCuirass } from "./production/smithing/smith-frostsilver-plate-cuirass";
 import { smithFrostsilverPlateGreaves } from "./production/smithing/smith-frostsilver-plate-greaves";
 import { smithFrostsilverSword } from "./production/smithing/smith-frostsilver-sword";
@@ -184,10 +191,12 @@ import { smithIronFullHelm } from "./production/smithing/smith-iron-full-helm";
 import { smithIronGauntlets } from "./production/smithing/smith-iron-gauntlets";
 import { smithIronGreatBattleaxe } from "./production/smithing/smith-iron-great-battleaxe";
 import { smithIronGreatSword } from "./production/smithing/smith-iron-great-sword";
+import { smithIronHatchet } from "./production/smithing/smith-iron-hatchet";
 import { smithIronHelmet } from "./production/smithing/smith-iron-helmet";
 import { smithIronLongSword } from "./production/smithing/smith-iron-long-sword";
 import { smithIronMailLeggings } from "./production/smithing/smith-iron-mail-leggings";
 import { smithIronMailShirt } from "./production/smithing/smith-iron-mail-shirt";
+import { smithIronPickaxe } from "./production/smithing/smith-iron-pickaxe";
 import { smithIronPlateCuirass } from "./production/smithing/smith-iron-plate-cuirass";
 import { smithIronPlateGreaves } from "./production/smithing/smith-iron-plate-greaves";
 import { smithIronSword } from "./production/smithing/smith-iron-sword";
@@ -197,10 +206,12 @@ import { smithSilversteelFullHelm } from "./production/smithing/smith-silverstee
 import { smithSilversteelGauntlets } from "./production/smithing/smith-silversteel-gauntlets";
 import { smithSilversteelGreatBattleaxe } from "./production/smithing/smith-silversteel-great-battleaxe";
 import { smithSilversteelGreatSword } from "./production/smithing/smith-silversteel-great-sword";
+import { smithSilversteelHatchet } from "./production/smithing/smith-silversteel-hatchet";
 import { smithSilversteelHelmet } from "./production/smithing/smith-silversteel-helmet";
 import { smithSilversteelLongSword } from "./production/smithing/smith-silversteel-long-sword";
 import { smithSilversteelMailLeggings } from "./production/smithing/smith-silversteel-mail-leggings";
 import { smithSilversteelMailShirt } from "./production/smithing/smith-silversteel-mail-shirt";
+import { smithSilversteelPickaxe } from "./production/smithing/smith-silversteel-pickaxe";
 import { smithSilversteelPlateCuirass } from "./production/smithing/smith-silversteel-plate-cuirass";
 import { smithSilversteelPlateGreaves } from "./production/smithing/smith-silversteel-plate-greaves";
 import { smithSilversteelSword } from "./production/smithing/smith-silversteel-sword";
@@ -210,18 +221,25 @@ import { smithSteelFullHelm } from "./production/smithing/smith-steel-full-helm"
 import { smithSteelGauntlets } from "./production/smithing/smith-steel-gauntlets";
 import { smithSteelGreatBattleaxe } from "./production/smithing/smith-steel-great-battleaxe";
 import { smithSteelGreatSword } from "./production/smithing/smith-steel-great-sword";
+import { smithSteelHatchet } from "./production/smithing/smith-steel-hatchet";
 import { smithSteelHelmet } from "./production/smithing/smith-steel-helmet";
 import { smithSteelLongSword } from "./production/smithing/smith-steel-long-sword";
 import { smithSteelMailLeggings } from "./production/smithing/smith-steel-mail-leggings";
 import { smithSteelMailShirt } from "./production/smithing/smith-steel-mail-shirt";
+import { smithSteelPickaxe } from "./production/smithing/smith-steel-pickaxe";
 import { smithSteelPlateCuirass } from "./production/smithing/smith-steel-plate-cuirass";
 import { smithSteelPlateGreaves } from "./production/smithing/smith-steel-plate-greaves";
 import { smithSteelSword } from "./production/smithing/smith-steel-sword";
 import { craftArrowShafts } from "./production/woodworking/craft-arrow-shafts";
+import { craftBirchHandle } from "./production/woodworking/craft-birch-handle";
 import { craftBirchShield } from "./production/woodworking/craft-birch-shield";
+import { craftElderwoodHandle } from "./production/woodworking/craft-elderwood-handle";
 import { craftElderwoodShield } from "./production/woodworking/craft-elderwood-shield";
+import { craftIronwoodHandle } from "./production/woodworking/craft-ironwood-handle";
 import { craftIronwoodShield } from "./production/woodworking/craft-ironwood-shield";
+import { craftOakHandle } from "./production/woodworking/craft-oak-handle";
 import { craftOakShield } from "./production/woodworking/craft-oak-shield";
+import { craftPineHandle } from "./production/woodworking/craft-pine-handle";
 import { craftPineShield } from "./production/woodworking/craft-pine-shield";
 import { craftReinforcedBirchShield } from "./production/woodworking/craft-reinforced-birch-shield";
 import { craftReinforcedElderwoodShield } from "./production/woodworking/craft-reinforced-elderwood-shield";
@@ -230,7 +248,9 @@ import { craftReinforcedOakShield } from "./production/woodworking/craft-reinfor
 import { craftReinforcedPineShield } from "./production/woodworking/craft-reinforced-pine-shield";
 import { craftReinforcedWillowShield } from "./production/woodworking/craft-reinforced-willow-shield";
 import { craftReinforcedYewShield } from "./production/woodworking/craft-reinforced-yew-shield";
+import { craftWillowHandle } from "./production/woodworking/craft-willow-handle";
 import { craftWillowShield } from "./production/woodworking/craft-willow-shield";
+import { craftYewHandle } from "./production/woodworking/craft-yew-handle";
 import { craftYewShield } from "./production/woodworking/craft-yew-shield";
 import { craftBirchPlank } from "./production/woodworking/make-birch-plank";
 import { craftElderwoodPlank } from "./production/woodworking/make-elderwood-plank";
@@ -480,4 +500,24 @@ export const activities = [
   fightGrjotarr,
   fightHrimnir,
   fightVarkadr,
+  craftBirchHandle,
+  smithBrassPickaxe,
+  craftOakHandle,
+  smithIronPickaxe,
+  smithIronHatchet,
+  craftWillowHandle,
+  smithSteelPickaxe,
+  smithSteelHatchet,
+  craftPineHandle,
+  smithSilversteelPickaxe,
+  smithSilversteelHatchet,
+  craftYewHandle,
+  smithBlackIronPickaxe,
+  smithBlackIronHatchet,
+  craftIronwoodHandle,
+  smithFrostsilverPickaxe,
+  smithFrostsilverHatchet,
+  craftElderwoodHandle,
+  smithEmbersteelPickaxe,
+  smithEmbersteelHatchet,
 ] satisfies ActivityDefinition[];
