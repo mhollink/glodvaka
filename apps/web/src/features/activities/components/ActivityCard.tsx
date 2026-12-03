@@ -4,10 +4,7 @@ import {
   getUnmetSkillRequirements,
   type SkillProgress,
 } from "@glodvaka/domain";
-import {
-  getEffectiveActivityDuration,
-  getGatheringSpeedMultiplier,
-} from "@glodvaka/engine";
+import { getEffectiveActivityDuration } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
@@ -203,45 +200,34 @@ function ActivityStatistics({ entry, equipment }: ActivityStatisticsProps) {
     gameContent.items,
   );
 
-  const speedMultiplier = getGatheringSpeedMultiplier(
-    activity,
-    equipment,
-    gameContent.items,
-  );
-
   const boosted = durationMs < activity.durationMs;
 
   return (
-    <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-        {boosted && (
-          <Typography
-            variant="body2"
-            color="textSecondary"
-            sx={{ textDecoration: "line-through" }}
-          >
-            {formatActionDuration(activity.durationMs)}
-          </Typography>
-        )}
-
+    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+      {boosted && (
         <Typography
           variant="body2"
-          color={boosted ? "success" : "textSecondary"}
+          color="textSecondary"
+          sx={{ textDecoration: "line-through" }}
+          component="span"
         >
-          {formatActionDuration(durationMs)} per action
+          {formatActionDuration(activity.durationMs)}
         </Typography>
+      )}
 
-        {boosted && (
-          <Chip
-            size="small"
-            variant="outlined"
-            color="success"
-            label={`+${((speedMultiplier - 1) * 100).toFixed(2)}%`}
-          />
-        )}
-      </Stack>
+      <Typography
+        variant="body2"
+        color={boosted ? "success" : "textSecondary"}
+        component="span"
+      >
+        {formatActionDuration(durationMs)}
+      </Typography>
 
-      <Typography variant="body2" color="success">
+      <Typography variant="body2" color="textSecondary" component="span">
+        per action
+      </Typography>
+
+      <Typography variant="body2" color="textSecondary" component="span">
         +{activity.experiencePerAction} XP
       </Typography>
     </Stack>

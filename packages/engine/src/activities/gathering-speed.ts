@@ -4,7 +4,7 @@ import type {
   ItemDefinition,
 } from "@glodvaka/domain";
 
-const TOOL_TIER_SPEED_MULTIPLIER = 1.05;
+const TOOL_TIER_SPEED_MULTIPLIER = 1.1;
 
 export function getGatheringSpeedMultiplier(
   activity: ActivityDefinition,
