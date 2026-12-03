@@ -1,5 +1,13 @@
-import type { ActivityDefinition, ActivitySession } from "@glodvaka/domain";
-import { BANKING_DURATION_MS } from "@glodvaka/engine";
+import { gameContent } from "@glodvaka/content";
+import type {
+  ActivityDefinition,
+  ActivitySession,
+  Equipment,
+} from "@glodvaka/domain";
+import {
+  BANKING_DURATION_MS,
+  getEffectiveActivityDuration,
+} from "@glodvaka/engine";
 
 export interface ActivityPresentation {
   readonly label: string;
@@ -10,6 +18,7 @@ export interface ActivityPresentation {
 function getPhaseDuration(
   session: ActivitySession,
   activity: ActivityDefinition | undefined,
+  equipment: Equipment,
 ): number | undefined {
   switch (session.phase) {
     case "banking":
@@ -21,7 +30,7 @@ function getPhaseDuration(
 
     case "working":
       return activity && activity.kind !== "combat"
-        ? activity.durationMs
+        ? getEffectiveActivityDuration(activity, equipment, gameContent.items)
         : undefined;
   }
 }
@@ -57,6 +66,7 @@ function getPhaseLabel(
 export function getActivityPresentation(
   session: ActivitySession,
   activity: ActivityDefinition | undefined,
+  equipment: Equipment = {},
 ): ActivityPresentation {
   if (session.status === "blocked") {
     return {
@@ -66,7 +76,7 @@ export function getActivityPresentation(
     };
   }
 
-  const duration = getPhaseDuration(session, activity);
+  const duration = getPhaseDuration(session, activity, equipment);
   const label = getPhaseLabel(session, activity);
 
   if (duration === undefined || duration <= 0) {

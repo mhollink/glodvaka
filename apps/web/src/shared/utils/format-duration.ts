@@ -15,3 +15,7 @@ export function formatDuration(milliseconds: number): string {
 
   return `${minutes}m ${remainder}s`;
 }
+
+export function formatActionDuration(durationMs: number): string {
+  return `${Number((durationMs / 1_000).toFixed(2))}s`;
+}

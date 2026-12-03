@@ -3,6 +3,7 @@ import {
   type EquipmentDefinition,
   getUnmetSkillRequirements,
 } from "@glodvaka/domain";
+import { getToolSpeedMultiplier } from "@glodvaka/engine";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { selectSkills, useGameStore } from "@/game";
@@ -67,14 +68,24 @@ export function EquipmentBonuses({ equipment }: Props) {
       )}
 
       {equipment.kind === "tool" && (
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <SkillIcon skillId={equipment.skillId} size={20} />
+        <>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <SkillIcon skillId={equipment.skillId} size={20} />
 
-          <Typography variant="body2">
-            {gameContent.skills[equipment.skillId]?.name ?? equipment.skillId}{" "}
-            tool
-          </Typography>
-        </Stack>
+            <Typography variant="body2">
+              {gameContent.skills[equipment.skillId]?.name ?? equipment.skillId}{" "}
+              tool
+            </Typography>
+          </Stack>
+
+          <BonusRow
+            label="Gathering speed"
+            value={signedPercentage.format(
+              getToolSpeedMultiplier(equipment.tier) - 1,
+            )}
+            negative={false}
+          />
+        </>
       )}
 
       {rows.map(({ label, value }) => (

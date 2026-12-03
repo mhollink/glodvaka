@@ -167,7 +167,11 @@ export function ActiveActivity() {
         {expanded && <ActivityTimeline stages={stages} combat={isCombat} />}
 
         {!encounter && (
-          <ActivityPhaseProgress session={session} activity={activity} />
+          <ActivityPhaseProgress
+            session={session}
+            activity={activity}
+            equipment={character.equipment}
+          />
         )}
 
         {blocked && (
