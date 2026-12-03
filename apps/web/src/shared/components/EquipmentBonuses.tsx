@@ -58,9 +58,11 @@ export function EquipmentBonuses({ equipment }: Props) {
             {equipment.attackType} weapon
           </Typography>
 
-          <Typography variant="body2" color="textSecondary">
-            Attack interval: {equipment.attackIntervalMs / 1_000}s
-          </Typography>
+          <BonusRow
+            label="Attack interval"
+            value={`${equipment.attackIntervalMs / 1_000}s`}
+            negative={false}
+          ></BonusRow>
         </>
       )}
 
