@@ -29,6 +29,12 @@ export const mountainBandit = {
         success: fixedDrop("iron-ingot"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 64,
+        success: fixedDrop("steel-pickaxe"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

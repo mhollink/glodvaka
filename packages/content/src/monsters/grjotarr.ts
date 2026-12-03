@@ -37,8 +37,15 @@ export const grjotarr = {
       },
       {
         kind: "conditional",
-        oneIn: 12,
-        success: fixedDrop("uncut-ruby"),
+        oneIn: 4,
+        success: {
+          kind: "weighted",
+          entries: [
+            { weight: 8, reward: fixedDrop("uncut-ruby", 3) },
+            { weight: 8, reward: fixedDrop("uncut-emerald", 3) },
+            { weight: 12, reward: fixedDrop("uncut-amethyst", 1) },
+          ],
+        },
         failure: { kind: "nothing" },
       },
     ],

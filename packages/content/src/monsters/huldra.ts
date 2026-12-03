@@ -28,6 +28,12 @@ export const huldra = {
         success: fixedDrop("huldras-crown"),
         failure: { kind: "nothing" },
       },
+      {
+        kind: "conditional",
+        oneIn: 128,
+        success: fixedDrop("black-iron-hatchet"),
+        failure: { kind: "nothing" },
+      },
     ],
   },
 } satisfies MonsterDefinition;

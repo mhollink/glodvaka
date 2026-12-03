@@ -38,7 +38,7 @@ export const hrimnir = {
       {
         kind: "conditional",
         oneIn: 12,
-        success: fixedDrop("uncut-sapphire"),
+        success: fixedDrop("uncut-hrimstone"),
         failure: { kind: "nothing" },
       },
     ],
