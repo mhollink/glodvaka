@@ -67,7 +67,11 @@ function advanceCombat(
 
   const food = getEncounterFood(runtime);
 
-  if (food && food.quantity === 0) {
+  if (
+    food &&
+    food.quantity === 0 &&
+    runtime.character.currentHitpoints <= food.autoEatThreshold
+  ) {
     travelToBank(runtime);
     return;
   }
@@ -127,7 +131,11 @@ function advanceCombat(
 
   const remainingFood = getEncounterFood(runtime);
 
-  if (remainingFood && remainingFood.quantity === 0) {
+  if (
+    remainingFood &&
+    remainingFood.quantity === 0 &&
+    runtime.character.currentHitpoints <= remainingFood.autoEatThreshold
+  ) {
     travelToBank(runtime);
     return;
   }

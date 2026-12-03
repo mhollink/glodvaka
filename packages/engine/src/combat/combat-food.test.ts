@@ -108,18 +108,28 @@ describe("Combat food logistics", () => {
     expect(result.state.activeActivity?.phase).toBe("travel-to-activity");
   });
 
-  it("returns to the bank after consuming the last food", () => {
-    const result = advanceTestGame(startCombat(1, 10), START + 8_000, content);
+  it("keeps fighting after the last food until healing is needed again", () => {
+    const afterEating = advanceTestGame(
+      startCombat(1, 10),
+      START + 8_000,
+      content,
+    );
 
-    expect(result.summary.itemsConsumed).toEqual({
+    expect(afterEating.summary.itemsConsumed).toEqual({
       [food.id]: 1,
     });
+    expect(afterEating.state.activeActivity?.phase).toBe("working");
+    expect(
+      countInventoryItem(afterEating.state.character.backpack, food.id),
+    ).toBe(0);
 
-    expect(result.state.activeActivity?.phase).toBe("travel-to-bank");
-
-    expect(countInventoryItem(result.state.character.backpack, food.id)).toBe(
-      0,
+    const depleted = advanceTestGame(
+      afterEating.state,
+      START + 12_000,
+      content,
     );
+
+    expect(depleted.state.activeActivity?.phase).toBe("travel-to-bank");
   });
 
   it("withdraws a partial food supply when necessary", () => {
@@ -143,7 +153,7 @@ describe("Combat food logistics", () => {
   });
 
   it("blocks combat when the food supply is exhausted", () => {
-    const result = advanceTestGame(startCombat(1, 0), START + 32_000, content);
+    const result = advanceTestGame(startCombat(1, 0), START + 40_000, content);
 
     expect(result.state.character.nodeId).toBe("test-town");
 
