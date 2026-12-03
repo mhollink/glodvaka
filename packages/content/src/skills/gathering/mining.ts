@@ -5,5 +5,5 @@ export const mining = {
   id: "mining",
   name: "Mining",
   category: "gathering",
-  icon: { name: "pickaxe", color: skillColors.gathering },
+  icon: { name: "mining", color: skillColors.gathering },
 } satisfies SkillDefinition;

@@ -3,6 +3,7 @@ import {
   GiAnimalHide,
   GiArrowFlights,
   GiBarbute,
+  GiBattleAxe,
   GiBerriesBowl,
   GiBestialFangs,
   GiBread,
@@ -29,6 +30,7 @@ import {
   GiShoulderArmor,
   GiStonePile,
   GiTwoHandedSword,
+  GiWarPick,
   GiWoodBeam,
   GiWoodPile,
 } from "react-icons/gi";
@@ -88,7 +90,7 @@ const iconRegistry: Readonly<Record<string, IconType>> = {
 
   // Equipment
   arrow: GiArrowFlights,
-  axe: GiFireAxe,
+  axe: GiBattleAxe,
   "great-axe": GiSharpAxe,
   sword: LuSword,
   "long-sword": GiBroadsword,
@@ -116,10 +118,12 @@ const iconRegistry: Readonly<Record<string, IconType>> = {
   "cooking-pot": LuCookingPot,
   sprout: LuSprout,
   swords: LuSwords,
+  mining: LuPickaxe,
+  woodcutting: LuAxe,
 
   // Tools
-  pickaxe: LuPickaxe,
-  hatchet: LuAxe,
+  pickaxe: GiWarPick,
+  hatchet: GiFireAxe,
   fishnet: GiFishingNet,
 };
 

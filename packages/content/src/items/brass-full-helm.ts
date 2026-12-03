@@ -11,5 +11,6 @@ export const brassFullHelm = {
     bonuses: {
       defense: { melee: 6, ranged: 5, magic: -3 },
     },
+    requirements: [{ skillId: "defense", level: 1 }],
   },
 } satisfies ItemDefinition;

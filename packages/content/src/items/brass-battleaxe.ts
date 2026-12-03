@@ -12,5 +12,6 @@ export const brassBattleaxe = {
     attackType: "melee",
     attackIntervalMs: 3_500,
     bonuses: { maxHit: 4, accuracy: -0.05 },
+    requirements: [{ skillId: "attack", level: 1 }],
   },
 } satisfies ItemDefinition;
