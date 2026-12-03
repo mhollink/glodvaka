@@ -12,6 +12,10 @@ export const gatherSeaLettuce = {
     kind: "all",
     rewards: [
       {
+        kind: "table",
+        tableId: "foraging-herbs",
+      },
+      {
         kind: "fixed",
         drops: [{ itemId: "sea-lettuce", quantity: 1 }],
       },

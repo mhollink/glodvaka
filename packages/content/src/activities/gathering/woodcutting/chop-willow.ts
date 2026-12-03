@@ -9,7 +9,16 @@ export const chopWillow = {
   experiencePerAction: 20,
   requirements: [{ skillId: "woodcutting", level: 30 }],
   rewards: {
-    kind: "fixed",
-    drops: [{ itemId: "willow-log", quantity: 1 }],
+    kind: "all",
+    rewards: [
+      {
+        kind: "table",
+        tableId: "woodcutting-roots",
+      },
+      {
+        kind: "fixed",
+        drops: [{ itemId: "willow-log", quantity: 1 }],
+      },
+    ],
   },
 } satisfies GatheringActivityDefinition;

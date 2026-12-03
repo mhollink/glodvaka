@@ -9,7 +9,16 @@ export const chopPine = {
   experiencePerAction: 40,
   requirements: [{ skillId: "woodcutting", level: 40 }],
   rewards: {
-    kind: "fixed",
-    drops: [{ itemId: "pine-log", quantity: 1 }],
+    kind: "all",
+    rewards: [
+      {
+        kind: "table",
+        tableId: "woodcutting-roots",
+      },
+      {
+        kind: "fixed",
+        drops: [{ itemId: "pine-log", quantity: 1 }],
+      },
+    ],
   },
 } satisfies GatheringActivityDefinition;

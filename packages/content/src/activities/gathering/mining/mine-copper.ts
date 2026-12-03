@@ -12,8 +12,10 @@ export const mineCopper = {
     kind: "all",
     rewards: [
       {
-        kind: "table",
-        tableId: "mining-gems",
+        kind: "conditional",
+        oneIn: 250,
+        success: { kind: "table", tableId: "mining-gems" },
+        failure: { kind: "nothing" },
       },
       {
         kind: "fixed",
