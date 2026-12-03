@@ -4,5 +4,5 @@ export const mooncap = {
   id: "mooncap",
   name: "Mooncap",
   stackable: false,
-  icon: { name: "sprout", color: "#BEC6E2" },
+  icon: { name: "mushroom", color: "#BEC6E2" },
 } satisfies ItemDefinition;

@@ -4,7 +4,7 @@ export const embersteelMailLeggings = {
   id: "embersteel-mail-leggings",
   name: "Embersteel Mail Leggings",
   stackable: false,
-  icon: { name: "mail", color: "#D85D39" },
+  icon: { name: "mail-legs", color: "#D85D39" },
   equipment: {
     kind: "wearable",
     slot: "legs",

@@ -4,7 +4,7 @@ export const frostsilverPlateCuirass = {
   id: "frostsilver-plate-cuirass",
   name: "Frostsilver Plate Cuirass",
   stackable: false,
-  icon: { name: "mail", color: "#A8D9EE" },
+  icon: { name: "plate-body", color: "#A8D9EE" },
   equipment: {
     kind: "wearable",
     slot: "chest",

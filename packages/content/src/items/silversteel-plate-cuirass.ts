@@ -4,7 +4,7 @@ export const silversteelPlateCuirass = {
   id: "silversteel-plate-cuirass",
   name: "Silversteel Plate Cuirass",
   stackable: false,
-  icon: { name: "mail", color: "#D3DCEB" },
+  icon: { name: "plate-body", color: "#D3DCEB" },
   equipment: {
     kind: "wearable",
     slot: "chest",

@@ -4,7 +4,7 @@ export const steelGauntlets = {
   id: "steel-gauntlets",
   name: "Steel Gauntlets",
   stackable: false,
-  icon: { name: "mail", color: "#8997A6" },
+  icon: { name: "gloves", color: "#8997A6" },
   equipment: {
     kind: "wearable",
     slot: "gloves",

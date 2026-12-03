@@ -4,7 +4,7 @@ export const frostsilverPlateGreaves = {
   id: "frostsilver-plate-greaves",
   name: "Frostsilver Plate Greaves",
   stackable: false,
-  icon: { name: "mail", color: "#A8D9EE" },
+  icon: { name: "plate-legs", color: "#A8D9EE" },
   equipment: {
     kind: "wearable",
     slot: "legs",

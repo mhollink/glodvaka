@@ -4,5 +4,5 @@ export const huldrasCrown = {
   id: "huldras-crown",
   name: "Huldra's Crown",
   stackable: false,
-  icon: { name: "sprout", color: "#BDA567" },
+  icon: { name: "mushroom", color: "#BDA567" },
 } satisfies ItemDefinition;

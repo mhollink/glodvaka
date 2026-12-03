@@ -4,7 +4,7 @@ export const steelMailShirt = {
   id: "steel-mail-shirt",
   name: "Steel Mail Shirt",
   stackable: false,
-  icon: { name: "mail", color: "#8997A6" },
+  icon: { name: "mail-shirt", color: "#8997A6" },
   equipment: {
     kind: "wearable",
     slot: "chest",

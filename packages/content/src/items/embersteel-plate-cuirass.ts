@@ -4,7 +4,7 @@ export const embersteelPlateCuirass = {
   id: "embersteel-plate-cuirass",
   name: "Embersteel Plate Cuirass",
   stackable: false,
-  icon: { name: "mail", color: "#D85D39" },
+  icon: { name: "plate-body", color: "#D85D39" },
   equipment: {
     kind: "wearable",
     slot: "chest",

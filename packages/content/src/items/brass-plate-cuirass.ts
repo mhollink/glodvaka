@@ -4,7 +4,7 @@ export const brassPlateCuirass = {
   id: "brass-plate-cuirass",
   name: "Brass Plate Cuirass",
   stackable: false,
-  icon: { name: "mail", color: "#D5AC70" },
+  icon: { name: "plate-body", color: "#D5AC70" },
   equipment: {
     kind: "wearable",
     slot: "chest",

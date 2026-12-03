@@ -4,5 +4,5 @@ export const dulse = {
   id: "dulse",
   name: "Dulse",
   stackable: false,
-  icon: { name: "sprout", color: "#A85768" },
+  icon: { name: "mushroom", color: "#A85768" },
 } satisfies ItemDefinition;

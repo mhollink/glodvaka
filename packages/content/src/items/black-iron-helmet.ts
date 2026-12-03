@@ -4,7 +4,7 @@ export const blackIronHelmet = {
   id: "black-iron-helmet",
   name: "Black Iron Open Helm",
   stackable: false,
-  icon: { name: "helmet", color: "#4D515C" },
+  icon: { name: "helm", color: "#4D515C" },
   equipment: {
     kind: "wearable",
     slot: "head",

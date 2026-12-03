@@ -4,7 +4,7 @@ export const frostsilverHelmet = {
   id: "frostsilver-helmet",
   name: "Frostsilver Open Helm",
   stackable: false,
-  icon: { name: "helmet", color: "#A8D9EE" },
+  icon: { name: "helm", color: "#A8D9EE" },
   equipment: {
     kind: "wearable",
     slot: "head",
