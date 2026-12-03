@@ -4,6 +4,11 @@ import { executeGameCommand } from "./commands/execute-command";
 import { simulateGame } from "./simulation";
 import type { GameCommand, SimulationResult } from "./simulation-types";
 
+export {
+  getEffectiveActivityDuration,
+  getGatheringSpeedMultiplier,
+  getToolSpeedMultiplier,
+} from "./activities/gathering-speed";
 export { isActivityAvailableAtNode } from "./activities/shared/resolve-activity";
 export { getCombatFoodCapacity } from "./combat/combat-food";
 export { getPlayerCombatStats } from "./combat/player-stats";
