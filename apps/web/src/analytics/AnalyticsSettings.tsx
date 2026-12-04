@@ -1,7 +1,6 @@
 import { FormHelperText } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
-import Divider from "@mui/material/Divider";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
@@ -13,12 +12,10 @@ import {
   analyticsEnabled,
   setAnalyticsEnabled,
 } from "./posthog";
-import { useScreenView } from "./use-screen-view";
 
 export function AnalyticsSettings() {
   const [enabled, setEnabled] = useState(() => analyticsEnabled());
   const [error, setError] = useState(false);
-  useScreenView("settings");
 
   function changeConsent(checked: boolean): void {
     try {
@@ -35,12 +32,6 @@ export function AnalyticsSettings() {
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h5" component="h1">
-        Settings
-      </Typography>
-
-      <Divider />
-
       <Typography variant="h6" component="h2">
         Privacy
       </Typography>

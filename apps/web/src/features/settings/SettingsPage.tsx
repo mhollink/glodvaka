@@ -1,0 +1,26 @@
+import Divider from "@mui/material/Divider";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { AnalyticsSettings } from "@/analytics/AnalyticsSettings";
+import { useScreenView } from "@/analytics/use-screen-view";
+import { CelebrationSettings } from "@/features/celebrations/components/CelebrationSettings";
+
+export function SettingsPage() {
+  useScreenView("settings");
+
+  return (
+    <Stack spacing={2}>
+      <Typography variant="h5" component="h1">
+        Settings
+      </Typography>
+
+      <Divider />
+
+      <CelebrationSettings />
+
+      <Divider />
+
+      <AnalyticsSettings />
+    </Stack>
+  );
+}
