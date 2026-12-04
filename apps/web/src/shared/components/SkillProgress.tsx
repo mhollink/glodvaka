@@ -31,7 +31,8 @@ export function SkillProgress({
         sx={{
           height: showDetails ? 6 : 3,
           "& .MuiLinearProgress-bar": {
-            bgcolor: color ?? "primary.main",
+            bgcolor:
+              remaining === null ? "primary.light" : (color ?? "primary.main"),
           },
         }}
       />
@@ -51,7 +52,7 @@ export function SkillProgress({
 
           <Typography variant="caption" color="textSecondary">
             {remaining === null
-              ? "Maximum level reached"
+              ? "Mastered"
               : `${remaining.toLocaleString()} XP until next level`}
           </Typography>
         </Stack>

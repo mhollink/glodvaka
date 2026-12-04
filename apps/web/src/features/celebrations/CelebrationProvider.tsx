@@ -10,14 +10,16 @@ import levelUpSound from "@/assets/audio/level-up.ogg?url";
 import type { GameStoreApi } from "@/game";
 import { CelebrationContext } from "./celebration-context";
 import {
-  type CelebrationIntensity,
-  getCelebrationIntensity,
+  type Celebration,
+  getLevelUpCelebration,
 } from "./celebration-intensity";
 import {
   type CelebrationPreferences,
   loadCelebrationPreferences,
   saveCelebrationPreferences,
 } from "./celebration-preferences";
+import { canReplaceCelebration } from "./celebration-presets";
+import { CelebrationAnnouncement } from "./components/CelebrationAnnouncement";
 import { EmberOverlay } from "./components/EmberOverlay";
 import { subscribeToLevelUps } from "./level-up-observer";
 
@@ -25,9 +27,8 @@ type Props = PropsWithChildren<{
   readonly store: GameStoreApi;
 }>;
 
-interface ActiveCelebration {
+interface ActiveCelebration extends Celebration {
   readonly id: number;
-  readonly intensity: CelebrationIntensity;
 }
 
 export function CelebrationProvider({ store, children }: Props) {
@@ -36,6 +37,7 @@ export function CelebrationProvider({ store, children }: Props) {
   const preferencesRef = useRef(preferences);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sequence = useRef(0);
+  const activeRef = useRef<ActiveCelebration | null>(null);
 
   const [active, setActive] = useState<ActiveCelebration | null>(null);
 
@@ -52,6 +54,7 @@ export function CelebrationProvider({ store, children }: Props) {
       saveCelebrationPreferences(updated);
 
       if (!updated.effects) {
+        activeRef.current = null;
         setActive(null);
       }
 
@@ -66,7 +69,13 @@ export function CelebrationProvider({ store, children }: Props) {
     [],
   );
 
-  const celebrate = useCallback((intensity: CelebrationIntensity) => {
+  const celebrate = useCallback((celebration: Celebration) => {
+    const previous = activeRef.current;
+    if (
+      previous &&
+      !canReplaceCelebration(previous.intensity, celebration.intensity)
+    )
+      return;
     const current = preferencesRef.current;
 
     const reducedMotion = window.matchMedia(
@@ -74,10 +83,9 @@ export function CelebrationProvider({ store, children }: Props) {
     ).matches;
 
     if (current.effects && !reducedMotion) {
-      setActive({
-        id: ++sequence.current,
-        intensity,
-      });
+      const next = { ...celebration, id: ++sequence.current };
+      activeRef.current = next;
+      setActive(next);
     }
 
     if (current.sound && current.volume > 0) {
@@ -97,14 +105,17 @@ export function CelebrationProvider({ store, children }: Props) {
   }, []);
 
   const complete = useCallback((id: number) => {
-    setActive((current) => (current?.id === id ? null : current));
+    if (activeRef.current?.id === id) {
+      activeRef.current = null;
+      setActive(null);
+    }
   }, []);
 
   useEffect(() => {
     const unsubscribe = subscribeToLevelUps(
       store,
       (changes) => {
-        celebrate(getCelebrationIntensity(changes));
+        celebrate(getLevelUpCelebration(changes));
       },
       () => document.visibilityState === "visible",
     );
@@ -131,12 +142,14 @@ export function CelebrationProvider({ store, children }: Props) {
       {children}
 
       {active && (
-        <EmberOverlay
-          key={active.id}
-          id={active.id}
-          intensity={active.intensity}
-          onComplete={complete}
-        />
+        <div key={active.id}>
+          <EmberOverlay
+            id={active.id}
+            intensity={active.intensity}
+            onComplete={complete}
+          />
+          <CelebrationAnnouncement celebration={active} />
+        </div>
       )}
     </CelebrationContext.Provider>
   );

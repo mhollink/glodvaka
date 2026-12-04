@@ -5,8 +5,16 @@ import Slider from "@mui/material/Slider";
 import Stack from "@mui/material/Stack";
 import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
-import type { CelebrationIntensity } from "@/features/celebrations/celebration-intensity.ts";
 import { useCelebration } from "../celebration-context";
+import type { Celebration } from "../celebration-intensity";
+
+const PREVIEWS = [
+  { intensity: "normal", skillIds: [] },
+  { intensity: "notable", milestone: 25, skillIds: ["woodcutting"] },
+  { intensity: "major", milestone: 50, skillIds: ["woodcutting"] },
+  { intensity: "epic", milestone: 75, skillIds: ["woodcutting"] },
+  { intensity: "legendary", milestone: 99, skillIds: ["woodcutting"] },
+] as const satisfies readonly Celebration[];
 
 export function CelebrationSettings() {
   const { preferences, updatePreferences, celebrate } = useCelebration();
@@ -69,13 +77,15 @@ export function CelebrationSettings() {
 
       {import.meta.env.DEV && (
         <ButtonGroup>
-          {["normal", "notable", "major", "epic", "legendary"].map(
-            (intensity: CelebrationIntensity) => (
-              <Button variant="outlined" onClick={() => celebrate(intensity)}>
-                Preview {intensity}
-              </Button>
-            ),
-          )}
+          {PREVIEWS.map((preview) => (
+            <Button
+              key={preview.intensity}
+              variant="outlined"
+              onClick={() => celebrate(preview)}
+            >
+              Preview {preview.intensity}
+            </Button>
+          ))}
         </ButtonGroup>
       )}
     </Stack>

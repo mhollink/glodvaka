@@ -1,3 +1,4 @@
+import { MAX_SKILL_LEVEL, type SkillId } from "@glodvaka/domain";
 import type { LevelChanges } from "@/game";
 
 export type CelebrationIntensity =
@@ -8,7 +9,7 @@ export type CelebrationIntensity =
   | "legendary";
 
 const MILESTONES = [
-  { level: 99, intensity: "legendary" },
+  { level: MAX_SKILL_LEVEL, intensity: "legendary" },
   { level: 75, intensity: "epic" },
   { level: 50, intensity: "major" },
   { level: 25, intensity: "notable" },
@@ -17,21 +18,35 @@ const MILESTONES = [
   intensity: CelebrationIntensity;
 }[];
 
+export interface Celebration {
+  readonly intensity: CelebrationIntensity;
+  readonly milestone?: number;
+  readonly skillIds: readonly SkillId[];
+}
+
+export function getLevelUpCelebration(changes: LevelChanges): Celebration {
+  for (const milestone of MILESTONES) {
+    const skillIds = Object.keys(changes).filter((skillId) => {
+      const change = changes[skillId];
+      return (
+        change !== undefined &&
+        change.previousLevel < milestone.level &&
+        change.currentLevel >= milestone.level
+      );
+    });
+    if (skillIds.length > 0) {
+      return {
+        intensity: milestone.intensity,
+        milestone: milestone.level,
+        skillIds,
+      };
+    }
+  }
+  return { intensity: "normal", skillIds: [] };
+}
+
 export function getCelebrationIntensity(
   changes: LevelChanges,
 ): CelebrationIntensity {
-  for (const milestone of MILESTONES) {
-    const reached = Object.values(changes).some(
-      (change) =>
-        change &&
-        change.previousLevel < milestone.level &&
-        change.currentLevel >= milestone.level,
-    );
-
-    if (reached) {
-      return milestone.intensity;
-    }
-  }
-
-  return "normal";
+  return getLevelUpCelebration(changes).intensity;
 }

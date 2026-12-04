@@ -1,4 +1,8 @@
-import { levelForExperience, type SkillDefinition } from "@glodvaka/domain";
+import {
+  levelForExperience,
+  MAX_SKILL_LEVEL,
+  type SkillDefinition,
+} from "@glodvaka/domain";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
@@ -7,6 +11,7 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import { LuAward } from "react-icons/lu";
 import {
   type ActivityCatalogEntry,
   getActivitiesForSkill,
@@ -26,6 +31,7 @@ export function SkillOverview({ skill, catalog }: Props) {
   const experience = useGameStore(selectSkillExperience(skill.id)) ?? 0;
 
   const level = levelForExperience(experience);
+  const mastered = level === MAX_SKILL_LEVEL;
 
   const [tab, setTab] = useState<"activities" | "unlocks">("activities");
 
@@ -33,7 +39,10 @@ export function SkillOverview({ skill, catalog }: Props) {
 
   return (
     <Stack spacing={2}>
-      <Paper variant="outlined" sx={{ p: 3 }}>
+      <Paper
+        variant="outlined"
+        sx={{ p: 3, borderColor: mastered ? "primary.dark" : undefined }}
+      >
         <Stack spacing={2}>
           <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
             <Box
@@ -54,8 +63,12 @@ export function SkillOverview({ skill, catalog }: Props) {
                 {skill.name}
               </Typography>
 
-              <Typography color="textSecondary">Level {level}</Typography>
+              <Typography color={mastered ? "primary.light" : "textSecondary"}>
+                Level {level}
+                {mastered ? " · Mastered" : ""}
+              </Typography>
             </Box>
+            {mastered && <LuAward size={28} color="#FFD085" aria-hidden />}
           </Stack>
 
           <SkillProgress
