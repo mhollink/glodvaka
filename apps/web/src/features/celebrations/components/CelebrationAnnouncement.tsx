@@ -1,5 +1,6 @@
 import { gameContent } from "@glodvaka/content";
 import Box from "@mui/material/Box";
+import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { LuAward } from "react-icons/lu";
@@ -12,8 +13,14 @@ interface Props {
 }
 
 export function CelebrationAnnouncement({ celebration }: Props) {
-  const { intensity, milestone, skillIds } = celebration;
+  const { intensity, milestones } = celebration;
+  const milestone = milestones[0]?.level;
   if (intensity === "normal" || milestone === undefined) return null;
+
+  const skillIds = milestones
+    .filter(({ level }) => level === milestone)
+    .map(({ skillId }) => skillId);
+  const additional = milestones.filter(({ level }) => level !== milestone);
   const preset = CELEBRATION_PRESETS[intensity];
   const mastery = intensity === "legendary";
   const ornate = mastery || intensity === "epic";
@@ -134,6 +141,43 @@ export function CelebrationAnnouncement({ celebration }: Props) {
           >
             The flame within you burns eternal.
           </Typography>
+        )}
+        {additional.length > 0 && (
+          <Stack spacing={0.75} sx={{ width: "100%", pt: 1 }}>
+            <Divider />
+            <Typography variant="overline" color="textSecondary">
+              Additional milestones reached
+            </Typography>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+                gap: 1,
+                textAlign: "left",
+              }}
+            >
+              {additional.map(({ skillId, level }) => (
+                <Stack
+                  key={skillId}
+                  direction="row"
+                  spacing={0.75}
+                  sx={{ alignItems: "center", minWidth: 0 }}
+                >
+                  <SkillIcon skillId={skillId} size={20} />
+                  <Typography
+                    variant="body2"
+                    color="textPrimary"
+                    sx={{ flex: 1, overflowWrap: "anywhere" }}
+                  >
+                    {gameContent.skills[skillId]?.name ?? skillId}
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                    {level}
+                  </Typography>
+                </Stack>
+              ))}
+            </Box>
+          </Stack>
         )}
       </Stack>
     </Box>

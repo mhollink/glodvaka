@@ -18,31 +18,36 @@ const MILESTONES = [
   intensity: CelebrationIntensity;
 }[];
 
+export interface SkillMilestone {
+  readonly skillId: SkillId;
+  readonly level: number;
+}
+
 export interface Celebration {
   readonly intensity: CelebrationIntensity;
-  readonly milestone?: number;
-  readonly skillIds: readonly SkillId[];
+  /** Highest newly crossed milestone per skill, ordered highest first. */
+  readonly milestones: readonly SkillMilestone[];
 }
 
 export function getLevelUpCelebration(changes: LevelChanges): Celebration {
-  for (const milestone of MILESTONES) {
-    const skillIds = Object.keys(changes).filter((skillId) => {
-      const change = changes[skillId];
-      return (
-        change !== undefined &&
-        change.previousLevel < milestone.level &&
-        change.currentLevel >= milestone.level
+  const milestones = Object.entries(changes)
+    .flatMap(([skillId, change]) => {
+      if (!change) return [];
+
+      const milestone = MILESTONES.find(
+        ({ level }) =>
+          change.previousLevel < level && change.currentLevel >= level,
       );
-    });
-    if (skillIds.length > 0) {
-      return {
-        intensity: milestone.intensity,
-        milestone: milestone.level,
-        skillIds,
-      };
-    }
-  }
-  return { intensity: "normal", skillIds: [] };
+
+      return milestone ? [{ skillId, level: milestone.level }] : [];
+    })
+    .sort((a, b) => b.level - a.level);
+
+  const intensity =
+    MILESTONES.find(({ level }) => level === milestones[0]?.level)?.intensity ??
+    "normal";
+
+  return { intensity, milestones };
 }
 
 export function getCelebrationIntensity(

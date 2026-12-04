@@ -9,11 +9,23 @@ import { useCelebration } from "../celebration-context";
 import type { Celebration } from "../celebration-intensity";
 
 const PREVIEWS = [
-  { intensity: "normal", skillIds: [] },
-  { intensity: "notable", milestone: 25, skillIds: ["woodcutting"] },
-  { intensity: "major", milestone: 50, skillIds: ["woodcutting"] },
-  { intensity: "epic", milestone: 75, skillIds: ["woodcutting"] },
-  { intensity: "legendary", milestone: 99, skillIds: ["woodcutting"] },
+  { intensity: "normal", milestones: [] },
+  {
+    intensity: "notable",
+    milestones: [{ skillId: "woodcutting", level: 25 }],
+  },
+  {
+    intensity: "major",
+    milestones: [{ skillId: "woodcutting", level: 50 }],
+  },
+  {
+    intensity: "epic",
+    milestones: [{ skillId: "woodcutting", level: 75 }],
+  },
+  {
+    intensity: "legendary",
+    milestones: [{ skillId: "woodcutting", level: 99 }],
+  },
 ] as const satisfies readonly Celebration[];
 
 export function CelebrationSettings() {
@@ -76,17 +88,34 @@ export function CelebrationSettings() {
       </FormHelperText>
 
       {import.meta.env.DEV && (
-        <ButtonGroup>
-          {PREVIEWS.map((preview) => (
-            <Button
-              key={preview.intensity}
-              variant="outlined"
-              onClick={() => celebrate(preview)}
-            >
-              Preview {preview.intensity}
-            </Button>
-          ))}
-        </ButtonGroup>
+        <Stack spacing={1}>
+          <ButtonGroup>
+            {PREVIEWS.map((preview) => (
+              <Button
+                key={preview.intensity}
+                variant="outlined"
+                onClick={() => celebrate(preview)}
+              >
+                Preview {preview.intensity}
+              </Button>
+            ))}
+          </ButtonGroup>
+          <Button
+            variant="outlined"
+            onClick={() =>
+              celebrate({
+                intensity: "legendary",
+                milestones: [
+                  { skillId: "constitution", level: 99 },
+                  { skillId: "attack", level: 50 },
+                  { skillId: "strength", level: 25 },
+                ],
+              })
+            }
+          >
+            Preview mixed milestones
+          </Button>
+        </Stack>
       )}
     </Stack>
   );
