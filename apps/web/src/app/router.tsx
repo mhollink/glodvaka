@@ -1,9 +1,9 @@
 import { Navigate, Route, Routes } from "react-router";
-import { AnalyticsSettings } from "@/analytics/AnalyticsSettings";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { BankPage } from "@/features/bank/BankPage";
 import { EquipmentPage } from "@/features/equipment/EquipmentPage.tsx";
 import { InventoryPage } from "@/features/inventory/InventoryPage";
+import { SettingsPage } from "@/features/settings/SettingsPage.tsx";
 import { SkillsPage } from "@/features/skills/SkillsPage";
 import { WorldPage } from "@/features/world/WorldPage.tsx";
 import { PlaceholderPage } from "@/shared/components/PlaceholderPage";
@@ -23,7 +23,7 @@ export function AppRouter() {
 
         <Route path="journal" element={<JournalPage />} />
 
-        <Route path="settings" element={<AnalyticsSettings />} />
+        <Route path="settings" element={<SettingsPage />} />
 
         <Route
           path="*"
