@@ -89,7 +89,7 @@ export function CelebrationSettings() {
 
       {import.meta.env.DEV && (
         <Stack spacing={1}>
-          <ButtonGroup>
+          <ButtonGroup fullWidth>
             {PREVIEWS.map((preview) => (
               <Button
                 key={preview.intensity}
@@ -99,22 +99,23 @@ export function CelebrationSettings() {
                 Preview {preview.intensity}
               </Button>
             ))}
+
+            <Button
+              variant="outlined"
+              onClick={() =>
+                celebrate({
+                  intensity: "legendary",
+                  milestones: [
+                    { skillId: "constitution", level: 99 },
+                    { skillId: "attack", level: 50 },
+                    { skillId: "strength", level: 25 },
+                  ],
+                })
+              }
+            >
+              Preview mixed milestones
+            </Button>
           </ButtonGroup>
-          <Button
-            variant="outlined"
-            onClick={() =>
-              celebrate({
-                intensity: "legendary",
-                milestones: [
-                  { skillId: "constitution", level: 99 },
-                  { skillId: "attack", level: 50 },
-                  { skillId: "strength", level: 25 },
-                ],
-              })
-            }
-          >
-            Preview mixed milestones
-          </Button>
         </Stack>
       )}
     </Stack>
