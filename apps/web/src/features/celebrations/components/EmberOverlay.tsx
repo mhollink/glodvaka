@@ -11,11 +11,11 @@ const PARTICLE_COLORS = [
 ] as const;
 
 const PRESETS = {
-  normal: { count: 184, duration: 2 },
-  notable: { count: 56, duration: 3 },
-  major: { count: 80, duration: 5 },
-  epic: { count: 120, duration: 7 },
-  legendary: { count: 160, duration: 10 },
+  normal: { count: 100, duration: 1.6 },
+  notable: { count: 120, duration: 2 },
+  major: { count: 200, duration: 2.5 },
+  epic: { count: 300, duration: 3 },
+  legendary: { count: 560, duration: 8 },
 } satisfies Record<CelebrationIntensity, { count: number; duration: number }>;
 
 interface Props {

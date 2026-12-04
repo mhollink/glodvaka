@@ -1,12 +1,15 @@
+import { ButtonGroup, FormHelperText } from "@mui/material";
+import Button from "@mui/material/Button";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Slider from "@mui/material/Slider";
 import Stack from "@mui/material/Stack";
 import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
+import type { CelebrationIntensity } from "@/features/celebrations/celebration-intensity.ts";
 import { useCelebration } from "../celebration-context";
 
 export function CelebrationSettings() {
-  const { preferences, updatePreferences } = useCelebration();
+  const { preferences, updatePreferences, celebrate } = useCelebration();
 
   return (
     <Stack spacing={2}>
@@ -24,9 +27,9 @@ export function CelebrationSettings() {
         }
       />
 
-      <Typography variant="body2" color="textSecondary">
+      <FormHelperText>
         Display glowing embers when reaching new levels and milestones.
-      </Typography>
+      </FormHelperText>
 
       <FormControlLabel
         label="Celebration sounds"
@@ -38,9 +41,9 @@ export function CelebrationSettings() {
         }
       />
 
-      <Typography variant="body2" color="textSecondary">
+      <FormHelperText>
         Play a thematic sound when celebrating progression.
-      </Typography>
+      </FormHelperText>
 
       <Typography id="celebration-volume">
         Sound volume: {preferences.volume}%
@@ -60,9 +63,21 @@ export function CelebrationSettings() {
         }}
       />
 
-      <Typography variant="caption" color="textSecondary">
+      <FormHelperText>
         Visual celebrations respect your device's reduced-motion preference.
-      </Typography>
+      </FormHelperText>
+
+      {import.meta.env.DEV && (
+        <ButtonGroup>
+          {["normal", "notable", "major", "epic", "legendary"].map(
+            (intensity: CelebrationIntensity) => (
+              <Button variant="outlined" onClick={() => celebrate(intensity)}>
+                Preview {intensity}
+              </Button>
+            ),
+          )}
+        </ButtonGroup>
+      )}
     </Stack>
   );
 }
