@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { CelebrationIntensity } from "./celebration-intensity";
+import type { Celebration } from "./celebration-intensity";
 import type { CelebrationPreferences } from "./celebration-preferences";
 
 export interface CelebrationContextValue {
@@ -7,7 +7,7 @@ export interface CelebrationContextValue {
 
   updatePreferences(preferences: Partial<CelebrationPreferences>): void;
 
-  celebrate(intensity: CelebrationIntensity): void;
+  celebrate(celebration: Celebration): void;
 }
 
 export const CelebrationContext = createContext<CelebrationContextValue | null>(

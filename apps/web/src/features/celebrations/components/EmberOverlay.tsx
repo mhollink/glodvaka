@@ -1,6 +1,7 @@
 import { useTheme } from "@mui/material/styles";
 import { useEffect, useRef } from "react";
 import type { CelebrationIntensity } from "../celebration-intensity";
+import { CELEBRATION_PRESETS } from "../celebration-presets";
 
 const PARTICLE_COLORS = [
   "#FFAD40",
@@ -9,14 +10,6 @@ const PARTICLE_COLORS = [
   "#C87925",
   "#FFE7AA",
 ] as const;
-
-const PRESETS = {
-  normal: { count: 100, duration: 1.6 },
-  notable: { count: 120, duration: 2 },
-  major: { count: 200, duration: 2.5 },
-  epic: { count: 300, duration: 3 },
-  legendary: { count: 560, duration: 8 },
-} satisfies Record<CelebrationIntensity, { count: number; duration: number }>;
 
 interface Props {
   readonly id: number;
@@ -37,7 +30,8 @@ export function EmberOverlay({ id, intensity, onComplete }: Props) {
       return;
     }
 
-    const { count, duration } = PRESETS[intensity];
+    const { count, duration, glow, radialFraction, shockwave } =
+      CELEBRATION_PRESETS[intensity];
 
     let width = 0;
     let height = 0;
@@ -59,14 +53,16 @@ export function EmberOverlay({ id, intensity, onComplete }: Props) {
 
     resize();
 
-    const particles = Array.from({ length: count }, () => ({
+    const particles = Array.from({ length: count }, (_, index) => ({
+      radial: index < count * radialFraction,
+      angle: Math.random() * Math.PI * 2,
       origin: Math.random(),
       speed: 100 + Math.random() * 240,
       drift: (Math.random() - 0.5) * 85,
       radius: 0.7 + Math.random() * 2.5,
       phase: Math.random() * Math.PI * 2,
-      delay: Math.random() * 0.23,
-      lifetime: duration * (0.55 + Math.random() * 0.35),
+      delay: Math.random() * (intensity === "legendary" ? 1.2 : 0.23),
+      lifetime: Math.min(3.8, duration * (0.55 + Math.random() * 0.35)),
       color:
         PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)] ??
         "#FFAD40",
@@ -86,8 +82,37 @@ export function EmberOverlay({ id, intensity, onComplete }: Props) {
         return;
       }
 
+      if (glow > 0 && width > 0 && height > 0) {
+        const gradient = context.createRadialGradient(
+          width / 2,
+          height * 0.45,
+          0,
+          width / 2,
+          height * 0.45,
+          Math.max(width, height) * 0.65,
+        );
+        const strength = glow * Math.exp(-((elapsed - 0.85) ** 2) / 0.6);
+        gradient.addColorStop(0, `rgba(255, 173, 64, ${strength})`);
+        gradient.addColorStop(1, "rgba(255, 173, 64, 0)");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, width, height);
+      }
+      if (shockwave && elapsed >= 0.65 && elapsed < 2.5) {
+        const progress = (elapsed - 0.65) / 1.85;
+        context.beginPath();
+        context.arc(
+          width / 2,
+          height * 0.45,
+          24 + progress * Math.max(width, height) * 0.65,
+          0,
+          Math.PI * 2,
+        );
+        context.strokeStyle = `rgba(255, 208, 133, ${0.65 * (1 - progress)})`;
+        context.lineWidth = 2;
+        context.stroke();
+      }
       for (const particle of particles) {
-        const age = elapsed - particle.delay;
+        const age = elapsed - particle.delay - (particle.radial ? 0.65 : 0);
 
         if (age < 0 || age >= particle.lifetime) {
           continue;
@@ -95,12 +120,15 @@ export function EmberOverlay({ id, intensity, onComplete }: Props) {
 
         const progress = age / particle.lifetime;
 
-        const x =
-          width * (0.05 + particle.origin * 0.9) +
-          particle.drift * age +
-          Math.sin(age * 3 + particle.phase) * 12;
-
-        const y = height + 8 - particle.speed * age;
+        const distance = particle.speed * age * 0.6;
+        const x = particle.radial
+          ? width / 2 + Math.cos(particle.angle) * distance
+          : width * (0.05 + particle.origin * 0.9) +
+            particle.drift * age +
+            Math.sin(age * 3 + particle.phase) * 12;
+        const y = particle.radial
+          ? height * 0.45 + Math.sin(particle.angle) * distance - age * 18
+          : height + 8 - particle.speed * age;
 
         const opacity =
           Math.sin(progress * Math.PI) *

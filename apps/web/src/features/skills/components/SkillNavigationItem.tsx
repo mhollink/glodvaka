@@ -1,8 +1,13 @@
-import { levelForExperience, type SkillDefinition } from "@glodvaka/domain";
+import {
+  levelForExperience,
+  MAX_SKILL_LEVEL,
+  type SkillDefinition,
+} from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import ListItemButton from "@mui/material/ListItemButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { LuAward } from "react-icons/lu";
 import { Link } from "react-router";
 import { selectSkillExperience, useGameStore } from "@/game";
 import { SkillIcon } from "@/shared/components/SkillIcon";
@@ -17,6 +22,7 @@ export function SkillNavigationItem({ skill, selected }: Props) {
   const experience = useGameStore(selectSkillExperience(skill.id)) ?? 0;
 
   const level = levelForExperience(experience);
+  const mastered = level === MAX_SKILL_LEVEL;
 
   return (
     <ListItemButton
@@ -26,6 +32,8 @@ export function SkillNavigationItem({ skill, selected }: Props) {
       aria-current={selected ? "page" : undefined}
       sx={{
         borderRadius: 1,
+        border: "1px solid",
+        borderColor: mastered ? "primary.dark" : "transparent",
         px: 1.5,
         py: 1.25,
         "&.Mui-selected": {
@@ -39,13 +47,19 @@ export function SkillNavigationItem({ skill, selected }: Props) {
             <SkillIcon skillId={skill.id} size={20} />
           </Box>
 
-          <Typography variant="body2" noWrap sx={{ flex: 1 }}>
+          <Typography
+            variant="body2"
+            noWrap
+            sx={{ flex: 1, color: mastered ? "primary.light" : undefined }}
+          >
             {skill.name}
           </Typography>
 
+          {mastered && <LuAward aria-label="Mastered" color="#FFD085" />}
           <Typography
             variant="body2"
             sx={{
+              color: mastered ? "primary.light" : undefined,
               fontWeight: 600,
               fontVariantNumeric: "tabular-nums",
             }}
