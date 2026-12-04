@@ -191,7 +191,7 @@ export function EmberOverlay({ id, intensity, onComplete }: Props) {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
+      inert
       style={{
         position: "fixed",
         inset: 0,
