@@ -90,7 +90,8 @@ export function CelebrationProvider({ store, children }: Props) {
 
     if (current.sound && current.volume > 0) {
       try {
-        const audio = (audioRef.current ??= new Audio(levelUpSound));
+        audioRef.current ??= new Audio(levelUpSound);
+        const audio = audioRef.current;
 
         audio.volume = current.volume / 100;
         audio.currentTime = 0;
