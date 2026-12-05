@@ -16,9 +16,16 @@ import { SkillProgress } from "@/shared/components/SkillProgress";
 interface Props {
   readonly skill: SkillDefinition;
   readonly selected: boolean;
+  readonly compact?: boolean;
+  readonly onSelect?: () => void;
 }
 
-export function SkillNavigationItem({ skill, selected }: Props) {
+export function SkillNavigationItem({
+  skill,
+  selected,
+  compact = false,
+  onSelect,
+}: Props) {
   const experience = useGameStore(selectSkillExperience(skill.id)) ?? 0;
 
   const level = levelForExperience(experience);
@@ -29,15 +36,23 @@ export function SkillNavigationItem({ skill, selected }: Props) {
       component={Link}
       to={`/skills/${skill.id}`}
       selected={selected}
+      onClick={onSelect}
       aria-current={selected ? "page" : undefined}
       sx={{
         borderRadius: 1,
         border: "1px solid",
-        borderColor: mastered ? "primary.dark" : "transparent",
-        px: 1.5,
+        borderColor: mastered
+          ? "primary.dark"
+          : compact
+            ? "divider"
+            : "transparent",
+        bgcolor: compact ? "background.paper" : undefined,
+        px: compact ? 1 : 1.5,
         py: 1.25,
+        minWidth: 0,
         "&.Mui-selected": {
           bgcolor: "action.selected",
+          borderColor: compact ? "primary.main" : undefined,
         },
       }}
     >

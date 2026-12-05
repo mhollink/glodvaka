@@ -104,6 +104,17 @@ export const selectSkillLevel = (skillId: SkillId) => (state: GameStore) => {
   return skills ? levelForSkill(skills, skillId) : undefined;
 };
 
+export const selectTotalSkillLevel = (state: GameStore) => {
+  const skills = selectSkills(state);
+
+  if (!skills) return undefined;
+
+  return Object.values(gameContent.skills).reduce(
+    (total, skill) => total + levelForSkill(skills, skill.id),
+    0,
+  );
+};
+
 // Activity
 
 export const selectActiveActivity = (state: GameStore) =>
