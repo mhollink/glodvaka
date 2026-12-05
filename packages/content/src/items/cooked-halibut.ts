@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedHalibut = {
   id: "cooked-halibut",
+  category: "food",
+  tier: 5,
   description:
     "A generous cut of halibut, firm and satisfying after a day at sea.",
   name: "Halibut",

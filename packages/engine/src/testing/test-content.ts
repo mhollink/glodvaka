@@ -1,12 +1,17 @@
 import type { GameContent } from "@glodvaka/content";
 import type {
   GatheringActivityDefinition,
+  ItemCategory,
   ItemDefinition,
   ProductionActivityDefinition,
 } from "@glodvaka/domain";
 
-function item(id: string, stackable = false): ItemDefinition {
-  return { id, name: id, stackable };
+function item(
+  id: string,
+  stackable = false,
+  category: ItemCategory = "other",
+): ItemDefinition {
+  return { id, name: id, stackable, category };
 }
 
 export const chopBirch = {

@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const outlawSignetRing = {
   id: "outlaw-signet-ring",
+  category: "jewellery",
   description:
     "A stolen-looking signet with its crest worn nearly beyond recognition.",
   name: "Outlaw Signet Ring",

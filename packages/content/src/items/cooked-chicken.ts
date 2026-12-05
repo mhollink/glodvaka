@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedChicken = {
   id: "cooked-chicken",
+  category: "food",
+  tier: 1,
   description:
     "Golden roasted chicken, a familiar comfort on unfamiliar roads.",
   name: "Chicken",

@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bones = {
   id: "bones",
+  category: "monster-drop",
   name: "Bones",
   description:
     "Old bones picked clean by time, with more stories than their owners can tell.",

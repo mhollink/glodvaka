@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const morel = {
   id: "morel",
+  category: "mushroom",
+  tier: 3,
   description:
     "A honeycombed forest mushroom, prized by cooks willing to search among the roots.",
   name: "Morel",

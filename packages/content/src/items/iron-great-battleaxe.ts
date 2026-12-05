@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironGreatBattleaxe = {
   id: "iron-great-battleaxe",
+  category: "weapon",
+  tier: 2,
   description:
     "A towering two-handed battleaxe of dark forged iron, impossible to mistake for a woodsman's tool. Dark forge marks trace the length of the edge.",
   name: "Iron Great Battleaxe",

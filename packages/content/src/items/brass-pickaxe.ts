@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassPickaxe = {
   id: "brass-pickaxe",
+  category: "tool",
   name: "Brass Pickaxe",
   description:
     "A stout pickaxe tipped with warm golden brass, ready to challenge stone and stubborn veins.",

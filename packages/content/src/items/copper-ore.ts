@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const copperOre = {
   id: "copper-ore",
+  category: "ore",
+  tier: 1,
   description:
     "Reddish stone flecked with copper, the beginning of many a smith's ambition.",
   name: "Copper Ore",

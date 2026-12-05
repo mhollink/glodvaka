@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const willowLog = {
   id: "willow-log",
+  category: "log",
+  tier: 3,
   description: "Supple willow timber from the damp ground beside quiet water.",
   name: "Willow Log",
   stackable: false,

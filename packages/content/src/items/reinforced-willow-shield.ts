@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedWillowShield = {
   id: "reinforced-willow-shield",
+  category: "shield",
+  tier: 3,
   description:
     "Willow wood strengthened by careful bindings, where flexibility meets resolve.",
   name: "Reinforced Willow Shield",

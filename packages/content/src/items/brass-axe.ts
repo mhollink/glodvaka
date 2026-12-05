@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassAxe = {
   id: "brass-axe",
+  category: "tool",
   description:
     "A work-worn warm golden brass axe, equally at home among branches and old timber. Its brass head glints beneath the dust of honest work.",
   name: "Brass Hatchet",

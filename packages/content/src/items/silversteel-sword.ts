@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelSword = {
   id: "silversteel-sword",
+  category: "weapon",
+  tier: 4,
   description:
     "A reliable sword of pale silversteel, made for the hand rather than the display rack. Silver-bright lines give the edge an almost ceremonial grace.",
   name: "Silversteel Short Sword",

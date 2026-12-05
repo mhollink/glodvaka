@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawIskarr = {
   id: "raw-iskarr",
+  category: "raw-fish",
+  tier: 6,
   description: "A strange frostwater fish, pale as the ice it swims beneath.",
   name: "Raw Iskarr",
   stackable: false,

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelBoots = {
   id: "silversteel-boots",
+  category: "armour",
+  tier: 4,
   description:
     "Heavy boots trimmed with pale silversteel, ready for miles of stone and mud. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Boots",

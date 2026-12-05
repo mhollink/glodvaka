@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironMailShirt = {
   id: "iron-mail-shirt",
+  category: "armour",
+  tier: 2,
   description:
     "A shirt of carefully linked dark forged iron, a thousand small pieces working as one. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Mail Shirt",

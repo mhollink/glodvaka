@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedYewShield = {
   id: "reinforced-yew-shield",
+  category: "shield",
+  tier: 5,
   description: "A yew shield fitted for hard travel, its dark wood held fast.",
   name: "Reinforced Yew Shield",
   stackable: false,

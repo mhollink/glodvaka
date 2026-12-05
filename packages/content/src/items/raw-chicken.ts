@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawChicken = {
   id: "raw-chicken",
+  category: "raw-meat",
+  tier: 1,
   description: "A freshly dressed chicken, simple fare for a patient cook.",
   name: "Raw Chicken",
   stackable: false,

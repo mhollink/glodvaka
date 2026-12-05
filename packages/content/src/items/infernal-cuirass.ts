@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const infernalCuirass = {
   id: "infernal-cuirass",
+  category: "armour",
+  tier: 7,
   description:
     "A formidable breastplate darkened by heat, its seams glowing like buried coals.",
   name: "Infernal Cuirass",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silverleaf = {
   id: "silverleaf",
+  category: "herb",
+  tier: 4,
   description:
     "An herb with shimmering leaves that catch the light even under a grey sky.",
   name: "Silverleaf",

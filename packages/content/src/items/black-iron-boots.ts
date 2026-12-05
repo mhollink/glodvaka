@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronBoots = {
   id: "black-iron-boots",
+  category: "armour",
+  tier: 5,
   description:
     "Heavy boots trimmed with smoke-dark black iron, ready for miles of stone and mud. Soot-dark plates give it a grim and unyielding look.",
   name: "Black Iron Boots",

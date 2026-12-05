@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassBoots = {
   id: "brass-boots",
+  category: "armour",
+  tier: 1,
   description:
     "Heavy boots trimmed with warm golden brass, ready for miles of stone and mud. A warm brass gleam catches at every rivet.",
   name: "Brass Boots",

@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const wolfPelt = {
   id: "wolf-pelt",
+  category: "monster-drop",
   description:
     "Grey fur fit for northern nights, still bristling with the wild.",
   name: "Wolf Pelt",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const salmonAndKelp = {
   id: "salmon-and-kelp",
+  category: "food",
+  tier: 4,
   description:
     "Fresh salmon paired with sea greens, a meal born of the western waters.",
   name: "Salmon And Kelp",

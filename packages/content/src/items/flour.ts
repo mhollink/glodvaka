@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const flour = {
   id: "flour",
+  category: "ingredient",
+  tier: 1,
   description:
     "Finely milled grain, pale as fresh snow and full of possibilities.",
   name: "Flour",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassLongSword = {
   id: "brass-long-sword",
+  category: "weapon",
+  tier: 1,
   description:
     "A long sword of warm golden brass, balanced for an experienced and steady hand. Its golden surface shines brighter than its owner might wish.",
   name: "Brass Long Sword",

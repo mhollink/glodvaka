@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelPickaxe = {
   id: "embersteel-pickaxe",
+  category: "tool",
   name: "Embersteel Pickaxe",
   description:
     "A stout pickaxe tipped with ember-red embersteel, ready to challenge stone and stubborn veins.",

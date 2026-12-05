@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const pineShield = {
   id: "pine-shield",
+  category: "shield",
+  tier: 4,
   description: "A light pine shield, sturdy enough to face a rough road.",
   name: "Pine Shield",
   stackable: false,

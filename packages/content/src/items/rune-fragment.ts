@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const runeFragment = {
   id: "rune-fragment",
+  category: "artifact",
   description:
     "A broken rune-stone splinter whose faded markings still resist easy reading.",
   name: "Rune Fragment",

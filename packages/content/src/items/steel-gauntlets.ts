@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelGauntlets = {
   id: "steel-gauntlets",
+  category: "armour",
+  tier: 3,
   description:
     "Articulated gauntlets of well-tempered steel, fitted for a firm grip when courage wavers. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Gauntlets",

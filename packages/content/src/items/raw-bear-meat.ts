@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawBearMeat = {
   id: "raw-bear-meat",
+  category: "raw-meat",
+  tier: 2,
   description: "Heavy cuts of wild bear, best handled with a hunter's caution.",
   name: "Raw Bear Meat",
   stackable: false,

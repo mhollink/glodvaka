@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironwoodPlank = {
   id: "ironwood-plank",
+  category: "plank",
+  tier: 6,
   description:
     "Ironwood planks, stubborn even beneath a skilled carpenter's blade.",
   name: "Ironwood Plank",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const birchShield = {
   id: "birch-shield",
+  category: "shield",
+  tier: 1,
   description: "A pale birch shield that looks at home among northern trees.",
   name: "Birch Shield",
   stackable: false,

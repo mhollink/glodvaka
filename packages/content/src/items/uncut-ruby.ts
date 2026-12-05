@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutRuby = {
   id: "uncut-ruby",
+  category: "gem",
+  tier: 4,
   description:
     "A crimson crystal with a fierce, unmistakable spark beneath its rough edges.",
   name: "Uncut Ruby",

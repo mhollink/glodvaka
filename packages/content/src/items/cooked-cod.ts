@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedCod = {
   id: "cooked-cod",
+  category: "food",
+  tier: 3,
   description:
     "Flaky white cod, gently cooked with the taste of the northern sea.",
   name: "Cod",

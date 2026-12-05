@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironwoodLog = {
   id: "ironwood-log",
+  category: "log",
+  tier: 6,
   description: "Hard, dense ironwood, so heavy it seems kin to the mountain.",
   name: "Ironwood Log",
   stackable: false,
