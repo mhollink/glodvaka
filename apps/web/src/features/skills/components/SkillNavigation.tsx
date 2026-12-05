@@ -4,10 +4,12 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import List from "@mui/material/List";
 import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
 import type { Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { LuChevronDown } from "react-icons/lu";
+import { SkillStatistics } from "@/features/skills/components/SkillStatistics.tsx";
 import { skillCategories } from "../skill-categories";
 import { MobileSkillNavigation } from "./MobileSkillNavigation";
 import { SkillNavigationItem } from "./SkillNavigationItem";
@@ -34,9 +36,11 @@ export function SkillNavigation({ selectedSkill }: Props) {
           overflow: "hidden",
         }}
       >
-        <Typography variant="h6" sx={{ px: 2, py: 1.5 }}>
-          Skills
-        </Typography>
+        <Stack spacing={2} sx={{ px: 2, py: 1.5 }}>
+          <Typography variant="h6">Skills</Typography>
+
+          <SkillStatistics compact />
+        </Stack>
 
         {skillCategories.map((category) => (
           <Accordion
