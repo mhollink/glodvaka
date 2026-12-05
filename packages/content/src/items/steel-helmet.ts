@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelHelmet = {
   id: "steel-helmet",
+  category: "armour",
+  tier: 3,
   description:
     "A straightforward helmet of well-tempered steel, plain enough to trust in a hard fight. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Open Helm",

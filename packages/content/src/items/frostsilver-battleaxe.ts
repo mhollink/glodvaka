@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverBattleaxe = {
   id: "frostsilver-battleaxe",
+  category: "weapon",
+  tier: 6,
   description:
     "A broad-headed battleaxe of ice-bright frostsilver, made for decisive strikes rather than graceful ones. Its pale edge glitters like moonlight across frozen water.",
   name: "Frostsilver Battleaxe",

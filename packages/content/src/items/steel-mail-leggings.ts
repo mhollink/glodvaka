@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelMailLeggings = {
   id: "steel-mail-leggings",
+  category: "armour",
+  tier: 3,
   description:
     "Interlocked rings of well-tempered steel, draped to protect without stealing every step. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Mail Leggings",

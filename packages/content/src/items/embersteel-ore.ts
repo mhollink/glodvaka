@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelOre = {
   id: "embersteel-ore",
+  category: "ore",
+  tier: 7,
   description:
     "A jagged piece of ore yielding traces of ember-red embersteel to the hopeful miner. Its smouldering colour seems reluctant to leave the furnace.",
   name: "Embersteel Ore",

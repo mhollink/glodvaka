@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const huldrasCrown = {
   id: "huldras-crown",
+  category: "mushroom",
+  tier: 7,
   description:
     "A strange woodland crown, beautiful enough to invite questions better left unanswered.",
   name: "Huldra's Crown",

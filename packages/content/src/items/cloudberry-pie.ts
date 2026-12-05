@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cloudberryPie = {
   id: "cloudberry-pie",
+  category: "food",
+  tier: 2,
   description:
     "A bright, golden pie that brings a little summer to the coldest table.",
   name: "Cloudberry Pie",

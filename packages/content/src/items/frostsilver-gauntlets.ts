@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverGauntlets = {
   id: "frostsilver-gauntlets",
+  category: "armour",
+  tier: 6,
   description:
     "Articulated gauntlets of ice-bright frostsilver, fitted for a firm grip when courage wavers. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Gauntlets",

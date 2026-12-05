@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const heartOfWinter = {
   id: "heart-of-winter",
+  category: "jewellery",
+  tier: 7,
   description:
     "An icy relic that seems to carry the silence of the far northern wastes.",
   name: "Heart of Winter",

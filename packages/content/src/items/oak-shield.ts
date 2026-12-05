@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const oakShield = {
   id: "oak-shield",
+  category: "shield",
+  tier: 2,
   description: "A broad oak shield with deep grain and reassuring weight.",
   name: "Oak Shield",
   stackable: false,

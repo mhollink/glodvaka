@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mugwort = {
   id: "mugwort",
+  category: "herb",
+  tier: 2,
   description:
     "A bitter, aromatic herb once hung beside doors to keep uneasy dreams away.",
   name: "Mugwort",

@@ -9,6 +9,7 @@ export const testContent: GameContent = {
       id: "copper-ore",
       name: "Copper ore",
       stackable: false,
+      category: "ore",
     },
   },
 

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const eldormGrandFeast = {
   id: "eldorm-grand-feast",
+  category: "food",
+  tier: 8,
   description:
     "A feast worthy of the ember-lit halls, crowned by a rare Eldorm catch.",
   name: "Eldorm Grand Feast",

@@ -70,6 +70,7 @@ const content: GameContent = {
       id: "copper-ingot",
       name: "Copper ingot",
       stackable: false,
+      category: "ore",
     },
   },
 

@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironPickaxe = {
   id: "iron-pickaxe",
+  category: "tool",
   name: "Iron Pickaxe",
   description:
     "A stout pickaxe tipped with dark forged iron, ready to challenge stone and stubborn veins.",

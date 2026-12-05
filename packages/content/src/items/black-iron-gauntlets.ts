@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronGauntlets = {
   id: "black-iron-gauntlets",
+  category: "armour",
+  tier: 5,
   description:
     "Articulated gauntlets of smoke-dark black iron, fitted for a firm grip when courage wavers. Soot-dark plates give it a grim and unyielding look.",
   name: "Black Iron Gauntlets",

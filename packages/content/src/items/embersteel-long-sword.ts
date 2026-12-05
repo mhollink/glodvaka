@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelLongSword = {
   id: "embersteel-long-sword",
+  category: "weapon",
+  tier: 7,
   description:
     "A long sword of ember-red embersteel, balanced for an experienced and steady hand. Red glints linger along the edge like the last embers of a fire.",
   name: "Embersteel Long Sword",

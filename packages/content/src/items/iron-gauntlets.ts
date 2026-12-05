@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironGauntlets = {
   id: "iron-gauntlets",
+  category: "armour",
+  tier: 2,
   description:
     "Articulated gauntlets of dark forged iron, fitted for a firm grip when courage wavers. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Gauntlets",

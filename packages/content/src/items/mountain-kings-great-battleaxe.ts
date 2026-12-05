@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mountainKingsGreatBattleaxe = {
   id: "mountain-kings-great-battleaxe",
+  category: "weapon",
+  tier: 7,
   description:
     "A colossal axe that looks less forged than hewn from a mountain's fury.",
   name: "Mountain King’s Great Battleaxe",

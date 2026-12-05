@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelLongSword = {
   id: "steel-long-sword",
+  category: "weapon",
+  tier: 3,
   description:
     "A long sword of well-tempered steel, balanced for an experienced and steady hand. A crisp ring follows each movement of the polished edge.",
   name: "Steel Long Sword",

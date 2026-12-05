@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ancientAmulet = {
   id: "ancient-amulet",
+  category: "jewellery",
+  tier: 3,
   description:
     "A weathered charm from a forgotten age, its carved symbols still resisting the dark.",
   name: "Ancient Amulet",

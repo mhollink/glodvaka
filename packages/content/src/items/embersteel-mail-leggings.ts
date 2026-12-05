@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelMailLeggings = {
   id: "embersteel-mail-leggings",
+  category: "armour",
+  tier: 7,
   description:
     "Interlocked rings of ember-red embersteel, draped to protect without stealing every step. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Mail Leggings",

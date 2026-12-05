@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronBattleaxe = {
   id: "black-iron-battleaxe",
+  category: "weapon",
+  tier: 5,
   description:
     "A broad-headed battleaxe of smoke-dark black iron, made for decisive strikes rather than graceful ones. Its dark edge seems to swallow the last light of day.",
   name: "Black Iron Battleaxe",

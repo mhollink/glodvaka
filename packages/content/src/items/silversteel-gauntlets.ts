@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelGauntlets = {
   id: "silversteel-gauntlets",
+  category: "armour",
+  tier: 4,
   description:
     "Articulated gauntlets of pale silversteel, fitted for a firm grip when courage wavers. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Gauntlets",

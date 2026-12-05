@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedBream = {
   id: "cooked-bream",
+  category: "food",
+  tier: 1,
   description: "Delicately cooked bream with a mild, river-fresh flavour.",
   name: "Bream",
   stackable: false,

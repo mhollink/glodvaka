@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironGreatSword = {
   id: "iron-great-sword",
+  category: "weapon",
+  tier: 2,
   description:
     "An imposing greatsword of dark forged iron, its long edge made to command space. Dark forge marks trace the length of the edge.",
   name: "Iron Great Sword",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const beefStew = {
   id: "beef-stew",
+  category: "food",
+  tier: 2,
   description:
     "Tender beef simmered into a rich broth, fit for weary travellers after dusk.",
   name: "Beef Stew",

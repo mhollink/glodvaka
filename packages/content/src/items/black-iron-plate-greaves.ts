@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronPlateGreaves = {
   id: "black-iron-plate-greaves",
+  category: "armour",
+  tier: 5,
   description:
     "Shaped greaves of smoke-dark black iron, guarding each step across unfriendly ground. Soot-dark plates give it a grim and unyielding look.",
   name: "Black Iron Plate Greaves",

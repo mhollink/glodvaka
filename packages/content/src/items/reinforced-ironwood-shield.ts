@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedIronwoodShield = {
   id: "reinforced-ironwood-shield",
+  category: "shield",
+  tier: 6,
   description:
     "Ironwood braced and bound, made for those who refuse to yield ground.",
   name: "Reinforced Ironwood Shield",

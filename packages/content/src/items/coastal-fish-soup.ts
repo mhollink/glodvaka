@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const coastalFishSoup = {
   id: "coastal-fish-soup",
+  category: "food",
+  tier: 1,
   description:
     "A light fisher's broth with the briny scent of the Westshore tide.",
   name: "Coastal Fish Soup",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawPork = {
   id: "raw-pork",
+  category: "raw-meat",
+  tier: 2,
   description: "Fresh pork from a wild boar, promising a hearty meal.",
   name: "Raw Pork",
   stackable: false,

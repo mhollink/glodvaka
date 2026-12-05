@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const leatherBoots = {
   id: "leather-boots",
+  category: "armour",
+  tier: 1,
   description:
     "Worn but dependable boots, softened by roads that never quite end.",
   name: "Leather Boots",
