@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassFullHelm = {
   id: "brass-full-helm",
+  category: "armour",
+  tier: 1,
   description:
     "A closed helm of warm golden brass, turning the world into a narrow view beyond its visor. A warm brass gleam catches at every rivet.",
   name: "Brass Full Helm",

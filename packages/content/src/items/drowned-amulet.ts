@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const drownedAmulet = {
   id: "drowned-amulet",
+  category: "jewellery",
+  tier: 4,
   description:
     "A salt-worn charm recovered from the depths, cold even beside a fire.",
   name: "Drowned Amulet",

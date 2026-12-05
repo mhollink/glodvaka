@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const jotunnBattleaxe = {
   id: "jotunn-battleaxe",
+  category: "weapon",
+  tier: 6,
   description:
     "An axe of giant proportions, its battered edge recalling battles beneath frozen skies.",
   name: "Jötunn’s Battleaxe",

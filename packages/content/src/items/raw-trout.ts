@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawTrout = {
   id: "raw-trout",
+  category: "raw-fish",
+  tier: 2,
   description: "A speckled river trout, swift even in the coldest streams.",
   name: "Raw Trout",
   stackable: false,

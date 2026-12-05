@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutSapphire = {
   id: "uncut-sapphire",
+  category: "gem",
+  tier: 3,
   description:
     "A deep blue gem whose colour recalls the sea beneath a cloudless sky.",
   name: "Uncut Sapphire",

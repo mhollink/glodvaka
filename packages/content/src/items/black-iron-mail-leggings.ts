@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronMailLeggings = {
   id: "black-iron-mail-leggings",
+  category: "armour",
+  tier: 5,
   description:
     "Interlocked rings of smoke-dark black iron, draped to protect without stealing every step. Soot-dark plates give it a grim and unyielding look.",
   name: "Black Iron Mail Leggings",

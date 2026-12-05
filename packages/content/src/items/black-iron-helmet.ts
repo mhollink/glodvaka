@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronHelmet = {
   id: "black-iron-helmet",
+  category: "armour",
+  tier: 5,
   description:
     "A straightforward helmet of smoke-dark black iron, plain enough to trust in a hard fight. Soot-dark plates give it a grim and unyielding look.",
   name: "Black Iron Open Helm",

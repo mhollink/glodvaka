@@ -15,16 +15,19 @@ import {
 const ore: ItemDefinition = {
   id: "copper-ore",
   name: "Copper ore",
+  category: "ore",
   stackable: false,
 };
 const log: ItemDefinition = {
   id: "birch-log",
   name: "Birch log",
+  category: "log",
   stackable: true,
 };
 const axe: ItemDefinition = {
   id: "bronze-axe",
   name: "Bronze axe",
+  category: "tool",
   stackable: false,
 };
 

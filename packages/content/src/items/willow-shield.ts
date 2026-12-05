@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const willowShield = {
   id: "willow-shield",
+  category: "shield",
+  tier: 3,
   description: "A willow shield with a graceful curve and woven-looking grain.",
   name: "Willow Shield",
   stackable: false,

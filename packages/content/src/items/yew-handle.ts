@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yewHandle = {
   id: "yew-handle",
+  category: "handle",
+  tier: 5,
   description: "A resilient yew handle, smooth as river stone after shaping.",
   name: "Yew Handle",
   stackable: false,

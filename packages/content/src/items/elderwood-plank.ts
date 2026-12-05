@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const elderwoodPlank = {
   id: "elderwood-plank",
+  category: "plank",
+  tier: 7,
   description:
     "Elderwood boards with patterns that seem almost deliberately drawn.",
   name: "Elderwood Plank",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverFullHelm = {
   id: "frostsilver-full-helm",
+  category: "armour",
+  tier: 6,
   description:
     "A closed helm of ice-bright frostsilver, turning the world into a narrow view beyond its visor. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Full Helm",

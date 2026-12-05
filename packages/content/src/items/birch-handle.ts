@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const birchHandle = {
   id: "birch-handle",
+  category: "handle",
+  tier: 1,
   description: "A supple birch handle, neatly shaped for a balanced swing.",
   name: "Birch Handle",
   stackable: false,

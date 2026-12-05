@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverBoots = {
   id: "frostsilver-boots",
+  category: "armour",
+  tier: 6,
   description:
     "Heavy boots trimmed with ice-bright frostsilver, ready for miles of stone and mud. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Boots",

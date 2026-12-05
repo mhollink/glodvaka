@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelPlateGreaves = {
   id: "embersteel-plate-greaves",
+  category: "armour",
+  tier: 7,
   description:
     "Shaped greaves of ember-red embersteel, guarding each step across unfriendly ground. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Plate Greaves",

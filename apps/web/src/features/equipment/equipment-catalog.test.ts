@@ -11,6 +11,7 @@ const sword = {
   id: "sword",
   name: "Test Sword",
   stackable: false,
+  category: "weapon",
   equipment: {
     kind: "weapon",
     slot: "main-hand",
@@ -24,6 +25,7 @@ const restrictedSword = {
   ...sword,
   id: "restricted-sword",
   name: "Restricted Sword",
+  category: "weapon",
   equipment: {
     ...sword.equipment,
     requirements: [{ skillId: "attack", level: 20 }],
@@ -34,6 +36,7 @@ const shield = {
   id: "shield",
   name: "Test Shield",
   stackable: false,
+  category: "armour",
   equipment: {
     kind: "wearable",
     slot: "off-hand",

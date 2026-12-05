@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedFlounder = {
   id: "cooked-flounder",
+  category: "food",
+  tier: 1,
   description: "Tender flounder with crisp edges and a mild, salty sweetness.",
   name: "Flounder",
   stackable: false,

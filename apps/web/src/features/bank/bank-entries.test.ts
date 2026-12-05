@@ -7,16 +7,19 @@ const items: Readonly<Record<string, ItemDefinition>> = {
     id: "copper-ore",
     name: "Copper Ore",
     stackable: false,
+    category: "ore",
   },
   "birch-log": {
     id: "birch-log",
     name: "Birch Log",
     stackable: false,
+    category: "log",
   },
   arrow: {
     id: "arrow",
     name: "Arrow",
     stackable: true,
+    category: "ammunition",
   },
 };
 

@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const boarTusk = {
   id: "boar-tusk",
+  category: "monster-drop",
   description:
     "A wickedly curved tusk, polished by roots, stone, and ill-advised challengers.",
   name: "Boar Tusk",

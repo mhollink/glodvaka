@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverLongSword = {
   id: "frostsilver-long-sword",
+  category: "weapon",
+  tier: 6,
   description:
     "A long sword of ice-bright frostsilver, balanced for an experienced and steady hand. Its pale edge glitters like moonlight across frozen water.",
   name: "Frostsilver Long Sword",

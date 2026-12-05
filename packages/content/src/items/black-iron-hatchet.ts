@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronHatchet = {
   id: "black-iron-hatchet",
+  category: "tool",
   name: "Black Iron Hatchet",
   description:
     "A compact hatchet with a smoke-dark black iron head, made for long days among the trees.",

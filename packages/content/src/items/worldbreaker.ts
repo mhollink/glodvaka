@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const worldbreaker = {
   id: "worldbreaker",
+  category: "weapon",
+  tier: 8,
   description:
     "A legendary weapon whose very name is spoken more quietly than most.",
   name: "Worldbreaker",

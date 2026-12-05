@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const wheat = {
   id: "wheat",
+  category: "ingredient",
+  tier: 1,
   description:
     "A bundle of ripe golden grain, the quiet beginning of a good loaf.",
   name: "Wheat",

@@ -14,6 +14,7 @@ const sword = {
   id: "sword",
   name: "Test Sword",
   stackable: false,
+  category: "weapon",
   equipment: {
     kind: "weapon",
     slot: "main-hand",
@@ -27,6 +28,7 @@ const greatsword = {
   id: "greatsword",
   name: "Test Greatsword",
   stackable: false,
+  category: "weapon",
   equipment: {
     kind: "weapon",
     slot: "main-hand",
@@ -40,6 +42,7 @@ const shield = {
   id: "shield",
   name: "Test Shield",
   stackable: false,
+  category: "armour",
   equipment: {
     kind: "wearable",
     slot: "off-hand",
@@ -49,6 +52,7 @@ const shield = {
 const axe = {
   id: "axe",
   name: "Test Axe",
+  category: "tool",
   stackable: false,
   equipment: {
     kind: "tool",
@@ -62,6 +66,7 @@ const ore = {
   id: "ore",
   name: "Test Ore",
   stackable: false,
+  category: "ore",
 } satisfies ItemDefinition;
 
 const restrictedSword = {

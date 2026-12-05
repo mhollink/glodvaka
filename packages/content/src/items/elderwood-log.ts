@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const elderwoodLog = {
   id: "elderwood-log",
+  category: "log",
+  tier: 7,
   description:
     "Ancient-looking elderwood, its twisted grain whispering of deep forests.",
   name: "Elderwood Log",

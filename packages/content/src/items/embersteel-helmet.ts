@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelHelmet = {
   id: "embersteel-helmet",
+  category: "armour",
+  tier: 7,
   description:
     "A straightforward helmet of ember-red embersteel, plain enough to trust in a hard fight. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Open Helm",

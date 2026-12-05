@@ -27,6 +27,7 @@ describe("Equipment combat statistics", () => {
       id: "sword",
       name: "Test Sword",
       stackable: false,
+      category: "weapon",
       equipment: {
         kind: "weapon",
         slot: "main-hand",
@@ -43,6 +44,7 @@ describe("Equipment combat statistics", () => {
       id: "helmet",
       name: "Test Helmet",
       stackable: false,
+      category: "armour",
       equipment: {
         kind: "wearable",
         slot: "head",
@@ -59,6 +61,7 @@ describe("Equipment combat statistics", () => {
       id: "ring",
       name: "Test Ring",
       stackable: false,
+      category: "jewellery",
       equipment: {
         kind: "wearable",
         slot: "ring",

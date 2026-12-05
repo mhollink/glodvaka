@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutEmberstone = {
   id: "uncut-emberstone",
+  category: "gem",
+  tier: 8,
   description:
     "A rough gem glowing faintly within, as if a live coal slept at its heart.",
   name: "Uncut Emberstone",

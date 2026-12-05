@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelIngot = {
   id: "steel-ingot",
+  category: "ingot",
+  tier: 3,
   description:
     "A solid ingot of well-tempered steel, the promise of future craft held in the hand. It has the cool, clean sheen of a careful smelt.",
   name: "Steel Ingot",

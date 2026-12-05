@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelMailShirt = {
   id: "silversteel-mail-shirt",
+  category: "armour",
+  tier: 4,
   description:
     "A shirt of carefully linked pale silversteel, a thousand small pieces working as one. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Mail Shirt",

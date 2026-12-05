@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mooncap = {
   id: "mooncap",
+  category: "mushroom",
+  tier: 6,
   description:
     "A pale mushroom that seems almost luminous beneath the forest canopy.",
   name: "Mooncap",

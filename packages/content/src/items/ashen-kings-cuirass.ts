@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ashenKingsCuirass = {
   id: "ashen-kings-cuirass",
+  category: "armour",
+  tier: 8,
   description:
     "Royal armour blackened by fire, still carrying the pride of a fallen throne.",
   name: "Ashen King’s Cuirass",

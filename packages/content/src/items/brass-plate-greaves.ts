@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassPlateGreaves = {
   id: "brass-plate-greaves",
+  category: "armour",
+  tier: 1,
   description:
     "Shaped greaves of warm golden brass, guarding each step across unfriendly ground. A warm brass gleam catches at every rivet.",
   name: "Brass Plate Greaves",

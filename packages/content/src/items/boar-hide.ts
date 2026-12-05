@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const boarHide = {
   id: "boar-hide",
+  category: "monster-drop",
   description:
     "A tough, bristled hide, scarred by a lifetime spent pushing through thickets.",
   name: "Boar Hide",

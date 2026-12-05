@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ashenGreatSword = {
   id: "ashen-great-sword",
+  category: "weapon",
+  tier: 7,
   description:
     "A scorched greatsword whose dark edge looks as though it survived a falling star.",
   name: "Ashen Great Sword",

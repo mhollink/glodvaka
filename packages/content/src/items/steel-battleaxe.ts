@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelBattleaxe = {
   id: "steel-battleaxe",
+  category: "weapon",
+  tier: 3,
   description:
     "A broad-headed battleaxe of well-tempered steel, made for decisive strikes rather than graceful ones. A crisp ring follows each movement of the polished edge.",
   name: "Steel Battleaxe",

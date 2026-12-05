@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelPlateGreaves = {
   id: "silversteel-plate-greaves",
+  category: "armour",
+  tier: 4,
   description:
     "Shaped greaves of pale silversteel, guarding each step across unfriendly ground. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Plate Greaves",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassIngot = {
   id: "brass-ingot",
+  category: "ingot",
+  tier: 1,
   description:
     "A solid ingot of warm golden brass, the promise of future craft held in the hand. The soft golden tint marks it out among common stones.",
   name: "Brass Ingot",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const spiritroot = {
   id: "spiritroot",
+  category: "herb",
+  tier: 6,
   description:
     "A pale root whose branching fibres resemble the fingers of buried spirits.",
   name: "Spiritroot",

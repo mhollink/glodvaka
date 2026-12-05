@@ -43,7 +43,12 @@ const content: GameContent = {
   ...testContent,
   items: {
     ...testContent.items,
-    "copper-bar": { id: "copper-bar", name: "Copper bar", stackable: false },
+    "copper-bar": {
+      id: "copper-bar",
+      name: "Copper bar",
+      stackable: false,
+      category: "ore",
+    },
   },
   skills: {
     ...testContent.skills,
@@ -177,7 +182,12 @@ describe("Save reconciliation", () => {
       ...content,
       items: {
         ...content.items,
-        bones: { id: "bones", name: "Bones", stackable: true },
+        bones: {
+          id: "bones",
+          name: "Bones",
+          stackable: true,
+          category: "monster-drop",
+        },
       },
     };
     const initial = workingGame();
