@@ -1,5 +1,6 @@
 import { gameContent } from "@glodvaka/content";
 import type { ItemId } from "@glodvaka/domain";
+import { MenuItem } from "@mui/material";
 import Box from "@mui/material/Box";
 import InputAdornment from "@mui/material/InputAdornment";
 import Paper from "@mui/material/Paper";
@@ -9,28 +10,39 @@ import Typography from "@mui/material/Typography";
 import { useMemo, useState } from "react";
 import { LuLandmark, LuSearch } from "react-icons/lu";
 import { useScreenView } from "@/analytics/use-screen-view";
+import {
+  isBankSortMode,
+  loadBankSortMode,
+  saveBankSortMode,
+} from "@/features/bank/bank-preferences.ts";
 import { selectBank, useGameStore } from "@/game";
 import { ItemDetails } from "@/shared/components/ItemDetails";
 import { ItemSlot } from "@/shared/components/ItemSlot";
-import { getBankEntries } from "./bank-entries";
+import { type BankSortMode, getBankEntries } from "./bank-entries";
 
 export function BankPage() {
   useScreenView("bank");
   const bank = useGameStore(selectBank);
-
+  const [selectedItemId, setSelectedItemId] = useState<ItemId | null>(null);
+  const [sortMode, setSortMode] = useState<BankSortMode>(loadBankSortMode);
   const [query, setQuery] = useState("");
 
-  const [selectedItemId, setSelectedItemId] = useState<ItemId | null>(null);
-
   const entries = useMemo(
-    () => (bank ? getBankEntries(bank, gameContent.items, query) : []),
-    [bank, query],
+    () =>
+      bank ? getBankEntries(bank, gameContent.items, query, sortMode) : [],
+    [bank, query, sortMode],
   );
+
+  function handleSortModeChange(value: string) {
+    if (!isBankSortMode(value)) return;
+
+    setSortMode(value);
+    saveBankSortMode(value);
+  }
 
   if (!bank) return null;
 
   const uniqueItems = Object.keys(bank.items).length;
-
   return (
     <Stack spacing={3}>
       <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
@@ -76,25 +88,43 @@ export function BankPage() {
               </Typography>
             </Stack>
 
-            <TextField
-              fullWidth
-              size="small"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search items..."
-              slotProps={{
-                htmlInput: {
-                  "aria-label": "Search bank items",
-                },
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <LuSearch size={18} />
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+              <TextField
+                fullWidth
+                size="small"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search items..."
+                slotProps={{
+                  htmlInput: {
+                    "aria-label": "Search bank items",
+                  },
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <LuSearch size={18} />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+              />
+
+              <TextField
+                select
+                size="small"
+                label="Sort by"
+                value={sortMode}
+                onChange={(event) => handleSortModeChange(event.target.value)}
+                sx={{
+                  width: { xs: "100%", sm: 160 },
+                  flexShrink: 0,
+                }}
+              >
+                <MenuItem value="type">Item Type</MenuItem>
+                <MenuItem value="tier">Item Tier</MenuItem>
+                <MenuItem value="name">Name (A–Z)</MenuItem>
+              </TextField>
+            </Stack>
 
             {entries.length === 0 ? (
               <EmptyBank hasItems={uniqueItems > 0} />

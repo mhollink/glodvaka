@@ -37,7 +37,7 @@ describe("Bank entries", () => {
   });
 
   it("sorts entries alphabetically by item name", () => {
-    expect(getBankEntries(bank, items)).toEqual([
+    expect(getBankEntries(bank, items, "", "name")).toEqual([
       { itemId: "arrow", quantity: 100 },
       { itemId: "birch-log", quantity: 10 },
       { itemId: "copper-ore", quantity: 50 },
