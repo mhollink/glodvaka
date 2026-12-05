@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironwoodShield = {
   id: "ironwood-shield",
+  category: "shield",
+  tier: 6,
   description:
     "A dark ironwood shield, more like a portable wall than a wooden board.",
   name: "Ironwood Shield",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelGauntlets = {
   id: "embersteel-gauntlets",
+  category: "armour",
+  tier: 7,
   description:
     "Articulated gauntlets of ember-red embersteel, fitted for a firm grip when courage wavers. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Gauntlets",

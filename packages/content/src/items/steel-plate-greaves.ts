@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelPlateGreaves = {
   id: "steel-plate-greaves",
+  category: "armour",
+  tier: 3,
   description:
     "Shaped greaves of well-tempered steel, guarding each step across unfriendly ground. The fitted metal shines beneath the scars of hard use.",
   name: "Steel Plate Greaves",

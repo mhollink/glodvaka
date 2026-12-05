@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const moonwort = {
   id: "moonwort",
+  category: "herb",
+  tier: 5,
   description:
     "A slender herb said to look its finest in the quiet of moonlight.",
   name: "Moonwort",

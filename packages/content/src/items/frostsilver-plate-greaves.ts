@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverPlateGreaves = {
   id: "frostsilver-plate-greaves",
+  category: "armour",
+  tier: 6,
   description:
     "Shaped greaves of ice-bright frostsilver, guarding each step across unfriendly ground. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Plate Greaves",

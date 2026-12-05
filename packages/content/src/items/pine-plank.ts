@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const pinePlank = {
   id: "pine-plank",
+  category: "plank",
+  tier: 4,
   description: "Pale pine boards, their fresh-cut grain still smelling of sap.",
   name: "Pine Plank",
   stackable: false,

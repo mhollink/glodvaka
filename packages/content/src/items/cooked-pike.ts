@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedPike = {
   id: "cooked-pike",
+  category: "food",
+  tier: 2,
   description:
     "Firm, savoury pike, best served hot after a cold riverside vigil.",
   name: "Pike",

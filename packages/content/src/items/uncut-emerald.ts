@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutEmerald = {
   id: "uncut-emerald",
+  category: "gem",
+  tier: 5,
   description: "A green crystal bright as spring leaves after the first rain.",
   name: "Uncut Emerald",
   stackable: false,

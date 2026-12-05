@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutAmethyst = {
   id: "uncut-amethyst",
+  category: "gem",
+  tier: 6,
   description:
     "A violet stone with deep, cloudy facets like dusk trapped in crystal.",
   name: "Uncut Amethyst",

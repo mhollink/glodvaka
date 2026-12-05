@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverMailLeggings = {
   id: "frostsilver-mail-leggings",
+  category: "armour",
+  tier: 6,
   description:
     "Interlocked rings of ice-bright frostsilver, draped to protect without stealing every step. Frost-coloured metal recalls the stillness of northern snows.",
   name: "Frostsilver Mail Leggings",

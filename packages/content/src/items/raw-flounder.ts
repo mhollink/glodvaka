@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawFlounder = {
   id: "raw-flounder",
+  category: "raw-fish",
+  tier: 1,
   description:
     "A flat-bodied coastal fish, a master of hiding against the seabed.",
   name: "Raw Flounder",

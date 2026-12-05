@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bilberryBread = {
   id: "bilberry-bread",
+  category: "food",
+  tier: 1,
   description:
     "A warm loaf streaked purple with berries, sweet enough to lighten a long journey.",
   name: "Bilberry Bread",

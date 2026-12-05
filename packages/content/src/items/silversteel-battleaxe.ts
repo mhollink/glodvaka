@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelBattleaxe = {
   id: "silversteel-battleaxe",
+  category: "weapon",
+  tier: 4,
   description:
     "A broad-headed battleaxe of pale silversteel, made for decisive strikes rather than graceful ones. Silver-bright lines give the edge an almost ceremonial grace.",
   name: "Silversteel Battleaxe",

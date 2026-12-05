@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedBeef = {
   id: "cooked-beef",
+  category: "food",
+  tier: 1,
   description: "Juicy roasted beef, a welcome reward after a long march.",
   name: "Beef",
   stackable: false,

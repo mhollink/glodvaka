@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const kelp = {
   id: "kelp",
+  category: "seaweed",
+  tier: 4,
   description:
     "Long ribbons of seaweed, tough from a lifetime of wrestling with the tide.",
   name: "Kelp",

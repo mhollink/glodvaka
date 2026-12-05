@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelGreatBattleaxe = {
   id: "steel-great-battleaxe",
+  category: "weapon",
+  tier: 3,
   description:
     "A towering two-handed battleaxe of well-tempered steel, impossible to mistake for a woodsman's tool. A crisp ring follows each movement of the polished edge.",
   name: "Steel Great Battleaxe",

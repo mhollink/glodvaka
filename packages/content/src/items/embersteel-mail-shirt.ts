@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelMailShirt = {
   id: "embersteel-mail-shirt",
+  category: "armour",
+  tier: 7,
   description:
     "A shirt of carefully linked ember-red embersteel, a thousand small pieces working as one. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Mail Shirt",

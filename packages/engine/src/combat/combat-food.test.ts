@@ -19,6 +19,7 @@ const food = {
   id: "test-food",
   name: "Test Food",
   stackable: false,
+  category: "food",
   consumable: {
     kind: "food",
     heals: 4,

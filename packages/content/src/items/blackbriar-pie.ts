@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackbriarPie = {
   id: "blackbriar-pie",
+  category: "food",
+  tier: 4,
   description:
     "A dark-crusted pie filled with sharp blackbriar berries and a little hard-won sweetness.",
   name: "Blackbriar Pie",

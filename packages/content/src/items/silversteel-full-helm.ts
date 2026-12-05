@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelFullHelm = {
   id: "silversteel-full-helm",
+  category: "armour",
+  tier: 4,
   description:
     "A closed helm of pale silversteel, turning the world into a narrow view beyond its visor. The pale metal catches the smallest light in the darkest hall.",
   name: "Silversteel Full Helm",

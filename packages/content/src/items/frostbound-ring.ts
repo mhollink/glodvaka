@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostboundRing = {
   id: "frostbound-ring",
+  category: "jewellery",
   description:
     "A cold silver band whose pale gleam seems untouched by the warmth of skin.",
   name: "Frostbound Ring",

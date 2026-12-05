@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelBattleaxe = {
   id: "embersteel-battleaxe",
+  category: "weapon",
+  tier: 7,
   description:
     "A broad-headed battleaxe of ember-red embersteel, made for decisive strikes rather than graceful ones. Red glints linger along the edge like the last embers of a fire.",
   name: "Embersteel Battleaxe",

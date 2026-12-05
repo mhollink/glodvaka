@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const pineHandle = {
   id: "pine-handle",
+  category: "handle",
+  tier: 4,
   description: "A smooth pine handle with a comfortable, familiar grip.",
   name: "Pine Handle",
   stackable: false,

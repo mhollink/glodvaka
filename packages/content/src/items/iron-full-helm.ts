@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironFullHelm = {
   id: "iron-full-helm",
+  category: "armour",
+  tier: 2,
   description:
     "A closed helm of dark forged iron, turning the world into a narrow view beyond its visor. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Full Helm",

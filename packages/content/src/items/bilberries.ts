@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const bilberries = {
   id: "bilberries",
+  category: "berry",
+  tier: 1,
   description:
     "Small woodland berries with a dark stain and a pleasantly sharp bite.",
   name: "Bilberries",

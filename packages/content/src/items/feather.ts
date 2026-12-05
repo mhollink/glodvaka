@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const feather = {
   id: "feather",
+  category: "monster-drop",
   description:
     "A light feather, proof that even the smallest creature leaves something behind.",
   name: "Feather",

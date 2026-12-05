@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yarrow = {
   id: "yarrow",
+  category: "herb",
+  tier: 1,
   description:
     "A hardy roadside herb long gathered by wanderers and field healers.",
   name: "Yarrow",

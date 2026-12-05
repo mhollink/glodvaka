@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelPlateCuirass = {
   id: "embersteel-plate-cuirass",
+  category: "armour",
+  tier: 7,
   description:
     "A breastplate of shaped ember-red embersteel, fitted to stand between its wearer and the world. The dark red sheen recalls coals buried beneath ash.",
   name: "Embersteel Plate Cuirass",

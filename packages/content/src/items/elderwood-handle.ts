@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const elderwoodHandle = {
   id: "elderwood-handle",
+  category: "handle",
+  tier: 7,
   description: "An elderwood handle, polished until its strange grain gleams.",
   name: "Elderwood Handle",
   stackable: false,

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironPlateGreaves = {
   id: "iron-plate-greaves",
+  category: "armour",
+  tier: 2,
   description:
     "Shaped greaves of dark forged iron, guarding each step across unfriendly ground. Its plain finish speaks of hard work, not noble titles.",
   name: "Iron Plate Greaves",

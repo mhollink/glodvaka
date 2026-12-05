@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedHerring = {
   id: "cooked-herring",
+  category: "food",
+  tier: 1,
   description:
     "A savoury herring cooked until its skin turns crisp and golden.",
   name: "Herring",

@@ -2,6 +2,8 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const brassMailShirt = {
   id: "brass-mail-shirt",
+  category: "armour",
+  tier: 1,
   description:
     "A shirt of carefully linked warm golden brass, a thousand small pieces working as one. A warm brass gleam catches at every rivet.",
   name: "Brass Mail Shirt",

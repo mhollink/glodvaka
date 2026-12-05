@@ -2,6 +2,7 @@ import type { ItemDefinition } from "@glodvaka/domain";
 
 export const clothScraps = {
   id: "cloth-scraps",
+  category: "monster-drop",
   description:
     "Frayed lengths of fabric, too small for a cloak but too useful to discard.",
   name: "Cloth Scraps",
