@@ -1,7 +1,7 @@
 import { gameContent } from "@glodvaka/content";
 import {
   experienceForSkill,
-  levelForSkill,
+  levelForSkill, MAX_SKILL_LEVEL,
   maxHitpointsForCharacter,
   type SkillId,
   usedInventorySlots,
@@ -113,6 +113,27 @@ export const selectTotalSkillLevel = (state: GameStore) => {
     (total, skill) => total + levelForSkill(skills, skill.id),
     0,
   );
+};
+
+export const selectTotalExperience = (state: GameStore) => {
+  const skills = selectSkills(state);
+
+  if (!skills) return undefined;
+
+  return Object.values(gameContent.skills).reduce(
+      (total, skill) => total + experienceForSkill(skills, skill.id),
+      0,
+  );
+};
+
+export const selectMasteredSkillCount = (state: GameStore) => {
+  const skills = selectSkills(state);
+
+  if (!skills) return undefined;
+
+  return Object.values(gameContent.skills).filter(
+      (skill) => levelForSkill(skills, skill.id) === MAX_SKILL_LEVEL,
+  ).length;
 };
 
 // Activity
