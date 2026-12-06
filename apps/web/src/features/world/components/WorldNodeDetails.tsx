@@ -28,13 +28,13 @@ import {
 } from "react-icons/lu";
 import type { ActivityCatalogEntry } from "@/features/activities/activity-catalog";
 import { ActivityList } from "@/features/activities/components/ActivityList";
+import { NpcList } from "@/features/npcs/components/NpcList.tsx";
+import { getNpcsAtNode } from "@/features/npcs/npc-catalog.ts";
 import { TravelAction } from "@/features/world/components/TravelAction.tsx";
+import { useGameStore } from "@/game";
 import { nodePresentation } from "../node-presentation";
 import type { NodeConnection } from "../world-model";
 import { getNodeConnections, type RegionalNode } from "../world-model";
-import {getNpcsAtNode} from "@/features/npcs/npc-catalog.ts";
-import {useGameStore} from "@/game";
-import {NpcList} from "@/features/npcs/components/NpcList.tsx";
 
 interface Props {
   readonly node: RegionalNode;
@@ -86,9 +86,9 @@ export function WorldNodeDetails({
     }
 
     const isTraveling =
-        game.standaloneTravel !== undefined ||
-        (game.activeActivity?.status === "running" &&
-            game.activeActivity.travel !== null);
+      game.standaloneTravel !== undefined ||
+      (game.activeActivity?.status === "running" &&
+        game.activeActivity.travel !== null);
 
     return !isTraveling;
   });
@@ -130,14 +130,14 @@ export function WorldNodeDetails({
           )}
 
           {npcs.length > 0 && (
-              <>
-                <Divider />
-                <NpcList
-                    key={`${node.id}:${canInteract}`}
-                    npcs={npcs}
-                    canInteract={canInteract}
-                />
-              </>
+            <>
+              <Divider />
+              <NpcList
+                key={`${node.id}:${canInteract}`}
+                npcs={npcs}
+                canInteract={canInteract}
+              />
+            </>
           )}
 
           <Divider />
