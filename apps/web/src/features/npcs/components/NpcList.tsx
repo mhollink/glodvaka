@@ -10,81 +10,60 @@ import { NpcAvatar } from "./NpcAvatar";
 import { NpcDialogueDialog } from "./NpcDialogueDialog";
 
 interface Props {
-    readonly npcs: readonly NpcDefinition[];
-    readonly canInteract: boolean;
+  readonly npcs: readonly NpcDefinition[];
+  readonly canInteract: boolean;
 }
 
 export function NpcList({ npcs, canInteract }: Props) {
-    const [selectedNpcId, setSelectedNpcId] =
-        useState<string | null>(null);
+  const [selectedNpcId, setSelectedNpcId] = useState<string | null>(null);
 
-    const selectedNpc = npcs.find(
-        (npc) => npc.id === selectedNpcId,
-    );
+  const selectedNpc = npcs.find((npc) => npc.id === selectedNpcId);
 
-    if (npcs.length === 0) return null;
+  if (npcs.length === 0) return null;
 
-    return (
-        <Stack spacing={1}>
-            <Typography variant="subtitle2">
-                Inhabitants
-            </Typography>
+  return (
+    <Stack spacing={1}>
+      <Typography variant="subtitle2">Inhabitants</Typography>
 
-            {npcs.map((npc) => (
-                <Paper
-                    key={npc.id}
-                    variant="outlined"
-                    sx={{ p: 1.5 }}
-                >
-                    <Stack
-                        direction="row"
-                        spacing={1.5}
-                        sx={{ alignItems: "center" }}
-                    >
-                        <NpcAvatar name={npc.name} size={44} />
+      {npcs.map((npc) => (
+        <Paper key={npc.id} variant="outlined" sx={{ p: 1.5 }}>
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+            <NpcAvatar name={npc.name} size={44} />
 
-                        <Box sx={{ flex: 1, minWidth: 0 }}>
-                            <Typography variant="subtitle2">
-                                {npc.name}
-                            </Typography>
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <Typography variant="subtitle2">{npc.name}</Typography>
 
-                            <Typography
-                                variant="caption"
-                                color="textSecondary"
-                            >
-                                {npc.title}
-                            </Typography>
-                        </Box>
+              <Typography variant="caption" color="textSecondary">
+                {npc.title}
+              </Typography>
+            </Box>
 
-                        <Button
-                            variant="outlined"
-                            size="small"
-                            disabled={!canInteract}
-                            startIcon={<LuMessageCircle size={16} />}
-                            onClick={() => setSelectedNpcId(npc.id)}
-                        >
-                            Talk
-                        </Button>
-                    </Stack>
-                </Paper>
-            ))}
+            <Button
+              variant="outlined"
+              size="small"
+              disabled={!canInteract}
+              startIcon={<LuMessageCircle size={16} />}
+              onClick={() => setSelectedNpcId(npc.id)}
+            >
+              Talk
+            </Button>
+          </Stack>
+        </Paper>
+      ))}
 
-            {!canInteract && (
-                <Typography
-                    variant="caption"
-                    color="textSecondary"
-                >
-                    You must be at this location to speak to its inhabitants.
-                </Typography>
-            )}
+      {!canInteract && (
+        <Typography variant="caption" color="textSecondary">
+          You must be at this location to speak to its inhabitants.
+        </Typography>
+      )}
 
-            {selectedNpc && canInteract && (
-                <NpcDialogueDialog
-                    key={selectedNpc.id}
-                    npc={selectedNpc}
-                    onClose={() => setSelectedNpcId(null)}
-                />
-            )}
-        </Stack>
-    );
+      {selectedNpc && canInteract && (
+        <NpcDialogueDialog
+          key={selectedNpc.id}
+          npc={selectedNpc}
+          onClose={() => setSelectedNpcId(null)}
+        />
+      )}
+    </Stack>
+  );
 }
