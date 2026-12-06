@@ -206,4 +206,5 @@ export const testContent: GameContent = {
     fishing: { id: "fishing", name: "Fishing", category: "gathering" },
     cooking: { id: "cooking", name: "Cooking", category: "production" },
   },
+  npcs: {},
 };
