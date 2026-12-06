@@ -20,6 +20,8 @@ export * from "./items/item-quantity";
 export * from "./loot/loot-node";
 export * from "./loot/loot-table-definition";
 export * from "./monsters/monster-definition";
+export * from "./npcs/dialogue-definition";
+export * from "./npcs/npc-definition";
 export * from "./save/game-save";
 export * from "./skills/skill";
 export * from "./skills/skill-progress";
