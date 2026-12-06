@@ -249,6 +249,7 @@ describe("game content", () => {
       validateRegistryIds("loot tables", gameContent.lootTables);
       validateRegistryIds("routes", gameContent.routes);
       validateRegistryIds("skills", gameContent.skills);
+      validateRegistryIds("npcs", gameContent.npcs);
     });
 
     it("all named definitions have non-empty names", () => {
