@@ -69,4 +69,14 @@ describe("NPC dialogue", () => {
       }
     }
   });
+
+  it("all dialogue nodes have at most nine choices", () => {
+    for (const npc of npcs) {
+      for (const [nodeId, node] of Object.entries(npc.dialogue.nodes)) {
+        expect(node.choices.length, `${npc.id}: ${nodeId}`).toBeLessThanOrEqual(
+          9,
+        );
+      }
+    }
+  });
 });
