@@ -23,7 +23,7 @@ export interface GameState {
 }
 
 export interface GameActions {
-  dispatch(command: GameCommand, source?: ActivitySource): void;
+  dispatch(command: GameCommand, source?: ActivitySource): boolean;
 
   startActivity(nodeId: string, activityId: string): void;
   stopActivity(): void;
@@ -69,14 +69,16 @@ export function createGameStore(
     recoveryNotice: null,
     deathNotice: null,
 
-    dispatch: (command, source) => {
+    dispatch: (command, source): boolean => {
       if (dependencies.canExecute?.() === false) {
-        return;
+        return false;
       }
 
       const { game, status } = get();
 
-      if (!game || status !== "ready") return;
+      if (!game || status !== "ready") {
+        return false;
+      }
 
       let result: SimulationResult;
       try {
@@ -100,10 +102,12 @@ export function createGameStore(
               : "Unable to execute game command.",
         });
 
-        return;
+        return false;
       }
 
       dependencies.onCommandExecuted?.(game, command, result, source);
+
+      return !result.events.some((event) => event.type === "PLAYER_DEFEATED");
     },
 
     startActivity: (nodeId, activityId) => {

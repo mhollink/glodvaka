@@ -6,6 +6,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { LuMessageCircle } from "react-icons/lu";
+import { selectDispatch, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
 import { NpcDialogueDialog } from "./NpcDialogueDialog";
 
@@ -16,8 +17,20 @@ interface Props {
 
 export function NpcList({ npcs, canInteract }: Props) {
   const [selectedNpcId, setSelectedNpcId] = useState<string | null>(null);
+  const dispatch = useGameStore(selectDispatch);
 
   const selectedNpc = npcs.find((npc) => npc.id === selectedNpcId);
+
+  function startConversation(npcId: string): void {
+    const success = dispatch({
+      type: "INTERACT_WITH_NPC",
+      npcId,
+    });
+
+    if (success) {
+      setSelectedNpcId(npcId);
+    }
+  }
 
   if (npcs.length === 0) return null;
 
@@ -43,7 +56,7 @@ export function NpcList({ npcs, canInteract }: Props) {
               size="small"
               disabled={!canInteract}
               startIcon={<LuMessageCircle size={16} />}
-              onClick={() => setSelectedNpcId(npc.id)}
+              onClick={() => startConversation(npc.id)}
             >
               Talk
             </Button>

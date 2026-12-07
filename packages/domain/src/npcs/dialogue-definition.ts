@@ -1,17 +1,5 @@
-export interface SetFlagEffect {
-  kind: "set-flag";
-  flagId: string;
-}
-
-export interface FlagRequired {
-  kind: "flag";
-  flagId: string;
-}
-
-export type EffectDefinition = SetFlagEffect;
-export type RequirementDefinition = FlagRequired;
-
-export type ProgressionFlags = Readonly<Record<string, true>>;
+import type { EffectDefinition } from "../progression/effect-definition";
+import type { RequirementDefinition } from "../progression/requirement-definition";
 
 export interface DialogueChoiceDefinition {
   readonly text: string;
