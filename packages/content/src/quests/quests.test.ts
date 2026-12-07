@@ -144,6 +144,16 @@ describe("Quest content", () => {
           throw new Error(`Unsupported objective activity: ${label}`);
         }
       }
+      for (const reward of quest.rewards.items ?? []) {
+        expect(
+          gameContent.items[reward.itemId],
+          `${quest.id} has invalid reward ${reward.itemId}`,
+        ).toBeDefined();
+        positiveInteger(
+          reward.quantity,
+          `${quest.id}:${reward.itemId} has invalid quantity of ${reward.quantity}`,
+        );
+      }
     }
   });
 
