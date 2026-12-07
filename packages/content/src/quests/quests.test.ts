@@ -1,4 +1,8 @@
-import type { EffectDefinition, LootNode, RequirementDefinition } from "@glodvaka/domain";
+import type {
+  EffectDefinition,
+  LootNode,
+  RequirementDefinition,
+} from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { gameContent } from "../game-content";
 import { quests } from "./index";
@@ -7,31 +11,53 @@ function positiveInteger(value: number, label: string): void {
   expect(Number.isSafeInteger(value) && value > 0, label).toBe(true);
 }
 
-function canDrop(loot: LootNode, itemId: string, seen = new Set<string>()): boolean {
+function canDrop(
+  loot: LootNode,
+  itemId: string,
+  seen = new Set<string>(),
+): boolean {
   switch (loot.kind) {
     case "nothing":
-    case "currency": return false;
-    case "fixed": return loot.drops.some((drop) => drop.itemId === itemId);
-    case "conditional": return canDrop(loot.success, itemId, seen) || canDrop(loot.failure, itemId, seen);
-    case "all": return loot.rewards.some((reward) => canDrop(reward, itemId, seen));
-    case "weighted": return loot.entries.some((entry) => canDrop(entry.reward, itemId, seen));
+    case "currency":
+      return false;
+    case "fixed":
+      return loot.drops.some((drop) => drop.itemId === itemId);
+    case "conditional":
+      return (
+        canDrop(loot.success, itemId, seen) ||
+        canDrop(loot.failure, itemId, seen)
+      );
+    case "all":
+      return loot.rewards.some((reward) => canDrop(reward, itemId, seen));
+    case "weighted":
+      return loot.entries.some((entry) => canDrop(entry.reward, itemId, seen));
     case "table": {
       const table = gameContent.lootTables[loot.tableId];
-      return table !== undefined && !seen.has(loot.tableId) && canDrop(table, itemId, new Set([...seen, loot.tableId]));
+      return (
+        table !== undefined &&
+        !seen.has(loot.tableId) &&
+        canDrop(table, itemId, new Set([...seen, loot.tableId]))
+      );
     }
   }
 }
 
 function validateRequirement(requirement: RequirementDefinition): void {
   if (requirement.kind === "flag") return;
-  expect(gameContent.quests[requirement.questId], requirement.questId).toBeDefined();
+  expect(
+    gameContent.quests[requirement.questId],
+    requirement.questId,
+  ).toBeDefined();
 }
 
 function validateEffect(effect: EffectDefinition, npcId: string): void {
   if (effect.kind === "set-flag") return;
   const quest = gameContent.quests[effect.questId];
   expect(quest, effect.questId).toBeDefined();
-  expect(effect.kind === "start-quest" ? quest?.startNpcId : quest?.completionNpcId, effect.questId).toBe(npcId);
+  expect(
+    effect.kind === "start-quest" ? quest?.startNpcId : quest?.completionNpcId,
+    effect.questId,
+  ).toBe(npcId);
 }
 
 describe("Quest content", () => {
@@ -45,10 +71,20 @@ describe("Quest content", () => {
       expect(gameContent.npcs[quest.startNpcId], id).toBeDefined();
       expect(gameContent.npcs[quest.completionNpcId], id).toBeDefined();
       expect(quest.objectives.length, id).toBeGreaterThan(0);
-      expect(new Set(quest.objectives.map((objective) => objective.id)).size, id).toBe(quest.objectives.length);
-      for (const requirement of quest.requirements ?? []) validateRequirement(requirement);
-      if (quest.rewards.coins !== undefined) expect(Number.isSafeInteger(quest.rewards.coins) && quest.rewards.coins >= 0, id).toBe(true);
-      const rewardSkills = (quest.rewards.experience ?? []).map((reward) => reward.skillId);
+      expect(
+        new Set(quest.objectives.map((objective) => objective.id)).size,
+        id,
+      ).toBe(quest.objectives.length);
+      for (const requirement of quest.requirements ?? [])
+        validateRequirement(requirement);
+      if (quest.rewards.coins !== undefined)
+        expect(
+          Number.isSafeInteger(quest.rewards.coins) && quest.rewards.coins >= 0,
+          id,
+        ).toBe(true);
+      const rewardSkills = (quest.rewards.experience ?? []).map(
+        (reward) => reward.skillId,
+      );
       expect(new Set(rewardSkills).size, id).toBe(rewardSkills.length);
       for (const reward of quest.rewards.experience ?? []) {
         expect(gameContent.skills[reward.skillId], id).toBeDefined();
@@ -78,13 +114,32 @@ describe("Quest content", () => {
         if (activity?.kind === "gathering") {
           expect(objective.kind, label).toBe("gather-items");
           expect(canDrop(activity.rewards, objective.itemId), label).toBe(true);
-          const sites = objective.nodeId === undefined ? Object.values(gameContent.sites) : [gameContent.sites[objective.nodeId]];
-          expect(sites.some((site) => site?.activityIds.includes(activity.id)), label).toBe(true);
+          const sites =
+            objective.nodeId === undefined
+              ? Object.values(gameContent.sites)
+              : [gameContent.sites[objective.nodeId]];
+          expect(
+            sites.some((site) => site?.activityIds.includes(activity.id)),
+            label,
+          ).toBe(true);
         } else if (activity?.kind === "production") {
           expect(objective.kind, label).toBe("produce-items");
-          expect(activity.outputs.some((item) => item.itemId === objective.itemId), label).toBe(true);
-          const locations = objective.nodeId === undefined ? Object.values(gameContent.locations) : [gameContent.locations[objective.nodeId]];
-          expect(locations.some((location) => activity.requiredFacility.every((facility) => location?.facilities?.includes(facility))), label).toBe(true);
+          expect(
+            activity.outputs.some((item) => item.itemId === objective.itemId),
+            label,
+          ).toBe(true);
+          const locations =
+            objective.nodeId === undefined
+              ? Object.values(gameContent.locations)
+              : [gameContent.locations[objective.nodeId]];
+          expect(
+            locations.some((location) =>
+              activity.requiredFacility.every((facility) =>
+                location?.facilities?.includes(facility),
+              ),
+            ),
+            label,
+          ).toBe(true);
         } else {
           throw new Error(`Unsupported objective activity: ${label}`);
         }
@@ -97,8 +152,13 @@ describe("Quest content", () => {
     const completions = new Set<string>();
     for (const npc of Object.values(gameContent.npcs)) {
       for (const node of Object.values(npc.dialogue.nodes)) {
-        const effects = [...(node.onEnter ?? []), ...node.choices.flatMap((choice) => choice.effects ?? [])];
-        for (const choice of node.choices) for (const requirement of choice.requirements ?? []) validateRequirement(requirement);
+        const effects = [
+          ...(node.onEnter ?? []),
+          ...node.choices.flatMap((choice) => choice.effects ?? []),
+        ];
+        for (const choice of node.choices)
+          for (const requirement of choice.requirements ?? [])
+            validateRequirement(requirement);
         for (const effect of effects) {
           validateEffect(effect, npc.id);
           if (effect.kind === "start-quest") starts.add(effect.questId);

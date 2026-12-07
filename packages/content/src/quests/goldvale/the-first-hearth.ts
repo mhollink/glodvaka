@@ -3,7 +3,8 @@ import type { QuestDefinition } from "@glodvaka/domain";
 export const theFirstHearth = {
   id: "the-first-hearth",
   name: "The First Hearth",
-  description: "Help Astrid prepare food for the inhabitants and travellers of Eldenvik.",
+  description:
+    "Help Astrid prepare food for the inhabitants and travellers of Eldenvik.",
   startNpcId: "astrid",
   completionNpcId: "astrid",
   objectives: [

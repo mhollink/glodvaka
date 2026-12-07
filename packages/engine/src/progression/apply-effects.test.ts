@@ -3,7 +3,10 @@ import { createTestGame } from "../testing/game-fixtures";
 import { testContent } from "../testing/test-content";
 import { applyEffects as executeEffects } from "./apply-effects";
 
-function applyEffects(state: Parameters<typeof executeEffects>[0], effects: Parameters<typeof executeEffects>[1]) {
+function applyEffects(
+  state: Parameters<typeof executeEffects>[0],
+  effects: Parameters<typeof executeEffects>[1],
+) {
   return executeEffects(state, effects, { content: testContent });
 }
 
