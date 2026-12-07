@@ -59,6 +59,22 @@ function consolidateStackableInventory(
     : value;
 }
 
+function reconcileProgressionFlags(value: unknown): unknown {
+  if (
+    !isRecord(value) ||
+    value.schemaVersion !== SAVE_SCHEMA_VERSION ||
+    !isRecord(value.character) ||
+    Object.hasOwn(value, "progressionFlags")
+  ) {
+    return value;
+  }
+
+  return {
+    ...value,
+    progressionFlags: {},
+  };
+}
+
 function isWorldNode(content: GameContent, nodeId: string): boolean {
   return (
     Object.hasOwn(content.locations, nodeId) ||
@@ -115,7 +131,7 @@ export function reconcileGameSave(
   content: GameContent,
 ): unknown {
   return reconcileOperationalSave(
-    consolidateStackableInventory(value, content),
+    consolidateStackableInventory(reconcileProgressionFlags(value), content),
     content,
   );
 }
@@ -201,7 +217,7 @@ function reconcileOperationalSave(
   return value;
 }
 
-import type { GameSave } from "@glodvaka/domain";
+import { type GameSave, SAVE_SCHEMA_VERSION } from "@glodvaka/domain";
 
 export type SaveRecoveryNotice =
   | {

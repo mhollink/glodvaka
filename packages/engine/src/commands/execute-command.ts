@@ -21,6 +21,7 @@ import { validateCombatFood } from "../combat/combat-food";
 import { getEquipmentAccessError } from "../equipment/equipment-access";
 import { findNearestBank, findShortestRoute } from "../navigation/find-route";
 import { createTravelSession } from "../navigation/standalone-travel";
+import { interactWithNpc } from "../npcs/npc-interaction";
 import { simulateGame } from "../simulation";
 import type { GameCommand, SimulationResult } from "../simulation-types";
 
@@ -55,6 +56,12 @@ export function executeGameCommand(
 
     case "TRAVEL":
       return startTravel(result, content, command.nodeId);
+
+    case "INTERACT_WITH_NPC":
+      return {
+        ...result,
+        state: interactWithNpc(result.state, content, command),
+      };
 
     case "EQUIP_ITEM":
       assertEquipmentChangeAllowed(result, content);

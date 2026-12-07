@@ -20,6 +20,10 @@ export {
   findShortestRoute,
   routeDuration,
 } from "./navigation/find-route";
+export {
+  type AvailableDialogueChoice,
+  getAvailableDialogueChoices,
+} from "./npcs/dialogue-choices";
 export type {
   ActivityBlockedEvent,
   GameCommand,

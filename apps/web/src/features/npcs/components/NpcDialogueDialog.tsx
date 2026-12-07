@@ -1,4 +1,5 @@
 import type { NpcDefinition } from "@glodvaka/domain";
+import { getAvailableDialogueChoices } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -10,6 +11,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { LuChevronRight, LuKeyboard } from "react-icons/lu";
+import { selectDispatch, selectGame, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
 
 interface Props {
@@ -18,19 +20,36 @@ interface Props {
 }
 
 export function NpcDialogueDialog({ npc, onClose }: Props) {
-  const { dialogue } = npc;
+  const game = useGameStore(selectGame);
+  const dispatch = useGameStore(selectDispatch);
   const titleId = useId();
+  const { dialogue } = npc;
 
   const [nodeId, setNodeId] = useState(dialogue.entryNodeId);
 
   const node = dialogue.nodes[nodeId];
-  const choices = node?.choices ?? [];
+  const choices = game && node ? getAvailableDialogueChoices(game, node) : [];
 
   const contentRef = useRef<HTMLDivElement>(null);
 
-  function selectChoice(nextNodeId: string): void {
+  function selectChoice(choiceIndex: number): void {
+    const choice = node?.choices[choiceIndex];
+
+    if (!choice) return;
+
+    const success = dispatch({
+      type: "INTERACT_WITH_NPC",
+      npcId: npc.id,
+      choice: {
+        dialogueNodeId: nodeId,
+        choiceIndex,
+      },
+    });
+
+    if (!success) return;
+
     contentRef.current?.focus();
-    setNodeId(nextNodeId);
+    setNodeId(choice.nextNodeId);
   }
 
   function handleKeyDown(event: KeyboardEvent): void {
@@ -60,8 +79,9 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
     event.preventDefault();
     event.stopPropagation();
 
-    selectChoice(choice.nextNodeId);
+    selectChoice(choice.choiceIndex);
   }
+
   return (
     <Dialog
       open
@@ -140,14 +160,14 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
                 </Typography>
               </Stack>
 
-              {choices.map((choice, index) => (
+              {choices.map(({ choice, choiceIndex }, index) => (
                 <Button
                   key={`${nodeId}:${choice.nextNodeId}:${choice.text}`}
                   variant="outlined"
                   color="primary"
                   fullWidth
                   endIcon={<LuChevronRight size={18} />}
-                  onClick={() => selectChoice(choice.nextNodeId)}
+                  onClick={() => selectChoice(choiceIndex)}
                   sx={{
                     justifyContent: "space-between",
                     textAlign: "left",

@@ -1,7 +1,7 @@
 import type { ActivitySession } from "../activities/activity-session";
 import { type BankStorage, createBankStorage } from "../bank/bank";
 import type { Character } from "../character/character";
-import type { ProgressionFlags } from "../npcs/dialogue-definition";
+import type { ProgressionFlags } from "../progression/progression-flags";
 import {
   assertNonEmptyString,
   assertNonNegativeSafeInteger,

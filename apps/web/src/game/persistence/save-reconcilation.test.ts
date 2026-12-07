@@ -359,6 +359,30 @@ describe("Save reconciliation", () => {
     );
   });
 
+  it("initializes progression flags for legacy saves", () => {
+    const { progressionFlags: _flags, ...legacy } = createTestGame();
+
+    const result = reconcileGameSave(legacy, testContent);
+
+    expect(result).toEqual({
+      ...legacy,
+      progressionFlags: {},
+    });
+
+    expect(isGameSave(result, testContent)).toBe(true);
+  });
+
+  it("preserves existing progression flags", () => {
+    const game = {
+      ...createTestGame(),
+      progressionFlags: {
+        "test-discovery": true,
+      } as const,
+    };
+
+    expect(reconcileGameSave(game, testContent)).toBe(game);
+  });
+
   it.each([null, undefined, { schemaVersion: 999 }])(
     "leaves malformed saves for strict validation: %j",
     (value) => {

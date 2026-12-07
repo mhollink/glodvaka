@@ -29,6 +29,12 @@ const isUnsignedInteger = (value: unknown): value is number =>
 const isNonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value.trim().length > 0;
 
+const isProgressionFlags = (value: unknown): boolean =>
+  isRecord(value) &&
+  Object.entries(value).every(
+    ([flagId, enabled]) => isNonEmptyString(flagId) && enabled === true,
+  );
+
 const isWorldNode = (value: unknown, content: GameContent): value is string =>
   typeof value === "string" &&
   (Object.hasOwn(content.locations, value) ||
@@ -337,6 +343,7 @@ export const isGameSave = (
     isCharacter(value.character, content) &&
     isBank(value.bank, content) &&
     isActivitySession(value.activeActivity, content, value.character) &&
+    isProgressionFlags(value.progressionFlags) &&
     (value.standaloneTravel === undefined ||
       (value.activeActivity === null &&
         isStandaloneTravel(value.standaloneTravel, content, value.character)))
