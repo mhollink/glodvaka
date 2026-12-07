@@ -21,5 +21,7 @@ export function getAvailableDialogueChoices(
       choice,
       choiceIndex,
     }))
-    .filter(({ choice }) => meetsRequirements(state, choice.requirements, content));
+    .filter(({ choice }) =>
+      meetsRequirements(state, choice.requirements, content),
+    );
 }

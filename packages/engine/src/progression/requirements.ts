@@ -10,8 +10,10 @@ export function meetsRequirement(
 ): boolean {
   switch (requirement.kind) {
     case "quest-status":
-      return Object.hasOwn(content.quests, requirement.questId) &&
-        getQuestStatus(state, requirement.questId) === requirement.status;
+      return (
+        Object.hasOwn(content.quests, requirement.questId) &&
+        getQuestStatus(state, requirement.questId) === requirement.status
+      );
     case "quest-ready":
       return isQuestReady(state, requirement.questId, content);
     case "flag":

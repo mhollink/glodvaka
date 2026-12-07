@@ -43,14 +43,41 @@ describe("Quest persistence", () => {
     } as const;
     const repository = createInMemorySaveRepository();
     await createSaveManager(repository, testContent).save(game);
-    await expect(createSaveManager(repository, testContent).load()).resolves.toEqual(game);
+    await expect(
+      createSaveManager(repository, testContent).load(),
+    ).resolves.toEqual(game);
   });
 
-  it.each([null, [], { bad: { status: "active", startedAt: 0 } },
-    { bad: { status: "completed", startedAt: 5, completedAt: 4, objectiveProgress: {} } },
-    { bad: { status: "active", startedAt: 0, completedAt: 1, objectiveProgress: {} } },
-    { bad: { status: "active", startedAt: 0, objectiveProgress: { wheat: -1 } } },
-    { bad: { status: "active", startedAt: 0, objectiveProgress: { wheat: 1.5 } } },
+  it.each([
+    null,
+    [],
+    { bad: { status: "active", startedAt: 0 } },
+    {
+      bad: {
+        status: "completed",
+        startedAt: 5,
+        completedAt: 4,
+        objectiveProgress: {},
+      },
+    },
+    {
+      bad: {
+        status: "active",
+        startedAt: 0,
+        completedAt: 1,
+        objectiveProgress: {},
+      },
+    },
+    {
+      bad: { status: "active", startedAt: 0, objectiveProgress: { wheat: -1 } },
+    },
+    {
+      bad: {
+        status: "active",
+        startedAt: 0,
+        objectiveProgress: { wheat: 1.5 },
+      },
+    },
   ])("rejects malformed quest data: %j", (quests) => {
     const game = { ...createTestGame(), quests };
     expect(reconcileGameSave(game, testContent)).toBe(game);

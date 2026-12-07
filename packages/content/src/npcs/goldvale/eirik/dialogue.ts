@@ -17,18 +17,32 @@ export const eirikDialogue = {
         {
           text: "Remind me how to make the tools.",
           nextNodeId: "tool-instructions",
-          requirements: [{ kind: "quest-status", questId: "tools-of-the-trade", status: "active" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "active",
+            },
+          ],
         },
         {
           text: "I have forged both tools.",
           nextNodeId: "tools-completed",
-          requirements: [{ kind: "quest-ready", questId: "tools-of-the-trade" }],
+          requirements: [
+            { kind: "quest-ready", questId: "tools-of-the-trade" },
+          ],
           effects: [{ kind: "complete-quest", questId: "tools-of-the-trade" }],
         },
         {
           text: "Any advice for my new tools?",
           nextNodeId: "after-tools",
-          requirements: [{ kind: "quest-status", questId: "tools-of-the-trade", status: "completed" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "completed",
+            },
+          ],
         },
       ],
     },
@@ -89,13 +103,25 @@ export const eirikDialogue = {
         {
           text: "Show me how.",
           nextNodeId: "tool-instructions",
-          requirements: [{ kind: "quest-status", questId: "tools-of-the-trade", status: "not-started" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "not-started",
+            },
+          ],
           effects: [{ kind: "start-quest", questId: "tools-of-the-trade" }],
         },
         {
           text: "Remind me what I need.",
           nextNodeId: "tool-instructions",
-          requirements: [{ kind: "quest-status", questId: "tools-of-the-trade", status: "active" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "active",
+            },
+          ],
         },
         {
           text: "What are you working on?",

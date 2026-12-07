@@ -3,7 +3,10 @@ import { createTestGame } from "../testing/game-fixtures";
 import { testContent } from "../testing/test-content";
 import { meetsRequirements as evaluateRequirements } from "./requirements";
 
-function meetsRequirements(state: Parameters<typeof evaluateRequirements>[0], requirements?: Parameters<typeof evaluateRequirements>[1]) {
+function meetsRequirements(
+  state: Parameters<typeof evaluateRequirements>[0],
+  requirements?: Parameters<typeof evaluateRequirements>[1],
+) {
   return evaluateRequirements(state, requirements, testContent);
 }
 

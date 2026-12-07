@@ -3,7 +3,8 @@ import type { QuestDefinition } from "@glodvaka/domain";
 export const toolsOfTheTrade = {
   id: "tools-of-the-trade",
   name: "Tools of the Trade",
-  description: "Learn the crafts behind a reliable pair of gathering tools with Eirik's guidance.",
+  description:
+    "Learn the crafts behind a reliable pair of gathering tools with Eirik's guidance.",
   startNpcId: "eirik",
   completionNpcId: "eirik",
   objectives: [
@@ -85,5 +86,11 @@ export const toolsOfTheTrade = {
     "Mine eight copper ore and four zinc ore at the Copper Mine. Make four brass ingots at Riverbend's forge.",
     "Forge a Brass Pickaxe and a Brass Hatchet in Riverbend. Return to Eirik; the tools are yours to keep.",
   ],
-  rewards: { coins: 500, experience: [{ skillId: "woodworking", amount: 100 }, { skillId: "smithing", amount: 100 }] },
+  rewards: {
+    coins: 500,
+    experience: [
+      { skillId: "woodworking", amount: 100 },
+      { skillId: "smithing", amount: 100 },
+    ],
+  },
 } satisfies QuestDefinition;

@@ -7,9 +7,10 @@ interface BaseQuestProgress {
   readonly objectiveProgress: QuestObjectiveProgress;
 }
 
-export type QuestProgress = BaseQuestProgress & (
-  | { readonly status: "active"; readonly completedAt?: never }
-  | { readonly status: "completed"; readonly completedAt: number }
-);
+export type QuestProgress = BaseQuestProgress &
+  (
+    | { readonly status: "active"; readonly completedAt?: never }
+    | { readonly status: "completed"; readonly completedAt: number }
+  );
 
 export type QuestProgression = Readonly<Partial<Record<string, QuestProgress>>>;

@@ -17,7 +17,13 @@ export const astridDialogue = {
         {
           text: "About the bread you needed...",
           nextNodeId: "bread-preparations",
-          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "active" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "the-first-hearth",
+              status: "active",
+            },
+          ],
         },
         {
           text: "I have brought the bread.",
@@ -28,7 +34,13 @@ export const astridDialogue = {
         {
           text: "How is everyone at the hearth?",
           nextNodeId: "after-first-hearth",
-          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "completed" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "the-first-hearth",
+              status: "completed",
+            },
+          ],
         },
       ],
     },
@@ -53,7 +65,13 @@ export const astridDialogue = {
         {
           text: "Is there anything I can do to help?",
           nextNodeId: "food-shortage",
-          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "not-started" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "the-first-hearth",
+              status: "not-started",
+            },
+          ],
         },
         {
           text: "Tell me about Goldvale.",
@@ -71,7 +89,13 @@ export const astridDialogue = {
         {
           text: "Perhaps I could help.",
           nextNodeId: "bread-preparations",
-          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "not-started" }],
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "the-first-hearth",
+              status: "not-started",
+            },
+          ],
           effects: [{ kind: "start-quest", questId: "the-first-hearth" }],
         },
         {

@@ -29,7 +29,8 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
   const [nodeId, setNodeId] = useState(dialogue.entryNodeId);
 
   const node = dialogue.nodes[nodeId];
-  const choices = game && node ? getAvailableDialogueChoices(game, node, gameContent) : [];
+  const choices =
+    game && node ? getAvailableDialogueChoices(game, node, gameContent) : [];
 
   const contentRef = useRef<HTMLDivElement>(null);
 

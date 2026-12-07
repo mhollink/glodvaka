@@ -42,7 +42,9 @@ export function applyEffects(
   context: EffectContext,
 ): GameSave {
   return (
-    effects?.reduce((current, effect) => applyEffect(current, effect, context), state) ??
-    state
+    effects?.reduce(
+      (current, effect) => applyEffect(current, effect, context),
+      state,
+    ) ?? state
   );
 }

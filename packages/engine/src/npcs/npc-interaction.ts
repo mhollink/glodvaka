@@ -15,7 +15,9 @@ export function interactWithNpc(
   content: GameContent,
   command: NpcInteractionCommand,
 ): GameSave {
-  const npc = Object.hasOwn(content.npcs, command.npcId) ? content.npcs[command.npcId] : undefined;
+  const npc = Object.hasOwn(content.npcs, command.npcId)
+    ? content.npcs[command.npcId]
+    : undefined;
 
   if (!npc) {
     throw new Error(`Unknown NPC: ${command.npcId}`);
@@ -53,7 +55,10 @@ export function interactWithNpc(
     ? dialogue.nodes[dialogueNodeId]
     : undefined;
 
-  const choice = Number.isSafeInteger(choiceIndex) && choiceIndex >= 0 ? node?.choices[choiceIndex] : undefined;
+  const choice =
+    Number.isSafeInteger(choiceIndex) && choiceIndex >= 0
+      ? node?.choices[choiceIndex]
+      : undefined;
 
   if (!choice) {
     throw new Error("Invalid dialogue choice.");
@@ -71,5 +76,9 @@ export function interactWithNpc(
     throw new Error("Invalid dialogue destination.");
   }
 
-  return applyEffects(applyEffects(state, choice.effects, context), nextNode.onEnter, context);
+  return applyEffects(
+    applyEffects(state, choice.effects, context),
+    nextNode.onEnter,
+    context,
+  );
 }
