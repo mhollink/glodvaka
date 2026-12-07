@@ -60,6 +60,14 @@ export type GameCommand =
       readonly nodeId: string;
     }
   | {
+      readonly type: "INTERACT_WITH_NPC";
+      readonly npcId: string;
+      readonly choice?: {
+        readonly dialogueNodeId: string;
+        readonly choiceIndex: number;
+      };
+    }
+  | {
       readonly type: "EQUIP_ITEM";
       readonly itemId: ItemId;
       readonly source?: EquipmentSource;

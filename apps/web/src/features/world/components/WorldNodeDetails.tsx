@@ -28,7 +28,10 @@ import {
 } from "react-icons/lu";
 import type { ActivityCatalogEntry } from "@/features/activities/activity-catalog";
 import { ActivityList } from "@/features/activities/components/ActivityList";
+import { NpcList } from "@/features/npcs/components/NpcList.tsx";
+import { getNpcsAtNode } from "@/features/npcs/npc-catalog.ts";
 import { TravelAction } from "@/features/world/components/TravelAction.tsx";
+import { useGameStore } from "@/game";
 import { nodePresentation } from "../node-presentation";
 import type { NodeConnection } from "../world-model";
 import { getNodeConnections, type RegionalNode } from "../world-model";
@@ -70,11 +73,25 @@ export function WorldNodeDetails({
   entries,
   onSelectNode,
 }: Props) {
-  const facilities = gameContent.locations[node.id]?.facilities ?? [];
-
-  const connections = getNodeConnections(gameContent, node.id);
-
   const region = gameContent.regions[node.regionId];
+  const facilities = gameContent.locations[node.id]?.facilities ?? [];
+  const connections = getNodeConnections(gameContent, node.id);
+  const npcs = getNpcsAtNode(gameContent, node.id);
+
+  const canInteract = useGameStore((state) => {
+    const game = state.game;
+
+    if (!game || game.character.nodeId !== node.id) {
+      return false;
+    }
+
+    const isTraveling =
+      game.standaloneTravel !== undefined ||
+      (game.activeActivity?.status === "running" &&
+        game.activeActivity.travel !== null);
+
+    return !isTraveling;
+  });
 
   return (
     <Stack spacing={2}>
@@ -109,6 +126,17 @@ export function WorldNodeDetails({
             <>
               <Divider />
               <Facilities facilities={facilities} />
+            </>
+          )}
+
+          {npcs.length > 0 && (
+            <>
+              <Divider />
+              <NpcList
+                key={`${node.id}:${canInteract}`}
+                npcs={npcs}
+                canInteract={canInteract}
+              />
             </>
           )}
 

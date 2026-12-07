@@ -49,4 +49,6 @@ export const testContent: GameContent = {
       category: "gathering",
     },
   },
+
+  npcs: {},
 };
