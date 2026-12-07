@@ -12,6 +12,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { LuChevronRight, LuKeyboard } from "react-icons/lu";
+import { useDeferQuestCompletionNotifications } from "@/features/quests/quest-completion-context";
 import { selectDispatch, selectGame, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
 
@@ -21,6 +22,7 @@ interface Props {
 }
 
 export function NpcDialogueDialog({ npc, onClose }: Props) {
+  useDeferQuestCompletionNotifications();
   const game = useGameStore(selectGame);
   const dispatch = useGameStore(selectDispatch);
   const titleId = useId();
