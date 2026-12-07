@@ -21,10 +21,9 @@ export const theFirstHearth = {
       title: "Feed the hearth",
       objectiveIds: ["deliver-bread"],
       guidance:
-        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. " +
-        "Mill extra flour if you still need Cooking level 5. Bread in your bank counts too.",
+        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik.",
     },
   ],
   journal: ["Bring 30 bread to Astrid in Eldenvik."],
-  rewards: { coins: 500, experience: [{ skillId: "cooking", amount: 100 }] },
+  rewards: { coins: 250, experience: [{ skillId: "cooking", amount: 250 }] },
 } satisfies QuestDefinition;
