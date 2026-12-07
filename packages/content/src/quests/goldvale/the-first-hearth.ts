@@ -9,43 +9,22 @@ export const theFirstHearth = {
   completionNpcId: "astrid",
   objectives: [
     {
-      id: "gather-wheat",
-      kind: "gather-items",
-      description: "Gather wheat at Sunfield Farm.",
-      activityId: "gather-wheat",
-      nodeId: "goldvale-sunfield-farm",
-      itemId: "wheat",
-      quantity: 60,
-    },
-    {
-      id: "mill-flour",
-      kind: "produce-items",
-      description: "Mill flour in Sunmead.",
-      activityId: "mill-flour",
-      nodeId: "sunmead",
-      itemId: "flour",
-      quantity: 15,
-    },
-    {
-      id: "bake-bread",
-      kind: "produce-items",
-      description: "Bake bread at the hearth in Eldenvik.",
-      activityId: "bake-bread",
-      nodeId: "eldenvik",
-      itemId: "bread",
-      quantity: 30,
-    },
-    {
       id: "deliver-bread",
       kind: "deliver-items",
-      description: "Set aside eight loaves for Astrid.",
-      items: [{ itemId: "bread", quantity: 8 }],
+      description: "Bring 30 bread to Astrid.",
+      items: [{ itemId: "bread", quantity: 30 }],
     },
   ],
-  journal: [
-    "Gather 60 wheat at Sunfield Farm.",
-    "Use the mill in Sunmead to make 15 bags of flour.",
-    "Bake 30 loaves in Eldenvik and return to Astrid with eight. You may keep the rest.",
+  stages: [
+    {
+      id: "feed-the-hearth",
+      title: "Feed the hearth",
+      objectiveIds: ["deliver-bread"],
+      guidance:
+        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. " +
+        "Mill extra flour if you still need Cooking level 5. Bread in your bank counts too.",
+    },
   ],
+  journal: ["Bring 30 bread to Astrid in Eldenvik."],
   rewards: { coins: 500, experience: [{ skillId: "cooking", amount: 100 }] },
 } satisfies QuestDefinition;
