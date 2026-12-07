@@ -106,8 +106,7 @@ export const astridDialogue = {
     },
 
     "bread-preparations": {
-      text:
-        "Thirty loaves should see us through. Gather wheat at Sunfield Farm, use the mill in Sunmead and bake at our hearth.",
+      text: "Thirty loaves should see us through. Gather wheat at Sunfield Farm, use the mill in Sunmead and bake at our hearth.",
       choices: [],
     },
 

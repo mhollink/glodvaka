@@ -29,7 +29,10 @@ export {
   getTrackedObjectiveProgress,
 } from "./quests/quest-objectives";
 export { isQuestReady } from "./quests/quest-readiness";
-export { getQuestStageProgress, type QuestStageProgress } from "./quests/quest-stages";
+export {
+  getQuestStageProgress,
+  type QuestStageProgress,
+} from "./quests/quest-stages";
 export { getQuestStatus } from "./quests/quest-status";
 export type {
   ActivityBlockedEvent,

@@ -4,8 +4,9 @@ export const sigridDialogue = {
   entryNodeId: "greeting",
   nodes: {
     greeting: {
-      text: "If you have brought timber, set it down gently. " +
-          "Good wood deserves better than being dragged through the mud.",
+      text:
+        "If you have brought timber, set it down gently. " +
+        "Good wood deserves better than being dragged through the mud.",
       choices: [
         {
           text: "What happens at the sawmill?",

@@ -1,4 +1,8 @@
-import type { GameSave, QuestDefinition, QuestStageDefinition } from "@glodvaka/domain";
+import type {
+  GameSave,
+  QuestDefinition,
+  QuestStageDefinition,
+} from "@glodvaka/domain";
 import {
   getQuestObjectiveDisplayProgress,
   type QuestObjectiveDisplayProgress,
@@ -15,17 +19,22 @@ export function getQuestStageProgress(
   quest: QuestDefinition,
 ): readonly QuestStageProgress[] {
   const objectives = getQuestObjectiveDisplayProgress(state, quest);
-  const byId = new Map(objectives.map((objective) => [objective.id, objective]));
-  const stages = quest.stages ?? quest.objectives.map((objective) => ({
-    id: objective.id,
-    title: objective.description,
-    objectiveIds: [objective.id],
-  }));
+  const byId = new Map(
+    objectives.map((objective) => [objective.id, objective]),
+  );
+  const stages =
+    quest.stages ??
+    quest.objectives.map((objective) => ({
+      id: objective.id,
+      title: objective.description,
+      objectiveIds: [objective.id],
+    }));
 
   return stages.map((stage) => {
     const members = stage.objectiveIds.map((id) => {
       const objective = byId.get(id);
-      if (!objective) throw new Error(`Unknown quest objective: ${quest.id}:${id}`);
+      if (!objective)
+        throw new Error(`Unknown quest objective: ${quest.id}:${id}`);
       return objective;
     });
     return {
