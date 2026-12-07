@@ -18,7 +18,9 @@ export const astridDialogue = {
     },
 
     "about-astrid": {
-      text: "Astrid, though most here call me the Hearthkeeper. I have tended this fire since I was a young woman. My mother tended it before me, and her mother before her.",
+      text:
+        "Astrid, though most here call me the Hearthkeeper. I have tended this fire since " +
+        "I was a young woman. My mother tended it before me, and her mother before her.",
       choices: [
         {
           text: "Why is the hearth so important?",
@@ -28,7 +30,10 @@ export const astridDialogue = {
     },
 
     "the-hearth": {
-      text: "A hearth is more than a place to warm your hands. It is where we share our meals, remember our ancestors and welcome those who have wandered far from home. Though lately, keeping everyone fed has become quite the undertaking.",
+      text:
+        "A hearth is more than a place to warm your hands. It is where we share our meals, " +
+        "remember our ancestors and welcome those who have wandered far from home. Though lately, " +
+        "keeping everyone fed has become quite the undertaking.",
       choices: [
         {
           text: "Is something wrong?",
@@ -42,7 +47,10 @@ export const astridDialogue = {
     },
 
     "food-shortage": {
-      text: "The harvest has been kind to us, but there are more mouths to feed than usual. Travellers, farmers and Ragnar's watchmen all depend on the hearth. I could use another pair of hands preparing x for them.",
+      text:
+        "The harvest has been kind to us, but there are more mouths to feed than usual. " +
+        "Travellers, farmers and Ragnar's watchmen all depend on the hearth. " +
+        "I could use another pair of hands preparing some bread for them.",
       choices: [
         {
           text: "Perhaps I could help.",
@@ -56,12 +64,17 @@ export const astridDialogue = {
     },
 
     "bread-preparations": {
-      text: "That is kind of you. We need wheat from the fields and flour from Ingrid's mill in Sunmead. With enough bread, nobody need go hungry tonight.",
+      text:
+        "That is kind of you. We need wheat from the fields and flour from Ingrid's mill in Sunmead. " +
+        "With enough bread, nobody need go hungry tonight.",
       choices: [],
     },
 
     "about-goldvale": {
-      text: "These lands were once nothing more than scattered farms and woodland trails. We built our settlements around the hearths of those who chose to remain. But not everything beneath Goldvale belongs to our people.",
+      text:
+        "These lands were once nothing more than scattered farms and woodland trails. " +
+        "We built our settlements around the hearths of those who chose to remain. " +
+        "But not everything beneath Goldvale belongs to our people.",
       choices: [
         {
           text: "What do you mean?",
@@ -71,7 +84,10 @@ export const astridDialogue = {
     },
 
     "old-barrow": {
-      text: "Have you heard of the Old Barrow? It was ancient even when my grandmother was a child. We once left offerings there to honour the dead. Now the dead no longer seem content to remain beneath the earth.",
+      text:
+        "Have you heard of the Old Barrow? It was ancient even when my grandmother was a child. " +
+        "We once left offerings there to honour the dead. " +
+        "Now the dead no longer seem content to remain beneath the earth.",
       choices: [
         {
           text: "Why have the dead risen?",
@@ -81,7 +97,10 @@ export const astridDialogue = {
     },
 
     draugar: {
-      text: "The old stories speak of draugar, bound to this world by something stronger than death. Vidar believes the markings found within the barrow may explain their unrest. I fear such knowledge is beyond me.",
+      text:
+        "The old stories speak of draugar, bound to this world by something stronger than death. " +
+        "Vidar believes the markings found within the barrow may explain their unrest. " +
+        "I fear such knowledge is beyond me.",
       choices: [
         {
           text: "What sort of markings?",
@@ -95,7 +114,9 @@ export const astridDialogue = {
     },
 
     runes: {
-      text: "Runes, or so he calls them. Travellers sometimes return with fragments bearing strange markings. Vidar has spent years trying to understand them.",
+      text:
+        "Runes, or so he calls them. Travellers sometimes return with fragments bearing strange markings. " +
+        "Vidar has spent years trying to understand them.",
       choices: [
         {
           text: "Where can I find Vidar?",
@@ -105,7 +126,15 @@ export const astridDialogue = {
     },
 
     vidar: {
-      text: "You will find him in Oakridge. He is an unusual man, always collecting old stones and listening to stories others would rather forget. Tell him Astrid sent you.",
+      text:
+        "You will find him in Oakridge. He is an unusual man, always collecting old stones and " +
+        "listening to stories others would rather forget. Tell him Astrid sent you.",
+      onEnter: [
+        {
+          kind: "set-flag",
+          flagId: "astrid-referred-vidar",
+        },
+      ],
       choices: [
         {
           text: "Thank you. I will seek him out.",
