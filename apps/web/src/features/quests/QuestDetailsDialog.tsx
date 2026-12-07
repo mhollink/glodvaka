@@ -17,7 +17,9 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useId } from "react";
-import { LuCheck, LuCircle } from "react-icons/lu";
+import { LuCheck, LuCircle, LuCoins } from "react-icons/lu";
+import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
+import { SkillIcon } from "@/shared/components/SkillIcon.tsx";
 
 interface Props {
   readonly quest: QuestDefinition;
@@ -47,7 +49,7 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
     >
       <DialogTitle id={titleId}>{quest.name}</DialogTitle>
       <DialogContent dividers>
-        <Stack spacing={2.5}>
+        <Stack spacing={2}>
           <Typography variant="body2" color="textSecondary">
             {quest.description}
           </Typography>
@@ -117,17 +119,50 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
           <Typography variant="subtitle2">
             {completed ? "Rewards received" : "Rewards"}
           </Typography>
-          {quest.rewards.coins !== undefined && (
-            <Typography variant="body2">
-              {quest.rewards.coins.toLocaleString()} coins
-            </Typography>
-          )}
-          {(quest.rewards.experience ?? []).map((reward) => (
-            <Typography key={reward.skillId} variant="body2">
-              {reward.amount.toLocaleString()}{" "}
-              {gameContent.skills[reward.skillId]?.name ?? reward.skillId} XP
-            </Typography>
-          ))}
+          <Stack spacing={1}>
+            {quest.rewards.coins !== undefined && (
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
+                <LuCoins size={20} />
+
+                <Typography variant="body2">
+                  {quest.rewards.coins.toLocaleString()} coins
+                </Typography>
+              </Stack>
+            )}
+            {(quest.rewards.items ?? []).map((reward) => (
+              <Stack
+                key={reward.itemId}
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
+                <ItemIcon itemId={reward.itemId} size={20} />
+                <Typography variant="body2">
+                  {reward.quantity} ×{" "}
+                  {gameContent.items[reward.itemId]?.name ?? reward.itemId}
+                </Typography>
+              </Stack>
+            ))}
+            {(quest.rewards.experience ?? []).map((reward) => (
+              <Stack
+                key={reward.skillId}
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
+                <SkillIcon skillId={reward.skillId} size={20} />
+                <Typography key={reward.skillId} variant="body2">
+                  {reward.amount.toLocaleString()}{" "}
+                  {gameContent.skills[reward.skillId]?.name ?? reward.skillId}{" "}
+                  XP
+                </Typography>
+              </Stack>
+            ))}
+          </Stack>
         </Stack>
       </DialogContent>
       <DialogActions>

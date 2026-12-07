@@ -2,6 +2,7 @@ import {
   addCoins,
   awardSkillExperience,
   countInventoryItem,
+  depositBankItems,
   type GameSave,
   maxHitpointsForCharacter,
   removeInventoryItem,
@@ -64,6 +65,12 @@ export function completeQuest(
           : 0,
     };
   }
+  for (const reward of quest.rewards.items ?? []) {
+    if (!Object.hasOwn(context.content.items, reward.itemId)) {
+      throw new Error(`Unknown quest reward item: ${reward.itemId}`);
+    }
+  }
+  bank = depositBankItems(bank, quest.rewards.items ?? []);
 
   return {
     ...state,

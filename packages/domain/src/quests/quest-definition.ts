@@ -1,3 +1,4 @@
+import type { ItemQuantity } from "../items/item-quantity";
 import type { RequirementDefinition } from "../progression/requirement-definition";
 import type { SkillId } from "../skills/skill";
 import type { QuestObjectiveDefinition } from "./quest-objective";
@@ -10,6 +11,7 @@ export interface QuestExperienceReward {
 export interface QuestRewards {
   readonly coins?: number;
   readonly experience?: readonly QuestExperienceReward[];
+  readonly items?: readonly ItemQuantity[];
 }
 
 export interface QuestStageDefinition {
