@@ -13,8 +13,10 @@ describe("Quest stages", () => {
         expect(stage.title.trim(), stage.id).not.toBe("");
         expect(stage.objectiveIds.length, stage.id).toBeGreaterThan(0);
       }
-      expect(quest.stages.flatMap((stage) => stage.objectiveIds).sort(), quest.id)
-        .toEqual(quest.objectives.map((objective) => objective.id).sort());
+      expect(
+        quest.stages.flatMap((stage) => stage.objectiveIds).sort(),
+        quest.id,
+      ).toEqual(quest.objectives.map((objective) => objective.id).sort());
     }
   });
 });

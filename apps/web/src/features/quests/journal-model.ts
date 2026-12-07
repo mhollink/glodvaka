@@ -11,9 +11,14 @@ export function getJournalQuests(
   return quests.filter((quest) => {
     const status = getQuestStatus(game, quest.id);
     switch (filter) {
-      case "all": return true;
-      case "discovered": return status !== "not-started";
-      case "active": return status === "active";
+      case "all":
+        return true;
+      case "discovered":
+        return status !== "not-started";
+      case "active":
+        return status === "active";
+      default:
+        return false;
     }
   });
 }
