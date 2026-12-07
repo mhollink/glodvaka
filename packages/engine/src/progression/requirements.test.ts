@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { createTestGame } from "../testing/game-fixtures";
-import { meetsRequirements } from "./requirements";
+import { testContent } from "../testing/test-content";
+import { meetsRequirements as evaluateRequirements } from "./requirements";
+
+function meetsRequirements(state: Parameters<typeof evaluateRequirements>[0], requirements?: Parameters<typeof evaluateRequirements>[1]) {
+  return evaluateRequirements(state, requirements, testContent);
+}
 
 describe("Progression requirements", () => {
   it("accepts absent requirements", () => {

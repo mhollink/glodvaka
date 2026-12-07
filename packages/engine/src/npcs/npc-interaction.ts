@@ -1,6 +1,7 @@
 import type { GameContent } from "@glodvaka/content";
 import type { GameSave } from "@glodvaka/domain";
 import { applyEffects } from "../progression/apply-effects";
+import type { EffectContext } from "../progression/effect-context";
 import { meetsRequirements } from "../progression/requirements";
 import type { GameCommand } from "../simulation-types";
 
@@ -14,7 +15,7 @@ export function interactWithNpc(
   content: GameContent,
   command: NpcInteractionCommand,
 ): GameSave {
-  const npc = content.npcs[command.npcId];
+  const npc = Object.hasOwn(content.npcs, command.npcId) ? content.npcs[command.npcId] : undefined;
 
   if (!npc) {
     throw new Error(`Unknown NPC: ${command.npcId}`);
@@ -30,6 +31,7 @@ export function interactWithNpc(
   }
 
   const { dialogue } = npc;
+  const context: EffectContext = { content, npcId: npc.id };
 
   // Opening a conversation.
   if (!command.choice) {
@@ -41,7 +43,7 @@ export function interactWithNpc(
       throw new Error("Invalid dialogue entry node.");
     }
 
-    return applyEffects(state, entry.onEnter);
+    return applyEffects(state, entry.onEnter, context);
   }
 
   // Selecting a response.
@@ -51,13 +53,13 @@ export function interactWithNpc(
     ? dialogue.nodes[dialogueNodeId]
     : undefined;
 
-  const choice = node?.choices[choiceIndex];
+  const choice = Number.isSafeInteger(choiceIndex) && choiceIndex >= 0 ? node?.choices[choiceIndex] : undefined;
 
   if (!choice) {
     throw new Error("Invalid dialogue choice.");
   }
 
-  if (!meetsRequirements(state, choice.requirements)) {
+  if (!meetsRequirements(state, choice.requirements, content)) {
     throw new Error("Dialogue requirements are not met.");
   }
 
@@ -69,5 +71,5 @@ export function interactWithNpc(
     throw new Error("Invalid dialogue destination.");
   }
 
-  return applyEffects(applyEffects(state, choice.effects), nextNode.onEnter);
+  return applyEffects(applyEffects(state, choice.effects, context), nextNode.onEnter, context);
 }

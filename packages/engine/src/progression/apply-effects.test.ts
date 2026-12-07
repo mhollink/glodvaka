@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { createTestGame } from "../testing/game-fixtures";
-import { applyEffects } from "./apply-effects";
+import { testContent } from "../testing/test-content";
+import { applyEffects as executeEffects } from "./apply-effects";
+
+function applyEffects(state: Parameters<typeof executeEffects>[0], effects: Parameters<typeof executeEffects>[1]) {
+  return executeEffects(state, effects, { content: testContent });
+}
 
 describe("Progression effects", () => {
   it("sets a progression flag", () => {

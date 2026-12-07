@@ -1,3 +1,4 @@
+import type { GameContent } from "@glodvaka/content";
 import type {
   DialogueChoiceDefinition,
   DialogueNodeDefinition,
@@ -13,11 +14,12 @@ export interface AvailableDialogueChoice {
 export function getAvailableDialogueChoices(
   state: GameSave,
   node: DialogueNodeDefinition,
+  content: GameContent,
 ): readonly AvailableDialogueChoice[] {
   return node.choices
     .map((choice, choiceIndex) => ({
       choice,
       choiceIndex,
     }))
-    .filter(({ choice }) => meetsRequirements(state, choice.requirements));
+    .filter(({ choice }) => meetsRequirements(state, choice.requirements, content));
 }

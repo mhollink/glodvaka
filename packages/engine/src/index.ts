@@ -24,6 +24,9 @@ export {
   type AvailableDialogueChoice,
   getAvailableDialogueChoices,
 } from "./npcs/dialogue-choices";
+export { getQuestObjectiveDisplayProgress, getTrackedObjectiveProgress } from "./quests/quest-objectives";
+export { isQuestReady } from "./quests/quest-readiness";
+export { getQuestStatus } from "./quests/quest-status";
 export type {
   ActivityBlockedEvent,
   GameCommand,
