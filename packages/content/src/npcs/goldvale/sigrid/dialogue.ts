@@ -21,9 +21,10 @@ export const sigridDialogue = {
 
     sawmill: {
       text:
-        "We turn logs into useful timber. Each tree grows differently, " +
-        "and the cut matters just as much as the wood itself. " +
-        "Eirik would complain for a week if I sent him poor stock.",
+        "At the sawmill in Oakridge, logs are turned into useful timber. " +
+        "Each tree grows differently, and the cut matters just as much as " +
+        "the wood itself. Eirik would complain for a week if I " +
+        "brought him poor stock.",
       choices: [
         {
           text: "Who is Eirik?",
@@ -56,8 +57,7 @@ export const sigridDialogue = {
     woodcutting: {
       text:
         "Begin with trees you can manage and a tool suited to the work. " +
-        "When your pack fills, plan where to take the timber. " +
-        "We have no bank in Oakridge, so good planning saves many wasted steps.",
+        "Neither these woods nor Oakridge has a bank, so good planning saves many wasted steps.",
       choices: [
         {
           text: "Where can I store it?",
@@ -73,7 +73,7 @@ export const sigridDialogue = {
     banking: {
       text:
         "Eldenvik and Sunmead both have banks. Decide whether you want to store your logs or " +
-        "work them here first. The best route depends on what you intend to do with the wood.",
+        "work them first. The best route depends on what you intend to do with the wood.",
       choices: [
         {
           text: "What happens at the sawmill?",

@@ -11,7 +11,7 @@ export const toolsOfTheTrade = {
     {
       id: "craft-handles",
       kind: "produce-items",
-      description: "Create 2 birch tool handles.",
+      description: "Craft 2 birch handles.",
       activityId: "craft-birch-handle",
       itemId: "birch-handle",
       quantity: 2,
@@ -19,7 +19,7 @@ export const toolsOfTheTrade = {
     {
       id: "make-brass",
       kind: "produce-items",
-      description: "Smith 4 brass ingots.",
+      description: "Smelt 4 brass ingots.",
       activityId: "melt-brass-ingots",
       itemId: "brass-ingot",
       quantity: 4,
@@ -54,7 +54,10 @@ export const toolsOfTheTrade = {
       title: "Working the metal",
       objectiveIds: ["make-brass"],
       guidance:
-        "Mine copper and zinc, then smelt brass at Riverbend's forge. You need two copper and one zinc per ingot.",
+        "Mine copper and zinc at the Copper Mine, then smelt brass at Riverbend's forge. " +
+        "Each ingot requires two copper ore and one zinc ore. " +
+        "You will need Smithing level 3 to forge your tools, " +
+        "so consider making extra ingots while you are here.",
     },
     {
       id: "tools",
