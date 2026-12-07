@@ -47,7 +47,7 @@ export const toolsOfTheTrade = {
       title: "Preparing the handles",
       objectiveIds: ["craft-handles"],
       guidance:
-        "Cut birch logs, saw them into planks in Greenhollow and shape two handles at Oakridge's workshop.",
+        "Cut birch logs, saw them into planks at Oakridge and shape two handles at its workshop.",
     },
     {
       id: "metal",
