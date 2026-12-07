@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography";
 import { AnalyticsSettings } from "@/analytics/AnalyticsSettings";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { CelebrationSettings } from "@/features/celebrations/components/CelebrationSettings";
+import { DevelopmentSettings } from "@/features/settings/DevelopmentSettings.tsx";
 
 export function SettingsPage() {
   useScreenView("settings");
@@ -17,10 +18,8 @@ export function SettingsPage() {
       <Divider />
 
       <CelebrationSettings />
-
-      <Divider />
-
       <AnalyticsSettings />
+      <DevelopmentSettings />
     </Stack>
   );
 }
