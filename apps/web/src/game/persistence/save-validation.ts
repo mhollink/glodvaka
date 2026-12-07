@@ -35,6 +35,30 @@ const isProgressionFlags = (value: unknown): boolean =>
     ([flagId, enabled]) => isNonEmptyString(flagId) && enabled === true,
   );
 
+const isQuestProgression = (value: unknown, now: number): boolean =>
+  isRecord(value) &&
+  Object.entries(value).every(([questId, progress]) => {
+    if (
+      !isNonEmptyString(questId) ||
+      !isRecord(progress) ||
+      !isUnsignedInteger(progress.startedAt) ||
+      progress.startedAt > now ||
+      !isRecord(progress.objectiveProgress) ||
+      !Object.entries(progress.objectiveProgress).every(
+        ([id, count]) => isNonEmptyString(id) && isUnsignedInteger(count),
+      )
+    ) {
+      return false;
+    }
+
+    return progress.status === "active"
+      ? !Object.hasOwn(progress, "completedAt")
+      : progress.status === "completed" &&
+          isUnsignedInteger(progress.completedAt) &&
+          progress.completedAt >= progress.startedAt &&
+          progress.completedAt <= now;
+  });
+
 const isWorldNode = (value: unknown, content: GameContent): value is string =>
   typeof value === "string" &&
   (Object.hasOwn(content.locations, value) ||
@@ -344,6 +368,7 @@ export const isGameSave = (
     isBank(value.bank, content) &&
     isActivitySession(value.activeActivity, content, value.character) &&
     isProgressionFlags(value.progressionFlags) &&
+    isQuestProgression(value.quests, value.lastSimulatedAt) &&
     (value.standaloneTravel === undefined ||
       (value.activeActivity === null &&
         isStandaloneTravel(value.standaloneTravel, content, value.character)))
