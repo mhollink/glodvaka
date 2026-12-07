@@ -29,7 +29,10 @@ export function AppProviders({ coordinator, children }: Props) {
         <CssBaseline />
 
         {ownership.status === "active" ? (
-          <GameProvider store={ownership.runtime.store}>
+          <GameProvider
+            store={ownership.runtime.store}
+            onReset={ownership.runtime.reset}
+          >
             <CelebrationProvider store={ownership.runtime.store}>
               <GameRuntimeController runtime={ownership.runtime} />
 

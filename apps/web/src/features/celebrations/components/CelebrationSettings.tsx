@@ -1,5 +1,6 @@
 import { ButtonGroup, FormHelperText } from "@mui/material";
 import Button from "@mui/material/Button";
+import Divider from "@mui/material/Divider";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Slider from "@mui/material/Slider";
 import Stack from "@mui/material/Stack";
@@ -7,6 +8,8 @@ import Switch from "@mui/material/Switch";
 import Typography from "@mui/material/Typography";
 import { useCelebration } from "../celebration-context";
 import type { Celebration } from "../celebration-intensity";
+
+const debugLevelUps = false;
 
 const PREVIEWS = [
   { intensity: "normal", milestones: [] },
@@ -87,7 +90,7 @@ export function CelebrationSettings() {
         Visual celebrations respect your device's reduced-motion preference.
       </FormHelperText>
 
-      {import.meta.env.DEV && (
+      {import.meta.env.DEV && debugLevelUps && (
         <Stack spacing={1}>
           <ButtonGroup fullWidth>
             {PREVIEWS.map((preview) => (
@@ -118,6 +121,8 @@ export function CelebrationSettings() {
           </ButtonGroup>
         </Stack>
       )}
+
+      <Divider />
     </Stack>
   );
 }
