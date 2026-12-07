@@ -26,12 +26,6 @@ export const astridDialogue = {
           ],
         },
         {
-          text: "I have brought the bread.",
-          nextNodeId: "bread-completed",
-          requirements: [{ kind: "quest-ready", questId: "the-first-hearth" }],
-          effects: [{ kind: "complete-quest", questId: "the-first-hearth" }],
-        },
-        {
           text: "How is everyone at the hearth?",
           nextNodeId: "after-first-hearth",
           requirements: [
@@ -107,7 +101,14 @@ export const astridDialogue = {
 
     "bread-preparations": {
       text: "Thirty loaves should see us through. Gather wheat at Sunfield Farm, use the mill in Sunmead and bake at our hearth.",
-      choices: [],
+      choices: [
+        {
+          text: "I have brought the bread.",
+          nextNodeId: "bread-completed",
+          requirements: [{ kind: "quest-ready", questId: "the-first-hearth" }],
+          effects: [{ kind: "complete-quest", questId: "the-first-hearth" }],
+        },
+      ],
     },
 
     "bread-completed": {
