@@ -11,7 +11,7 @@ export const theFirstHearth = {
     {
       id: "deliver-bread",
       kind: "deliver-items",
-      description: "Bring 30 bread to Astrid.",
+      description: "Bring 30 loaves of bread to Astrid.",
       items: [{ itemId: "bread", quantity: 30 }],
     },
   ],
@@ -21,7 +21,8 @@ export const theFirstHearth = {
       title: "Feed the hearth",
       objectiveIds: ["deliver-bread"],
       guidance:
-        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik.",
+        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. " +
+        "Bread requires Cooking level 3, so you may need to mill some extra flour first.",
     },
   ],
   journal: ["Bring 30 bread to Astrid in Eldenvik."],
