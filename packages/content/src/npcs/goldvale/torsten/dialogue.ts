@@ -114,8 +114,8 @@ export const torstenDialogue = {
 
     timber: {
       text:
-        "Greenhollow, usually. Sigrid knows which wood is worth working and which belongs in the fire. " +
-        "Between her sawmill and Eirik’s workshop, you will learn why a good tool takes more than one craft.",
+        "The woods near Oakridge, usually. Sigrid knows which wood is worth working and which belongs in the fire. " +
+        "Between the sawmill and workshop in Oakridge, you will learn why a good tool takes more than one craft.",
       choices: [
         {
           text: "Thank you.",

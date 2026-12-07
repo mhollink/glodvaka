@@ -81,7 +81,7 @@ export const eirikDialogue = {
 
     materials: {
       text:
-        "Torsten in Riverbend works the metal, and Sigrid in Greenhollow prepares the timber. " +
+        "Sigrid prepares the timber, and Torsten in Riverbend works the metal. " +
         "If either sends me poor materials, we all hear about it.",
       choices: [
         {
@@ -132,9 +132,9 @@ export const eirikDialogue = {
 
     "tool-instructions": {
       text:
-        "Cut two birch logs in Oakridge Woods, saw them into planks in Greenhollow, and shape two handles here. " +
-        "Mine eight copper and four zinc at the Copper Mine, then use Torsten's forge in Riverbend to make four brass ingots. " +
-        "Forge a hatchet and a pickaxe there. Come back when you're done; both tools are yours.",
+        "Start with two birch handles. Cut birch in the nearby woods and use our sawmill and workshop here in Oakridge. " +
+        "Next, make four brass ingots at Torsten's forge in Riverbend. " +
+        "Finally forge a hatchet and a pickaxe. Come back when you're done; both tools are yours.",
       choices: [{ text: "I'll get to work.", nextNodeId: "farewell" }],
     },
 
