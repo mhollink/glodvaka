@@ -207,4 +207,5 @@ export const testContent: GameContent = {
     cooking: { id: "cooking", name: "Cooking", category: "production" },
   },
   npcs: {},
+  quests: {},
 };

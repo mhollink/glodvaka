@@ -2,6 +2,7 @@ import type { ActivitySession } from "../activities/activity-session";
 import { type BankStorage, createBankStorage } from "../bank/bank";
 import type { Character } from "../character/character";
 import type { ProgressionFlags } from "../progression/progression-flags";
+import type { QuestProgression } from "../quests/quest-progress";
 import {
   assertNonEmptyString,
   assertNonNegativeSafeInteger,
@@ -20,6 +21,7 @@ export interface GameSave {
   readonly activeActivity: ActivitySession | null;
   readonly standaloneTravel?: TravelSession;
   readonly progressionFlags: ProgressionFlags;
+  readonly quests: QuestProgression;
 }
 
 export interface NewGameSave {
@@ -49,5 +51,6 @@ export function createGameSave(input: NewGameSave): GameSave {
     bank: createBankStorage(),
     activeActivity: null,
     progressionFlags: {},
+    quests: {},
   };
 }

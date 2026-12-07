@@ -51,4 +51,5 @@ export const testContent: GameContent = {
   },
 
   npcs: {},
+  quests: {},
 };
