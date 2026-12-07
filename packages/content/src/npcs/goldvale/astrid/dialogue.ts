@@ -107,15 +107,14 @@ export const astridDialogue = {
 
     "bread-preparations": {
       text:
-        "Gather sixty wheat at Sunfield Farm, mill fifteen bags of flour in Sunmead, and bake thirty loaves here. " +
-        "Bring me eight for the hearth. The rest are yours to keep for your travels.",
+        "Thirty loaves should see us through. Gather wheat at Sunfield Farm, use the mill in Sunmead and bake at our hearth.",
       choices: [],
     },
 
     "bread-completed": {
       text:
         "Ah, the smell of freshly baked bread. You've done a kindness for many people today. " +
-        "Take these coins, and keep the remaining bread for the road.",
+        "Take these coins, and may the road be kind to you.",
       choices: [{ text: "I was glad to help.", nextNodeId: "farewell" }],
     },
 

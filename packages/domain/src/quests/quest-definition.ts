@@ -12,6 +12,13 @@ export interface QuestRewards {
   readonly experience?: readonly QuestExperienceReward[];
 }
 
+export interface QuestStageDefinition {
+  readonly id: string;
+  readonly title: string;
+  readonly objectiveIds: readonly string[];
+  readonly guidance?: string;
+}
+
 export interface QuestDefinition {
   readonly id: string;
   readonly name: string;
@@ -20,6 +27,7 @@ export interface QuestDefinition {
   readonly completionNpcId: string;
   readonly requirements?: readonly RequirementDefinition[];
   readonly objectives: readonly QuestObjectiveDefinition[];
+  readonly stages?: readonly QuestStageDefinition[];
   readonly journal: readonly string[];
   readonly rewards: QuestRewards;
 }
