@@ -14,6 +14,22 @@ export const astridDialogue = {
           text: "Tell me about Goldvale.",
           nextNodeId: "about-goldvale",
         },
+        {
+          text: "About the bread you needed...",
+          nextNodeId: "bread-preparations",
+          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "active" }],
+        },
+        {
+          text: "I have brought the bread.",
+          nextNodeId: "bread-completed",
+          requirements: [{ kind: "quest-ready", questId: "the-first-hearth" }],
+          effects: [{ kind: "complete-quest", questId: "the-first-hearth" }],
+        },
+        {
+          text: "How is everyone at the hearth?",
+          nextNodeId: "after-first-hearth",
+          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "completed" }],
+        },
       ],
     },
 
@@ -32,12 +48,12 @@ export const astridDialogue = {
     "the-hearth": {
       text:
         "A hearth is more than a place to warm your hands. It is where we share our meals, " +
-        "remember our ancestors and welcome those who have wandered far from home. Though lately, " +
-        "keeping everyone fed has become quite the undertaking.",
+        "remember our ancestors and welcome those who have wandered far from home.",
       choices: [
         {
-          text: "Is something wrong?",
+          text: "Is there anything I can do to help?",
           nextNodeId: "food-shortage",
+          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "not-started" }],
         },
         {
           text: "Tell me about Goldvale.",
@@ -55,6 +71,8 @@ export const astridDialogue = {
         {
           text: "Perhaps I could help.",
           nextNodeId: "bread-preparations",
+          requirements: [{ kind: "quest-status", questId: "the-first-hearth", status: "not-started" }],
+          effects: [{ kind: "start-quest", questId: "the-first-hearth" }],
         },
         {
           text: "Perhaps another time.",
@@ -65,9 +83,21 @@ export const astridDialogue = {
 
     "bread-preparations": {
       text:
-        "That is kind of you. We need wheat from the fields and flour from Ingrid's mill in Sunmead. " +
-        "With enough bread, nobody need go hungry tonight.",
+        "Gather sixty wheat at Sunfield Farm, mill fifteen bags of flour in Sunmead, and bake thirty loaves here. " +
+        "Bring me eight for the hearth. The rest are yours to keep for your travels.",
       choices: [],
+    },
+
+    "bread-completed": {
+      text:
+        "Ah, the smell of freshly baked bread. You've done a kindness for many people today. " +
+        "Take these coins, and keep the remaining bread for the road.",
+      choices: [{ text: "I was glad to help.", nextNodeId: "farewell" }],
+    },
+
+    "after-first-hearth": {
+      text: "The hearth has been busy, and nobody has gone hungry. Small kindnesses travel further than we expect.",
+      choices: [{ text: "I'm glad to hear it.", nextNodeId: "farewell" }],
     },
 
     "about-goldvale": {
