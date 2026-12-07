@@ -6,12 +6,12 @@ export const bakeBread = {
   name: "Bake Bread",
   skillId: "cooking",
   durationMs: 25000,
-  experiencePerAction: 22,
+  experiencePerAction: 20,
   requiredFacility: ["hearth"],
   requirements: [
     {
       skillId: "cooking",
-      level: 5,
+      level: 3,
     },
   ],
   inputs: [
