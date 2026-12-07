@@ -2,9 +2,9 @@ import type { NpcDefinition } from "@glodvaka/domain";
 import { eldenvik } from "../../../world/goldvale/locations/eldenvik";
 import { astridDialogue } from "./dialogue";
 
-export const astridHearthkeeper = {
-  id: "astrid-hearthkeeper",
-  name: "Astrid Hearthkeeper",
+export const astrid = {
+  id: "astrid",
+  name: "Astrid",
   title: "Village Elder",
   nodeId: eldenvik.id,
   description:

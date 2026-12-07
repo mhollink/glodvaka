@@ -1,6 +1,7 @@
 import type { ActivitySession } from "../activities/activity-session";
 import { type BankStorage, createBankStorage } from "../bank/bank";
 import type { Character } from "../character/character";
+import type { ProgressionFlags } from "../npcs/dialogue-definition";
 import {
   assertNonEmptyString,
   assertNonNegativeSafeInteger,
@@ -18,6 +19,7 @@ export interface GameSave {
   readonly bank: BankStorage;
   readonly activeActivity: ActivitySession | null;
   readonly standaloneTravel?: TravelSession;
+  readonly progressionFlags: ProgressionFlags;
 }
 
 export interface NewGameSave {
@@ -46,5 +48,6 @@ export function createGameSave(input: NewGameSave): GameSave {
     character: input.character,
     bank: createBankStorage(),
     activeActivity: null,
+    progressionFlags: {},
   };
 }

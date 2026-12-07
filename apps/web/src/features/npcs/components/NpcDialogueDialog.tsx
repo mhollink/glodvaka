@@ -9,7 +9,7 @@ import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
-import { LuChevronRight } from "react-icons/lu";
+import { LuChevronRight, LuKeyboard } from "react-icons/lu";
 import { NpcAvatar } from "./NpcAvatar";
 
 interface Props {
@@ -127,9 +127,18 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
 
           {choices.length > 0 ? (
             <Stack spacing={1}>
-              <Typography variant="caption" color="textSecondary">
-                Choose your response
-              </Typography>
+              <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+                <Typography variant="caption" color="textSecondary">
+                  Choose your response
+                </Typography>
+                <Typography
+                  variant="caption"
+                  color="textSecondary"
+                  sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+                >
+                  <LuKeyboard size={16} /> Press 1-9
+                </Typography>
+              </Stack>
 
               {choices.map((choice, index) => (
                 <Button
