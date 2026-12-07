@@ -21,7 +21,7 @@ export const toolsOfTheTrade = {
       id: "make-planks",
       kind: "produce-items",
       description: "Make birch planks in Greenhollow.",
-      activityId: "make-birch-plank",
+      activityId: "craft-birch-plank",
       nodeId: "greenhollow",
       itemId: "birch-plank",
       quantity: 2,

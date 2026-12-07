@@ -158,7 +158,7 @@ describe("Tracked quest objectives", () => {
   it("counts multi-item production batches from real simulation", () => {
     const recipe = content.activities["cook-herring"];
     const fish = content.items["raw-herring"];
-    if (!recipe || recipe.kind !== "production" || !fish)
+    if (recipe?.kind !== "production" || !fish)
       throw new Error("Missing fixture");
     const expanded: GameContent = {
       ...content,
