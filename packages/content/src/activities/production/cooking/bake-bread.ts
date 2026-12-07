@@ -11,7 +11,7 @@ export const bakeBread = {
   requirements: [
     {
       skillId: "cooking",
-      level: 1,
+      level: 5,
     },
   ],
   inputs: [

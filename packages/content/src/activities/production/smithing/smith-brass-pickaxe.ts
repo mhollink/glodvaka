@@ -5,7 +5,7 @@ export const smithBrassPickaxe = createToolRecipe({
   name: "Brass Pickaxe",
   ingotId: "brass-ingot",
   handleId: "birch-handle",
-  level: 1,
+  level: 3,
   durationMs: 30_000,
   experiencePerAction: 21,
 });
