@@ -1,10 +1,18 @@
 import type { EffectDefinition, GameSave } from "@glodvaka/domain";
+import { completeQuest } from "../quests/complete-quest";
+import { startQuest } from "../quests/start-quest";
+import type { EffectContext } from "./effect-context";
 
 export function applyEffect(
   state: GameSave,
   effect: EffectDefinition,
+  context: EffectContext,
 ): GameSave {
   switch (effect.kind) {
+    case "start-quest":
+      return startQuest(state, effect.questId, context);
+    case "complete-quest":
+      return completeQuest(state, effect.questId, context);
     case "set-flag": {
       if (!effect.flagId.trim()) {
         throw new Error("Progression flag ID cannot be empty.");
@@ -30,10 +38,11 @@ export function applyEffect(
 
 export function applyEffects(
   state: GameSave,
-  effects?: readonly EffectDefinition[],
+  effects: readonly EffectDefinition[] | undefined,
+  context: EffectContext,
 ): GameSave {
   return (
-    effects?.reduce((current, effect) => applyEffect(current, effect), state) ??
+    effects?.reduce((current, effect) => applyEffect(current, effect, context), state) ??
     state
   );
 }

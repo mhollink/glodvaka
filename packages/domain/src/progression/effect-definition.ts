@@ -3,4 +3,17 @@ export interface SetFlagEffect {
   flagId: string;
 }
 
-export type EffectDefinition = SetFlagEffect;
+export interface StartQuestEffect {
+  readonly kind: "start-quest";
+  readonly questId: string;
+}
+
+export interface CompleteQuestEffect {
+  readonly kind: "complete-quest";
+  readonly questId: string;
+}
+
+export type EffectDefinition =
+  | SetFlagEffect
+  | StartQuestEffect
+  | CompleteQuestEffect;

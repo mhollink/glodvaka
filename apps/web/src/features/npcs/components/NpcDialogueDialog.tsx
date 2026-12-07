@@ -1,3 +1,4 @@
+import { gameContent } from "@glodvaka/content";
 import type { NpcDefinition } from "@glodvaka/domain";
 import { getAvailableDialogueChoices } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
@@ -28,7 +29,7 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
   const [nodeId, setNodeId] = useState(dialogue.entryNodeId);
 
   const node = dialogue.nodes[nodeId];
-  const choices = game && node ? getAvailableDialogueChoices(game, node) : [];
+  const choices = game && node ? getAvailableDialogueChoices(game, node, gameContent) : [];
 
   const contentRef = useRef<HTMLDivElement>(null);
 
