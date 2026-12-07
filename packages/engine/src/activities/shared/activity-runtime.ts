@@ -7,6 +7,7 @@ import type {
   GameSave,
   WorldNodeDefinition,
 } from "@glodvaka/domain";
+import { recordQuestActivityProgress } from "../../quests/record-quest-activity-progress";
 import type { GameEvent, SimulationResult } from "../../simulation-types";
 import {
   type ActivitySummary,
@@ -66,15 +67,21 @@ export function createSimulationResult(
   original: GameSave,
   runtime: ActivityRuntime,
 ): SimulationResult {
+  const state: GameSave = {
+    ...original,
+    lastSimulatedAt: runtime.until,
+    activeActivity: runtime.terminated ? null : runtime.session,
+    character: runtime.character,
+    bank: runtime.bank,
+    randomState: runtime.randomState,
+  };
   return {
-    state: {
-      ...original,
-      lastSimulatedAt: runtime.until,
-      activeActivity: runtime.terminated ? null : runtime.session,
-      character: runtime.character,
-      bank: runtime.bank,
-      randomState: runtime.randomState,
-    },
+    state: recordQuestActivityProgress(state, runtime.content, {
+      activityId: runtime.activity.id,
+      activityKind: runtime.activity.kind,
+      nodeId: runtime.node.id,
+      itemsGained: runtime.summary.itemsGained,
+    }),
     events: runtime.events,
     summary: runtime.summary,
   };
