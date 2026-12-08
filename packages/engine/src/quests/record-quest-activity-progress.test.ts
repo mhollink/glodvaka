@@ -58,6 +58,7 @@ const gathering = {
   activityKind: "gathering",
   nodeId: "test-forest",
   itemsGained: { "birch-log": 2 },
+  completedActions: 2,
 } as const;
 
 describe("Tracked quest objectives", () => {
@@ -101,12 +102,14 @@ describe("Tracked quest objectives", () => {
     const first = recordQuestActivityProgress(active(), content, {
       ...gathering,
       itemsGained: { "birch-log": 3 },
+      completedActions: 3,
     });
     const produced = {
       activityId: "cook-herring",
       activityKind: "production",
       nodeId: "test-town",
       itemsGained: { "cooked-herring": 2 },
+      completedActions: 2,
     } as const;
     const half = recordQuestActivityProgress(first, content, produced);
     expect(meetsQuestObjectives(half, quest)).toBe(false);

@@ -13,7 +13,14 @@ export interface CompleteQuestEffect {
   readonly questId: string;
 }
 
+export interface CompleteObjectiveEffect {
+  readonly kind: "complete-objective";
+  readonly questId: string;
+  readonly objectiveId: string;
+}
+
 export type EffectDefinition =
   | SetFlagEffect
   | StartQuestEffect
+  | CompleteObjectiveEffect
   | CompleteQuestEffect;

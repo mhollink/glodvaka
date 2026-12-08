@@ -81,6 +81,7 @@ export function createSimulationResult(
       activityKind: runtime.activity.kind,
       nodeId: runtime.node.id,
       itemsGained: runtime.summary.itemsGained,
+      completedActions: runtime.summary.completedActions,
     }),
     events: runtime.events,
     summary: runtime.summary,

@@ -54,14 +54,19 @@ export function meetsQuestObjectives(
   state: GameSave,
   quest: QuestDefinition,
 ): boolean {
-  if (getQuestProgress(state, quest.id)?.status !== "active") return false;
+  if (getQuestProgress(state, quest.id)?.status !== "active") {
+    return false;
+  }
+
   return (
-    quest.objectives.every(
-      (objective) =>
-        objective.kind === "deliver-items" ||
-        getTrackedObjectiveProgress(state, quest.id, objective.id) >=
-          objective.quantity,
-    ) &&
+    quest.objectives.every((objective) => {
+      if (objective.kind === "deliver-items") return true;
+      const target = objective.kind === "speak-to-npc" ? 1 : objective.quantity;
+
+      return (
+        getTrackedObjectiveProgress(state, quest.id, objective.id) >= target
+      );
+    }) &&
     getQuestDeliveryItems(quest).every(
       ({ itemId, quantity }) =>
         getAvailableQuestItemQuantity(state, itemId) >= quantity,
@@ -73,6 +78,10 @@ export interface QuestObjectiveDisplayProgress {
   readonly id: string;
   readonly description: string;
   readonly completed: boolean;
+  readonly counter?: {
+    readonly current: number;
+    readonly target: number;
+  };
   readonly items: readonly {
     readonly itemId: string;
     readonly current: number;
@@ -88,7 +97,10 @@ export function getQuestObjectiveDisplayProgress(
   const progress = getQuestProgress(state, quest.id);
   const allocated = new Map<string, number>();
   function getItems(objective: QuestObjectiveDefinition) {
-    if (objective.kind !== "deliver-items") {
+    if (
+      objective.kind === "gather-items" ||
+      objective.kind === "produce-items"
+    ) {
       return [
         {
           itemId: objective.itemId,
@@ -103,6 +115,7 @@ export function getQuestObjectiveDisplayProgress(
         },
       ];
     }
+    if (objective.kind !== "deliver-items") return [];
     const totals = new Map<string, number>();
     for (const { itemId, quantity } of objective.items) {
       totals.set(itemId, (totals.get(itemId) ?? 0) + quantity);
@@ -122,6 +135,30 @@ export function getQuestObjectiveDisplayProgress(
     });
   }
   return quest.objectives.map((objective) => {
+    if (
+      objective.kind === "kill-monsters" ||
+      objective.kind === "speak-to-npc"
+    ) {
+      const target = objective.kind === "speak-to-npc" ? 1 : objective.quantity;
+      const current =
+        progress?.status === "completed"
+          ? target
+          : Math.min(
+              target,
+              getTrackedObjectiveProgress(state, quest.id, objective.id),
+            );
+
+      return {
+        id: objective.id,
+        description: objective.description,
+        completed: current >= target,
+        items: [],
+        ...(objective.kind === "kill-monsters"
+          ? { counter: { current, target } }
+          : {}),
+      };
+    }
+
     const items = getItems(objective);
     return {
       id: objective.id,
