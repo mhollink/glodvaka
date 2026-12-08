@@ -119,11 +119,6 @@ export function QuestStartedDialog({ quest, onClose }: Props) {
                         </Typography>
                       </Stack>
                     ))}
-                  {stage.guidance && (
-                    <Typography variant="body2" color="textSecondary">
-                      {stage.guidance}
-                    </Typography>
-                  )}
                 </Stack>
               </Paper>
             </>
