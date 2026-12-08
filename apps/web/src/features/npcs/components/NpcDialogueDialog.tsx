@@ -1,3 +1,4 @@
+import { gameContent } from "@glodvaka/content";
 import type { NpcDefinition } from "@glodvaka/domain";
 import { getAvailableDialogueChoices } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
@@ -11,6 +12,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { LuChevronRight, LuKeyboard } from "react-icons/lu";
+import { useDeferQuestCompletionNotifications } from "@/features/quests/quest-completion-context";
 import { selectDispatch, selectGame, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
 
@@ -20,6 +22,7 @@ interface Props {
 }
 
 export function NpcDialogueDialog({ npc, onClose }: Props) {
+  useDeferQuestCompletionNotifications();
   const game = useGameStore(selectGame);
   const dispatch = useGameStore(selectDispatch);
   const titleId = useId();
@@ -28,7 +31,8 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
   const [nodeId, setNodeId] = useState(dialogue.entryNodeId);
 
   const node = dialogue.nodes[nodeId];
-  const choices = game && node ? getAvailableDialogueChoices(game, node) : [];
+  const choices =
+    game && node ? getAvailableDialogueChoices(game, node, gameContent) : [];
 
   const contentRef = useRef<HTMLDivElement>(null);
 

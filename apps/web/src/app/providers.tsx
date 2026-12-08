@@ -5,6 +5,7 @@ import { PostHogProvider } from "@posthog/react";
 import posthog from "posthog-js";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { CelebrationProvider } from "@/features/celebrations/CelebrationProvider";
+import { QuestCompletionNotifications } from "@/features/quests/QuestCompletionNotifications";
 import { GameProvider } from "@/game";
 import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
 import { PwaUpdatePrompt } from "@/pwa/PwaUpdatePrompt";
@@ -29,7 +30,10 @@ export function AppProviders({ coordinator, children }: Props) {
         <CssBaseline />
 
         {ownership.status === "active" ? (
-          <GameProvider store={ownership.runtime.store}>
+          <GameProvider
+            store={ownership.runtime.store}
+            onReset={ownership.runtime.reset}
+          >
             <CelebrationProvider store={ownership.runtime.store}>
               <GameRuntimeController runtime={ownership.runtime} />
 
@@ -44,7 +48,9 @@ export function AppProviders({ coordinator, children }: Props) {
               )}
 
               <GameStateGate onReset={ownership.runtime.reset}>
-                {children}
+                <QuestCompletionNotifications store={ownership.runtime.store}>
+                  {children}
+                </QuestCompletionNotifications>
               </GameStateGate>
             </CelebrationProvider>
           </GameProvider>

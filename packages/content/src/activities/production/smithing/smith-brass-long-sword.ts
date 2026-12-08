@@ -8,7 +8,7 @@ export const smithBrassLongSword = {
   durationMs: 25_000,
   experiencePerAction: 18,
   requiredFacility: ["forge"],
-  requirements: [{ skillId: "smithing", level: 3 }],
+  requirements: [{ skillId: "smithing", level: 4 }],
   inputs: [{ itemId: "brass-ingot", quantity: 3 }],
   outputs: [{ itemId: "brass-long-sword", quantity: 1 }],
 } satisfies ProductionActivityDefinition;

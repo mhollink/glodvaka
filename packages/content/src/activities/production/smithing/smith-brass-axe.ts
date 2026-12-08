@@ -1,17 +1,11 @@
-import type { ProductionActivityDefinition } from "@glodvaka/domain";
+import { createToolRecipe } from "./create-tool-recipe";
 
-export const smithBrassAxe = {
-  id: "smith-brass-axe",
-  kind: "production",
-  name: "Create Brass Hatchet",
-  skillId: "smithing",
+export const smithBrassAxe = createToolRecipe({
+  itemId: "brass-axe",
   durationMs: 30_000,
   experiencePerAction: 21,
-  requiredFacility: ["forge"],
-  requirements: [{ skillId: "smithing", level: 3 }],
-  inputs: [
-    { itemId: "birch-handle", quantity: 1 },
-    { itemId: "brass-ingot", quantity: 2 },
-  ],
-  outputs: [{ itemId: "brass-axe", quantity: 1 }],
-} satisfies ProductionActivityDefinition;
+  handleId: "birch-handle",
+  ingotId: "brass-ingot",
+  level: 3,
+  name: "Brass Hatchet",
+});

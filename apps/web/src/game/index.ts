@@ -16,6 +16,7 @@ export {
   SIMULATION_INTERVAL_MS,
 } from "./runtime/runtime-config";
 export { GameProvider } from "./store/GameProvider";
+export { useGameReset } from "./store/game-reset-context";
 export * from "./store/game-selectors";
 export {
   createGameStore,

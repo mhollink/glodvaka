@@ -14,6 +14,36 @@ export const eirikDialogue = {
           text: "How did you learn your craft?",
           nextNodeId: "history",
         },
+        {
+          text: "Remind me how to make the tools.",
+          nextNodeId: "tool-instructions",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "I have forged both tools.",
+          nextNodeId: "tools-completed",
+          requirements: [
+            { kind: "quest-ready", questId: "tools-of-the-trade" },
+          ],
+          effects: [{ kind: "complete-quest", questId: "tools-of-the-trade" }],
+        },
+        {
+          text: "Any advice for my new tools?",
+          nextNodeId: "after-tools",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "completed",
+            },
+          ],
+        },
       ],
     },
 
@@ -51,7 +81,7 @@ export const eirikDialogue = {
 
     materials: {
       text:
-        "Torsten in Riverbend works the metal, and Sigrid in Greenhollow prepares the timber. " +
+        "Sigrid prepares the timber, and Torsten in Riverbend works the metal. " +
         "If either sends me poor materials, we all hear about it.",
       choices: [
         {
@@ -67,19 +97,57 @@ export const eirikDialogue = {
 
     learning: {
       text:
-        "Study the workshop recipes and learn which materials each tool requires. " +
-        "Start with what you can obtain and work your way upward. " +
-        "I have no grand commission for you yet, but a capable pair of hands is always welcome.",
+        "A good tool begins with sound timber and properly worked metal. " +
+        "If you want to understand both, try making your own axe and pickaxe.",
       choices: [
         {
-          text: "I would like to help someday.",
-          nextNodeId: "farewell",
+          text: "Show me how.",
+          nextNodeId: "tool-instructions",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "not-started",
+            },
+          ],
+          effects: [{ kind: "start-quest", questId: "tools-of-the-trade" }],
+        },
+        {
+          text: "Remind me what I need.",
+          nextNodeId: "tool-instructions",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "active",
+            },
+          ],
         },
         {
           text: "What are you working on?",
           nextNodeId: "workshop",
         },
       ],
+    },
+
+    "tool-instructions": {
+      text:
+        "Start with two birch handles. Cut birch in the nearby woods and use our sawmill and workshop here in Oakridge. " +
+        "Next, make four brass ingots at Torsten's forge in Riverbend. " +
+        "Finally forge a hatchet and a pickaxe. Come back when you're done; both tools are yours.",
+      choices: [{ text: "I'll get to work.", nextNodeId: "farewell" }],
+    },
+
+    "tools-completed": {
+      text:
+        "Well done. You now know why a sound tool takes more than one craft. " +
+        "Keep them in good condition, and they will repay the effort on every swing.",
+      choices: [{ text: "Thank you for teaching me.", nextNodeId: "farewell" }],
+    },
+
+    "after-tools": {
+      text: "Use the right tool for the job. A little care at the workbench saves a great deal of effort in the woods and mines.",
+      choices: [{ text: "I'll remember that.", nextNodeId: "farewell" }],
     },
 
     history: {

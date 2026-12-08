@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes } from "react-router";
-import { useScreenView } from "@/analytics/use-screen-view";
 import { BankPage } from "@/features/bank/BankPage";
 import { EquipmentPage } from "@/features/equipment/EquipmentPage.tsx";
 import { InventoryPage } from "@/features/inventory/InventoryPage";
+import { JournalPage } from "@/features/quests/JournalPage";
 import { SettingsPage } from "@/features/settings/SettingsPage.tsx";
 import { SkillsPage } from "@/features/skills/SkillsPage";
 import { WorldPage } from "@/features/world/WorldPage.tsx";
@@ -36,15 +36,5 @@ export function AppRouter() {
         />
       </Route>
     </Routes>
-  );
-}
-
-function JournalPage() {
-  useScreenView("journal");
-  return (
-    <PlaceholderPage
-      title="Journal"
-      description="Track your quests and discoveries."
-    />
   );
 }

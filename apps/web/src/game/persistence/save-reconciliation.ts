@@ -63,15 +63,19 @@ function reconcileProgressionFlags(value: unknown): unknown {
   if (
     !isRecord(value) ||
     value.schemaVersion !== SAVE_SCHEMA_VERSION ||
-    !isRecord(value.character) ||
-    Object.hasOwn(value, "progressionFlags")
+    !isRecord(value.character)
   ) {
     return value;
   }
 
+  const missingFlags = !Object.hasOwn(value, "progressionFlags");
+  const missingQuests = !Object.hasOwn(value, "quests");
+  if (!missingFlags && !missingQuests) return value;
+
   return {
     ...value,
-    progressionFlags: {},
+    ...(missingFlags ? { progressionFlags: {} } : {}),
+    ...(missingQuests ? { quests: {} } : {}),
   };
 }
 

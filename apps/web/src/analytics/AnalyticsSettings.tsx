@@ -1,6 +1,7 @@
 import { FormHelperText } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
+import Divider from "@mui/material/Divider";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
@@ -83,6 +84,8 @@ export function AnalyticsSettings() {
           Unable to change analytics preferences.
         </Alert>
       )}
+
+      <Divider />
     </Stack>
   );
 }

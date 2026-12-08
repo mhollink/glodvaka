@@ -6,6 +6,7 @@ import type {
   LootTableDefinition,
   MonsterDefinition,
   NpcDefinition,
+  QuestDefinition,
   RegionDefinition,
   SkillDefinition,
   TravelRouteDefinition,
@@ -25,4 +26,5 @@ export interface GameContent {
   readonly routes: Readonly<Record<string, TravelRouteDefinition>>;
   readonly skills: Readonly<Record<string, SkillDefinition>>;
   readonly npcs: Readonly<Record<string, NpcDefinition>>;
+  readonly quests: Readonly<Record<string, QuestDefinition>>;
 }

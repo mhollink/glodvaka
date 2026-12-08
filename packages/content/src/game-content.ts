@@ -6,6 +6,7 @@ import type {
   LootTableDefinition,
   MonsterDefinition,
   NpcDefinition,
+  QuestDefinition,
   RegionDefinition,
   SkillDefinition,
   TravelRouteDefinition,
@@ -15,6 +16,7 @@ import { lootTables } from "./common/loot";
 import { items } from "./items";
 import { monsters } from "./monsters";
 import { npcs } from "./npcs";
+import { quests } from "./quests";
 import { skills } from "./skills";
 import type { GameContent } from "./types";
 import { locations, regions, routes, sites } from "./world";
@@ -32,6 +34,7 @@ export const gameContent = buildGameContent({
   routes,
   skills,
   npcs,
+  quests,
 });
 
 function indexById<T extends { readonly id: string }>(
@@ -63,6 +66,7 @@ interface GameContentSources {
   readonly routes: readonly TravelRouteDefinition[];
   readonly skills: readonly SkillDefinition[];
   readonly npcs: readonly NpcDefinition[];
+  readonly quests: readonly QuestDefinition[];
 }
 
 function buildGameContent(sources: GameContentSources): GameContent {
@@ -79,5 +83,6 @@ function buildGameContent(sources: GameContentSources): GameContent {
     routes: indexById(sources.routes),
     skills: indexById(sources.skills),
     npcs: indexById(sources.npcs),
+    quests: indexById(sources.quests),
   };
 }

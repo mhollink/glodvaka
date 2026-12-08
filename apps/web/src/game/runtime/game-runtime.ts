@@ -192,9 +192,11 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
         game,
         status: "ready",
         offlineReport: null,
+        recoveryNotice: null,
         runtimeError: null,
         storageError: null,
         commandError: null,
+        deathNotice: null,
       });
     } catch (error) {
       store.setState({

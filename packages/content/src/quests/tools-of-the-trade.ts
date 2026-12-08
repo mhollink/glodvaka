@@ -1,0 +1,78 @@
+import type { QuestDefinition } from "@glodvaka/domain";
+
+export const toolsOfTheTrade = {
+  id: "tools-of-the-trade",
+  name: "Tools of the Trade",
+  description:
+    "Learn the crafts behind a reliable pair of gathering tools with Eirik's guidance.",
+  startNpcId: "eirik",
+  completionNpcId: "eirik",
+  objectives: [
+    {
+      id: "craft-handles",
+      kind: "produce-items",
+      description: "Craft 2 birch handles.",
+      activityId: "craft-birch-handle",
+      itemId: "birch-handle",
+      quantity: 2,
+    },
+    {
+      id: "make-brass",
+      kind: "produce-items",
+      description: "Smelt 4 brass ingots.",
+      activityId: "melt-brass-ingots",
+      itemId: "brass-ingot",
+      quantity: 4,
+    },
+    {
+      id: "make-pickaxe",
+      kind: "produce-items",
+      description: "Create a Brass Pickaxe.",
+      activityId: "smith-brass-pickaxe",
+      itemId: "brass-pickaxe",
+      quantity: 1,
+    },
+    {
+      id: "make-hatchet",
+      kind: "produce-items",
+      description: "Create a Brass Hatchet.",
+      activityId: "smith-brass-axe",
+      itemId: "brass-axe",
+      quantity: 1,
+    },
+  ],
+  stages: [
+    {
+      id: "handles",
+      title: "Preparing the handles",
+      objectiveIds: ["craft-handles"],
+      guidance:
+        "Cut birch logs, saw them into planks at Oakridge and shape two handles at its workshop.",
+    },
+    {
+      id: "metal",
+      title: "Working the metal",
+      objectiveIds: ["make-brass"],
+      guidance:
+        "Mine copper and zinc at the Copper Mine, then smelt brass at Riverbend's forge. " +
+        "Each ingot requires two copper ore and one zinc ore. " +
+        "You will need Smithing level 3 to forge your tools, " +
+        "so consider making extra ingots while you are here.",
+    },
+    {
+      id: "tools",
+      title: "Forging your tools",
+      objectiveIds: ["make-pickaxe", "make-hatchet"],
+      guidance:
+        "Forge both tools using the handles and ingots. Smelt extra ingots if you still need Smithing level 3. " +
+        "Both tools are yours to keep.",
+    },
+  ],
+  journal: ["Craft two birch handles, four brass ingots and both brass tools."],
+  rewards: {
+    experience: [
+      { skillId: "woodworking", amount: 200 },
+      { skillId: "smithing", amount: 200 },
+    ],
+  },
+} satisfies QuestDefinition;
