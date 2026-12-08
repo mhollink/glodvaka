@@ -1,5 +1,6 @@
 import type { EffectDefinition, GameSave } from "@glodvaka/domain";
 import { completeQuest } from "../quests/complete-quest";
+import { completeQuestObjective } from "../quests/complete-quest-objective";
 import { startQuest } from "../quests/start-quest";
 import type { EffectContext } from "./effect-context";
 
@@ -11,6 +12,13 @@ export function applyEffect(
   switch (effect.kind) {
     case "start-quest":
       return startQuest(state, effect.questId, context);
+    case "complete-objective":
+      return completeQuestObjective(
+        state,
+        effect.questId,
+        effect.objectiveId,
+        context,
+      );
     case "complete-quest":
       return completeQuest(state, effect.questId, context);
     case "set-flag": {

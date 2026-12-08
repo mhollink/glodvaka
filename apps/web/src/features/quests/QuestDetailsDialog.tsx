@@ -201,6 +201,22 @@ function QuestStageObjectives({
           </Box>
           <Stack spacing={0.75} sx={{ flex: 1, minWidth: 0 }}>
             <Typography variant="body2">{objective.description}</Typography>
+            {objective.counter && (
+              <Stack spacing={0.5}>
+                <Typography variant="caption" sx={{ textAlign: "right" }}>
+                  {objective.counter.current} / {objective.counter.target}
+                </Typography>
+
+                <LinearProgress
+                  variant="determinate"
+                  color={objective.completed ? "success" : "primary"}
+                  value={
+                    (objective.counter.current / objective.counter.target) * 100
+                  }
+                  aria-label={objective.description}
+                />
+              </Stack>
+            )}
             {objective.items.map((item) => (
               <Stack spacing={0.5} key={item.itemId}>
                 <Stack

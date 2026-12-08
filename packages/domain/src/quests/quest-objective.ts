@@ -20,6 +20,21 @@ export interface DeliveryObjectiveDefinition
   readonly items: readonly ItemQuantity[];
 }
 
+export interface KillMonstersObjectiveDefinition
+  extends BaseQuestObjectiveDefinition {
+  readonly kind: "kill-monsters";
+  readonly monsterId: string;
+  readonly quantity: number;
+}
+
+export interface SpeakToNpcObjectiveDefinition
+  extends BaseQuestObjectiveDefinition {
+  readonly kind: "speak-to-npc";
+  readonly npcId: string;
+}
+
 export type QuestObjectiveDefinition =
   | ActivityItemObjectiveDefinition
-  | DeliveryObjectiveDefinition;
+  | DeliveryObjectiveDefinition
+  | KillMonstersObjectiveDefinition
+  | SpeakToNpcObjectiveDefinition;

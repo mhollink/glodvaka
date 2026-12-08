@@ -43,21 +43,63 @@ function canDrop(
 }
 
 function validateRequirement(requirement: RequirementDefinition): void {
-  if (requirement.kind === "flag") return;
-  expect(
-    gameContent.quests[requirement.questId],
-    requirement.questId,
-  ).toBeDefined();
+  switch (requirement.kind) {
+    case "flag":
+      expect(requirement.flagId.trim()).not.toBe("");
+      return;
+
+    case "quest-status":
+    case "quest-ready":
+      expect(gameContent.quests[requirement.questId]).toBeDefined();
+      return;
+
+    case "skill-level":
+      expect(gameContent.skills[requirement.skillId]).toBeDefined();
+
+      expect(Number.isInteger(requirement.level)).toBe(true);
+      expect(requirement.level).toBeGreaterThanOrEqual(1);
+      expect(requirement.level).toBeLessThanOrEqual(99);
+      return;
+
+    case "has-items": {
+      expect(requirement.items.length).toBeGreaterThan(0);
+
+      const ids = requirement.items.map(({ itemId }) => itemId);
+
+      expect(new Set(ids).size).toBe(ids.length);
+
+      for (const { itemId, quantity } of requirement.items) {
+        expect(gameContent.items[itemId]).toBeDefined();
+        positiveInteger(quantity, itemId);
+      }
+    }
+  }
 }
 
-function validateEffect(effect: EffectDefinition, npcId: string): void {
+function validateEffect(
+    effect: EffectDefinition,
+    npcId: string,
+): void {
   if (effect.kind === "set-flag") return;
   const quest = gameContent.quests[effect.questId];
   expect(quest, effect.questId).toBeDefined();
-  expect(
-    effect.kind === "start-quest" ? quest?.startNpcId : quest?.completionNpcId,
-    effect.questId,
-  ).toBe(npcId);
+  switch (effect.kind) {
+    case "start-quest":
+      expect(quest?.startNpcId).toBe(npcId);
+      return;
+    case "complete-quest":
+      expect(quest?.completionNpcId).toBe(npcId);
+      return;
+    case "complete-objective": {
+      const objective = quest?.objectives.find(
+          (entry) => entry.id === effect.objectiveId,
+      );
+      expect(objective?.kind).toBe("speak-to-npc");
+      if (objective?.kind === "speak-to-npc") {
+        expect(objective.npcId).toBe(npcId);
+      }
+    }
+  }
 }
 
 describe("Quest content", () => {
@@ -105,6 +147,18 @@ describe("Quest content", () => {
             expect(gameContent.items[item.itemId], label).toBeDefined();
             positiveInteger(item.quantity, label);
           }
+          continue;
+        }
+        if (objective.kind === "speak-to-npc") {
+          expect(gameContent.npcs[objective.npcId], label).toBeDefined();
+          continue;
+        }
+        if (objective.kind === "kill-monsters") {
+          expect(
+            gameContent.monsters[objective.monsterId],
+            label,
+          ).toBeDefined();
+          positiveInteger(objective.quantity, label);
           continue;
         }
         positiveInteger(objective.quantity, label);
