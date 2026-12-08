@@ -76,10 +76,7 @@ function validateRequirement(requirement: RequirementDefinition): void {
   }
 }
 
-function validateEffect(
-    effect: EffectDefinition,
-    npcId: string,
-): void {
+function validateEffect(effect: EffectDefinition, npcId: string): void {
   if (effect.kind === "set-flag") return;
   const quest = gameContent.quests[effect.questId];
   expect(quest, effect.questId).toBeDefined();
@@ -92,9 +89,9 @@ function validateEffect(
       return;
     case "complete-objective": {
       const objective = quest?.objectives.find(
-          (entry) => entry.id === effect.objectiveId,
+        (entry) => entry.id === effect.objectiveId,
       );
-      expect(objective?.kind).toBe("speak-to-npc");
+      expect(objective?.kind, effect.objectiveId).toBe("speak-to-npc");
       if (objective?.kind === "speak-to-npc") {
         expect(objective.npcId).toBe(npcId);
       }
@@ -159,6 +156,18 @@ describe("Quest content", () => {
             label,
           ).toBeDefined();
           positiveInteger(objective.quantity, label);
+          expect(
+            Object.values(gameContent.sites).some((site) =>
+              site.activityIds.some((activityId) => {
+                const activity = gameContent.activities[activityId];
+                return (
+                  activity?.kind === "combat" &&
+                  activity.monsterId === objective.monsterId
+                );
+              }),
+            ),
+            label,
+          ).toBe(true);
           continue;
         }
         positiveInteger(objective.quantity, label);
@@ -214,6 +223,7 @@ describe("Quest content", () => {
   it("validates all quest references in dialogue and verifies each quest can start and complete", () => {
     const starts = new Set<string>();
     const completions = new Set<string>();
+    const dialogueObjectives = new Set<string>();
     for (const npc of Object.values(gameContent.npcs)) {
       for (const node of Object.values(npc.dialogue.nodes)) {
         const effects = [
@@ -227,12 +237,25 @@ describe("Quest content", () => {
           validateEffect(effect, npc.id);
           if (effect.kind === "start-quest") starts.add(effect.questId);
           if (effect.kind === "complete-quest") completions.add(effect.questId);
+          if (effect.kind === "complete-objective") {
+            dialogueObjectives.add(
+              JSON.stringify([effect.questId, effect.objectiveId]),
+            );
+          }
         }
       }
     }
     for (const quest of quests) {
       expect(starts.has(quest.id), quest.id).toBe(true);
       expect(completions.has(quest.id), quest.id).toBe(true);
+      for (const objective of quest.objectives) {
+        if (objective.kind === "speak-to-npc") {
+          expect(
+            dialogueObjectives.has(JSON.stringify([quest.id, objective.id])),
+            `${quest.id}:${objective.id} has no dialogue completion effect`,
+          ).toBe(true);
+        }
+      }
     }
   });
 });
