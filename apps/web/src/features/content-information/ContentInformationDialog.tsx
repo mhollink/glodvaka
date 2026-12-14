@@ -339,7 +339,8 @@ function ItemInformation({
             <Typography variant="body2">{item.description}</Typography>
           )}
           <Typography variant="caption" color="textSecondary">
-            {item.stackable ? "Stackable" : "Non-stackable"}
+            {item.stackable ? "Stackable" : "Non-stackable"} ·{" "}
+            {item.value ? `Value: ${item.value} coins each` : "Non-tradable"}
           </Typography>
         </Box>
       </Stack>

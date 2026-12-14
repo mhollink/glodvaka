@@ -1,6 +1,9 @@
 import { gameContent } from "@glodvaka/content";
 import type { NpcDefinition } from "@glodvaka/domain";
-import { getAvailableDialogueChoices } from "@glodvaka/engine";
+import {
+  getAvailableDialogueChoices,
+  getMerchantAccessError,
+} from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -11,7 +14,9 @@ import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
-import { LuChevronRight, LuKeyboard } from "react-icons/lu";
+import { LuChevronRight, LuKeyboard, LuStore } from "react-icons/lu";
+import { MerchantDialog } from "@/features/merchants/components/MerchantDialog";
+import { getMerchantForNpc } from "@/features/merchants/merchant-catalog";
 import { useDeferQuestCompletionNotifications } from "@/features/quests/quest-completion-context";
 import { selectDispatch, selectGame, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
@@ -29,6 +34,12 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
   const { dialogue } = npc;
 
   const [nodeId, setNodeId] = useState(dialogue.entryNodeId);
+  const [merchantOpen, setMerchantOpen] = useState(false);
+  const merchant = getMerchantForNpc(gameContent, npc.id);
+  const merchantAccessError =
+    game && merchant
+      ? getMerchantAccessError(game, gameContent, merchant)
+      : "Trading is unavailable.";
 
   const node = dialogue.nodes[nodeId];
   const choices =
@@ -84,6 +95,16 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
     event.stopPropagation();
 
     selectChoice(choice.choiceIndex);
+  }
+
+  if (merchantOpen && merchant) {
+    return (
+      <MerchantDialog
+        merchant={merchant}
+        npc={npc}
+        onClose={() => setMerchantOpen(false)}
+      />
+    );
   }
 
   return (
@@ -209,10 +230,26 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
               </Typography>
             </>
           )}
+          {merchant && merchantAccessError && (
+            <Typography variant="caption" color="textSecondary">
+              {merchantAccessError}
+            </Typography>
+          )}
         </Stack>
       </DialogContent>
 
-      <DialogActions>
+      <DialogActions sx={{ flexWrap: "wrap" }}>
+        {merchant && (
+          <Button
+            variant="contained"
+            startIcon={<LuStore size={18} />}
+            disabled={merchantAccessError !== null}
+            onClick={() => setMerchantOpen(true)}
+            sx={{ mr: "auto" }}
+          >
+            Trade
+          </Button>
+        )}
         <Button onClick={onClose}>Leave conversation</Button>
       </DialogActions>
     </Dialog>
