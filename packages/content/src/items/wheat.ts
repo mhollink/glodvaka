@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const wheat = {
+  value: 4,
   id: "wheat",
   category: "ingredient",
   tier: 1,

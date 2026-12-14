@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const huldrasCrown = {
+  value: 2_500,
   id: "huldras-crown",
   category: "mushroom",
   tier: 7,

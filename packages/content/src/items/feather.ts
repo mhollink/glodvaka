@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const feather = {
+  value: 2,
   id: "feather",
   category: "monster-drop",
   description:

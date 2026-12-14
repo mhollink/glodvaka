@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const eternalEmber = {
+  value: 3_000,
   id: "eternal-ember",
   category: "artifact",
   description:

@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const arrowShaft = {
+  value: 2,
   id: "arrow-shaft",
   category: "ingredient",
   tier: 1,

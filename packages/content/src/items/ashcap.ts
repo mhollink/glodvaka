@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ashcap = {
+  value: 70,
   id: "ashcap",
   category: "mushroom",
   tier: 5,

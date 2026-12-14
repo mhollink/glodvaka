@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedElderberries = {
+  value: 9,
   id: "cooked-elderberries",
   category: "food",
   tier: 1,

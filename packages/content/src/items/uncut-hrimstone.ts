@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutHrimstone = {
+  value: 600,
   id: "uncut-hrimstone",
   category: "gem",
   tier: 7,

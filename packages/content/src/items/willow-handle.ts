@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const willowHandle = {
+  value: 36,
   id: "willow-handle",
   category: "handle",
   tier: 3,

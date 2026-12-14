@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const codChowder = {
+  value: 48,
   id: "cod-chowder",
   category: "food",
   tier: 3,

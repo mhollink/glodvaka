@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutSapphire = {
+  value: 260,
   id: "uncut-sapphire",
   category: "gem",
   tier: 3,

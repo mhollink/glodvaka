@@ -38,6 +38,8 @@ export interface ItemDefinition {
   readonly icon?: IconDefinition;
   readonly category: ItemCategory;
   readonly tier?: number;
+  /** Unit value in coins; absent or zero means not tradeable. */
+  readonly value?: number;
   readonly equipment?: EquipmentDefinition;
   readonly consumable?: ConsumableDefinition;
   readonly stackable: boolean;

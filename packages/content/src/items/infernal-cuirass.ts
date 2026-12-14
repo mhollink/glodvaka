@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const infernalCuirass = {
+  value: 4_000,
   id: "infernal-cuirass",
   category: "armour",
   tier: 7,

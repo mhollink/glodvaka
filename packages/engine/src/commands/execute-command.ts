@@ -19,6 +19,7 @@ import { transitionToTravel } from "../activities/shared/activity-session";
 import { resolveActivity } from "../activities/shared/resolve-activity";
 import { validateCombatFood } from "../combat/combat-food";
 import { getEquipmentAccessError } from "../equipment/equipment-access";
+import { buyItem, sellItem } from "../merchants/merchant-transactions";
 import { findNearestBank, findShortestRoute } from "../navigation/find-route";
 import { createTravelSession } from "../navigation/standalone-travel";
 import { interactWithNpc } from "../npcs/npc-interaction";
@@ -62,6 +63,21 @@ export function executeGameCommand(
         ...result,
         state: interactWithNpc(result.state, content, command),
       };
+
+    case "BUY_ITEM":
+    case "SELL_ITEM": {
+      const trade = command.type === "BUY_ITEM" ? buyItem : sellItem;
+      return {
+        ...result,
+        state: trade(
+          result.state,
+          content,
+          command.merchantId,
+          command.itemId,
+          command.quantity,
+        ),
+      };
+    }
 
     case "EQUIP_ITEM":
       assertEquipmentChangeAllowed(result, content);

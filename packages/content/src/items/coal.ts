@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const coal = {
+  value: 8,
   id: "coal",
   category: "ore",
   tier: 3,

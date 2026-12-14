@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutGarnet = {
+  value: 50,
   id: "uncut-garnet",
   category: "gem",
   tier: 1,

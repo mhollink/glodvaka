@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const runeFragment = {
+  value: 25,
   id: "rune-fragment",
   category: "artifact",
   description:
