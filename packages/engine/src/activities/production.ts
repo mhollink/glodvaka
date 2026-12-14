@@ -14,6 +14,7 @@ import {
   type ActivityRuntime,
   createActivityRuntime,
   createSimulationResult,
+  recordActivityQuestProgress,
 } from "./shared/activity-runtime";
 import { blockActivity, travelToBank } from "./shared/activity-session";
 import { awardExperience, recordItems } from "./shared/activity-summary";
@@ -59,6 +60,7 @@ function completeProduction(runtime: ProductionRuntime): void {
   summary.completedActions++;
   recordItems(summary.itemsConsumed, activity.inputs);
   recordItems(summary.itemsGained, activity.outputs);
+  recordActivityQuestProgress(runtime, activity.outputs);
   awardExperience(runtime, activity.skillId, activity.experiencePerAction);
 }
 

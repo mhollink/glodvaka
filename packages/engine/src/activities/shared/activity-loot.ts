@@ -1,6 +1,7 @@
 import {
   addCoins,
   type ItemId,
+  type ItemQuantity,
   type LootNode,
   questItemReceivedFlag,
 } from "@glodvaka/domain";
@@ -11,7 +12,10 @@ import { getAvailableQuestItemQuantity } from "../../quests/quest-objectives";
 import { type ActivityRuntime, getActivityState } from "./activity-runtime";
 import { recordItems } from "./activity-summary";
 
-export function collectLoot(runtime: ActivityRuntime, rewards: LootNode): void {
+export function collectLoot(
+  runtime: ActivityRuntime,
+  rewards: LootNode,
+): readonly ItemQuantity[] {
   const rolled = new Set<ItemId>();
   const loot = resolveLoot(rewards, runtime.content, runtime.randomState, new Set(), {
     rolled,
@@ -48,4 +52,5 @@ export function collectLoot(runtime: ActivityRuntime, rewards: LootNode): void {
       };
     }
   }
+  return stored.accepted;
 }

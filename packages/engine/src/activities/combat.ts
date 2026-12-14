@@ -25,6 +25,7 @@ import {
   type ActivityRuntime,
   createActivityRuntime,
   createSimulationResult,
+  recordActivityQuestProgress,
 } from "./shared/activity-runtime";
 import {
   bankInventoryOrBlock,
@@ -150,7 +151,8 @@ function completeEncounter(
   monster: MonsterDefinition,
 ): void {
   runtime.summary.completedActions++;
-  collectLoot(runtime, monster.loot);
+  const items = collectLoot(runtime, monster.loot);
+  recordActivityQuestProgress(runtime, items);
   awardCombatExperience(runtime, monster);
   runtime.session = clearCombatProgress(runtime.session);
 }

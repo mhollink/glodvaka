@@ -6,6 +6,7 @@ import {
 } from "@glodvaka/domain";
 import { getAvailableQuestItemQuantity } from "../quests/quest-objectives";
 import { isQuestReady } from "../quests/quest-readiness";
+import { getActiveQuestStage } from "../quests/quest-stages";
 import { getQuestStatus } from "../quests/quest-status";
 
 export function meetsRequirement(
@@ -21,6 +22,12 @@ export function meetsRequirement(
       );
     case "quest-ready":
       return isQuestReady(state, requirement.questId, content);
+    case "quest-stage": {
+      const quest = Object.hasOwn(content.quests, requirement.questId)
+        ? content.quests[requirement.questId]
+        : undefined;
+      return quest !== undefined && getActiveQuestStage(state, quest)?.id === requirement.stageId;
+    }
     case "flag":
       return (
         Object.hasOwn(state.progressionFlags, requirement.flagId) &&

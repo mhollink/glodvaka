@@ -40,6 +40,9 @@ function validateLoot(
         if (requirement.kind === "quest-status" || requirement.kind === "quest-ready") {
           expect(gameContent.quests[requirement.questId], path).toBeDefined();
         }
+        if (requirement.kind === "quest-stage") {
+          expect(gameContent.quests[requirement.questId]?.stages?.some((stage) => stage.id === requirement.stageId), path).toBe(true);
+        }
       }
       return;
     }
