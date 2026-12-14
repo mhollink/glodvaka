@@ -1,6 +1,17 @@
 import type { GameContent } from "@glodvaka/content";
-import type { ItemQuantity, LootNode } from "@glodvaka/domain";
+import type {
+  ItemId,
+  ItemQuantity,
+  LootNode,
+  QuestItemLootNode,
+} from "@glodvaka/domain";
 import { nextRandom } from "./random";
+
+/** Local to one loot roll; receipt is committed only when the drop is stored. */
+export interface QuestLootContext {
+  readonly isEligible: (node: QuestItemLootNode) => boolean;
+  readonly rolled: Set<ItemId>;
+}
 
 export interface LootResolution {
   readonly drops: readonly ItemQuantity[];
@@ -34,8 +45,32 @@ export function resolveLoot(
   content: GameContent,
   randomState: number,
   visited: ReadonlySet<string> = new Set(),
+  questLoot?: QuestLootContext,
 ): LootResolution {
   switch (node.kind) {
+    case "quest-item": {
+      if (!Number.isSafeInteger(node.oneIn) || node.oneIn <= 0) {
+        throw new RangeError("Invalid quest loot probability");
+      }
+      if (
+        !questLoot ||
+        questLoot.rolled.has(node.itemId) ||
+        !questLoot.isEligible(node)
+      ) {
+        return { drops: [], coins: 0, randomState };
+      }
+      const roll = nextRandom(randomState);
+      if (roll.value >= 1 / node.oneIn) {
+        return { drops: [], coins: 0, randomState: roll.randomState };
+      }
+      questLoot.rolled.add(node.itemId);
+      return {
+        drops: [{ itemId: node.itemId, quantity: 1 }],
+        coins: 0,
+        randomState: roll.randomState,
+      };
+    }
+
     case "nothing":
       return { drops: [], coins: 0, randomState };
 
@@ -55,15 +90,15 @@ export function resolveLoot(
 
     case "table": {
       const table = findTable(node.tableId, content, visited);
-      return resolveLoot(table.node, content, randomState, table.visited);
+      return resolveLoot(table.node, content, randomState, table.visited, questLoot);
     }
 
     case "conditional":
-      return resolveConditionalLoot(node, content, randomState, visited);
+      return resolveConditionalLoot(node, content, randomState, visited, questLoot);
     case "weighted":
-      return resolveWeightedLoot(node, content, randomState, visited);
+      return resolveWeightedLoot(node, content, randomState, visited, questLoot);
     case "all":
-      return resolveGroupedLoot(node, content, randomState, visited);
+      return resolveGroupedLoot(node, content, randomState, visited, questLoot);
   }
 }
 
@@ -72,12 +107,13 @@ function resolveConditionalLoot(
   content: GameContent,
   randomState: number,
   visited: ReadonlySet<string>,
+  questLoot?: QuestLootContext,
 ): LootResolution {
   if (!Number.isSafeInteger(node.oneIn) || node.oneIn <= 0)
     throw new RangeError("Invalid conditional probability");
   const roll = nextRandom(randomState);
   const selected = roll.value < 1 / node.oneIn ? node.success : node.failure;
-  return resolveLoot(selected, content, roll.randomState, visited);
+  return resolveLoot(selected, content, roll.randomState, visited, questLoot);
 }
 
 type WeightedLoot = Extract<LootNode, { kind: "weighted" }>;
@@ -107,6 +143,7 @@ function resolveWeightedLoot(
   content: GameContent,
   randomState: number,
   visited: ReadonlySet<string>,
+  questLoot?: QuestLootContext,
 ): LootResolution {
   const total = totalLootWeight(node);
   const roll = nextRandom(randomState);
@@ -115,6 +152,7 @@ function resolveWeightedLoot(
     content,
     roll.randomState,
     visited,
+    questLoot,
   );
 }
 
@@ -123,6 +161,7 @@ function resolveGroupedLoot(
   content: GameContent,
   randomState: number,
   visited: ReadonlySet<string>,
+  questLoot?: QuestLootContext,
 ): LootResolution {
   const drops: ItemQuantity[] = [];
 
@@ -130,7 +169,13 @@ function resolveGroupedLoot(
   let currentRandomState = randomState;
 
   for (const reward of node.rewards) {
-    const result = resolveLoot(reward, content, currentRandomState, visited);
+    const result = resolveLoot(
+      reward,
+      content,
+      currentRandomState,
+      visited,
+      questLoot,
+    );
 
     drops.push(...result.drops);
     coins += result.coins;

@@ -1,11 +1,30 @@
-import { addCoins, type LootNode } from "@glodvaka/domain";
+import {
+  addCoins,
+  type ItemId,
+  type LootNode,
+  questItemReceivedFlag,
+} from "@glodvaka/domain";
 import { resolveLoot } from "../../loot/resolve-loot";
 import { storeLoot } from "../../loot/store-loot";
-import type { ActivityRuntime } from "./activity-runtime";
+import { meetsRequirements } from "../../progression/requirements";
+import { getAvailableQuestItemQuantity } from "../../quests/quest-objectives";
+import { type ActivityRuntime, getActivityState } from "./activity-runtime";
 import { recordItems } from "./activity-summary";
 
 export function collectLoot(runtime: ActivityRuntime, rewards: LootNode): void {
-  const loot = resolveLoot(rewards, runtime.content, runtime.randomState);
+  const rolled = new Set<ItemId>();
+  const loot = resolveLoot(rewards, runtime.content, runtime.randomState, new Set(), {
+    rolled,
+    isEligible: (node) => {
+      const state = getActivityState(runtime);
+      const flag = questItemReceivedFlag(node.itemId);
+      return (
+        !Object.hasOwn(state.progressionFlags, flag) &&
+        getAvailableQuestItemQuantity(state, node.itemId) === 0 &&
+        meetsRequirements(state, node.requirements, runtime.content)
+      );
+    },
+  });
   const stored = storeLoot(
     runtime.character.backpack,
     runtime.content,
@@ -21,4 +40,12 @@ export function collectLoot(runtime: ActivityRuntime, rewards: LootNode): void {
   );
   runtime.summary.coinsGained += loot.coins;
   recordItems(runtime.summary.itemsGained, stored.accepted);
+  for (const { itemId } of stored.accepted) {
+    if (rolled.has(itemId)) {
+      runtime.progressionFlags = {
+        ...runtime.progressionFlags,
+        [questItemReceivedFlag(itemId)]: true,
+      };
+    }
+  }
 }

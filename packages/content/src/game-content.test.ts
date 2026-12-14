@@ -28,6 +28,21 @@ function validateLoot(
   activeTables: ReadonlySet<string> = new Set(),
 ): void {
   switch (node.kind) {
+    case "quest-item": {
+      const item = gameContent.items[node.itemId];
+      expect(item, path).toBeDefined();
+      expect(item?.value ?? 0, path).toBe(0);
+      expect(item?.consumable, path).toBeUndefined();
+      expect(item?.equipment, path).toBeUndefined();
+      expect(Number.isSafeInteger(node.oneIn) && node.oneIn > 0, path).toBe(true);
+      expect(node.requirements.length, path).toBeGreaterThan(0);
+      for (const requirement of node.requirements) {
+        if (requirement.kind === "quest-status" || requirement.kind === "quest-ready") {
+          expect(gameContent.quests[requirement.questId], path).toBeDefined();
+        }
+      }
+      return;
+    }
     case "nothing":
       return;
 
@@ -166,6 +181,9 @@ function collectLootItemIds(
   activeTables: ReadonlySet<string> = new Set(),
 ): void {
   switch (node.kind) {
+    case "quest-item":
+      itemIds.add(node.itemId);
+      return;
     case "nothing":
       return;
     case "fixed":
@@ -210,6 +228,9 @@ function collectLootItemIds(
 function findObtainableItems(): ReadonlySet<string> {
   const obtainable = new Set<string>();
   const activities = Object.values(gameContent.activities);
+  for (const quest of Object.values(gameContent.quests)) {
+    for (const reward of quest.rewards.items ?? []) obtainable.add(reward.itemId);
+  }
 
   for (const activity of activities) {
     if (activity.kind === "gathering") {

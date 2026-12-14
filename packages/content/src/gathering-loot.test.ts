@@ -105,10 +105,11 @@ describe("gathering secondary loot", () => {
           break;
       }
 
-      const rewards =
+      const rewards = (
         activity.rewards.kind === "all"
           ? activity.rewards.rewards
-          : [activity.rewards];
+          : [activity.rewards]
+      ).filter((reward) => reward.kind !== "quest-item");
 
       // Rare loot has priority if the backpack has only one free slot.
       // All other rewards must still be guaranteed fixed primary drops.

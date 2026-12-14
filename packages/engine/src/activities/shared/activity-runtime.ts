@@ -18,6 +18,7 @@ import {
 export interface ActivityRuntime<
   T extends ActivityDefinition = ActivityDefinition,
 > {
+  readonly original: GameSave;
   readonly content: GameContent;
   readonly node: WorldNodeDefinition;
   readonly activity: T;
@@ -27,6 +28,7 @@ export interface ActivityRuntime<
   character: Character;
   bank: BankStorage;
   randomState: number;
+  progressionFlags: GameSave["progressionFlags"];
   readonly summary: ActivitySummary;
   readonly events: GameEvent[];
   terminated?: true;
@@ -49,6 +51,7 @@ export function createActivityRuntime<T extends ActivityDefinition>(
   }
 
   return {
+    original: state,
     content,
     node,
     activity,
@@ -58,8 +61,22 @@ export function createActivityRuntime<T extends ActivityDefinition>(
     character: state.character,
     bank: state.bank,
     randomState: state.randomState,
+    progressionFlags: state.progressionFlags,
     summary: createActivitySummary(),
     events: [],
+  };
+}
+
+/** Read the evolving state, not the snapshot at the start of offline progress. */
+export function getActivityState(runtime: ActivityRuntime): GameSave {
+  return {
+    ...runtime.original,
+    lastSimulatedAt: runtime.cursor,
+    activeActivity: runtime.terminated ? null : runtime.session,
+    character: runtime.character,
+    bank: runtime.bank,
+    randomState: runtime.randomState,
+    progressionFlags: runtime.progressionFlags,
   };
 }
 
@@ -69,11 +86,8 @@ export function createSimulationResult(
 ): SimulationResult {
   const state: GameSave = {
     ...original,
+    ...getActivityState(runtime),
     lastSimulatedAt: runtime.until,
-    activeActivity: runtime.terminated ? null : runtime.session,
-    character: runtime.character,
-    bank: runtime.bank,
-    randomState: runtime.randomState,
   };
   return {
     state: recordQuestActivityProgress(state, runtime.content, {

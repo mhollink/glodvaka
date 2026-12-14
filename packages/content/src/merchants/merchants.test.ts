@@ -3,10 +3,11 @@ import { gameContent } from "../index";
 import { merchants } from "./index";
 
 describe("merchant content", () => {
-  it("assigns every item a positive safe integer coin value", () => {
+  it("uses valid coin values; undefined and zero are non-tradeable", () => {
     for (const item of Object.values(gameContent.items)) {
+      if (item.value === undefined) continue;
       expect(Number.isSafeInteger(item.value), item.id).toBe(true);
-      expect(item.value, item.id).toBeGreaterThan(0);
+      expect(item.value, item.id).toBeGreaterThanOrEqual(0);
     }
   });
 
