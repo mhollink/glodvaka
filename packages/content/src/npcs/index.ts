@@ -1,14 +1,16 @@
 import type { NpcDefinition } from "@glodvaka/domain";
-import { astrid } from "./goldvale/astrid/npc";
-import { eirik } from "./goldvale/eirik/npc";
-import { sigrid } from "./goldvale/sigrid/npc";
-import { torsten } from "./goldvale/torsten/npc";
-import { vidar } from "./goldvale/vidar/npc";
+import { ashenfieldsNpcs } from "./ashenfields";
+import { eldermoorNpcs } from "./eldermoor";
+import { frosthollowNpcs } from "./frosthollow";
+import { goldvaleNpcs } from "./goldvale";
+import { ironridgeNpcs } from "./ironridge";
+import { westshoreNpcs } from "./westshore";
 
 export const npcs = [
-  astrid,
-  torsten,
-  sigrid,
-  eirik,
-  vidar,
+  ...goldvaleNpcs,
+  ...frosthollowNpcs,
+  ...ironridgeNpcs,
+  ...westshoreNpcs,
+  ...eldermoorNpcs,
+  ...ashenfieldsNpcs,
 ] satisfies NpcDefinition[];
