@@ -1,11 +1,14 @@
+import { gameContent } from "@glodvaka/content";
 import type { NpcDefinition } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { LuMessageCircle } from "react-icons/lu";
+import { getMerchantForNpc } from "@/features/merchants/merchant-catalog";
 import { selectDispatch, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
 import { NpcDialogueDialog } from "./NpcDialogueDialog";
@@ -44,7 +47,17 @@ export function NpcList({ npcs, canInteract }: Props) {
             <NpcAvatar name={npc.name} size={44} />
 
             <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Typography variant="subtitle2">{npc.name}</Typography>
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{ alignItems: "center", flexWrap: "wrap" }}
+              >
+                <Typography variant="subtitle2">{npc.name}</Typography>
+                {getMerchantForNpc(gameContent, npc.id) && (
+                  <Chip size="small" variant="outlined" label="Merchant" />
+                )}
+              </Stack>
 
               <Typography variant="caption" color="textSecondary">
                 {npc.title}
