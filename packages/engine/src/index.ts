@@ -15,6 +15,10 @@ export { getPlayerCombatStats } from "./combat/player-stats";
 export { getEquipmentAccessError } from "./equipment/equipment-access";
 export { BANKING_DURATION_MS } from "./logistics/config";
 export { guaranteedDrops } from "./loot/resolve-loot";
+export {
+  type BackpackUpgradeOffer,
+  getBackpackUpgradeOffer,
+} from "./merchants/backpack-upgrades";
 export { getMerchantAccessError } from "./merchants/merchant-access";
 export {
   getItemBuyPrice,

@@ -9,6 +9,7 @@ import { cookedChicken } from "../items/cooked-chicken";
 import { feather } from "../items/feather";
 import { flour } from "../items/flour";
 import { haldor } from "../npcs/goldvale/haldor/npc";
+import { haldorBackpackUpgrades } from "./backpack-upgrades";
 
 export const haldorMerchant = {
   id: "haldor-merchant",
@@ -25,4 +26,5 @@ export const haldorMerchant = {
     arrowShaft.id,
   ],
   sells: [bread.id, flour.id, cookedChicken.id],
+  backpackUpgrades: haldorBackpackUpgrades,
 } satisfies MerchantDefinition;

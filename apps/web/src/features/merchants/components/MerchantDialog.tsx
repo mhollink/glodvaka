@@ -4,7 +4,7 @@ import type {
   MerchantDefinition,
   NpcDefinition,
 } from "@glodvaka/domain";
-import { getMerchantAccessError } from "@glodvaka/engine";
+import { getBackpackUpgradeOffer, getMerchantAccessError } from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -41,6 +41,7 @@ import {
   parseTradeQuantity,
   type TradeDirection,
 } from "../merchant-catalog";
+import { BackpackUpgradePanel } from "./BackpackUpgradePanel";
 
 interface Props {
   readonly merchant: MerchantDefinition;
@@ -71,6 +72,7 @@ export function MerchantDialog({ merchant, npc, onClose }: Props) {
     ? getMerchantAccessError(game, gameContent, merchant)
     : "The game is not ready.";
   const coins = game?.character.coins ?? 0;
+  const upgrade = game ? getBackpackUpgradeOffer(game, gameContent, merchant) : null;
   const entries = game
     ? getMerchantEntries(
         merchant,
@@ -121,6 +123,18 @@ export function MerchantDialog({ merchant, npc, onClose }: Props) {
   function changeQuantity(value: string) {
     clearFeedback();
     setQuantityInput(value);
+  }
+
+  function upgradeBackpack() {
+    if (!upgrade || upgrade.accessError !== null) return;
+    clearFeedback();
+    const success = dispatch({
+      type: "BUY_BACKPACK_UPGRADE",
+      merchantId: merchant.id,
+      capacity: upgrade.capacity,
+    });
+    setDispatchFailed(!success);
+    if (success) setFeedback(`Backpack capacity increased to ${upgrade.capacity} slots.`);
   }
 
   function trade() {
@@ -198,6 +212,14 @@ export function MerchantDialog({ merchant, npc, onClose }: Props) {
               <Alert severity="success" onClose={() => setFeedback(null)}>
                 {feedback}
               </Alert>
+            )}
+
+            {merchant.backpackUpgrades && game && (
+              <BackpackUpgradePanel
+                capacity={game.character.backpack.capacity}
+                offer={upgrade}
+                onBuy={upgradeBackpack}
+              />
             )}
 
             <ToggleButtonGroup

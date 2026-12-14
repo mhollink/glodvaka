@@ -69,6 +69,11 @@ export type GameCommand =
       };
     }
   | {
+      readonly type: "BUY_BACKPACK_UPGRADE";
+      readonly merchantId: MerchantId;
+      readonly capacity: number;
+    }
+  | {
       readonly type: "BUY_ITEM";
       readonly merchantId: MerchantId;
       readonly itemId: ItemId;
