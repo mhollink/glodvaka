@@ -18,6 +18,8 @@ export interface DeliveryObjectiveDefinition
   extends BaseQuestObjectiveDefinition {
   readonly kind: "deliver-items";
   readonly items: readonly ItemQuantity[];
+  /** With an NPC, this is a dialogue handover; otherwise consumed at quest completion. */
+  readonly npcId?: string;
 }
 
 export interface KillMonstersObjectiveDefinition

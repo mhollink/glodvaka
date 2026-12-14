@@ -24,6 +24,12 @@ export interface QuestStageRequirement {
   readonly stageId: string;
 }
 
+export interface QuestObjectiveReadyRequirement {
+  readonly kind: "quest-objective-ready";
+  readonly questId: string;
+  readonly objectiveId: string;
+}
+
 export interface SkillLevelRequirement {
   readonly kind: "skill-level";
   readonly skillId: SkillId;
@@ -40,5 +46,6 @@ export type RequirementDefinition =
   | QuestStatusRequirement
   | QuestReadyRequirement
   | QuestStageRequirement
+  | QuestObjectiveReadyRequirement
   | SkillLevelRequirement
   | HasItemsRequirement;

@@ -1,7 +1,8 @@
-import type { GameSave } from "@glodvaka/domain";
+import type { GameSave, QuestDefinition } from "@glodvaka/domain";
 import type { EffectContext } from "../progression/effect-context";
+import { consumeQuestItems } from "./consume-quest-items";
 import { assertQuestInteraction, resolveQuest } from "./quest-access";
-import { getTrackedObjectiveProgress } from "./quest-objectives";
+import { getAvailableQuestItemQuantity, getDeliveryItemQuantities, getTrackedObjectiveProgress } from "./quest-objectives";
 import { isQuestObjectiveActive } from "./quest-stages";
 import { getQuestProgress } from "./quest-status";
 
@@ -14,11 +15,14 @@ export function completeQuestObjective(
   const quest = resolveQuest(questId, context);
   const objective = quest.objectives.find((entry) => entry.id === objectiveId);
 
-  if (objective?.kind !== "speak-to-npc") {
+  const npcId = objective?.kind === "speak-to-npc" || objective?.kind === "deliver-items"
+    ? objective.npcId
+    : undefined;
+  if (!objective || npcId === undefined) {
     throw new Error(`Invalid dialogue objective: ${objectiveId}`);
   }
 
-  assertQuestInteraction(state, context, objective.npcId);
+  assertQuestInteraction(state, context, npcId);
 
   const progress = getQuestProgress(state, questId);
 
@@ -33,8 +37,11 @@ export function completeQuestObjective(
     throw new Error("This quest objective is not active yet.");
   }
 
+  const delivered = objective.kind === "deliver-items"
+    ? consumeQuestItems(state, objective.items)
+    : state;
   return {
-    ...state,
+    ...delivered,
     quests: {
       ...state.quests,
       [questId]: {
@@ -46,4 +53,19 @@ export function completeQuestObjective(
       },
     },
   };
+}
+
+/** Suitable as a dialogue-choice requirement; NPC presence is checked on execution. */
+export function isQuestObjectiveReady(
+  state: GameSave,
+  quest: QuestDefinition,
+  objectiveId: string,
+): boolean {
+  if (!isQuestObjectiveActive(state, quest, objectiveId) || getTrackedObjectiveProgress(state, quest.id, objectiveId) >= 1) return false;
+  const objective = quest.objectives.find((entry) => entry.id === objectiveId);
+  if (objective?.kind === "speak-to-npc") return true;
+  if (objective?.kind !== "deliver-items" || objective.npcId === undefined) return false;
+  return getDeliveryItemQuantities(objective.items).every(({ itemId, quantity }) =>
+    getAvailableQuestItemQuantity(state, itemId) >= quantity,
+  );
 }

@@ -8,25 +8,34 @@ import {
 } from "@glodvaka/domain";
 import { getQuestProgress } from "./quest-status";
 
+export function getDeliveryItemQuantities(
+  items: readonly ItemQuantity[],
+): readonly ItemQuantity[] {
+  const quantities = new Map<string, number>();
+  for (const { itemId, quantity } of items) {
+    const total = (quantities.get(itemId) ?? 0) + quantity;
+    if (
+      !Number.isSafeInteger(quantity) ||
+      quantity <= 0 ||
+      !Number.isSafeInteger(total)
+    ) {
+      throw new Error(`Invalid quest delivery quantity: ${itemId}`);
+    }
+    quantities.set(itemId, total);
+  }
+  return Array.from(quantities, ([itemId, quantity]) => ({ itemId, quantity }));
+}
+
 export function getQuestDeliveryItems(
   quest: QuestDefinition,
 ): readonly ItemQuantity[] {
-  const quantities = new Map<string, number>();
-  for (const objective of quest.objectives) {
-    if (objective.kind !== "deliver-items") continue;
-    for (const { itemId, quantity } of objective.items) {
-      const total = (quantities.get(itemId) ?? 0) + quantity;
-      if (
-        !Number.isSafeInteger(quantity) ||
-        quantity <= 0 ||
-        !Number.isSafeInteger(total)
-      ) {
-        throw new Error(`Invalid quest delivery quantity: ${itemId}`);
-      }
-      quantities.set(itemId, total);
-    }
-  }
-  return Array.from(quantities, ([itemId, quantity]) => ({ itemId, quantity }));
+  return getDeliveryItemQuantities(
+    quest.objectives.flatMap((objective) =>
+      objective.kind === "deliver-items" && objective.npcId === undefined
+        ? objective.items
+        : [],
+    ),
+  );
 }
 
 export function getAvailableQuestItemQuantity(
@@ -60,8 +69,12 @@ export function meetsQuestObjectives(
 
   return (
     quest.objectives.every((objective) => {
-      if (objective.kind === "deliver-items") return true;
-      const target = objective.kind === "speak-to-npc" ? 1 : objective.quantity;
+      if (objective.kind === "deliver-items" && objective.npcId === undefined) {
+        return true;
+      }
+      const target = objective.kind === "speak-to-npc" || objective.kind === "deliver-items"
+        ? 1
+        : objective.quantity;
 
       return (
         getTrackedObjectiveProgress(state, quest.id, objective.id) >= target
@@ -116,21 +129,19 @@ export function getQuestObjectiveDisplayProgress(
       ];
     }
     if (objective.kind !== "deliver-items") return [];
-    const totals = new Map<string, number>();
-    for (const { itemId, quantity } of objective.items) {
-      totals.set(itemId, (totals.get(itemId) ?? 0) + quantity);
-    }
-    return Array.from(totals, ([itemId, quantity]) => {
+    const handover = objective.npcId !== undefined;
+    const handedOver = handover && getTrackedObjectiveProgress(state, quest.id, objective.id) >= 1;
+    return getDeliveryItemQuantities(objective.items).map(({ itemId, quantity }) => {
       const available = Math.max(
         0,
         getAvailableQuestItemQuantity(state, itemId) -
-          (allocated.get(itemId) ?? 0),
+          (handover ? 0 : (allocated.get(itemId) ?? 0)),
       );
       const current =
-        progress?.status === "completed"
+        progress?.status === "completed" || handedOver
           ? quantity
           : Math.min(quantity, available);
-      allocated.set(itemId, (allocated.get(itemId) ?? 0) + current);
+      if (!handover) allocated.set(itemId, (allocated.get(itemId) ?? 0) + current);
       return { itemId, target: quantity, current };
     });
   }
@@ -163,7 +174,10 @@ export function getQuestObjectiveDisplayProgress(
     return {
       id: objective.id,
       description: objective.description,
-      completed: items.every(({ current, target }) => current >= target),
+      completed:
+        objective.kind === "deliver-items" && objective.npcId !== undefined
+          ? progress?.status === "completed" || getTrackedObjectiveProgress(state, quest.id, objective.id) >= 1
+          : items.every(({ current, target }) => current >= target),
       items,
     };
   });
