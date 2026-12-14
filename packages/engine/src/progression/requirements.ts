@@ -27,13 +27,19 @@ export function meetsRequirement(
       const quest = Object.hasOwn(content.quests, requirement.questId)
         ? content.quests[requirement.questId]
         : undefined;
-      return quest !== undefined && getActiveQuestStage(state, quest)?.id === requirement.stageId;
+      return (
+        quest !== undefined &&
+        getActiveQuestStage(state, quest)?.id === requirement.stageId
+      );
     }
     case "quest-objective-ready": {
       const quest = Object.hasOwn(content.quests, requirement.questId)
         ? content.quests[requirement.questId]
         : undefined;
-      return quest !== undefined && isQuestObjectiveReady(state, quest, requirement.objectiveId);
+      return (
+        quest !== undefined &&
+        isQuestObjectiveReady(state, quest, requirement.objectiveId)
+      );
     }
     case "flag":
       return (

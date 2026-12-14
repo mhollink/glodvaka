@@ -68,7 +68,12 @@ export function executeGameCommand(
     case "BUY_BACKPACK_UPGRADE":
       return {
         ...result,
-        state: buyBackpackUpgrade(result.state, content, command.merchantId, command.capacity),
+        state: buyBackpackUpgrade(
+          result.state,
+          content,
+          command.merchantId,
+          command.capacity,
+        ),
       };
 
     case "BUY_ITEM":

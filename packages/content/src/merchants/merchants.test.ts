@@ -35,8 +35,14 @@ describe("merchant content", () => {
       expect(service.tiers.length, merchant.id).toBeGreaterThan(0);
       let previous = 0;
       for (const tier of service.tiers) {
-        expect(Number.isSafeInteger(tier.capacity) && tier.capacity > previous, merchant.id).toBe(true);
-        expect(Number.isSafeInteger(tier.price) && tier.price >= 0, merchant.id).toBe(true);
+        expect(
+          Number.isSafeInteger(tier.capacity) && tier.capacity > previous,
+          merchant.id,
+        ).toBe(true);
+        expect(
+          Number.isSafeInteger(tier.price) && tier.price >= 0,
+          merchant.id,
+        ).toBe(true);
         previous = tier.capacity;
       }
     }

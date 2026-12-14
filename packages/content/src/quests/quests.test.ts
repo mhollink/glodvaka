@@ -55,11 +55,21 @@ function validateRequirement(requirement: RequirementDefinition): void {
       expect(gameContent.quests[requirement.questId]).toBeDefined();
       return;
     case "quest-stage":
-      expect(gameContent.quests[requirement.questId]?.stages?.some((stage) => stage.id === requirement.stageId)).toBe(true);
+      expect(
+        gameContent.quests[requirement.questId]?.stages?.some(
+          (stage) => stage.id === requirement.stageId,
+        ),
+      ).toBe(true);
       return;
     case "quest-objective-ready": {
-      const objective = gameContent.quests[requirement.questId]?.objectives.find((entry) => entry.id === requirement.objectiveId);
-      expect(objective?.kind === "speak-to-npc" || (objective?.kind === "deliver-items" && objective.npcId !== undefined)).toBe(true);
+      const objective = gameContent.quests[
+        requirement.questId
+      ]?.objectives.find((entry) => entry.id === requirement.objectiveId);
+      expect(
+        objective?.kind === "speak-to-npc" ||
+          (objective?.kind === "deliver-items" &&
+            objective.npcId !== undefined),
+      ).toBe(true);
       return;
     }
 
@@ -101,8 +111,16 @@ function validateEffect(effect: EffectDefinition, npcId: string): void {
       const objective = quest?.objectives.find(
         (entry) => entry.id === effect.objectiveId,
       );
-      expect(objective?.kind === "speak-to-npc" || (objective?.kind === "deliver-items" && objective.npcId !== undefined), effect.objectiveId).toBe(true);
-      if (objective?.kind === "speak-to-npc" || objective?.kind === "deliver-items") {
+      expect(
+        objective?.kind === "speak-to-npc" ||
+          (objective?.kind === "deliver-items" &&
+            objective.npcId !== undefined),
+        effect.objectiveId,
+      ).toBe(true);
+      if (
+        objective?.kind === "speak-to-npc" ||
+        objective?.kind === "deliver-items"
+      ) {
         expect(objective.npcId).toBe(npcId);
       }
     }
@@ -126,15 +144,21 @@ describe("Quest content", () => {
       ).toBe(quest.objectives.length);
       if (quest.stages) {
         expect(quest.stages.length, id).toBeGreaterThan(0);
-        expect(new Set(quest.stages.map((stage) => stage.id)).size, id).toBe(quest.stages.length);
+        expect(new Set(quest.stages.map((stage) => stage.id)).size, id).toBe(
+          quest.stages.length,
+        );
         const stageObjectives = quest.stages.flatMap((stage) => {
           expect(stage.objectiveIds.length, stage.id).toBeGreaterThan(0);
           return stage.objectiveIds;
         });
-        expect([...stageObjectives].sort(), id).toEqual(quest.objectives.map((objective) => objective.id).sort());
+        expect([...stageObjectives].sort(), id).toEqual(
+          quest.objectives.map((objective) => objective.id).sort(),
+        );
         for (const stage of quest.stages.slice(0, -1)) {
           for (const objectiveId of stage.objectiveIds) {
-            const objective = quest.objectives.find((entry) => entry.id === objectiveId);
+            const objective = quest.objectives.find(
+              (entry) => entry.id === objectiveId,
+            );
             if (objective?.kind === "deliver-items") {
               expect(objective.npcId, objectiveId).toBeDefined();
             }
@@ -166,7 +190,8 @@ describe("Quest content", () => {
         expect(objective.id.trim(), label).not.toBe("");
         expect(objective.description.trim(), label).not.toBe("");
         if (objective.kind === "deliver-items") {
-          if (objective.npcId !== undefined) expect(gameContent.npcs[objective.npcId], label).toBeDefined();
+          if (objective.npcId !== undefined)
+            expect(gameContent.npcs[objective.npcId], label).toBeDefined();
           expect(objective.items.length, label).toBeGreaterThan(0);
           for (const item of objective.items) {
             expect(gameContent.items[item.itemId], label).toBeDefined();
@@ -277,7 +302,10 @@ describe("Quest content", () => {
       expect(starts.has(quest.id), quest.id).toBe(true);
       expect(completions.has(quest.id), quest.id).toBe(true);
       for (const objective of quest.objectives) {
-        if (objective.kind === "speak-to-npc" || (objective.kind === "deliver-items" && objective.npcId !== undefined)) {
+        if (
+          objective.kind === "speak-to-npc" ||
+          (objective.kind === "deliver-items" && objective.npcId !== undefined)
+        ) {
           expect(
             dialogueObjectives.has(JSON.stringify([quest.id, objective.id])),
             `${quest.id}:${objective.id} has no dialogue completion effect`,

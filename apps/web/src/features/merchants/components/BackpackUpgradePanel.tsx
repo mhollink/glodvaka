@@ -26,17 +26,29 @@ export function BackpackUpgradePanel({ capacity, offer, onBuy }: Props) {
         {offer ? (
           <>
             <Typography variant="body2">
-              Upgrade to {offer.capacity} slots · {offer.price === 0 ? "Free" : `${offer.price.toLocaleString()} coins`}
+              Upgrade to {offer.capacity} slots ·{" "}
+              {offer.price === 0
+                ? "Free"
+                : `${offer.price.toLocaleString()} coins`}
             </Typography>
             {offer.requirements?.map((requirement) =>
               requirement.kind === "skill-level" ? (
-                <Typography key={requirement.skillId} variant="caption" color="textSecondary">
-                  Requires {gameContent.skills[requirement.skillId]?.name ?? requirement.skillId} level {requirement.level}
+                <Typography
+                  key={requirement.skillId}
+                  variant="caption"
+                  color="textSecondary"
+                >
+                  Requires{" "}
+                  {gameContent.skills[requirement.skillId]?.name ??
+                    requirement.skillId}{" "}
+                  level {requirement.level}
                 </Typography>
               ) : null,
             )}
             {offer.accessError && (
-              <Typography variant="caption" color="textSecondary">{offer.accessError}</Typography>
+              <Typography variant="caption" color="textSecondary">
+                {offer.accessError}
+              </Typography>
             )}
             <Button
               variant="outlined"
@@ -48,7 +60,9 @@ export function BackpackUpgradePanel({ capacity, offer, onBuy }: Props) {
             </Button>
           </>
         ) : (
-          <Typography variant="body2" color="textSecondary">Maximum capacity reached.</Typography>
+          <Typography variant="body2" color="textSecondary">
+            Maximum capacity reached.
+          </Typography>
         )}
       </Stack>
     </Paper>

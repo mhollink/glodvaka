@@ -17,18 +17,24 @@ export function collectLoot(
   rewards: LootNode,
 ): readonly ItemQuantity[] {
   const rolled = new Set<ItemId>();
-  const loot = resolveLoot(rewards, runtime.content, runtime.randomState, new Set(), {
-    rolled,
-    isEligible: (node) => {
-      const state = getActivityState(runtime);
-      const flag = questItemReceivedFlag(node.itemId);
-      return (
-        !Object.hasOwn(state.progressionFlags, flag) &&
-        getAvailableQuestItemQuantity(state, node.itemId) === 0 &&
-        meetsRequirements(state, node.requirements, runtime.content)
-      );
+  const loot = resolveLoot(
+    rewards,
+    runtime.content,
+    runtime.randomState,
+    new Set(),
+    {
+      rolled,
+      isEligible: (node) => {
+        const state = getActivityState(runtime);
+        const flag = questItemReceivedFlag(node.itemId);
+        return (
+          !Object.hasOwn(state.progressionFlags, flag) &&
+          getAvailableQuestItemQuantity(state, node.itemId) === 0 &&
+          meetsRequirements(state, node.requirements, runtime.content)
+        );
+      },
     },
-  });
+  );
   const stored = storeLoot(
     runtime.character.backpack,
     runtime.content,
