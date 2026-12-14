@@ -17,6 +17,8 @@ function canDrop(
   seen = new Set<string>(),
 ): boolean {
   switch (loot.kind) {
+    case "quest-item":
+      return loot.itemId === itemId;
     case "nothing":
     case "currency":
       return false;

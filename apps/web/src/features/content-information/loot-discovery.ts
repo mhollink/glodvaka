@@ -30,6 +30,8 @@ function collectItems(
   visited: ReadonlySet<string> = new Set(),
 ): void {
   switch (node.kind) {
+    // Quest-exclusive drops are deliberately not advertised in public loot lists.
+    case "quest-item":
     case "nothing":
     case "currency":
       return;
@@ -69,6 +71,7 @@ function distributionFor(
   visited: ReadonlySet<string> = new Set(),
 ): QuantityDistribution {
   switch (node.kind) {
+    case "quest-item":
     case "nothing":
       return new Map([[0, 1]]);
     case "currency":
