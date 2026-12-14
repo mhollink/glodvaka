@@ -4,6 +4,7 @@ import {
   levelForSkill,
   type RequirementDefinition,
 } from "@glodvaka/domain";
+import { isQuestObjectiveReady } from "../quests/complete-quest-objective";
 import { getAvailableQuestItemQuantity } from "../quests/quest-objectives";
 import { isQuestReady } from "../quests/quest-readiness";
 import { getActiveQuestStage } from "../quests/quest-stages";
@@ -27,6 +28,12 @@ export function meetsRequirement(
         ? content.quests[requirement.questId]
         : undefined;
       return quest !== undefined && getActiveQuestStage(state, quest)?.id === requirement.stageId;
+    }
+    case "quest-objective-ready": {
+      const quest = Object.hasOwn(content.quests, requirement.questId)
+        ? content.quests[requirement.questId]
+        : undefined;
+      return quest !== undefined && isQuestObjectiveReady(state, quest, requirement.objectiveId);
     }
     case "flag":
       return (

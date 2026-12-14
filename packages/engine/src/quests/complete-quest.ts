@@ -1,14 +1,12 @@
 import {
   addCoins,
   awardSkillExperience,
-  countInventoryItem,
   depositBankItems,
   type GameSave,
   maxHitpointsForCharacter,
-  removeInventoryItem,
-  withdrawBankItem,
 } from "@glodvaka/domain";
 import type { EffectContext } from "../progression/effect-context";
+import { consumeQuestItems } from "./consume-quest-items";
 import { assertQuestInteraction, resolveQuest } from "./quest-access";
 import {
   getQuestDeliveryItems,
@@ -29,20 +27,9 @@ export function completeQuest(
   if (!meetsQuestObjectives(state, quest))
     throw new Error(`Objectives for '${quest.name}' are not fulfilled.`);
 
-  let backpack = state.character.backpack;
-  let bank = state.bank;
-  for (const { itemId, quantity } of getQuestDeliveryItems(quest)) {
-    const fromBackpack = Math.min(
-      quantity,
-      countInventoryItem(backpack, itemId),
-    );
-    if (fromBackpack > 0)
-      backpack = removeInventoryItem(backpack, itemId, fromBackpack);
-    const fromBank = quantity - fromBackpack;
-    if (fromBank > 0) bank = withdrawBankItem(bank, itemId, fromBank);
-  }
-
-  let character = { ...state.character, backpack };
+  const delivered = consumeQuestItems(state, getQuestDeliveryItems(quest));
+  let bank = delivered.bank;
+  let character = delivered.character;
   if (quest.rewards.coins !== undefined)
     character = addCoins(character, quest.rewards.coins);
   for (const { skillId, amount } of quest.rewards.experience ?? []) {

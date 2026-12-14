@@ -43,6 +43,9 @@ function validateLoot(
         if (requirement.kind === "quest-stage") {
           expect(gameContent.quests[requirement.questId]?.stages?.some((stage) => stage.id === requirement.stageId), path).toBe(true);
         }
+        if (requirement.kind === "quest-objective-ready") {
+          expect(gameContent.quests[requirement.questId]?.objectives.some((objective) => objective.id === requirement.objectiveId), path).toBe(true);
+        }
       }
       return;
     }
