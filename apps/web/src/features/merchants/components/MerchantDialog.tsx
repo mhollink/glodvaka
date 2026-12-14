@@ -4,7 +4,10 @@ import type {
   MerchantDefinition,
   NpcDefinition,
 } from "@glodvaka/domain";
-import { getBackpackUpgradeOffer, getMerchantAccessError } from "@glodvaka/engine";
+import {
+  getBackpackUpgradeOffer,
+  getMerchantAccessError,
+} from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -72,7 +75,9 @@ export function MerchantDialog({ merchant, npc, onClose }: Props) {
     ? getMerchantAccessError(game, gameContent, merchant)
     : "The game is not ready.";
   const coins = game?.character.coins ?? 0;
-  const upgrade = game ? getBackpackUpgradeOffer(game, gameContent, merchant) : null;
+  const upgrade = game
+    ? getBackpackUpgradeOffer(game, gameContent, merchant)
+    : null;
   const entries = game
     ? getMerchantEntries(
         merchant,
@@ -134,7 +139,8 @@ export function MerchantDialog({ merchant, npc, onClose }: Props) {
       capacity: upgrade.capacity,
     });
     setDispatchFailed(!success);
-    if (success) setFeedback(`Backpack capacity increased to ${upgrade.capacity} slots.`);
+    if (success)
+      setFeedback(`Backpack capacity increased to ${upgrade.capacity} slots.`);
   }
 
   function trade() {

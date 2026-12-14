@@ -21,19 +21,31 @@ export function getBackpackUpgradeOffer(
 ): BackpackUpgradeOffer | null {
   const service = merchant.backpackUpgrades;
   const currentCapacity = state.character.backpack.capacity;
-  const upgrade = service?.tiers.find((tier) => tier.capacity > currentCapacity);
+  const upgrade = service?.tiers.find(
+    (tier) => tier.capacity > currentCapacity,
+  );
   if (!service || !upgrade) return null;
 
   const accessError = getMerchantAccessError(state, content, merchant);
   if (accessError) return { ...upgrade, accessError };
-  if (!Number.isSafeInteger(upgrade.capacity) || !Number.isSafeInteger(upgrade.price) || upgrade.price < 0) {
+  if (
+    !Number.isSafeInteger(upgrade.capacity) ||
+    !Number.isSafeInteger(upgrade.price) ||
+    upgrade.price < 0
+  ) {
     return { ...upgrade, accessError: "Invalid backpack upgrade." };
   }
   if (!meetsRequirements(state, service.requirements, content)) {
-    return { ...upgrade, accessError: "Backpack upgrades are not unlocked yet." };
+    return {
+      ...upgrade,
+      accessError: "Backpack upgrades are not unlocked yet.",
+    };
   }
   if (!meetsRequirements(state, upgrade.requirements, content)) {
-    return { ...upgrade, accessError: "Backpack upgrade requirements are not met." };
+    return {
+      ...upgrade,
+      accessError: "Backpack upgrade requirements are not met.",
+    };
   }
   if (state.character.coins < upgrade.price) {
     return { ...upgrade, accessError: "Insufficient coins." };

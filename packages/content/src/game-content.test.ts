@@ -34,17 +34,32 @@ function validateLoot(
       expect(item?.value ?? 0, path).toBe(0);
       expect(item?.consumable, path).toBeUndefined();
       expect(item?.equipment, path).toBeUndefined();
-      expect(Number.isSafeInteger(node.oneIn) && node.oneIn > 0, path).toBe(true);
+      expect(Number.isSafeInteger(node.oneIn) && node.oneIn > 0, path).toBe(
+        true,
+      );
       expect(node.requirements.length, path).toBeGreaterThan(0);
       for (const requirement of node.requirements) {
-        if (requirement.kind === "quest-status" || requirement.kind === "quest-ready") {
+        if (
+          requirement.kind === "quest-status" ||
+          requirement.kind === "quest-ready"
+        ) {
           expect(gameContent.quests[requirement.questId], path).toBeDefined();
         }
         if (requirement.kind === "quest-stage") {
-          expect(gameContent.quests[requirement.questId]?.stages?.some((stage) => stage.id === requirement.stageId), path).toBe(true);
+          expect(
+            gameContent.quests[requirement.questId]?.stages?.some(
+              (stage) => stage.id === requirement.stageId,
+            ),
+            path,
+          ).toBe(true);
         }
         if (requirement.kind === "quest-objective-ready") {
-          expect(gameContent.quests[requirement.questId]?.objectives.some((objective) => objective.id === requirement.objectiveId), path).toBe(true);
+          expect(
+            gameContent.quests[requirement.questId]?.objectives.some(
+              (objective) => objective.id === requirement.objectiveId,
+            ),
+            path,
+          ).toBe(true);
         }
       }
       return;
@@ -235,7 +250,8 @@ function findObtainableItems(): ReadonlySet<string> {
   const obtainable = new Set<string>();
   const activities = Object.values(gameContent.activities);
   for (const quest of Object.values(gameContent.quests)) {
-    for (const reward of quest.rewards.items ?? []) obtainable.add(reward.itemId);
+    for (const reward of quest.rewards.items ?? [])
+      obtainable.add(reward.itemId);
   }
 
   for (const activity of activities) {

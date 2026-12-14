@@ -50,7 +50,8 @@ export function getActiveQuestStage(
   state: GameSave,
   quest: QuestDefinition,
 ): QuestStageProgress | undefined {
-  if (!quest.stages || state.quests[quest.id]?.status !== "active") return undefined;
+  if (!quest.stages || state.quests[quest.id]?.status !== "active")
+    return undefined;
   return getQuestStageProgress(state, quest).find((stage) => !stage.completed);
 }
 
@@ -60,6 +61,10 @@ export function isQuestObjectiveActive(
   objectiveId: string,
 ): boolean {
   if (state.quests[quest.id]?.status !== "active") return false;
-  if (!quest.stages) return quest.objectives.some((objective) => objective.id === objectiveId);
-  return getActiveQuestStage(state, quest)?.objectiveIds.includes(objectiveId) ?? false;
+  if (!quest.stages)
+    return quest.objectives.some((objective) => objective.id === objectiveId);
+  return (
+    getActiveQuestStage(state, quest)?.objectiveIds.includes(objectiveId) ??
+    false
+  );
 }

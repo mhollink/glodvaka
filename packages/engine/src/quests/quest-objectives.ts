@@ -72,9 +72,10 @@ export function meetsQuestObjectives(
       if (objective.kind === "deliver-items" && objective.npcId === undefined) {
         return true;
       }
-      const target = objective.kind === "speak-to-npc" || objective.kind === "deliver-items"
-        ? 1
-        : objective.quantity;
+      const target =
+        objective.kind === "speak-to-npc" || objective.kind === "deliver-items"
+          ? 1
+          : objective.quantity;
 
       return (
         getTrackedObjectiveProgress(state, quest.id, objective.id) >= target
@@ -130,20 +131,25 @@ export function getQuestObjectiveDisplayProgress(
     }
     if (objective.kind !== "deliver-items") return [];
     const handover = objective.npcId !== undefined;
-    const handedOver = handover && getTrackedObjectiveProgress(state, quest.id, objective.id) >= 1;
-    return getDeliveryItemQuantities(objective.items).map(({ itemId, quantity }) => {
-      const available = Math.max(
-        0,
-        getAvailableQuestItemQuantity(state, itemId) -
-          (handover ? 0 : (allocated.get(itemId) ?? 0)),
-      );
-      const current =
-        progress?.status === "completed" || handedOver
-          ? quantity
-          : Math.min(quantity, available);
-      if (!handover) allocated.set(itemId, (allocated.get(itemId) ?? 0) + current);
-      return { itemId, target: quantity, current };
-    });
+    const handedOver =
+      handover &&
+      getTrackedObjectiveProgress(state, quest.id, objective.id) >= 1;
+    return getDeliveryItemQuantities(objective.items).map(
+      ({ itemId, quantity }) => {
+        const available = Math.max(
+          0,
+          getAvailableQuestItemQuantity(state, itemId) -
+            (handover ? 0 : (allocated.get(itemId) ?? 0)),
+        );
+        const current =
+          progress?.status === "completed" || handedOver
+            ? quantity
+            : Math.min(quantity, available);
+        if (!handover)
+          allocated.set(itemId, (allocated.get(itemId) ?? 0) + current);
+        return { itemId, target: quantity, current };
+      },
+    );
   }
   return quest.objectives.map((objective) => {
     if (
@@ -176,7 +182,8 @@ export function getQuestObjectiveDisplayProgress(
       description: objective.description,
       completed:
         objective.kind === "deliver-items" && objective.npcId !== undefined
-          ? progress?.status === "completed" || getTrackedObjectiveProgress(state, quest.id, objective.id) >= 1
+          ? progress?.status === "completed" ||
+            getTrackedObjectiveProgress(state, quest.id, objective.id) >= 1
           : items.every(({ current, target }) => current >= target),
       items,
     };

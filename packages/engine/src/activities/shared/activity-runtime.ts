@@ -90,16 +90,23 @@ export function recordActivityQuestProgress(
   runtime: ActivityRuntime,
   items: readonly ItemQuantity[],
 ): void {
-  if (!Object.values(runtime.quests).some((quest) => quest?.status === "active")) return;
+  if (
+    !Object.values(runtime.quests).some((quest) => quest?.status === "active")
+  )
+    return;
   const itemsGained: Record<string, number> = {};
   recordItems(itemsGained, items);
-  runtime.quests = recordQuestActivityProgress(getActivityState(runtime), runtime.content, {
-    activityId: runtime.activity.id,
-    activityKind: runtime.activity.kind,
-    nodeId: runtime.node.id,
-    itemsGained,
-    completedActions: 1,
-  }).quests;
+  runtime.quests = recordQuestActivityProgress(
+    getActivityState(runtime),
+    runtime.content,
+    {
+      activityId: runtime.activity.id,
+      activityKind: runtime.activity.kind,
+      nodeId: runtime.node.id,
+      itemsGained,
+      completedActions: 1,
+    },
+  ).quests;
 }
 
 export function createSimulationResult(

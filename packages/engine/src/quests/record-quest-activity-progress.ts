@@ -28,11 +28,14 @@ export function recordQuestActivityProgress(
       ? content.quests[questId]
       : undefined;
     if (!quest) continue;
-    const activeStage = quest.stages ? getActiveQuestStage(state, quest) : undefined;
+    const activeStage = quest.stages
+      ? getActiveQuestStage(state, quest)
+      : undefined;
     if (quest.stages && !activeStage) continue;
     let objectiveProgress = progress.objectiveProgress;
     for (const objective of quest.objectives) {
-      if (activeStage && !activeStage.objectiveIds.includes(objective.id)) continue;
+      if (activeStage && !activeStage.objectiveIds.includes(objective.id))
+        continue;
       if (
         objective.kind === "deliver-items" ||
         objective.kind === "speak-to-npc"

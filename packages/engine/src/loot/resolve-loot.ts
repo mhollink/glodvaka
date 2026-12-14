@@ -90,13 +90,31 @@ export function resolveLoot(
 
     case "table": {
       const table = findTable(node.tableId, content, visited);
-      return resolveLoot(table.node, content, randomState, table.visited, questLoot);
+      return resolveLoot(
+        table.node,
+        content,
+        randomState,
+        table.visited,
+        questLoot,
+      );
     }
 
     case "conditional":
-      return resolveConditionalLoot(node, content, randomState, visited, questLoot);
+      return resolveConditionalLoot(
+        node,
+        content,
+        randomState,
+        visited,
+        questLoot,
+      );
     case "weighted":
-      return resolveWeightedLoot(node, content, randomState, visited, questLoot);
+      return resolveWeightedLoot(
+        node,
+        content,
+        randomState,
+        visited,
+        questLoot,
+      );
     case "all":
       return resolveGroupedLoot(node, content, randomState, visited, questLoot);
   }
