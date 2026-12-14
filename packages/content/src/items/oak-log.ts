@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const oakLog = {
+  value: 10,
   id: "oak-log",
   category: "log",
   tier: 2,

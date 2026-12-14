@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostboundGreatShield = {
+  value: 3_200,
   id: "frostbound-great-shield",
   category: "shield",
   tier: 7,

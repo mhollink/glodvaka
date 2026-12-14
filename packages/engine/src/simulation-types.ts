@@ -5,6 +5,7 @@ import type {
   EquipmentSource,
   GameSave,
   ItemId,
+  MerchantId,
 } from "@glodvaka/domain";
 
 export interface SimulationSummary {
@@ -66,6 +67,18 @@ export type GameCommand =
         readonly dialogueNodeId: string;
         readonly choiceIndex: number;
       };
+    }
+  | {
+      readonly type: "BUY_ITEM";
+      readonly merchantId: MerchantId;
+      readonly itemId: ItemId;
+      readonly quantity: number;
+    }
+  | {
+      readonly type: "SELL_ITEM";
+      readonly merchantId: MerchantId;
+      readonly itemId: ItemId;
+      readonly quantity: number;
     }
   | {
       readonly type: "EQUIP_ITEM";

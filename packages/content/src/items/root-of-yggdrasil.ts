@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rootOfYggdrasil = {
+  value: 1_500,
   id: "root-of-yggdrasil",
   category: "artifact",
   description:

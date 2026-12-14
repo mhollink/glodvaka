@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const arrow = {
+  value: 4,
   id: "arrow",
   category: "ammunition",
   tier: 1,

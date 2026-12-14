@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const seaLettuce = {
+  value: 7,
   id: "sea-lettuce",
   category: "seaweed",
   tier: 1,

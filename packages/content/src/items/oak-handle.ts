@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const oakHandle = {
+  value: 20,
   id: "oak-handle",
   category: "handle",
   tier: 2,

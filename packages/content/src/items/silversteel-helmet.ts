@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const silversteelHelmet = {
+  value: 260,
   id: "silversteel-helmet",
   category: "armour",
   tier: 4,

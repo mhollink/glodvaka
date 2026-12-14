@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelPlateCuirass = {
+  value: 480,
   id: "steel-plate-cuirass",
   category: "armour",
   tier: 3,

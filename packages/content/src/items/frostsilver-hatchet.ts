@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverHatchet = {
+  value: 805,
   id: "frostsilver-hatchet",
   category: "tool",
   name: "Frostsilver Hatchet",

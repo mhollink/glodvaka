@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const pineShield = {
+  value: 150,
   id: "pine-shield",
   category: "shield",
   tier: 4,

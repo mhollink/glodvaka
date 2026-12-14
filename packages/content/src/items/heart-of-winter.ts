@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const heartOfWinter = {
+  value: 3_000,
   id: "heart-of-winter",
   category: "jewellery",
   tier: 7,

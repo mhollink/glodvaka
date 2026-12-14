@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverGreatBattleaxe = {
+  value: 1_280,
   id: "frostsilver-great-battleaxe",
   category: "weapon",
   tier: 6,

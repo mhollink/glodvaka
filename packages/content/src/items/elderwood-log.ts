@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const elderwoodLog = {
+  value: 125,
   id: "elderwood-log",
   category: "log",
   tier: 7,

@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yarrow = {
+  value: 5,
   id: "yarrow",
   category: "herb",
   tier: 1,

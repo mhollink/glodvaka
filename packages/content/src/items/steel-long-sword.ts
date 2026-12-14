@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const steelLongSword = {
+  value: 200,
   id: "steel-long-sword",
   category: "weapon",
   tier: 3,

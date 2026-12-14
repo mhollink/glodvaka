@@ -1,6 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ancientAmulet = {
+  value: 350,
   id: "ancient-amulet",
   category: "jewellery",
   tier: 3,

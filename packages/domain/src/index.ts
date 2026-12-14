@@ -19,6 +19,7 @@ export * from "./items/item-definition";
 export * from "./items/item-quantity";
 export * from "./loot/loot-node";
 export * from "./loot/loot-table-definition";
+export * from "./merchants/merchant-definition";
 export * from "./monsters/monster-definition";
 export * from "./npcs/dialogue-definition";
 export * from "./npcs/npc-definition";

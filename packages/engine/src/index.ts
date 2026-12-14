@@ -15,6 +15,11 @@ export { getPlayerCombatStats } from "./combat/player-stats";
 export { getEquipmentAccessError } from "./equipment/equipment-access";
 export { BANKING_DURATION_MS } from "./logistics/config";
 export { guaranteedDrops } from "./loot/resolve-loot";
+export { getMerchantAccessError } from "./merchants/merchant-access";
+export {
+  getItemBuyPrice,
+  getItemSellPrice,
+} from "./merchants/merchant-pricing";
 export {
   findNearestBank,
   findShortestRoute,
