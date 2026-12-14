@@ -28,6 +28,20 @@ describe("merchant content", () => {
     }
   });
 
+  it("defines ordered backpack upgrades and valid prices", () => {
+    for (const merchant of Object.values(gameContent.merchants)) {
+      const service = merchant.backpackUpgrades;
+      if (!service) continue;
+      expect(service.tiers.length, merchant.id).toBeGreaterThan(0);
+      let previous = 0;
+      for (const tier of service.tiers) {
+        expect(Number.isSafeInteger(tier.capacity) && tier.capacity > previous, merchant.id).toBe(true);
+        expect(Number.isSafeInteger(tier.price) && tier.price >= 0, merchant.id).toBe(true);
+        previous = tier.capacity;
+      }
+    }
+  });
+
   it("has valid, unique item references and positive trade prices", () => {
     for (const merchant of merchants) {
       for (const items of [merchant.buys, merchant.sells]) {

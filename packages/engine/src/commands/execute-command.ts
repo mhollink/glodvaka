@@ -19,6 +19,7 @@ import { transitionToTravel } from "../activities/shared/activity-session";
 import { resolveActivity } from "../activities/shared/resolve-activity";
 import { validateCombatFood } from "../combat/combat-food";
 import { getEquipmentAccessError } from "../equipment/equipment-access";
+import { buyBackpackUpgrade } from "../merchants/backpack-upgrades";
 import { buyItem, sellItem } from "../merchants/merchant-transactions";
 import { findNearestBank, findShortestRoute } from "../navigation/find-route";
 import { createTravelSession } from "../navigation/standalone-travel";
@@ -62,6 +63,12 @@ export function executeGameCommand(
       return {
         ...result,
         state: interactWithNpc(result.state, content, command),
+      };
+
+    case "BUY_BACKPACK_UPGRADE":
+      return {
+        ...result,
+        state: buyBackpackUpgrade(result.state, content, command.merchantId, command.capacity),
       };
 
     case "BUY_ITEM":
