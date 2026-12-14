@@ -2,6 +2,7 @@ import type { GameSave } from "@glodvaka/domain";
 import type { EffectContext } from "../progression/effect-context";
 import { assertQuestInteraction, resolveQuest } from "./quest-access";
 import { getTrackedObjectiveProgress } from "./quest-objectives";
+import { isQuestObjectiveActive } from "./quest-stages";
 import { getQuestProgress } from "./quest-status";
 
 export function completeQuestObjective(
@@ -27,6 +28,9 @@ export function completeQuestObjective(
 
   if (getTrackedObjectiveProgress(state, questId, objectiveId) >= 1) {
     return state;
+  }
+  if (!isQuestObjectiveActive(state, quest, objectiveId)) {
+    throw new Error("This quest objective is not active yet.");
   }
 
   return {

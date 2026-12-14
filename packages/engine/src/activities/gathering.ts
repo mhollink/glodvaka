@@ -15,6 +15,7 @@ import {
   type ActivityRuntime,
   createActivityRuntime,
   createSimulationResult,
+  recordActivityQuestProgress,
 } from "./shared/activity-runtime";
 import { bankInventoryOrBlock } from "./shared/activity-session";
 import { awardExperience } from "./shared/activity-summary";
@@ -57,8 +58,9 @@ function advanceGathering(
 }
 
 function completeGathering(runtime: GatheringRuntime): void {
-  collectLoot(runtime, runtime.activity.rewards);
+  const items = collectLoot(runtime, runtime.activity.rewards);
   runtime.summary.completedActions++;
+  recordActivityQuestProgress(runtime, items);
   awardExperience(
     runtime,
     runtime.activity.skillId,

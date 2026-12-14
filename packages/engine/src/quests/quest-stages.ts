@@ -13,7 +13,7 @@ export interface QuestStageProgress extends QuestStageDefinition {
   readonly completed: boolean;
 }
 
-/** Presentation order only. All objectives can progress independently. */
+/** Explicit stages are ordered; objectives within a stage progress in parallel. */
 export function getQuestStageProgress(
   state: GameSave,
   quest: QuestDefinition,
@@ -43,4 +43,23 @@ export function getQuestStageProgress(
       completed: members.every((objective) => objective.completed),
     };
   });
+}
+
+/** Ungrouped quests retain their existing parallel objective semantics. */
+export function getActiveQuestStage(
+  state: GameSave,
+  quest: QuestDefinition,
+): QuestStageProgress | undefined {
+  if (!quest.stages || state.quests[quest.id]?.status !== "active") return undefined;
+  return getQuestStageProgress(state, quest).find((stage) => !stage.completed);
+}
+
+export function isQuestObjectiveActive(
+  state: GameSave,
+  quest: QuestDefinition,
+  objectiveId: string,
+): boolean {
+  if (state.quests[quest.id]?.status !== "active") return false;
+  if (!quest.stages) return quest.objectives.some((objective) => objective.id === objectiveId);
+  return getActiveQuestStage(state, quest)?.objectiveIds.includes(objectiveId) ?? false;
 }

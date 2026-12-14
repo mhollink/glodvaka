@@ -54,6 +54,9 @@ function validateRequirement(requirement: RequirementDefinition): void {
     case "quest-ready":
       expect(gameContent.quests[requirement.questId]).toBeDefined();
       return;
+    case "quest-stage":
+      expect(gameContent.quests[requirement.questId]?.stages?.some((stage) => stage.id === requirement.stageId)).toBe(true);
+      return;
 
     case "skill-level":
       expect(gameContent.skills[requirement.skillId]).toBeDefined();
@@ -116,6 +119,20 @@ describe("Quest content", () => {
         new Set(quest.objectives.map((objective) => objective.id)).size,
         id,
       ).toBe(quest.objectives.length);
+      if (quest.stages) {
+        expect(quest.stages.length, id).toBeGreaterThan(0);
+        expect(new Set(quest.stages.map((stage) => stage.id)).size, id).toBe(quest.stages.length);
+        const stageObjectives = quest.stages.flatMap((stage) => {
+          expect(stage.objectiveIds.length, stage.id).toBeGreaterThan(0);
+          return stage.objectiveIds;
+        });
+        expect([...stageObjectives].sort(), id).toEqual(quest.objectives.map((objective) => objective.id).sort());
+        for (const stage of quest.stages.slice(0, -1)) {
+          for (const objectiveId of stage.objectiveIds) {
+            expect(quest.objectives.find((objective) => objective.id === objectiveId)?.kind, objectiveId).not.toBe("deliver-items");
+          }
+        }
+      }
       for (const requirement of quest.requirements ?? [])
         validateRequirement(requirement);
       if (quest.rewards.coins !== undefined)

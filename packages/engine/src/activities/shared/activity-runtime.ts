@@ -5,6 +5,7 @@ import type {
   BankStorage,
   Character,
   GameSave,
+  ItemQuantity,
   WorldNodeDefinition,
 } from "@glodvaka/domain";
 import { recordQuestActivityProgress } from "../../quests/record-quest-activity-progress";
@@ -12,6 +13,7 @@ import type { GameEvent, SimulationResult } from "../../simulation-types";
 import {
   type ActivitySummary,
   createActivitySummary,
+  recordItems,
 } from "./activity-summary";
 
 /** Mutable references local to one invocation; domain objects remain immutable. */
@@ -29,6 +31,7 @@ export interface ActivityRuntime<
   bank: BankStorage;
   randomState: number;
   progressionFlags: GameSave["progressionFlags"];
+  quests: GameSave["quests"];
   readonly summary: ActivitySummary;
   readonly events: GameEvent[];
   terminated?: true;
@@ -62,6 +65,7 @@ export function createActivityRuntime<T extends ActivityDefinition>(
     bank: state.bank,
     randomState: state.randomState,
     progressionFlags: state.progressionFlags,
+    quests: state.quests,
     summary: createActivitySummary(),
     events: [],
   };
@@ -77,7 +81,25 @@ export function getActivityState(runtime: ActivityRuntime): GameSave {
     bank: runtime.bank,
     randomState: runtime.randomState,
     progressionFlags: runtime.progressionFlags,
+    quests: runtime.quests,
   };
+}
+
+/** Stage changes must take effect between actions, including in an offline catch-up. */
+export function recordActivityQuestProgress(
+  runtime: ActivityRuntime,
+  items: readonly ItemQuantity[],
+): void {
+  if (!Object.values(runtime.quests).some((quest) => quest?.status === "active")) return;
+  const itemsGained: Record<string, number> = {};
+  recordItems(itemsGained, items);
+  runtime.quests = recordQuestActivityProgress(getActivityState(runtime), runtime.content, {
+    activityId: runtime.activity.id,
+    activityKind: runtime.activity.kind,
+    nodeId: runtime.node.id,
+    itemsGained,
+    completedActions: 1,
+  }).quests;
 }
 
 export function createSimulationResult(
@@ -90,13 +112,7 @@ export function createSimulationResult(
     lastSimulatedAt: runtime.until,
   };
   return {
-    state: recordQuestActivityProgress(state, runtime.content, {
-      activityId: runtime.activity.id,
-      activityKind: runtime.activity.kind,
-      nodeId: runtime.node.id,
-      itemsGained: runtime.summary.itemsGained,
-      completedActions: runtime.summary.completedActions,
-    }),
+    state,
     events: runtime.events,
     summary: runtime.summary,
   };
