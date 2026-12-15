@@ -15,6 +15,23 @@ export const rogueMiner = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "missing-miners-pendant",
+        oneIn: 5,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "beneath-the-broken-pick",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "beneath-the-broken-pick",
+            stageId: "pendant",
+          },
+        ],
+      },
       fixedDrop("bones"),
       currencyRange(19, 38),
       {

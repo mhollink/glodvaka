@@ -19,6 +19,23 @@ export const outlawLeader = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "outlaw-dispatch",
+        oneIn: 5,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "honour-among-thieves",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "honour-among-thieves",
+            stageId: "dispatch",
+          },
+        ],
+      },
       { kind: "fixed", drops: [{ itemId: "bones", quantity: 1 }] },
       currencyRange(25, 50),
       {

@@ -15,6 +15,23 @@ export const raiderCaptain = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "raider-cargo-manifest",
+        oneIn: 5,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "the-coast-watch",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "the-coast-watch",
+            stageId: "manifest",
+          },
+        ],
+      },
       fixedDrop("bones"),
       currencyRange(27, 55),
       {
