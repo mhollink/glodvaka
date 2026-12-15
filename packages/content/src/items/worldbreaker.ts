@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const worldbreaker = {
-  value: 6_000,
+  value: 100_000,
   id: "worldbreaker",
   category: "weapon",
   tier: 8,

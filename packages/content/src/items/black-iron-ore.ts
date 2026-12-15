@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronOre = {
-  value: 48,
+  value: 350,
   id: "black-iron-ore",
   category: "ore",
   tier: 5,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const dulseFishBroth = {
-  value: 35,
+  value: 120,
   id: "dulse-fish-broth",
   category: "food",
   tier: 2,

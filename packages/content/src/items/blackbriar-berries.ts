@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackbriarBerries = {
-  value: 28,
+  value: 150,
   id: "blackbriar-berries",
   category: "berry",
   tier: 4,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const porkAndMorelStew = {
-  value: 65,
+  value: 190,
   id: "pork-and-morel-stew",
   category: "food",
   tier: 3,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutAmethyst = {
-  value: 400,
+  value: 4_880,
   id: "uncut-amethyst",
   category: "gem",
   tier: 6,

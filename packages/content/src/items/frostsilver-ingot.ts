@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverIngot = {
-  value: 160,
+  value: 1_465,
   id: "frostsilver-ingot",
   category: "ingot",
   tier: 6,

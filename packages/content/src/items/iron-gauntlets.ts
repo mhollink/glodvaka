@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironGauntlets = {
-  value: 54,
+  value: 120,
   id: "iron-gauntlets",
   category: "armour",
   tier: 2,

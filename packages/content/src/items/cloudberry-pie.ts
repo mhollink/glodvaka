@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cloudberryPie = {
-  value: 40,
+  value: 120,
   id: "cloudberry-pie",
   category: "food",
   tier: 2,

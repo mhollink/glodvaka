@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ashcapHunterStew = {
-  value: 190,
+  value: 880,
   id: "ashcap-hunter-stew",
   category: "food",
   tier: 5,

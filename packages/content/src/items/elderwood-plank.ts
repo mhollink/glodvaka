@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const elderwoodPlank = {
-  value: 187,
+  value: 1_830,
   id: "elderwood-plank",
   category: "plank",
   tier: 7,

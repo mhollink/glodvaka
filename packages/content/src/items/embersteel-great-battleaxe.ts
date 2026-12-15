@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelGreatBattleaxe = {
-  value: 2_080,
+  value: 29_280,
   id: "embersteel-great-battleaxe",
   category: "weapon",
   tier: 7,

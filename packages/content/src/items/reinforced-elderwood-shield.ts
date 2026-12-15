@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const reinforcedElderwoodShield = {
-  value: 1_105,
+  value: 15_435,
   id: "reinforced-elderwood-shield",
   category: "shield",
   tier: 7,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const mugwort = {
-  value: 9,
+  value: 13,
   id: "mugwort",
   category: "herb",
   tier: 2,

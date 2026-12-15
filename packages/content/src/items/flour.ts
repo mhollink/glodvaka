@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const flour = {
-  value: 6,
+  value: 20,
   id: "flour",
   category: "ingredient",
   tier: 1,

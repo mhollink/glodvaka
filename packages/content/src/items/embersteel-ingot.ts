@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelIngot = {
-  value: 260,
+  value: 3_660,
   id: "embersteel-ingot",
   category: "ingot",
   tier: 7,

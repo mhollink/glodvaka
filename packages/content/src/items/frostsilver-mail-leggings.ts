@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const frostsilverMailLeggings = {
-  value: 960,
+  value: 8_790,
   id: "frostsilver-mail-leggings",
   category: "armour",
   tier: 6,
