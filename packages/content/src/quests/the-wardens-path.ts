@@ -39,10 +39,10 @@ export const theWardensPath = {
   ],
   journal: ["Defeat 25 corrupted wolves.", "Defeat 15 forest wraiths."],
   rewards: {
-    coins: 6800,
+    coins: 40_000,
     experience: [
-      { skillId: "attack", amount: 2600 },
-      { skillId: "constitution", amount: 1800 },
+      { skillId: "attack", amount: 6_500 },
+      { skillId: "constitution", amount: 4_500 },
     ],
   },
 } satisfies QuestDefinition;

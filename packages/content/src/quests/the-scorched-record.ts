@@ -64,10 +64,10 @@ export const theScorchedRecord = {
     "Hand the scorched citadel seal to Vigdis.",
   ],
   rewards: {
-    coins: 18000,
+    coins: 150_000,
     experience: [
-      { skillId: "attack", amount: 6500 },
-      { skillId: "constitution", amount: 5000 },
+      { skillId: "attack", amount: 19_500 },
+      { skillId: "constitution", amount: 15_000 },
     ],
   },
 } satisfies QuestDefinition;

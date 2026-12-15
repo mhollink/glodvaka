@@ -56,10 +56,10 @@ export const theForgottenBarrow = {
     "Defeat 10 zombies.",
   ],
   rewards: {
-    coins: 900,
+    coins: 5_000,
     experience: [
-      { skillId: "attack", amount: 450 },
-      { skillId: "constitution", amount: 300 },
+      { skillId: "attack", amount: 900 },
+      { skillId: "constitution", amount: 600 },
     ],
   },
 } satisfies QuestDefinition;

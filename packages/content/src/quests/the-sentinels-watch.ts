@@ -46,10 +46,10 @@ export const theSentinelsWatch = {
   ],
   journal: ["Defeat 30 ash hounds.", "Defeat 20 cinder elementals."],
   rewards: {
-    coins: 12000,
+    coins: 100_000,
     experience: [
-      { skillId: "attack", amount: 4600 },
-      { skillId: "defense", amount: 3500 },
+      { skillId: "attack", amount: 13_800 },
+      { skillId: "defense", amount: 10_500 },
     ],
   },
 } satisfies QuestDefinition;

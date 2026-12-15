@@ -37,7 +37,7 @@ export const troubleInThePasture = {
   ],
   journal: ["Ask Gorm what damaged the field.", "Defeat 12 wild boars."],
   rewards: {
-    coins: 450,
-    experience: [{ skillId: "strength", amount: 250 }],
+    coins: 1_500,
+    experience: [{ skillId: "strength", amount: 500 }],
   },
 } satisfies QuestDefinition;

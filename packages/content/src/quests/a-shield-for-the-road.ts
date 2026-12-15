@@ -79,11 +79,11 @@ export const aShieldForTheRoad = {
     "Defeat 10 chickens.",
   ],
   rewards: {
-    coins: 350,
+    coins: 1_500,
     experience: [
-      { skillId: "smithing", amount: 300 },
-      { skillId: "woodworking", amount: 200 },
-      { skillId: "defense", amount: 150 },
+      { skillId: "smithing", amount: 450 },
+      { skillId: "woodworking", amount: 300 },
+      { skillId: "defense", amount: 225 },
     ],
   },
 } satisfies QuestDefinition;

@@ -30,7 +30,7 @@ export const theHerbalistsLedger = {
   ],
   journal: ["Deliver 15 valerian, 10 moonwort and 20 morels."],
   rewards: {
-    coins: 4900,
-    experience: [{ skillId: "foraging", amount: 2300 }],
+    coins: 28_500,
+    experience: [{ skillId: "foraging", amount: 5_750 }],
   },
 } satisfies QuestDefinition;

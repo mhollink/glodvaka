@@ -55,10 +55,10 @@ export const beneathTheBrokenPick = {
     "Tell Njal what Rurik discovered.",
   ],
   rewards: {
-    coins: 4800,
+    coins: 15_000,
     experience: [
-      { skillId: "constitution", amount: 1800 },
-      { skillId: "attack", amount: 1500 },
+      { skillId: "constitution", amount: 3_600 },
+      { skillId: "attack", amount: 3_000 },
     ],
   },
 } satisfies QuestDefinition;

@@ -47,10 +47,10 @@ export const beyondTheFrozenThrone = {
   ],
   journal: ["Defeat 10 frost jotnar.", "Defeat Hrimnir."],
   rewards: {
-    coins: 15000,
+    coins: 150_000,
     experience: [
-      { skillId: "attack", amount: 5000 },
-      { skillId: "defense", amount: 3500 },
+      { skillId: "attack", amount: 20_000 },
+      { skillId: "defense", amount: 14_000 },
     ],
   },
 } satisfies QuestDefinition;

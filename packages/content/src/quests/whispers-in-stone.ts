@@ -50,7 +50,7 @@ export const whispersInStone = {
     "Bring Vidar 6 rune fragments.",
   ],
   rewards: {
-    coins: 1600,
-    experience: [{ skillId: "constitution", amount: 400 }],
+    coins: 7_700,
+    experience: [{ skillId: "constitution", amount: 800 }],
   },
 } satisfies QuestDefinition;

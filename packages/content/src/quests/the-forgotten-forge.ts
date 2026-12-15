@@ -29,10 +29,10 @@ export const theForgottenForge = {
   ],
   journal: ["Defeat Grjotarr."],
   rewards: {
-    coins: 12500,
+    coins: 100_000,
     experience: [
-      { skillId: "attack", amount: 4200 },
-      { skillId: "smithing", amount: 3000 },
+      { skillId: "attack", amount: 16_800 },
+      { skillId: "smithing", amount: 12_000 },
     ],
   },
 } satisfies QuestDefinition;

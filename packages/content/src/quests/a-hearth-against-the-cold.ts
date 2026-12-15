@@ -29,10 +29,10 @@ export const aHearthAgainstTheCold = {
   ],
   journal: ["Deliver 30 cloudberries and 20 cooked bear meat."],
   rewards: {
-    coins: 2400,
+    coins: 12_000,
     experience: [
-      { skillId: "cooking", amount: 800 },
-      { skillId: "foraging", amount: 600 },
+      { skillId: "cooking", amount: 2_000 },
+      { skillId: "foraging", amount: 1_500 },
     ],
   },
 } satisfies QuestDefinition;

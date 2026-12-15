@@ -33,6 +33,7 @@ export {
   type AvailableDialogueChoice,
   getAvailableDialogueChoices,
 } from "./npcs/dialogue-choices";
+export { meetsRequirement } from "./progression/requirements";
 export {
   getQuestObjectiveDisplayProgress,
   getTrackedObjectiveProgress,
@@ -42,7 +43,6 @@ export {
   getQuestStageProgress,
   type QuestStageProgress,
 } from "./quests/quest-stages";
-export { meetsRequirement } from "./progression/requirements";
 export { getQuestStatus } from "./quests/quest-status";
 export type {
   ActivityBlockedEvent,

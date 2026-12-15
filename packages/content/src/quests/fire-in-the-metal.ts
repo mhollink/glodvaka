@@ -49,7 +49,7 @@ export const fireInTheMetal = {
   ],
   journal: ["Smelt 12 embersteel ingots.", "Forge an embersteel sword."],
   rewards: {
-    coins: 14000,
-    experience: [{ skillId: "smithing", amount: 6000 }],
+    coins: 100_000,
+    experience: [{ skillId: "smithing", amount: 18_000 }],
   },
 } satisfies QuestDefinition;

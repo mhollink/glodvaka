@@ -50,10 +50,10 @@ export const woodOlderThanMemory = {
   ],
   journal: ["Gather 12 elderwood logs.", "Make 6 elderwood planks."],
   rewards: {
-    coins: 7600,
+    coins: 50_000,
     experience: [
-      { skillId: "woodworking", amount: 3300 },
-      { skillId: "woodcutting", amount: 2400 },
+      { skillId: "woodworking", amount: 9_900 },
+      { skillId: "woodcutting", amount: 7_200 },
     ],
   },
 } satisfies QuestDefinition;
