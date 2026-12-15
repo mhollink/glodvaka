@@ -9,6 +9,7 @@ export const aKnotAcrossTheSea = {
   completionNpcId: "bergit",
   requirements: [
     { kind: "quest-status", questId: "a-fishermans-tale", status: "completed" },
+    { kind: "skill-level", skillId: "fishing", level: 30 },
   ],
   objectives: [
     {

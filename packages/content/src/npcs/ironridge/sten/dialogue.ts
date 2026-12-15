@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { theWeightOfIron } from "../../../quests/the-weight-of-iron";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const stenDialogue = {
   entryNodeId: "greeting",
@@ -52,14 +54,7 @@ export const stenDialogue = {
         {
           text: "What should I learn once I can mine iron?",
           nextNodeId: "ore-to-ingot",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-weight-of-iron",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "mining", level: 15 },
-          ],
+          requirements: questStartRequirements(theWeightOfIron),
         },
         {
           text: "Mining feels a little different after working at the forge.",
@@ -96,14 +91,7 @@ export const stenDialogue = {
         {
           text: "I'd like to understand where the ore goes after the mine.",
           nextNodeId: "ore-to-ingot",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-weight-of-iron",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "mining", level: 15 },
-          ],
+          requirements: questStartRequirements(theWeightOfIron),
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -137,14 +125,7 @@ export const stenDialogue = {
         {
           text: "I'll follow the ore all the way to the forge.",
           nextNodeId: "ore-to-ingot-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-weight-of-iron",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "mining", level: 15 },
-          ],
+          requirements: questStartRequirements(theWeightOfIron),
           effects: [{ kind: "start-quest", questId: "the-weight-of-iron" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

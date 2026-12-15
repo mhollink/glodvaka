@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { fireInTheMetal } from "../../../quests/fire-in-the-metal";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const ivarDialogue = {
   entryNodeId: "greeting",
@@ -44,19 +46,7 @@ export const ivarDialogue = {
         {
           text: "How does embersteel compare to the metals of Ironridge?",
           nextNodeId: "embersteel-work",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "fire-in-the-metal",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-forgotten-forge",
-              status: "completed",
-            },
-            { kind: "skill-level", skillId: "smithing", level: 75 },
-          ],
+          requirements: questStartRequirements(fireInTheMetal),
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -87,19 +77,7 @@ export const ivarDialogue = {
         {
           text: "Gunnar and I investigated the Forgotten Forge. Could you help me understand the old work?",
           nextNodeId: "embersteel-work",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "fire-in-the-metal",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-forgotten-forge",
-              status: "completed",
-            },
-            { kind: "skill-level", skillId: "smithing", level: 75 },
-          ],
+          requirements: questStartRequirements(fireInTheMetal),
         },
         {
           text: "What do you think the ancient smiths knew that we don't?",
@@ -152,19 +130,7 @@ export const ivarDialogue = {
         {
           text: "I'll work the embersteel myself.",
           nextNodeId: "embersteel-work-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "fire-in-the-metal",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-forgotten-forge",
-              status: "completed",
-            },
-            { kind: "skill-level", skillId: "smithing", level: 75 },
-          ],
+          requirements: questStartRequirements(fireInTheMetal),
           effects: [{ kind: "start-quest", questId: "fire-in-the-metal" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

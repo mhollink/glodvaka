@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { toolsOfTheTrade } from "../../../quests/tools-of-the-trade";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const eirikDialogue = {
   entryNodeId: "greeting",
@@ -103,13 +105,7 @@ export const eirikDialogue = {
         {
           text: "Show me how.",
           nextNodeId: "tool-instructions",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "tools-of-the-trade",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(toolsOfTheTrade),
           effects: [{ kind: "start-quest", questId: "tools-of-the-trade" }],
         },
         {

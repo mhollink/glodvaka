@@ -7,6 +7,7 @@ export const silverUnderSnow = {
     "Collect a silver sample for Arne and bring it to the smith in Vintergard.",
   startNpcId: "arne",
   completionNpcId: "arne",
+  requirements: [{ kind: "skill-level", skillId: "mining", level: 40 }],
   objectives: [
     {
       id: "mine",

@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { fishBeneathTheCinders } from "../../../quests/fish-beneath-the-cinders";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const grimDialogue = {
   entryNodeId: "greeting",
@@ -37,14 +39,7 @@ export const grimDialogue = {
         {
           text: "How do you prepare something that lives in water like this?",
           nextNodeId: "smouldering-catch",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "fish-beneath-the-cinders",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "cooking", level: 75 },
-          ],
+          requirements: questStartRequirements(fishBeneathTheCinders),
         },
         {
           text: "Do you ever wonder how the eldorm survive here?",
@@ -89,14 +84,7 @@ export const grimDialogue = {
         {
           text: "I'll catch and prepare them myself.",
           nextNodeId: "smouldering-catch-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "fish-beneath-the-cinders",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "cooking", level: 75 },
-          ],
+          requirements: questStartRequirements(fishBeneathTheCinders),
           effects: [
             { kind: "start-quest", questId: "fish-beneath-the-cinders" },
           ],

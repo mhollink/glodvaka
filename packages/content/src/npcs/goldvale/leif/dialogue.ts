@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aFishermansTale } from "../../../quests/a-fishermans-tale";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const leifDialogue = {
   entryNodeId: "greeting",
@@ -50,13 +52,7 @@ export const leifDialogue = {
         {
           text: "Could I catch my own supper here?",
           nextNodeId: "river-supper",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-fishermans-tale",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aFishermansTale),
         },
         {
           text: "I've been eating well since our lesson.",
@@ -91,13 +87,7 @@ export const leifDialogue = {
         {
           text: "Would you teach me to fish for food?",
           nextNodeId: "river-supper",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-fishermans-tale",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aFishermansTale),
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -130,13 +120,7 @@ export const leifDialogue = {
         {
           text: "Bream it is. I'll give it a try.",
           nextNodeId: "river-supper-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-fishermans-tale",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aFishermansTale),
         },
         { text: "I should think about that first.", nextNodeId: "farewell" },
       ],
@@ -151,13 +135,7 @@ export const leifDialogue = {
         {
           text: "I'll give it a try.",
           nextNodeId: "river-supper-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-fishermans-tale",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aFishermansTale),
         },
         {
           text: "Do I need to start with pike instead?",

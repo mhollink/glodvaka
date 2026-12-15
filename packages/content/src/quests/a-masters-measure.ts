@@ -13,7 +13,7 @@ export const aMastersMeasure = {
       questId: "the-weight-of-iron",
       status: "completed",
     },
-    { kind: "skill-level", skillId: "smithing", level: 30 },
+    { kind: "skill-level", skillId: "smithing", level: 31 },
   ],
   objectives: [
     {

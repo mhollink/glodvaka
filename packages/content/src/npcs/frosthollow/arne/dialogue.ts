@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { silverUnderSnow } from "../../../quests/silver-under-snow";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const arneDialogue = {
   entryNodeId: "greeting",
@@ -38,13 +40,7 @@ export const arneDialogue = {
         {
           text: "What makes the silver here so unusual?",
           nextNodeId: "silver-seam",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "silver-under-snow",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(silverUnderSnow),
         },
         {
           text: "Are you still studying the seam?",
@@ -89,13 +85,7 @@ export const arneDialogue = {
         {
           text: "I'll bring Halgrim a sample from this seam.",
           nextNodeId: "silver-seam-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "silver-under-snow",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(silverUnderSnow),
           effects: [{ kind: "start-quest", questId: "silver-under-snow" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

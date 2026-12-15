@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { grainOfTheMountain } from "../../../quests/grain-of-the-mountain";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const svalaDialogue = {
   entryNodeId: "greeting",
@@ -40,14 +42,7 @@ export const svalaDialogue = {
         {
           text: "How do you tell good ironwood from bad?",
           nextNodeId: "ironwood-grain",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "grain-of-the-mountain",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "woodworking", level: 60 },
-          ],
+          requirements: questStartRequirements(grainOfTheMountain),
         },
         {
           text: "Does ironwood have much in common with elderwood?",
@@ -92,14 +87,7 @@ export const svalaDialogue = {
         {
           text: "I'll work the timber myself.",
           nextNodeId: "ironwood-grain-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "grain-of-the-mountain",
-              status: "not-started",
-            },
-            { kind: "skill-level", skillId: "woodworking", level: 60 },
-          ],
+          requirements: questStartRequirements(grainOfTheMountain),
           effects: [{ kind: "start-quest", questId: "grain-of-the-mountain" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

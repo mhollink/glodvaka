@@ -6,7 +6,10 @@ export const fishBeneathTheCinders = {
   description: "Learn how life persists in the Smouldering Pools.",
   startNpcId: "grim",
   completionNpcId: "grim",
-  requirements: [{ kind: "skill-level", skillId: "cooking", level: 75 }],
+  requirements: [
+    { kind: "skill-level", skillId: "fishing", level: 75 },
+    { kind: "skill-level", skillId: "cooking", level: 75 },
+  ],
   objectives: [
     {
       id: "fish",

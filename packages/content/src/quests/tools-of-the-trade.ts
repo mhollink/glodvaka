@@ -7,6 +7,7 @@ export const toolsOfTheTrade = {
     "Learn the crafts behind a reliable pair of gathering tools with Eirik's guidance.",
   startNpcId: "eirik",
   completionNpcId: "eirik",
+  requirements: [{ kind: "skill-level", skillId: "smithing", level: 3 }],
   objectives: [
     {
       id: "craft-handles",

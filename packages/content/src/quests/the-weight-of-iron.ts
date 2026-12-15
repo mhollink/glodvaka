@@ -7,7 +7,10 @@ export const theWeightOfIron = {
     "Learn the difference between mining ore and working it into usable metal.",
   startNpcId: "sten",
   completionNpcId: "sten",
-  requirements: [{ kind: "skill-level", skillId: "mining", level: 15 }],
+  requirements: [
+    { kind: "skill-level", skillId: "mining", level: 15 },
+    { kind: "skill-level", skillId: "smithing", level: 15 },
+  ],
   objectives: [
     {
       id: "ore",

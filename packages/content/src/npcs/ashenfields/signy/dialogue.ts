@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aMealFromTheAsh } from "../../../quests/a-meal-from-the-ash";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const signyDialogue = {
   entryNodeId: "greeting",
@@ -52,13 +54,7 @@ export const signyDialogue = {
         {
           text: "What do you cook when the usual supplies run short?",
           nextNodeId: "ashland-supper",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-meal-from-the-ash",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aMealFromTheAsh),
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -74,13 +70,7 @@ export const signyDialogue = {
         {
           text: "Has Hervor found anything we could use for a meal?",
           nextNodeId: "ashland-supper",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-meal-from-the-ash",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aMealFromTheAsh),
         },
         {
           text: "Did everyone enjoy the meal?",
@@ -133,13 +123,7 @@ export const signyDialogue = {
         {
           text: "I'll gather the mushrooms and bring some pork.",
           nextNodeId: "ashland-supper-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-meal-from-the-ash",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aMealFromTheAsh),
           effects: [{ kind: "start-quest", questId: "a-meal-from-the-ash" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },
