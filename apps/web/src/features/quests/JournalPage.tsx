@@ -1,6 +1,4 @@
 import { gameContent } from "@glodvaka/content";
-import type { QuestStatus } from "@glodvaka/domain";
-import { getQuestStatus, isQuestReady } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
@@ -15,7 +13,12 @@ import { useState } from "react";
 import { LuBookOpen } from "react-icons/lu";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { selectGame, useGameStore } from "@/game";
-import { getJournalQuests, type QuestFilter } from "./journal-model";
+import {
+  filterJournalEntries,
+  getQuestJournalEntry,
+  type JournalQuestStatus,
+  type QuestFilter,
+} from "./journal-model";
 import { QuestDetailsDialog } from "./QuestDetailsDialog";
 
 export function JournalPage() {
@@ -26,13 +29,11 @@ export function JournalPage() {
   if (!game) return null;
 
   const quests = Object.values(gameContent.quests);
-  const active = quests.filter(
-    (quest) => getQuestStatus(game, quest.id) === "active",
-  ).length;
-  const completed = quests.filter(
-    (quest) => getQuestStatus(game, quest.id) === "completed",
-  ).length;
-  const visible = getJournalQuests(game, quests, filter);
+  const entries = quests.map((quest) => getQuestJournalEntry(game, quest));
+  const active = filterJournalEntries(entries, "active").length;
+  const available = filterJournalEntries(entries, "available").length;
+  const completed = filterJournalEntries(entries, "completed").length;
+  const visible = filterJournalEntries(entries, filter);
   const selected = selectedId ? gameContent.quests[selectedId] : undefined;
 
   return (
@@ -63,6 +64,12 @@ export function JournalPage() {
               </Typography>
               <Typography variant="caption" color="textSecondary">
                 Active quests
+              </Typography>
+            </Box>
+            <Box sx={{ textAlign: "center" }}>
+              <Typography variant="h5">{available}</Typography>
+              <Typography variant="caption" color="textSecondary">
+                Available quests
               </Typography>
             </Box>
             <Box sx={{ textAlign: "center" }}>
@@ -98,25 +105,19 @@ export function JournalPage() {
           }}
         >
           <ToggleButton value="all">All</ToggleButton>
-          <ToggleButton value="discovered">Discovered</ToggleButton>
+          <ToggleButton value="available">Available</ToggleButton>
           <ToggleButton value="active">Active</ToggleButton>
+          <ToggleButton value="completed">Completed</ToggleButton>
         </ToggleButtonGroup>
         {visible.length === 0 && (
           <Typography color="textSecondary" variant="body2">
-            No{" "}
-            {filter === "active"
-              ? "active"
-              : filter === "discovered"
-                ? "discovered"
-                : "available"}{" "}
-            quests. Speak with the inhabitants of the world to discover their
-            stories.
+            {filter === "all"
+              ? "No quests found."
+              : `No ${filter} quests. Check All for other quests and their requirements.`}
           </Typography>
         )}
-        {visible.map((quest) => {
-          const status = getQuestStatus(game, quest.id);
-          const ready =
-            status === "active" && isQuestReady(game, quest.id, gameContent);
+        {visible.map(({ quest, status, startLocation, requirements }) => {
+          const unmet = requirements.filter((requirement) => !requirement.met);
 
           const content = (
             <Stack spacing={0.75} sx={{ p: 2, textAlign: "left" }}>
@@ -132,31 +133,43 @@ export function JournalPage() {
                 >
                   {quest.name}
                 </Typography>
-                <QuestStatusChip ready={ready} status={status} />
+                <QuestStatusChip status={status} />
               </Stack>
               <Typography variant="body2" color="textSecondary">
                 {quest.description}
               </Typography>
+              <Typography variant="caption" color="textSecondary">
+                Starts: {startLocation}
+              </Typography>
+              {status === "locked" && (
+                <Stack spacing={0.25}>
+                  {unmet.map((requirement) => (
+                    <Typography
+                      key={requirement.label}
+                      variant="caption"
+                      color="warning.main"
+                    >
+                      Requires: {requirement.label}
+                    </Typography>
+                  ))}
+                </Stack>
+              )}
             </Stack>
           );
 
           return (
             <Card variant="outlined" key={quest.id}>
-              {status === "not-started" ? (
-                content
-              ) : (
-                <CardActionArea
-                  onClick={() => setSelectedId(quest.id)}
-                  aria-label={`View ${quest.name}`}
-                >
-                  {content}
-                </CardActionArea>
-              )}
+              <CardActionArea
+                onClick={() => setSelectedId(quest.id)}
+                aria-label={`View ${quest.name}`}
+              >
+                {content}
+              </CardActionArea>
             </Card>
           );
         })}
       </Stack>
-      {selected && getQuestStatus(game, selected.id) !== "not-started" && (
+      {selected && (
         <QuestDetailsDialog
           quest={selected}
           game={game}
@@ -167,42 +180,37 @@ export function JournalPage() {
   );
 }
 
-function QuestStatusChip({
-  ready,
-  status,
-}: {
-  ready: boolean;
-  status: QuestStatus;
-}) {
-  if (status === "completed") {
-    return (
-      <Chip size="small" color="success" variant="filled" label="Completed" />
-    );
+function QuestStatusChip({ status }: { status: JournalQuestStatus }) {
+  switch (status) {
+    case "completed":
+      return (
+        <Chip size="small" color="success" variant="filled" label="Completed" />
+      );
+    case "locked":
+      return (
+        <Chip size="small" color="warning" variant="outlined" label="Locked" />
+      );
+    case "available":
+      return (
+        <Chip
+          size="small"
+          color="success"
+          variant="outlined"
+          label="Available"
+        />
+      );
+    case "ready":
+      return (
+        <Chip
+          size="small"
+          color="success"
+          variant="outlined"
+          label="Ready to turn in"
+        />
+      );
+    case "active":
+      return (
+        <Chip size="small" color="info" variant="filled" label="In progress" />
+      );
   }
-
-  if (status === "not-started") {
-    return (
-      <Chip
-        size="small"
-        color="default"
-        variant="outlined"
-        label="Not started"
-      />
-    );
-  }
-
-  if (ready) {
-    return (
-      <Chip
-        size="small"
-        color="success"
-        variant="outlined"
-        label="Ready to turn in"
-      />
-    );
-  }
-
-  return (
-    <Chip size="small" color="info" variant="filled" label="In progress" />
-  );
 }

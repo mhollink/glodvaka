@@ -42,6 +42,7 @@ export {
   getQuestStageProgress,
   type QuestStageProgress,
 } from "./quests/quest-stages";
+export { meetsRequirement } from "./progression/requirements";
 export { getQuestStatus } from "./quests/quest-status";
 export type {
   ActivityBlockedEvent,

@@ -2,8 +2,6 @@ import { gameContent } from "@glodvaka/content";
 import type { GameSave, QuestDefinition } from "@glodvaka/domain";
 import {
   getQuestStageProgress,
-  getQuestStatus,
-  isQuestReady,
   type QuestStageProgress,
 } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
@@ -20,6 +18,7 @@ import { useId } from "react";
 import { LuCheck, LuCircle, LuCoins } from "react-icons/lu";
 import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
 import { SkillIcon } from "@/shared/components/SkillIcon.tsx";
+import { getQuestJournalEntry } from "./journal-model";
 
 interface Props {
   readonly quest: QuestDefinition;
@@ -29,9 +28,11 @@ interface Props {
 
 export function QuestDetailsDialog({ quest, game, onClose }: Props) {
   const titleId = useId();
-  const completed = getQuestStatus(game, quest.id) === "completed";
-  const ready = isQuestReady(game, quest.id, gameContent);
-  const stages = getQuestStageProgress(game, quest);
+  const entry = getQuestJournalEntry(game, quest);
+  const completed = entry.status === "completed";
+  const ready = entry.status === "ready";
+  const unstarted = entry.status === "locked" || entry.status === "available";
+  const stages = unstarted ? [] : getQuestStageProgress(game, quest);
   const index = stages.findIndex((stage) => !stage.completed);
   const stage = index < 0 ? undefined : stages[index];
   const npc = gameContent.npcs[quest.completionNpcId];
@@ -53,7 +54,54 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
           <Typography variant="body2" color="textSecondary">
             {quest.description}
           </Typography>
-          {completed ? (
+          <Stack spacing={0.5}>
+            <Typography variant="subtitle2">Starting location</Typography>
+            <Typography variant="body2">{entry.startLocation}</Typography>
+          </Stack>
+          {unstarted ? (
+            <Stack spacing={1}>
+              <Typography
+                variant="subtitle1"
+                color={
+                  entry.status === "locked" ? "warning.main" : "success.main"
+                }
+              >
+                {entry.status === "locked"
+                  ? "Quest locked"
+                  : "Available to start"}
+              </Typography>
+              <Typography variant="subtitle2">Requirements</Typography>
+              {entry.requirements.length === 0 && (
+                <Typography variant="body2">No requirements.</Typography>
+              )}
+              {entry.requirements.map((requirement) => (
+                <Stack
+                  key={requirement.label}
+                  direction="row"
+                  spacing={1}
+                  sx={{ alignItems: "center" }}
+                >
+                  <Box
+                    sx={{
+                      color: requirement.met ? "success.main" : "warning.main",
+                    }}
+                  >
+                    {requirement.met ? (
+                      <LuCheck aria-label="Requirement met" />
+                    ) : (
+                      <LuCircle aria-label="Requirement not met" />
+                    )}
+                  </Box>
+                  <Typography variant="body2">{requirement.label}</Typography>
+                </Stack>
+              ))}
+              <Typography variant="body2" color="textSecondary">
+                {entry.status === "locked"
+                  ? "Meet the requirements above to unlock this quest."
+                  : "Speak to the starting NPC to begin this quest."}
+              </Typography>
+            </Stack>
+          ) : completed ? (
             <Typography color="success.main" variant="subtitle1">
               Quest completed
             </Typography>
@@ -103,7 +151,7 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
               )}
             </Stack>
           ) : null}
-          {!completed && npc && (
+          {!unstarted && !completed && npc && (
             <Typography
               variant="body2"
               color={ready ? "success.main" : "textSecondary"}
