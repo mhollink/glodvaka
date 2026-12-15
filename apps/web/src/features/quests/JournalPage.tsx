@@ -203,6 +203,6 @@ function QuestStatusChip({
   }
 
   return (
-    <Chip size="small" color="secondary" variant="filled" label="In progress" />
+    <Chip size="small" color="info" variant="filled" label="In progress" />
   );
 }
