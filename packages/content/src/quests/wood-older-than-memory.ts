@@ -12,6 +12,8 @@ export const woodOlderThanMemory = {
       questId: "grain-of-the-mountain",
       status: "completed",
     },
+    { kind: "skill-level", skillId: "woodcutting", level: 75 },
+    { kind: "skill-level", skillId: "woodworking", level: 75 },
   ],
   objectives: [
     {

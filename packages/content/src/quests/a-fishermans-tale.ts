@@ -6,6 +6,7 @@ export const aFishermansTale = {
   description: "Discover a dependable source of food in the Elden River.",
   startNpcId: "leif",
   completionNpcId: "leif",
+  requirements: [{ kind: "skill-level", skillId: "cooking", level: 5 }],
   objectives: [
     {
       id: "catch",

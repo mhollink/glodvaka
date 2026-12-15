@@ -7,7 +7,10 @@ export const grainOfTheMountain = {
     "Gather ironwood samples and prepare them for a comparison of timber quality.",
   startNpcId: "svala",
   completionNpcId: "svala",
-  requirements: [{ kind: "skill-level", skillId: "woodworking", level: 60 }],
+  requirements: [
+    { kind: "skill-level", skillId: "woodcutting", level: 60 },
+    { kind: "skill-level", skillId: "woodworking", level: 60 },
+  ],
   objectives: [
     {
       id: "timber",

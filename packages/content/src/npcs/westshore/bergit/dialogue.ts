@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aKnotAcrossTheSea } from "../../../quests/a-knot-across-the-sea";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const bergitDialogue = {
   entryNodeId: "greeting",
@@ -37,18 +39,7 @@ export const bergitDialogue = {
         {
           text: "Leif taught me to fish in the river. Is the sea so different?",
           nextNodeId: "coastal-catch",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-knot-across-the-sea",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "a-fishermans-tale",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(aKnotAcrossTheSea),
         },
         {
           text: "I'm getting used to fishing by the sea.",
@@ -93,18 +84,7 @@ export const bergitDialogue = {
         {
           text: "I'll try my hand at coastal fishing.",
           nextNodeId: "coastal-catch-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-knot-across-the-sea",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "a-fishermans-tale",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(aKnotAcrossTheSea),
           effects: [{ kind: "start-quest", questId: "a-knot-across-the-sea" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

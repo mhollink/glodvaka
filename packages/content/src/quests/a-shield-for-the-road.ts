@@ -13,6 +13,8 @@ export const aShieldForTheRoad = {
       questId: "tools-of-the-trade",
       status: "completed",
     },
+    { kind: "skill-level", skillId: "smithing", level: 4 },
+    { kind: "skill-level", skillId: "woodworking", level: 5 },
   ],
   objectives: [
     {

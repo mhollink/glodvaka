@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aMastersMeasure } from "../../../quests/a-masters-measure";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const gunnarDialogue = {
   entryNodeId: "greeting",
@@ -68,19 +70,7 @@ export const gunnarDialogue = {
         {
           text: "I'd like to learn how you judge a steel blade.",
           nextNodeId: "old-masters-lesson",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-masters-measure",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-weight-of-iron",
-              status: "completed",
-            },
-            { kind: "skill-level", skillId: "smithing", level: 30 },
-          ],
+          requirements: questStartRequirements(aMastersMeasure),
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -96,19 +86,7 @@ export const gunnarDialogue = {
         {
           text: "What would your old master have asked of me?",
           nextNodeId: "old-masters-lesson",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-masters-measure",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-weight-of-iron",
-              status: "completed",
-            },
-            { kind: "skill-level", skillId: "smithing", level: 30 },
-          ],
+          requirements: questStartRequirements(aMastersMeasure),
         },
         {
           text: "I think I understand your master's lesson now.",
@@ -195,19 +173,7 @@ export const gunnarDialogue = {
         {
           text: "I'll put my own work to the test.",
           nextNodeId: "old-masters-lesson-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-masters-measure",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-weight-of-iron",
-              status: "completed",
-            },
-            { kind: "skill-level", skillId: "smithing", level: 30 },
-          ],
+          requirements: questStartRequirements(aMastersMeasure),
           effects: [{ kind: "start-quest", questId: "a-masters-measure" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

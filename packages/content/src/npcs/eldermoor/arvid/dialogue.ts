@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { woodOlderThanMemory } from "../../../quests/wood-older-than-memory";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const arvidDialogue = {
   entryNodeId: "greeting",
@@ -37,18 +39,7 @@ export const arvidDialogue = {
         {
           text: "Svala taught me about ironwood. What is different about elderwood?",
           nextNodeId: "elderwood-sample",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wood-older-than-memory",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "grain-of-the-mountain",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(woodOlderThanMemory),
         },
         {
           text: "The elderwood was worth the trouble.",
@@ -93,18 +84,7 @@ export const arvidDialogue = {
         {
           text: "I'll learn the timber before trying to make anything with it.",
           nextNodeId: "elderwood-sample-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wood-older-than-memory",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "grain-of-the-mountain",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(woodOlderThanMemory),
           effects: [{ kind: "start-quest", questId: "wood-older-than-memory" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

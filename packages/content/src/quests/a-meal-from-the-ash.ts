@@ -7,6 +7,7 @@ export const aMealFromTheAsh = {
     "Find edible ingredients from the harsh landscape and supply Reykdal's hearth.",
   startNpcId: "signy",
   completionNpcId: "signy",
+  requirements: [{ kind: "skill-level", skillId: "foraging", level: 50 }],
   objectives: [
     {
       id: "ashcap",

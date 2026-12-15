@@ -12,7 +12,7 @@ export const fireInTheMetal = {
       questId: "the-forgotten-forge",
       status: "completed",
     },
-    { kind: "skill-level", skillId: "smithing", level: 75 },
+    { kind: "skill-level", skillId: "smithing", level: 76 },
   ],
   objectives: [
     {

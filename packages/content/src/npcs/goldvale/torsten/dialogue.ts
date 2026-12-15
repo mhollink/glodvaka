@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aShieldForTheRoad } from "../../../quests/a-shield-for-the-road";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const torstenDialogue = {
   entryNodeId: "greeting",
@@ -72,18 +74,7 @@ export const torstenDialogue = {
         {
           text: "I have made my own tools. What should I learn next?",
           nextNodeId: "first-armour",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-shield-for-the-road",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "tools-of-the-trade",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(aShieldForTheRoad),
         },
         { text: "I will practise.", nextNodeId: "farewell" },
       ],
@@ -98,18 +89,7 @@ export const torstenDialogue = {
         {
           text: "Eirik helped me make some tools. Could you teach me to make armour?",
           nextNodeId: "first-armour",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-shield-for-the-road",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "tools-of-the-trade",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(aShieldForTheRoad),
         },
         {
           text: "I'm glad I learned to make my own gear.",
@@ -182,18 +162,7 @@ export const torstenDialogue = {
         {
           text: "All right. I'll start at the forge.",
           nextNodeId: "first-armour-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-shield-for-the-road",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "tools-of-the-trade",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(aShieldForTheRoad),
         },
         { text: "I should think about that first.", nextNodeId: "farewell" },
       ],
@@ -209,18 +178,7 @@ export const torstenDialogue = {
         {
           text: "I'll make the gear myself.",
           nextNodeId: "first-armour-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-shield-for-the-road",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "tools-of-the-trade",
-              status: "completed",
-            },
-          ],
+          requirements: questStartRequirements(aShieldForTheRoad),
         },
         {
           text: "Why chickens of all things?",
