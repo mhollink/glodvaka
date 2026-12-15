@@ -25,7 +25,7 @@ export const theKilnNeverSleeps = {
   ],
   journal: ["Deliver 60 coal to Dagna."],
   rewards: {
-    coins: 2300,
-    experience: [{ skillId: "mining", amount: 900 }],
+    coins: 7_200,
+    experience: [{ skillId: "mining", amount: 1_800 }],
   },
 } satisfies QuestDefinition;

@@ -47,10 +47,10 @@ export const aMealFromTheAsh = {
     "Deliver 20 ashcaps and 20 cooked pork.",
   ],
   rewards: {
-    coins: 7000,
+    coins: 47_500,
     experience: [
-      { skillId: "foraging", amount: 2800 },
-      { skillId: "cooking", amount: 1800 },
+      { skillId: "foraging", amount: 7_000 },
+      { skillId: "cooking", amount: 4_500 },
     ],
   },
 } satisfies QuestDefinition;

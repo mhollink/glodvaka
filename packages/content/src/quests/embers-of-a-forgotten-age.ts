@@ -59,11 +59,11 @@ export const embersOfAForgottenAge = {
     "Defeat Varkadr.",
   ],
   rewards: {
-    coins: 28000,
+    coins: 500_000,
     experience: [
-      { skillId: "attack", amount: 9000 },
-      { skillId: "defense", amount: 7000 },
-      { skillId: "constitution", amount: 6000 },
+      { skillId: "attack", amount: 36_000 },
+      { skillId: "defense", amount: 28_000 },
+      { skillId: "constitution", amount: 24_000 },
     ],
   },
 } satisfies QuestDefinition;

@@ -1,6 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { toolsOfTheTrade } from "../../../quests/tools-of-the-trade";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import { toolsOfTheTrade } from "../../../quests/tools-of-the-trade";
 
 export const eirikDialogue = {
   entryNodeId: "greeting",

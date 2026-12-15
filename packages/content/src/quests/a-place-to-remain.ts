@@ -29,10 +29,10 @@ export const aPlaceToRemain = {
   ],
   journal: ["Deliver 40 cooked beef and 30 oak planks."],
   rewards: {
-    coins: 5900,
+    coins: 16_500,
     experience: [
-      { skillId: "cooking", amount: 1500 },
-      { skillId: "woodworking", amount: 1500 },
+      { skillId: "cooking", amount: 3_750 },
+      { skillId: "woodworking", amount: 3_750 },
     ],
   },
 } satisfies QuestDefinition;

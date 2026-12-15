@@ -50,7 +50,7 @@ export const aMastersMeasure = {
   ],
   journal: ["Smelt 12 steel ingots.", "Forge a steel sword."],
   rewards: {
-    coins: 3500,
-    experience: [{ skillId: "smithing", amount: 2000 }],
+    coins: 20_000,
+    experience: [{ skillId: "smithing", amount: 4_000 }],
   },
 } satisfies QuestDefinition;

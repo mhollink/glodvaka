@@ -29,10 +29,10 @@ export const thePriceOfAPassage = {
   ],
   journal: ["Deliver 20 oak planks and 20 iron ingots."],
   rewards: {
-    coins: 3000,
+    coins: 6_200,
     experience: [
-      { skillId: "woodworking", amount: 750 },
-      { skillId: "smithing", amount: 750 },
+      { skillId: "woodworking", amount: 1_500 },
+      { skillId: "smithing", amount: 1_500 },
     ],
   },
 } satisfies QuestDefinition;

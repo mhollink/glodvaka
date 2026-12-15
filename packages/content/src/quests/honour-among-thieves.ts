@@ -49,10 +49,10 @@ export const honourAmongThieves = {
     "Return the sealed outlaw dispatch to Ragnar.",
   ],
   rewards: {
-    coins: 1300,
+    coins: 5_000,
     experience: [
-      { skillId: "attack", amount: 600 },
-      { skillId: "defense", amount: 350 },
+      { skillId: "attack", amount: 1_200 },
+      { skillId: "defense", amount: 700 },
     ],
   },
 } satisfies QuestDefinition;

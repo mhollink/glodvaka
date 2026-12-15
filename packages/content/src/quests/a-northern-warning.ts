@@ -45,7 +45,7 @@ export const aNorthernWarning = {
   ],
   journal: ["Ask Sven about frost wolf tracks.", "Defeat 30 frost wolves."],
   rewards: {
-    coins: 2300,
-    experience: [{ skillId: "attack", amount: 1100 }],
+    coins: 12_500,
+    experience: [{ skillId: "attack", amount: 2_200 }],
   },
 } satisfies QuestDefinition;

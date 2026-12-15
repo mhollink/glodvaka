@@ -45,7 +45,7 @@ export const wolvesAtTheGate = {
   ],
   journal: ["Defeat 20 grey wolves.", "Deliver 3 wolf fangs to Ragnar."],
   rewards: {
-    coins: 700,
-    experience: [{ skillId: "attack", amount: 400 }],
+    coins: 2_600,
+    experience: [{ skillId: "attack", amount: 800 }],
   },
 } satisfies QuestDefinition;

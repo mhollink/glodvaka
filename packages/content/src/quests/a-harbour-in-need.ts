@@ -28,7 +28,7 @@ export const aHarbourInNeed = {
   ],
   journal: ["Deliver 30 bread and 30 cooked herring."],
   rewards: {
-    coins: 2600,
-    experience: [{ skillId: "cooking", amount: 1000 }],
+    coins: 5_300,
+    experience: [{ skillId: "cooking", amount: 2_000 }],
   },
 } satisfies QuestDefinition;

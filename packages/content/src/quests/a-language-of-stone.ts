@@ -44,7 +44,7 @@ export const aLanguageOfStone = {
     "Ask Idun about the boundary marks.",
   ],
   rewards: {
-    coins: 6400,
-    experience: [{ skillId: "constitution", amount: 2200 }],
+    coins: 30_500,
+    experience: [{ skillId: "constitution", amount: 5_500 }],
   },
 } satisfies QuestDefinition;

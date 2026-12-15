@@ -15,7 +15,8 @@ describe("Quest start requirements", () => {
           continue;
         }
         const activity = gameContent.activities[objective.activityId];
-        if (!activity) throw new Error(`Unknown activity: ${objective.activityId}`);
+        if (!activity)
+          throw new Error(`Unknown activity: ${objective.activityId}`);
         for (const requirement of activity.requirements ?? []) {
           // Every skill starts at level 1; an explicit gate is unnecessary.
           if (requirement.level <= 1) continue;
@@ -40,7 +41,11 @@ describe("Quest start requirements", () => {
       ...source,
       requirements: [
         { kind: "skill-level", skillId: "foraging", level: 50 },
-        { kind: "quest-status", questId: "the-first-hearth", status: "completed" },
+        {
+          kind: "quest-status",
+          questId: "the-first-hearth",
+          status: "completed",
+        },
       ],
     };
     expect(questStartRequirements(quest)).toEqual([
@@ -63,7 +68,13 @@ describe("Quest start requirements", () => {
             ...(choice.effects ?? []),
             ...(npc.dialogue.nodes[choice.nextNodeId]?.onEnter ?? []),
           ];
-          if (!effects.some((effect) => effect.kind === "start-quest" && effect.questId === quest.id)) continue;
+          if (
+            !effects.some(
+              (effect) =>
+                effect.kind === "start-quest" && effect.questId === quest.id,
+            )
+          )
+            continue;
           for (const requirement of skillRequirements) {
             expect(choice.requirements, quest.id).toContainEqual(requirement);
           }

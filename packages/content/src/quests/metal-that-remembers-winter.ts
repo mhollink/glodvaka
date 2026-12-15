@@ -31,7 +31,7 @@ export const metalThatRemembersWinter = {
   ],
   journal: ["Smelt 10 frostsilver ingots."],
   rewards: {
-    coins: 6500,
-    experience: [{ skillId: "smithing", amount: 3000 }],
+    coins: 35_000,
+    experience: [{ skillId: "smithing", amount: 7_500 }],
   },
 } satisfies QuestDefinition;

@@ -45,10 +45,10 @@ export const theWeightOfIron = {
   ],
   journal: ["Mine 30 iron ore.", "Smelt 20 iron ingots."],
   rewards: {
-    coins: 2200,
+    coins: 5_000,
     experience: [
-      { skillId: "mining", amount: 900 },
-      { skillId: "smithing", amount: 900 },
+      { skillId: "mining", amount: 1_800 },
+      { skillId: "smithing", amount: 1_800 },
     ],
   },
 } satisfies QuestDefinition;

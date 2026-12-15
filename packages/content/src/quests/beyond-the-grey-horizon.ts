@@ -48,7 +48,7 @@ export const beyondTheGreyHorizon = {
     "Report the accounts to Solveig.",
   ],
   rewards: {
-    coins: 2100,
-    experience: [{ skillId: "fishing", amount: 700 }],
+    coins: 25_000,
+    experience: [{ skillId: "fishing", amount: 1_400 }],
   },
 } satisfies QuestDefinition;

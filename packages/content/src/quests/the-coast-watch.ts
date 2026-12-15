@@ -57,10 +57,10 @@ export const theCoastWatch = {
     "Return the raider cargo manifest to Knut.",
   ],
   rewards: {
-    coins: 5600,
+    coins: 20_000,
     experience: [
-      { skillId: "attack", amount: 2100 },
-      { skillId: "defense", amount: 1600 },
+      { skillId: "attack", amount: 5_250 },
+      { skillId: "defense", amount: 4_000 },
     ],
   },
 } satisfies QuestDefinition;

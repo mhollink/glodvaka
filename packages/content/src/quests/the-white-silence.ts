@@ -39,10 +39,10 @@ export const theWhiteSilence = {
   ],
   journal: ["Defeat 20 ice trolls.", "Defeat 15 frost wraiths."],
   rewards: {
-    coins: 5500,
+    coins: 40_000,
     experience: [
-      { skillId: "constitution", amount: 2000 },
-      { skillId: "attack", amount: 1800 },
+      { skillId: "constitution", amount: 5_000 },
+      { skillId: "attack", amount: 4_500 },
     ],
   },
 } satisfies QuestDefinition;

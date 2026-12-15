@@ -46,7 +46,7 @@ export const theTideKeepsItsDead = {
   ],
   journal: ["Defeat 20 drowned warriors.", "Defeat 10 drowned seers."],
   rewards: {
-    coins: 5300,
-    experience: [{ skillId: "constitution", amount: 2300 }],
+    coins: 20_000,
+    experience: [{ skillId: "constitution", amount: 5_750 }],
   },
 } satisfies QuestDefinition;

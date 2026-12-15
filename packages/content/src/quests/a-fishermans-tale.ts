@@ -43,10 +43,10 @@ export const aFishermansTale = {
   ],
   journal: ["Catch 20 bream.", "Cook 20 bream."],
   rewards: {
-    coins: 250,
+    coins: 1_000,
     experience: [
-      { skillId: "fishing", amount: 180 },
-      { skillId: "cooking", amount: 200 },
+      { skillId: "fishing", amount: 270 },
+      { skillId: "cooking", amount: 300 },
     ],
     items: [{ itemId: "bread", quantity: 10 }],
   },

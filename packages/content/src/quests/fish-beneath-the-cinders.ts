@@ -45,10 +45,10 @@ export const fishBeneathTheCinders = {
   ],
   journal: ["Catch 15 eldorm.", "Cook 10 eldorm."],
   rewards: {
-    coins: 9500,
+    coins: 75_000,
     experience: [
-      { skillId: "fishing", amount: 4200 },
-      { skillId: "cooking", amount: 3000 },
+      { skillId: "fishing", amount: 12_600 },
+      { skillId: "cooking", amount: 9_000 },
     ],
   },
 } satisfies QuestDefinition;

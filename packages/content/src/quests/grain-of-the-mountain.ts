@@ -47,10 +47,10 @@ export const grainOfTheMountain = {
   ],
   journal: ["Cut 20 ironwood logs.", "Saw 10 ironwood planks."],
   rewards: {
-    coins: 5800,
+    coins: 35_000,
     experience: [
-      { skillId: "woodcutting", amount: 2200 },
-      { skillId: "woodworking", amount: 2300 },
+      { skillId: "woodcutting", amount: 5_500 },
+      { skillId: "woodworking", amount: 5_750 },
     ],
   },
 } satisfies QuestDefinition;

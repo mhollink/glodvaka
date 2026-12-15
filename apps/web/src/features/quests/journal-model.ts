@@ -5,7 +5,11 @@ import {
   type QuestDefinition,
   type RequirementDefinition,
 } from "@glodvaka/domain";
-import { getQuestStatus, isQuestReady, meetsRequirement } from "@glodvaka/engine";
+import {
+  getQuestStatus,
+  isQuestReady,
+  meetsRequirement,
+} from "@glodvaka/engine";
 
 export type QuestFilter = "all" | "available" | "active" | "completed";
 export type JournalQuestStatus =

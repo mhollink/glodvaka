@@ -43,10 +43,10 @@ export const anOfferingRemembered = {
     "Deliver 40 bread and 20 chanterelles.",
   ],
   rewards: {
-    coins: 3500,
+    coins: 16_000,
     experience: [
-      { skillId: "foraging", amount: 1000 },
-      { skillId: "cooking", amount: 1000 },
+      { skillId: "foraging", amount: 2_000 },
+      { skillId: "cooking", amount: 2_000 },
     ],
   },
 } satisfies QuestDefinition;

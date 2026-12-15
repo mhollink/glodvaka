@@ -29,7 +29,7 @@ export const theKingWithoutAName = {
   ],
   journal: ["Bring Hilda the winter court token."],
   rewards: {
-    coins: 6500,
-    experience: [{ skillId: "constitution", amount: 2200 }],
+    coins: 50_000,
+    experience: [{ skillId: "constitution", amount: 5_500 }],
   },
 } satisfies QuestDefinition;

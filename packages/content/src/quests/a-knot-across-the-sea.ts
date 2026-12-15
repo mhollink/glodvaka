@@ -60,7 +60,7 @@ export const aKnotAcrossTheSea = {
     "Deliver 10 raw herring and 10 raw cod.",
   ],
   rewards: {
-    coins: 3200,
-    experience: [{ skillId: "fishing", amount: 1800 }],
+    coins: 11_000,
+    experience: [{ skillId: "fishing", amount: 3_600 }],
   },
 } satisfies QuestDefinition;

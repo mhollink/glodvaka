@@ -46,7 +46,7 @@ export const stonesThatSpeak = {
   ],
   journal: ["Ask Ketil about the stone markings.", "Defeat 15 stone golems."],
   rewards: {
-    coins: 5400,
-    experience: [{ skillId: "defense", amount: 2300 }],
+    coins: 25_000,
+    experience: [{ skillId: "defense", amount: 5_750 }],
   },
 } satisfies QuestDefinition;

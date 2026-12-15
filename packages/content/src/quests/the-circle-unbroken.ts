@@ -47,10 +47,10 @@ export const theCircleUnbroken = {
   ],
   journal: ["Defeat 10 ancient treants.", "Defeat 10 rune guardians."],
   rewards: {
-    coins: 10000,
+    coins: 150_000,
     experience: [
-      { skillId: "defense", amount: 3800 },
-      { skillId: "constitution", amount: 3000 },
+      { skillId: "defense", amount: 15_200 },
+      { skillId: "constitution", amount: 12_000 },
     ],
   },
 } satisfies QuestDefinition;

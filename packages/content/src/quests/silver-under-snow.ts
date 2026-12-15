@@ -42,7 +42,7 @@ export const silverUnderSnow = {
   ],
   journal: ["Mine 20 silver ore at Silverpeak.", "Give Halgrim 5 silver ore."],
   rewards: {
-    coins: 2800,
-    experience: [{ skillId: "mining", amount: 1400 }],
+    coins: 15_500,
+    experience: [{ skillId: "mining", amount: 2_800 }],
   },
 } satisfies QuestDefinition;

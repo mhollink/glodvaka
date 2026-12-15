@@ -147,7 +147,7 @@ export function JournalPage() {
                     <Typography
                       key={requirement.label}
                       variant="caption"
-                      color="warning.main"
+                      color="warning"
                     >
                       Requires: {requirement.label}
                     </Typography>
