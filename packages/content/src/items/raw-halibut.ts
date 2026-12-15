@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawHalibut = {
-  value: 48,
+  value: 275,
   id: "raw-halibut",
   category: "raw-fish",
   tier: 5,

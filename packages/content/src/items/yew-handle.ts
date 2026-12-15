@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const yewHandle = {
-  value: 100,
+  value: 390,
   id: "yew-handle",
   category: "handle",
   tier: 5,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const runicBlade = {
-  value: 2_200,
+  value: 20_000,
   id: "runic-blade",
   category: "weapon",
   tier: 6,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const runicCore = {
-  value: 1_500,
+  value: 12_000,
   id: "runic-core",
   category: "artifact",
   description:

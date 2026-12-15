@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const uncutRuby = {
-  value: 180,
+  value: 780,
   id: "uncut-ruby",
   category: "gem",
   tier: 4,

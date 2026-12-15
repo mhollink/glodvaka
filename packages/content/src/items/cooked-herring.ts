@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const cookedHerring = {
-  value: 15,
+  value: 30,
   id: "cooked-herring",
   category: "food",
   tier: 1,

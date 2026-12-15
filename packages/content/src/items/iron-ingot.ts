@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const ironIngot = {
-  value: 18,
+  value: 40,
   id: "iron-ingot",
   category: "ingot",
   tier: 2,

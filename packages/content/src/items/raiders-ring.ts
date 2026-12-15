@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const raidersRing = {
-  value: 450,
+  value: 1_500,
   id: "raiders-ring",
   category: "jewellery",
   description:

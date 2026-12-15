@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const rawBearMeat = {
-  value: 24,
+  value: 40,
   id: "raw-bear-meat",
   category: "raw-meat",
   tier: 2,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const emberbloom = {
-  value: 135,
+  value: 3_050,
   id: "emberbloom",
   category: "herb",
   tier: 8,

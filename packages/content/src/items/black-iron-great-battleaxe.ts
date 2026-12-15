@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const blackIronGreatBattleaxe = {
-  value: 760,
+  value: 4_680,
   id: "black-iron-great-battleaxe",
   category: "weapon",
   tier: 5,

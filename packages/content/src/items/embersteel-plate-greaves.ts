@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelPlateGreaves = {
-  value: 2_340,
+  value: 32_940,
   id: "embersteel-plate-greaves",
   category: "armour",
   tier: 7,

@@ -1,7 +1,7 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const chanterelleSoup = {
-  value: 23,
+  value: 65,
   id: "chanterelle-soup",
   category: "food",
   tier: 2,
