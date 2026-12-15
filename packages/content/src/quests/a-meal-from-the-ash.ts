@@ -1,0 +1,55 @@
+import type { QuestDefinition } from "@glodvaka/domain";
+
+export const aMealFromTheAsh = {
+  id: "a-meal-from-the-ash",
+  name: "A Meal from the Ash",
+  description:
+    "Find edible ingredients from the harsh landscape and supply Reykdal's hearth.",
+  startNpcId: "signy",
+  completionNpcId: "signy",
+  objectives: [
+    {
+      id: "ashcap",
+      kind: "gather-items",
+      activityId: "gather-ashcap",
+      itemId: "ashcap",
+      quantity: 20,
+      description: "Gather 20 ashcap mushrooms.",
+      nodeId: "ashenfields-cinderbloom-hollow",
+    },
+    {
+      id: "meal",
+      kind: "deliver-items",
+      items: [
+        { itemId: "ashcap", quantity: 20 },
+        { itemId: "cooked-pork", quantity: 20 },
+      ],
+      description: "Deliver 20 ashcaps and 20 cooked pork.",
+    },
+  ],
+  stages: [
+    {
+      id: "ashcap",
+      title: "Gather in the hollow",
+      objectiveIds: ["ashcap"],
+      guidance: "Gather ashcap mushrooms at Cinderbloom Hollow.",
+    },
+    {
+      id: "meal",
+      title: "Feed the hearth",
+      objectiveIds: ["meal"],
+      guidance: "Bring the mushrooms and cooked pork to Signy.",
+    },
+  ],
+  journal: [
+    "Gather 20 ashcap mushrooms.",
+    "Deliver 20 ashcaps and 20 cooked pork.",
+  ],
+  rewards: {
+    coins: 7000,
+    experience: [
+      { skillId: "foraging", amount: 2800 },
+      { skillId: "cooking", amount: 1800 },
+    ],
+  },
+} satisfies QuestDefinition;

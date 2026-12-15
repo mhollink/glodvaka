@@ -137,6 +137,7 @@ import { huldrasCrown } from "./huldras-crown";
 import { huldrasFeast } from "./huldras-feast";
 import { hunterStew } from "./hunter-stew";
 import { infernalCuirass } from "./infernal-cuirass";
+import { inscribedBarrowShard } from "./inscribed-barrow-shard";
 import { ironBattleaxe } from "./iron-battleaxe";
 import { ironBoots } from "./iron-boots";
 import { ironFullHelm } from "./iron-full-helm";
@@ -162,6 +163,7 @@ import { iskarrFeast } from "./iskarr-feast";
 import { jotunnBattleaxe } from "./jotunn-battleaxe";
 import { kelp } from "./kelp";
 import { leatherBoots } from "./leather-boots";
+import { missingMinersPendant } from "./missing-miners-pendant";
 import { mooncap } from "./mooncap";
 import { mooncapStew } from "./mooncap-stew";
 import { moonwort } from "./moonwort";
@@ -172,12 +174,14 @@ import { oakHandle } from "./oak-handle";
 import { oakLog } from "./oak-log";
 import { oakPlank } from "./oak-plank";
 import { oakShield } from "./oak-shield";
+import { outlawDispatch } from "./outlaw-dispatch";
 import { outlawSignetRing } from "./outlaw-signet-ring";
 import { pineHandle } from "./pine-handle";
 import { pineLog } from "./pine-log";
 import { pinePlank } from "./pine-plank";
 import { pineShield } from "./pine-shield";
 import { porkAndMorelStew } from "./pork-and-morel-stew";
+import { raiderCargoManifest } from "./raider-cargo-manifest";
 import { raidersRing } from "./raiders-ring";
 import { rawBearMeat } from "./raw-bear-meat";
 import { rawBeef } from "./raw-beef";
@@ -205,6 +209,7 @@ import { runeFragment } from "./rune-fragment";
 import { runicBlade } from "./runic-blade";
 import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
+import { scorchedCitadelSeal } from "./scorched-citadel-seal";
 import { seaLettuce } from "./sea-lettuce";
 import { silverOre } from "./silver-ore";
 import { silverleaf } from "./silverleaf";
@@ -258,6 +263,7 @@ import { willowHandle } from "./willow-handle";
 import { willowLog } from "./willow-log";
 import { willowPlank } from "./willow-plank";
 import { willowShield } from "./willow-shield";
+import { winterCourtToken } from "./winter-court-token";
 import { wolfFang } from "./wolf-fang";
 import { wolfPelt } from "./wolf-pelt";
 import { woodlandAmulet } from "./woodland-amulet";
@@ -538,4 +544,10 @@ export const items = [
   elderwoodHandle,
   embersteelPickaxe,
   embersteelHatchet,
+  outlawDispatch,
+  inscribedBarrowShard,
+  winterCourtToken,
+  missingMinersPendant,
+  raiderCargoManifest,
+  scorchedCitadelSeal,
 ] satisfies ItemDefinition[];

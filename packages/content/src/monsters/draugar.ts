@@ -23,6 +23,18 @@ export const draugar = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "inscribed-barrow-shard",
+        oneIn: 6,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "whispers-in-stone",
+            status: "not-started",
+          },
+        ],
+      },
       { kind: "fixed", drops: [{ itemId: "bones", quantity: 1 }] },
       currencyRange(12, 25),
       {

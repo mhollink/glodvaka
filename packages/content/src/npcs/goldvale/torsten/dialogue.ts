@@ -6,143 +6,339 @@ export const torstenDialogue = {
     greeting: {
       text: "Mind the sparks. If you have come to admire the forge, do it from the other side of the anvil.",
       choices: [
+        { text: "What do you forge here?", nextNodeId: "forge" },
+        { text: "Why did you choose Riverbend?", nextNodeId: "riverbend" },
         {
-          text: "What do you forge here?",
-          nextNodeId: "forge",
+          text: "Could you remind me about the equipment?",
+          nextNodeId: "first-armour-advice",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "a-shield-for-the-road",
+              status: "active",
+            },
+          ],
         },
         {
-          text: "Why did you choose Riverbend?",
-          nextNodeId: "riverbend",
+          text: "I've made the gear and put in some practice.",
+          nextNodeId: "first-armour-settled",
+          requirements: [
+            { kind: "quest-ready", questId: "a-shield-for-the-road" },
+          ],
         },
+        { text: "I will leave you to it.", nextNodeId: "farewell" },
       ],
     },
 
     forge: {
       text:
-        "Tools, blades and whatever else the village needs. A blade that bends " +
-        "on the first strike is worth less than the ore it was made from.",
+        "Tools, blades and whatever else the village needs. A blade that bends on the first strike is " +
+        "worth less than the ore it was made from.",
       choices: [
-        {
-          text: "Where do you get your ore?",
-          nextNodeId: "ore",
-        },
-        {
-          text: "What makes a good weapon?",
-          nextNodeId: "weapon",
-        },
+        { text: "Where do you get your ore?", nextNodeId: "ore" },
+        { text: "What makes a good weapon?", nextNodeId: "weapon" },
       ],
     },
 
     ore: {
       text:
         "There is copper and zinc near Eldenvik and you can find iron in the quarry to the north. " +
-        "Goldvale has enough to teach a young smith the basics. However, for the rarer metals, " +
-        "you will eventually need to look farther afield.",
+        "Goldvale has enough to teach a young smith the basics. However, for the rarer metals, you will" +
+        " eventually need to look farther afield.",
       choices: [
-        {
-          text: "What about Ironridge?",
-          nextNodeId: "ironridge",
-        },
-        {
-          text: "Can I learn smithing here?",
-          nextNodeId: "learning",
-        },
+        { text: "What about Ironridge?", nextNodeId: "ironridge" },
+        { text: "Can I learn smithing here?", nextNodeId: "learning" },
       ],
     },
 
     ironridge: {
       text:
-        "The smiths of Ironridge boast that their mountains hold the finest metals in the world. " +
-        "They may be right. I have seen impressive work from Stonehelm, though metal alone never made a master.",
+        "The smiths of Ironridge boast that their mountains hold the finest metals in the world. They " +
+        "may be right. I have seen impressive work from Stonehelm, though metal alone never made a " +
+        "master.",
       choices: [
-        {
-          text: "Can I learn smithing here?",
-          nextNodeId: "learning",
-        },
-        {
-          text: "I hope to visit someday.",
-          nextNodeId: "farewell",
-        },
+        { text: "Can I learn smithing here?", nextNodeId: "learning" },
+        { text: "I hope to visit someday.", nextNodeId: "farewell" },
       ],
     },
 
     learning: {
       text:
-        "Start by gathering ore from the Copper Mine. You can use this forge of mine to work it into weapons and tools. " +
-        "Learn what each metal asks of you. There is no shame in making simple things well before attempting anything grand.",
+        "Start by gathering ore from the Copper Mine. You can use this forge of mine to work it into " +
+        "weapons and tools. Learn what each metal asks of you. There is no shame in making simple " +
+        "things well before attempting anything grand.",
       choices: [
+        { text: "Can you make gathering tools?", nextNodeId: "tools" },
         {
-          text: "Can you make gathering tools?",
-          nextNodeId: "tools",
+          text: "I have made my own tools. What should I learn next?",
+          nextNodeId: "first-armour",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "a-shield-for-the-road",
+              status: "not-started",
+            },
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "completed",
+            },
+          ],
         },
-        {
-          text: "I will practise.",
-          nextNodeId: "farewell",
-        },
+        { text: "I will practise.", nextNodeId: "farewell" },
       ],
     },
 
     weapon: {
-      text: "A weapon must suit the hand that wields it. Heavy steel is no comfort to someone who lacks the strength to use it.",
+      text:
+        "A weapon must suit the hand that wields it. Heavy steel is no comfort to someone who lacks the" +
+        " strength to use it.",
       choices: [
+        { text: "What about some simple tools?", nextNodeId: "tools" },
         {
-          text: "What about some simple tools?",
-          nextNodeId: "tools",
+          text: "Eirik helped me make some tools. Could you teach me to make armour?",
+          nextNodeId: "first-armour",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "a-shield-for-the-road",
+              status: "not-started",
+            },
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "completed",
+            },
+          ],
         },
         {
-          text: "I should speak to Ragnar.",
-          nextNodeId: "farewell",
+          text: "I'm glad I learned to make my own gear.",
+          nextNodeId: "first-armour-afterwards",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "a-shield-for-the-road",
+              status: "completed",
+            },
+          ],
         },
+        { text: "I should speak to Ragnar.", nextNodeId: "farewell" },
       ],
     },
 
     tools: {
       text:
-        "Metal is only part of a good tool. For handles and fittings, speak to Eirik at the workshop in Oakridge. " +
-        "He notices faults that even I miss, though you need not tell him I said that.",
+        "Metal is only part of a good tool. For handles and fittings, speak to Eirik at the workshop in" +
+        " Oakridge. He notices faults that even I miss, though you need not tell him I said that.",
       choices: [
-        {
-          text: "Where does he get his timber?",
-          nextNodeId: "timber",
-        },
-        {
-          text: "I will visit him.",
-          nextNodeId: "farewell",
-        },
+        { text: "Where does he get his timber?", nextNodeId: "timber" },
+        { text: "I will visit him.", nextNodeId: "farewell" },
       ],
     },
 
     timber: {
       text:
-        "The woods near Oakridge, usually. Sigrid knows which wood is worth working and which belongs in the fire. " +
-        "Between the sawmill and workshop in Oakridge, you will learn why a good tool takes more than one craft.",
-      choices: [
-        {
-          text: "Thank you.",
-          nextNodeId: "farewell",
-        },
-      ],
+        "The woods near Oakridge, usually. Sigrid knows which wood is worth working and which belongs " +
+        "in the fire. Between the sawmill and workshop in Oakridge, you will learn why a good tool " +
+        "takes more than one craft.",
+      choices: [{ text: "Thank you.", nextNodeId: "farewell" }],
     },
 
     riverbend: {
       text:
-        "The river brings water, and the roads bring work. The sound of the hammer has " +
-        "been part of Riverbend for as long as I remember. I intend to keep it that way.",
+        "The river brings water, and the roads bring work. The sound of the hammer has been part of " +
+        "Riverbend for as long as I remember. I intend to keep it that way.",
       choices: [
-        {
-          text: "What do you forge here?",
-          nextNodeId: "forge",
-        },
-        {
-          text: "I will leave you to your work.",
-          nextNodeId: "farewell",
-        },
+        { text: "What do you forge here?", nextNodeId: "forge" },
+        { text: "I will leave you to your work.", nextNodeId: "farewell" },
       ],
     },
 
     farewell: {
       text: "Work carefully. You cannot hammer a mistake back into ore.",
       choices: [],
+    },
+
+    "first-armour": {
+      text:
+        "Good. A steady hand on a hammer is a start. But if you're planning to leave the farms, a sword" +
+        " alone won't keep your skull intact. I've seen too many young fighters learn that lesson the " +
+        "painful way.",
+      choices: [
+        {
+          text: "What would you have me make?",
+          nextNodeId: "first-armour-request",
+        },
+        { text: "I will think about it.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "first-armour-questions": {
+      text:
+        "Because they teach you how to swing and defend without leaving me to explain to Astrid why I " +
+        "sent another fool to fight a bear. Start small. Ragnar can give you sound advice once you're " +
+        "ready for more.",
+      choices: [
+        {
+          text: "All right. I'll start at the forge.",
+          nextNodeId: "first-armour-agreed",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "a-shield-for-the-road",
+              status: "not-started",
+            },
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "completed",
+            },
+          ],
+        },
+        { text: "I should think about that first.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "first-armour-request": {
+      text:
+        "Forge a brass sword and an open helm here at Riverbend. You'll need Smithing level four for " +
+        "the helm. Then make a birch shield at Oakridge's workshop; Woodworking five should do it. Once" +
+        " those are made, put your equipment on at a bank and try your hand against ten chickens at " +
+        "Sunfield Farm. Better a pecked ankle than a wolf at your throat.",
+      choices: [
+        {
+          text: "I'll make the gear myself.",
+          nextNodeId: "first-armour-agreed",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "a-shield-for-the-road",
+              status: "not-started",
+            },
+            {
+              kind: "quest-status",
+              questId: "tools-of-the-trade",
+              status: "completed",
+            },
+          ],
+        },
+        {
+          text: "Why chickens of all things?",
+          nextNodeId: "first-armour-questions",
+        },
+        {
+          text: "I should get some more practice at the forge first.",
+          nextNodeId: "farewell",
+        },
+      ],
+    },
+
+    "first-armour-agreed": {
+      text:
+        "That's the spirit. Start at the forge, not the battlefield. Make the sword and helm first; the" +
+        " shield comes next. Keep enough food with you when you finally leave town.",
+      choices: [],
+      onEnter: [{ kind: "start-quest", questId: "a-shield-for-the-road" }],
+    },
+
+    "first-armour-advice": {
+      text:
+        "The sword and helm come from brass ingots at this forge; the shield needs birch planks at " +
+        "Oakridge. When all three are made, take them to a bank to equip what your levels allow. Only " +
+        "then go after the chickens. Keep the gear when you're done.",
+      choices: [
+        {
+          text: "Which part should I make first?",
+          nextNodeId: "first-armour-forge-guidance",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "a-shield-for-the-road",
+              stageId: "forge",
+            },
+          ],
+        },
+        {
+          text: "How should I make the shield?",
+          nextNodeId: "first-armour-shield-guidance",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "a-shield-for-the-road",
+              stageId: "shield",
+            },
+          ],
+        },
+        {
+          text: "Where should I practise with my equipment?",
+          nextNodeId: "first-armour-practice-guidance",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "a-shield-for-the-road",
+              stageId: "practice",
+            },
+          ],
+        },
+        {
+          text: "I've made the gear and put in some practice.",
+          nextNodeId: "first-armour-settled",
+          requirements: [
+            { kind: "quest-ready", questId: "a-shield-for-the-road" },
+          ],
+        },
+        { text: "I had better get back to it.", nextNodeId: "farewell" },
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
+    },
+
+    "first-armour-settled": {
+      text:
+        "Good. You know how to make a blade, protect yourself and use the gear in a fight. Keep what " +
+        "you make and repair your mistakes in the workshop rather than learning them on the road. A " +
+        "weapon you understand is worth more than a fine blade you have never used.",
+      choices: [],
+      onEnter: [{ kind: "complete-quest", questId: "a-shield-for-the-road" }],
+    },
+
+    "first-armour-afterwards": {
+      text:
+        "A smith's first useful armour is something to remember. Not because it is beautiful, but " +
+        "because you know every strike that went into it. You'll do better still with the next metal.",
+      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
+    },
+
+    "first-armour-forge-guidance": {
+      text:
+        "Sword and open helm here at Riverbend. A sword needs Smithing two, a helm four. The rest can " +
+        "wait until you have learned to make those.",
+      choices: [
+        { text: "I understand.", nextNodeId: "first-armour-advice" },
+        { text: "I will make ready.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "first-armour-shield-guidance": {
+      text:
+        "Saw birch logs into planks, then use Oakridge’s workshop to craft the birch shield. " +
+        "Woodworking five is enough. After that, go to a bank to equip your gear.",
+      choices: [
+        { text: "I understand.", nextNodeId: "first-armour-advice" },
+        { text: "I will make ready.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "first-armour-practice-guidance": {
+      text:
+        "Sunfield Farm. Ten chickens will give you an idea of your first fights. Take food and use only" +
+        " the equipment you have the skill to wield.",
+      choices: [
+        { text: "I understand.", nextNodeId: "first-armour-advice" },
+        { text: "I will make ready.", nextNodeId: "farewell" },
+      ],
     },
   },
 } satisfies DialogueDefinition;
