@@ -16,9 +16,10 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useId } from "react";
 import { LuCheck, LuCircle, LuCoins } from "react-icons/lu";
+import { TravelAction } from "@/features/world/components/TravelAction";
 import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
 import { SkillIcon } from "@/shared/components/SkillIcon.tsx";
-import { getQuestJournalEntry } from "./journal-model";
+import { getQuestJournalEntry, getQuestTravelNpcIds } from "./journal-model";
 
 interface Props {
   readonly quest: QuestDefinition;
@@ -35,6 +36,7 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
   const stages = unstarted ? [] : getQuestStageProgress(game, quest);
   const index = stages.findIndex((stage) => !stage.completed);
   const stage = index < 0 ? undefined : stages[index];
+  const travelNpcIds = getQuestTravelNpcIds(quest, entry.status, stage);
   const npc = gameContent.npcs[quest.completionNpcId];
   const node = npc
     ? (gameContent.locations[npc.nodeId] ?? gameContent.sites[npc.nodeId])
@@ -57,6 +59,9 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
           <Stack spacing={0.5}>
             <Typography variant="subtitle2">Starting location</Typography>
             <Typography variant="body2">{entry.startLocation}</Typography>
+            {entry.status === "available" && (
+              <QuestNpcTravel npcIds={travelNpcIds} />
+            )}
           </Stack>
           {unstarted ? (
             <Stack spacing={1}>
@@ -113,6 +118,7 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
               <Typography variant="body2">
                 All objectives are fulfilled.
               </Typography>
+              <QuestNpcTravel npcIds={travelNpcIds} />
             </Stack>
           ) : stage ? (
             <Stack spacing={2}>
@@ -149,6 +155,7 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
                   {stage.guidance}
                 </Typography>
               )}
+              <QuestNpcTravel npcIds={travelNpcIds} />
             </Stack>
           ) : null}
           {!unstarted && !completed && npc && (
@@ -217,6 +224,34 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
         <Button onClick={onClose}>Close</Button>
       </DialogActions>
     </Dialog>
+  );
+}
+
+function QuestNpcTravel({ npcIds }: { readonly npcIds: readonly string[] }) {
+  return (
+    <>
+      {npcIds.map((npcId) => {
+        const npc = gameContent.npcs[npcId];
+        const node = npc
+          ? (gameContent.locations[npc.nodeId] ?? gameContent.sites[npc.nodeId])
+          : undefined;
+        if (!npc || !node) return null;
+
+        return (
+          <Stack
+            key={npcId}
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: "center", flexWrap: "wrap" }}
+          >
+            <Typography variant="body2" sx={{ flex: 1 }}>
+              {npc.name} · {node.name}
+            </Typography>
+            <TravelAction nodeId={node.id} />
+          </Stack>
+        );
+      })}
+    </>
   );
 }
 
