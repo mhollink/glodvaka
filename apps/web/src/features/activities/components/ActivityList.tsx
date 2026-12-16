@@ -2,16 +2,24 @@ import { gameContent } from "@glodvaka/content";
 import { getCombatLevel } from "@glodvaka/domain";
 import { getPlayerCombatStats } from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import Stack from "@mui/material/Stack";
+import Switch from "@mui/material/Switch";
 import { useState } from "react";
 import type { ActivitySource } from "@/analytics/events";
 import {
   ContentInformationDialog,
   type ContentReference,
 } from "@/features/content-information/ContentInformationDialog";
-import { selectCharacter, selectSkills, useGameStore } from "@/game";
+import {
+  selectBank,
+  selectCharacter,
+  selectSkills,
+  useGameStore,
+} from "@/game";
 import {
   type ActivityCatalogEntry,
+  getActivitiesWithMaterials,
   getVisibleActivities,
 } from "../activity-catalog";
 import { ActivityCard } from "./ActivityCard";
@@ -25,6 +33,8 @@ interface Props {
 export function ActivityList({ entries, source = "unknown" }: Props) {
   const skills = useGameStore(selectSkills);
   const character = useGameStore(selectCharacter);
+  const bank = useGameStore(selectBank);
+  const [hideMissingMaterials, setHideMissingMaterials] = useState(false);
 
   const activeActivityId = useGameStore((state) => {
     const activity = state.game?.activeActivity;
@@ -48,6 +58,17 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
     : 0;
 
   const visibleEntries = getVisibleActivities(entries, skills);
+  const hasProduction = visibleEntries.some(
+    ({ activity }) => activity.kind === "production",
+  );
+  const filteredEntries = hideMissingMaterials
+    ? getActivitiesWithMaterials(
+        visibleEntries,
+        character?.backpack,
+        bank,
+        activeActivityId,
+      )
+    : visibleEntries;
   const selected = visibleEntries.find(
     (entry) => entry.activity.id === selectedId,
   );
@@ -65,7 +86,23 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
   return (
     <>
       <Stack spacing={1.5}>
-        {visibleEntries.map((entry) => (
+        {hasProduction && (
+          <FormControlLabel
+            control={
+              <Switch
+                checked={hideMissingMaterials}
+                onChange={(_, checked) => setHideMissingMaterials(checked)}
+              />
+            }
+            label="Hide activities with missing materials"
+          />
+        )}
+        {filteredEntries.length === 0 && (
+          <Alert severity="info">
+            No activities with sufficient materials available.
+          </Alert>
+        )}
+        {filteredEntries.map((entry) => (
           <ActivityCard
             key={entry.activity.id}
             entry={entry}

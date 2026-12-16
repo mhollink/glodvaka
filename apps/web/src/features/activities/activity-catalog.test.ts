@@ -11,6 +11,7 @@ import {
   createActivityCatalog,
   getActivitiesAtNode,
   getActivitiesForSkill,
+  getActivitiesWithMaterials,
   getActivityRequiredLevel,
   getDefaultActivityNodeId,
   getVisibleActivities,
@@ -122,6 +123,67 @@ const content: GameContent = {
 
 describe("Activity catalog", () => {
   const catalog = createActivityCatalog(content);
+
+  describe("material filtering", () => {
+    const entries = getActivitiesForSkill(catalog, smithing);
+    const emptyBackpack = { capacity: 16, slots: [] };
+    const emptyBank = { items: {} };
+
+    it("hides production without sufficient materials", () => {
+      expect(
+        getActivitiesWithMaterials(entries, emptyBackpack, emptyBank),
+      ).toEqual([]);
+    });
+
+    it("includes production with materials in the bank", () => {
+      expect(
+        getActivitiesWithMaterials(entries, emptyBackpack, {
+          items: { "copper-ore": 1 },
+        }),
+      ).toEqual(entries);
+    });
+
+    it("combines backpack and bank quantities and groups repeated inputs", () => {
+      const repeatedInputs = entries.map((entry) => ({
+        ...entry,
+        activity: {
+          ...smithCopper,
+          inputs: [
+            { itemId: "copper-ore", quantity: 1 },
+            { itemId: "copper-ore", quantity: 1 },
+          ],
+        },
+      }));
+      const backpack = {
+        capacity: 16,
+        slots: [{ itemId: "copper-ore", quantity: 1 }],
+      };
+      expect(
+        getActivitiesWithMaterials(repeatedInputs, backpack, emptyBank),
+      ).toEqual([]);
+      expect(
+        getActivitiesWithMaterials(repeatedInputs, backpack, {
+          items: { "copper-ore": 1 },
+        }),
+      ).toEqual(repeatedInputs);
+    });
+
+    it("keeps non-production and active activities visible", () => {
+      expect(
+        getActivitiesWithMaterials(
+          catalog,
+          emptyBackpack,
+          emptyBank,
+          "smith-copper",
+        ),
+      ).toEqual(catalog);
+      expect(
+        getActivitiesWithMaterials(catalog, emptyBackpack, emptyBank),
+      ).toEqual(
+        catalog.filter(({ activity }) => activity.kind !== "production"),
+      );
+    });
+  });
 
   it("finds gathering locations across regions", () => {
     const entry = catalog.find(({ activity }) => activity.id === "mine-copper");
