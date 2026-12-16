@@ -4,9 +4,14 @@ import {
   type GameSave,
   type QuestDefinition,
 } from "@glodvaka/domain";
+import { getQuestStageProgress } from "@glodvaka/engine";
 import { describe, expect, it } from "vitest";
 import { createTestGame, TEST_TIMESTAMP } from "@/test/fixtures/test-game";
-import { getJournalQuests, getQuestJournalEntry } from "./journal-model";
+import {
+  getJournalQuests,
+  getQuestJournalEntry,
+  getQuestTravelNpcIds,
+} from "./journal-model";
 
 function quest(id: string): QuestDefinition {
   return {
@@ -90,5 +95,86 @@ describe("Journal filters", () => {
     const completed = { ...quest("completed"), requirements };
     expect(getQuestJournalEntry(game, active).status).toBe("active");
     expect(getQuestJournalEntry(game, completed).status).toBe("completed");
+  });
+});
+
+describe("Quest travel destinations", () => {
+  const definition: QuestDefinition = {
+    ...quest("active"),
+    startNpcId: "starter",
+    completionNpcId: "finisher",
+    objectives: [
+      {
+        id: "speak",
+        kind: "speak-to-npc",
+        npcId: "guide",
+        description: "Speak",
+      },
+      {
+        id: "deliver",
+        kind: "deliver-items",
+        npcId: "guide",
+        items: [],
+        description: "Deliver",
+      },
+      {
+        id: "other",
+        kind: "speak-to-npc",
+        npcId: "smith",
+        description: "Speak to smith",
+      },
+      {
+        id: "kill",
+        kind: "kill-monsters",
+        monsterId: "wolf",
+        quantity: 1,
+        description: "Kill",
+      },
+      {
+        id: "later",
+        kind: "speak-to-npc",
+        npcId: "finisher",
+        description: "Return",
+      },
+    ],
+    stages: [
+      {
+        id: "first",
+        title: "First",
+        objectiveIds: ["speak", "deliver", "other", "kill"],
+      },
+      { id: "second", title: "Second", objectiveIds: ["later"] },
+    ],
+  };
+
+  it("uses the starting and completion NPC according to status", () => {
+    expect(getQuestTravelNpcIds(definition, "available")).toEqual(["starter"]);
+    expect(getQuestTravelNpcIds(definition, "ready")).toEqual(["finisher"]);
+    expect(getQuestTravelNpcIds(definition, "locked")).toEqual([]);
+    expect(getQuestTravelNpcIds(definition, "completed")).toEqual([]);
+  });
+
+  it("deduplicates NPCs and ignores non-NPC and future objectives", () => {
+    const stage = getQuestStageProgress(game, definition)[0];
+    expect(getQuestTravelNpcIds(definition, "active", stage)).toEqual([
+      "guide",
+      "smith",
+    ]);
+  });
+
+  it("excludes completed NPC objectives", () => {
+    const stage = getQuestStageProgress(game, definition)[0];
+    if (!stage) throw new Error("Missing stage fixture");
+    const completedNpcStage = {
+      ...stage,
+      objectives: stage.objectives.map((objective) => ({
+        ...objective,
+        completed: objective.id !== "kill",
+      })),
+    };
+    expect(
+      getQuestTravelNpcIds(definition, "active", completedNpcStage),
+    ).toEqual([]);
+    expect(getQuestTravelNpcIds(definition, "active")).toEqual([]);
   });
 });

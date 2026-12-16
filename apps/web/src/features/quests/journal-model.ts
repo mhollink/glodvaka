@@ -9,6 +9,7 @@ import {
   getQuestStatus,
   isQuestReady,
   meetsRequirement,
+  type QuestStageProgress,
 } from "@glodvaka/engine";
 
 export type QuestFilter = "all" | "available" | "active" | "completed";
@@ -104,6 +105,35 @@ export function getQuestJournalEntry(
     .filter(Boolean)
     .join(" / ");
   return { quest, status, startLocation, requirements };
+}
+
+export function getQuestTravelNpcIds(
+  quest: QuestDefinition,
+  status: JournalQuestStatus,
+  stage?: QuestStageProgress,
+): readonly string[] {
+  if (status === "available") return [quest.startNpcId];
+  if (status === "ready") return [quest.completionNpcId];
+  if (status !== "active" || !stage) return [];
+
+  const incompleteIds = new Set(
+    stage.objectives
+      .filter((objective) => !objective.completed)
+      .map((objective) => objective.id),
+  );
+  const npcIds = new Set<string>();
+
+  for (const objective of quest.objectives) {
+    if (!incompleteIds.has(objective.id)) continue;
+    if (
+      objective.kind === "speak-to-npc" ||
+      objective.kind === "deliver-items"
+    ) {
+      if (objective.npcId !== undefined) npcIds.add(objective.npcId);
+    }
+  }
+
+  return [...npcIds];
 }
 
 export function filterJournalEntries(
