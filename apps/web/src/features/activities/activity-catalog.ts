@@ -1,8 +1,12 @@
 import type { GameContent } from "@glodvaka/content";
 import {
   type ActivityDefinition,
+  type BankStorage,
+  countBankItem,
+  countInventoryItem,
   getCombatLevel,
   getUnmetSkillRequirements,
+  type Inventory,
   type SkillDefinition,
   type SkillId,
   type SkillProgress,
@@ -51,6 +55,30 @@ export function getVisibleActivities(
       (activity.kind === "combat" ||
         getUnmetSkillRequirements(skills, activity.requirements).length === 0),
   );
+}
+
+export function getActivitiesWithMaterials(
+  entries: readonly ActivityCatalogEntry[],
+  backpack: Inventory | undefined,
+  bank: BankStorage | undefined,
+  activeActivityId?: string,
+): readonly ActivityCatalogEntry[] {
+  return entries.filter(({ activity }) => {
+    if (activity.kind !== "production" || activity.id === activeActivityId) {
+      return true;
+    }
+
+    const required = new Map<string, number>();
+    for (const { itemId, quantity } of activity.inputs) {
+      required.set(itemId, (required.get(itemId) ?? 0) + quantity);
+    }
+
+    return Array.from(required).every(([itemId, quantity]) => {
+      const carried = backpack ? countInventoryItem(backpack, itemId) : 0;
+      const stored = bank ? countBankItem(bank, itemId) : 0;
+      return carried + stored >= quantity;
+    });
+  });
 }
 
 export function getDefaultActivityNodeId(
