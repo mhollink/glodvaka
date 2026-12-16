@@ -9,6 +9,7 @@ use DI\ContainerBuilder;
 use Exception;
 use Glodvaka\Api\Config\ApplicationConfig;
 use Glodvaka\Api\Config\Dependencies;
+use Glodvaka\Api\Http\ApiErrorHandler;
 use Glodvaka\Api\Http\Routes;
 use Glodvaka\Api\Middleware\CorsMiddleware;
 use Glodvaka\Api\Middleware\AuthorizationMiddleware;
@@ -41,7 +42,8 @@ final class Application
         Routes::register($app, $auth);
 
         $app->addRoutingMiddleware();
-        $app->addErrorMiddleware($config->debug, true, true);
+        $errorMiddleware = $app->addErrorMiddleware($config->debug, true, $config->debug);
+        $errorMiddleware->setDefaultErrorHandler(new ApiErrorHandler($app->getResponseFactory()));
         $app->add($cors);
 
         return $app;
