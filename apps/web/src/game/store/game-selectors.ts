@@ -1,5 +1,6 @@
 import { gameContent } from "@glodvaka/content";
 import {
+  experienceForLevel,
   experienceForSkill,
   levelForSkill,
   MAX_SKILL_LEVEL,
@@ -125,6 +126,24 @@ export const selectTotalExperience = (state: GameStore) => {
     (total, skill) => total + experienceForSkill(skills, skill.id),
     0,
   );
+};
+
+export const selectOverallMasteryProgress = (state: GameStore) => {
+  const skills = selectSkills(state);
+
+  if (!skills) return undefined;
+
+  const definedSkills = Object.values(gameContent.skills);
+  if (definedSkills.length === 0) return 0;
+
+  const masteryThreshold = experienceForLevel(MAX_SKILL_LEVEL);
+  const earnedExperience = definedSkills.reduce(
+    (total, skill) =>
+      total + Math.min(experienceForSkill(skills, skill.id), masteryThreshold),
+    0,
+  );
+
+  return (earnedExperience / (definedSkills.length * masteryThreshold)) * 100;
 };
 
 export const selectMasteredSkillCount = (state: GameStore) => {

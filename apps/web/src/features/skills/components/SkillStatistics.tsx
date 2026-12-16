@@ -1,18 +1,17 @@
 import { gameContent } from "@glodvaka/content";
-import { MAX_SKILL_LEVEL } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import {
   selectMasteredSkillCount,
+  selectOverallMasteryProgress,
   selectTotalExperience,
   selectTotalSkillLevel,
   useGameStore,
 } from "@/game";
 
 const skillCount = Object.keys(gameContent.skills).length;
-const maximumTotalLevel = skillCount * MAX_SKILL_LEVEL;
 
 const compactNumberFormatter = new Intl.NumberFormat("en", {
   notation: "compact",
@@ -24,7 +23,7 @@ export function SkillStatistics({ compact = false }: { compact?: boolean }) {
   const totalExperience = useGameStore(selectTotalExperience) ?? 0;
   const masteredSkills = useGameStore(selectMasteredSkillCount) ?? 0;
 
-  const progress = (totalLevel / maximumTotalLevel) * 100;
+  const progress = useGameStore(selectOverallMasteryProgress) ?? 0;
 
   return (
     <Stack spacing={1.5}>
@@ -59,7 +58,7 @@ export function SkillStatistics({ compact = false }: { compact?: boolean }) {
       <LinearProgress
         variant="determinate"
         value={progress}
-        aria-label="Overall skill level progression"
+        aria-label="Overall skill mastery progress"
         sx={{
           height: 6,
           borderRadius: 1,
@@ -71,7 +70,7 @@ export function SkillStatistics({ compact = false }: { compact?: boolean }) {
         color="textSecondary"
         sx={{ textAlign: "center" }}
       >
-        Overall skill level progression: {progress.toFixed(1)}%
+        Overall skill mastery progress: {progress.toFixed(2)}%
       </Typography>
     </Stack>
   );
