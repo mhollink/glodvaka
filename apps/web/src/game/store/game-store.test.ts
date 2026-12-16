@@ -1,4 +1,9 @@
-import type { GameSave } from "@glodvaka/domain";
+import { gameContent } from "@glodvaka/content";
+import {
+  experienceForLevel,
+  type GameSave,
+  MAX_SKILL_LEVEL,
+} from "@glodvaka/domain";
 import type { SimulationResult } from "@glodvaka/engine";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -6,6 +11,7 @@ import {
   selectCoins,
   selectHitpoints,
   selectMaxHitpoints,
+  selectOverallMasteryProgress,
   selectSkillLevel,
   selectUsedBackpackSlots,
 } from "@/game";
@@ -206,6 +212,63 @@ describe("Game selectors", () => {
     expect(selectSkillLevel("mining")(state)).toBe(1);
   });
 
+  it("measures overall mastery by earned XP rather than skill levels", () => {
+    const { store, game } = setup();
+    const masteryThreshold = experienceForLevel(MAX_SKILL_LEVEL);
+    const halfMasteryXp = Math.floor(masteryThreshold / 2);
+
+    store.setState({
+      game: {
+        ...game,
+        character: {
+          ...game.character,
+          skills: { mining: halfMasteryXp },
+        },
+      },
+    });
+
+    const skillCount = Object.keys(gameContent.skills).length;
+    expect(selectOverallMasteryProgress(store.getState())).toBeCloseTo(
+      (halfMasteryXp / (skillCount * masteryThreshold)) * 100,
+    );
+  });
+
+  it("does not count experience earned after mastering a skill", () => {
+    const { store, game } = setup();
+    const masteryThreshold = experienceForLevel(MAX_SKILL_LEVEL);
+
+    store.setState({
+      game: {
+        ...game,
+        character: {
+          ...game.character,
+          skills: { mining: masteryThreshold * 10 },
+        },
+      },
+    });
+
+    expect(selectOverallMasteryProgress(store.getState())).toBeCloseTo(
+      100 / Object.keys(gameContent.skills).length,
+    );
+  });
+
+  it("reports 100% when every skill is mastered", () => {
+    const { store, game } = setup();
+    const masteryThreshold = experienceForLevel(MAX_SKILL_LEVEL);
+    const skills = Object.fromEntries(
+      Object.keys(gameContent.skills).map((id) => [id, masteryThreshold]),
+    );
+
+    store.setState({
+      game: {
+        ...game,
+        character: { ...game.character, skills },
+      },
+    });
+
+    expect(selectOverallMasteryProgress(store.getState())).toBe(100);
+  });
+
   it("returns undefined for uninitialized character statistics", () => {
     const { execute, now } = setup();
 
@@ -215,5 +278,6 @@ describe("Game selectors", () => {
     });
 
     expect(selectCoins(store.getState())).toBeUndefined();
+    expect(selectOverallMasteryProgress(store.getState())).toBeUndefined();
   });
 });
