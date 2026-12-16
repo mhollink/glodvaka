@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Glodvaka\Api\Http;
 
+use Glodvaka\Api\Auth\InvalidTokenException;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -27,6 +28,10 @@ final readonly class ApiErrorHandler
     ): ResponseInterface
     {
         [$status, $code] = match (true) {
+            $exception instanceof InvalidTokenException => [
+                401, 'invalid_token',
+            ],
+
             $exception instanceof HttpException => [
                 $exception->getCode(),
                 match ($exception->getCode()) {
