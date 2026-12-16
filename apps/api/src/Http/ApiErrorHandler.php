@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Glodvaka\Api\Http;
+
+use Psr\Http\Message\ResponseFactoryInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Slim\Exception\HttpException;
+use Throwable;
+
+final readonly class ApiErrorHandler
+{
+    public function __construct(
+        private ResponseFactoryInterface $responseFactory,
+    )
+    {
+    }
+
+    public function __invoke(
+        ServerRequestInterface $request,
+        Throwable              $exception,
+        bool                   $displayErrorDetails,
+        bool                   $logErrors,
+        bool                   $logErrorDetails,
+    ): ResponseInterface
+    {
+        [$status, $code] = match (true) {
+            $exception instanceof HttpException => [
+                $exception->getCode(),
+                match ($exception->getCode()) {
+                    400 => 'bad_request',
+                    401 => 'unauthorized',
+                    403 => 'forbidden',
+                    404 => 'not_found',
+                    405 => 'method_not_allowed',
+                    default => 'http_error',
+                },
+            ],
+            default => [500, 'internal_error'],
+        };
+
+        if ($logErrors && $status >= 500) {
+            error_log(sprintf(
+                '%s: %s',
+                $exception::class,
+                $logErrorDetails
+                    ? $exception->getMessage()
+                    : 'Unexpected API error',
+            ));
+        }
+
+        $body = ['error' => $code];
+
+        if ($displayErrorDetails) {
+            $body['message'] = $exception->getMessage();
+        }
+
+        $response = $this->responseFactory->createResponse($status);
+
+        if ($status === 401) {
+            $response = $response->withHeader(
+                'WWW-Authenticate',
+                'Bearer',
+            );
+        }
+
+        if ($exception instanceof \Slim\Exception\HttpMethodNotAllowedException) {
+            $response = $response->withHeader(
+                'Allow',
+                implode(', ', $exception->getAllowedMethods()),
+            );
+        }
+
+        return ApiResponse::json($response, $body, $status);
+    }
+}
