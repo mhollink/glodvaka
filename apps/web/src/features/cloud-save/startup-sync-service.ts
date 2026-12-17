@@ -31,7 +31,7 @@ export function createStartupSyncService(dependencies: Dependencies) {
       const result = await withTimeout(async (signal) => {
         const user = await dependencies.restoreAuthentication();
 
-        if (!user || !user.emailVerified) {
+        if (!user?.emailVerified) {
           return { status: "signed-out" } as const;
         }
 
