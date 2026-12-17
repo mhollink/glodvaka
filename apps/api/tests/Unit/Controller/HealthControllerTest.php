@@ -6,6 +6,7 @@ namespace Glodvaka\Api\Tests\Controller;
 
 use Glodvaka\Api\Application;
 use Glodvaka\Api\Config\ApplicationConfig;
+use PDO;
 use PHPUnit\Framework\TestCase;
 use Slim\Psr7\Factory\ServerRequestFactory;
 
@@ -38,5 +39,30 @@ final class HealthControllerTest extends TestCase
                 JSON_THROW_ON_ERROR
             )
         );
+    }
+
+    public function testHealthEndpointDoesNotRequireDatabase(): void
+    {
+        $app = Application::create([
+            ApplicationConfig::class => new ApplicationConfig(
+                environment: 'test',
+                debug: false,
+                firebaseProjectId: 'glodvaka-test',
+                allowedOrigins: [],
+            ),
+
+            PDO::class => static function (): PDO {
+                throw new \RuntimeException(
+                    'Database should not be initialized.',
+                );
+            },
+        ]);
+
+        $request = (new ServerRequestFactory())
+            ->createServerRequest('GET', '/api/v1/health');
+
+        $response = $app->handle($request);
+
+        self::assertSame(200, $response->getStatusCode());
     }
 }

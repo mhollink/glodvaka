@@ -36,10 +36,9 @@ final class Application
         $app = Bridge::create($container);
 
         $config = $container->get(ApplicationConfig::class);
-        $auth = $container->get(AuthorizationMiddleware::class);
         $cors = $container->get(CorsMiddleware::class);
 
-        Routes::register($app, $auth);
+        Routes::register($app);
 
         $app->addRoutingMiddleware();
         $errorMiddleware = $app->addErrorMiddleware($config->debug, true, $config->debug);
