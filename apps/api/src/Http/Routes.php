@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Glodvaka\Api\Http;
 
 use Glodvaka\Api\Http\Controller\ConfigController;
-use Glodvaka\Api\Http\Controller\GameSaveController;
 use Glodvaka\Api\Http\Controller\GameSaveBackupController;
+use Glodvaka\Api\Http\Controller\GameSaveController;
 use Glodvaka\Api\Http\Controller\HealthController;
 use Glodvaka\Api\Middleware\AuthorizationMiddleware;
 use Psr\Container\ContainerInterface;
@@ -18,14 +18,11 @@ final class Routes
     /**
      * @param App<ContainerInterface> $app
      */
-    public static function register(
-        App                     $app,
-        AuthorizationMiddleware $auth,
-    ): void
+    public static function register(App $app): void
     {
         $app->group(
             '/api/v1',
-            static function (RouteCollectorProxy $routes) use ($auth): void {
+            static function (RouteCollectorProxy $routes): void {
                 // Public endpoints
                 $routes->get('/health', HealthController::class);
                 $routes->get('/config', ConfigController::class);
@@ -42,7 +39,7 @@ final class Routes
                         $protected->get("/backups", [GameSaveBackupController::class, 'retrieveBackups']);
                         $protected->post("/backups/{id}/restore", [GameSaveBackupController::class, 'restoreBackup']);
                     }
-                )->add($auth);
+                )->add(AuthorizationMiddleware::class);
             }
         );
     }

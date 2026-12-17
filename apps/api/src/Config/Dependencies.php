@@ -25,9 +25,7 @@ class Dependencies
             DatabaseConfig::class => static fn() => DatabaseConfig::fromEnvironment(),
 
             TokenVerifier::class => static fn(ApplicationConfig $config) => new FirebaseTokenVerifier(
-                IdTokenVerifier::createWithProjectId(
-                    $config->firebaseProjectId,
-                ),
+                IdTokenVerifier::createWithProjectId($config->firebaseProjectId),
             ),
 
             CorsMiddleware::class => static fn(ApplicationConfig $config) => new CorsMiddleware($config->allowedOrigins),
