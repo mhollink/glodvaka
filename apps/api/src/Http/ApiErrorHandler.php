@@ -70,6 +70,11 @@ final readonly class ApiErrorHandler
 
         if ($displayErrorDetails) {
             $body['message'] = $exception->getMessage();
+
+            $previous = $exception->getPrevious();
+            if ($previous !== null) {
+                $body['cause'] = $previous->getMessage();
+            }
         }
 
         $response = $this->responseFactory->createResponse($status);
