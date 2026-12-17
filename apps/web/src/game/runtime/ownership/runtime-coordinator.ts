@@ -1,5 +1,5 @@
-import type { GameRuntime } from "../game-runtime";
 import type { RuntimeOwnership } from "./runtime-ownership";
+import type {GameApplication} from "@/game/create-game-application.ts";
 
 const LOCK_NAME = "glodvaka:primary-runtime";
 const TAKEOVER_REQUESTED = "TAKEOVER_REQUESTED";
@@ -8,7 +8,7 @@ const TAKEOVER_TIMEOUT_MS = 10_000;
 interface Dependencies {
   readonly locks: LockManager;
   readonly channel: BroadcastChannel;
-  readonly createRuntime: () => GameRuntime;
+  readonly createRuntime: () => GameApplication;
 }
 
 export function createRuntimeCoordinator({
