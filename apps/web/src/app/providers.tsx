@@ -4,6 +4,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { PostHogProvider } from "@posthog/react";
 import posthog from "posthog-js";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
+import { AuthProvider } from "@/features/auth/AuthProvider.tsx";
 import { CelebrationProvider } from "@/features/celebrations/CelebrationProvider";
 import { QuestCompletionNotifications } from "@/features/quests/QuestCompletionNotifications";
 import { GameProvider } from "@/game";
@@ -25,44 +26,46 @@ export function AppProviders({ coordinator, children }: Props) {
   );
 
   return (
-    <PostHogProvider client={posthog}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
+    <AuthProvider>
+      <PostHogProvider client={posthog}>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
 
-        {ownership.status === "active" ? (
-          <GameProvider
-            store={ownership.runtime.store}
-            onReset={ownership.runtime.reset}
-          >
-            <CelebrationProvider store={ownership.runtime.store}>
-              <GameRuntimeController runtime={ownership.runtime} />
+          {ownership.status === "active" ? (
+            <GameProvider
+              store={ownership.runtime.store}
+              onReset={ownership.runtime.reset}
+            >
+              <CelebrationProvider store={ownership.runtime.store}>
+                <GameRuntimeController runtime={ownership.runtime} />
 
-              {import.meta.env.PROD && (
-                <PwaUpdatePrompt
-                  prepareUpdate={ownership.runtime.prepareHandover}
-                />
-              )}
+                {import.meta.env.PROD && (
+                  <PwaUpdatePrompt
+                    prepareUpdate={ownership.runtime.prepareHandover}
+                  />
+                )}
 
-              {ownership.error && (
-                <Alert severity="error">{ownership.error}</Alert>
-              )}
+                {ownership.error && (
+                  <Alert severity="error">{ownership.error}</Alert>
+                )}
 
-              <GameStateGate onReset={ownership.runtime.reset}>
-                <QuestCompletionNotifications store={ownership.runtime.store}>
-                  {children}
-                </QuestCompletionNotifications>
-              </GameStateGate>
-            </CelebrationProvider>
-          </GameProvider>
-        ) : (
-          <RuntimeOwnershipGate
-            ownership={ownership}
-            onPlayHere={() => {
-              void coordinator.playHere();
-            }}
-          />
-        )}
-      </ThemeProvider>
-    </PostHogProvider>
+                <GameStateGate onReset={ownership.runtime.reset}>
+                  <QuestCompletionNotifications store={ownership.runtime.store}>
+                    {children}
+                  </QuestCompletionNotifications>
+                </GameStateGate>
+              </CelebrationProvider>
+            </GameProvider>
+          ) : (
+            <RuntimeOwnershipGate
+              ownership={ownership}
+              onPlayHere={() => {
+                void coordinator.playHere();
+              }}
+            />
+          )}
+        </ThemeProvider>
+      </PostHogProvider>
+    </AuthProvider>
   );
 }

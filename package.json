@@ -11,6 +11,8 @@
     "check": "biome ci .",
     "format": "biome check --write .",
     "verify": "pnpm format && pnpm check && pnpm typecheck && pnpm test && pnpm build",
+    "verify:api": "(cd apps/api && composer verify)",
+    "verify:all": "pnpm verify:api && pnpm verify",
     "world:graph": "tsx tooling/generate-world-graph.ts"
   },
   "packageManager": "pnpm@12.16.1",

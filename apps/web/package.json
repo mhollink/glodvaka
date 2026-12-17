@@ -16,6 +16,7 @@
     "@glodvaka/engine": "workspace:*",
     "@mui/material": "^9.6.0",
     "@posthog/react": "^1.11.3",
+    "firebase": "^13.5.1",
     "idb-keyval": "^6.3.0",
     "posthog-js": "^1.455.4",
     "react": "^19.3.1",
