@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Glodvaka\Api\Http;
 
 use Glodvaka\Api\Auth\InvalidTokenException;
+use Glodvaka\Api\Save\InvalidSaveException;
+use Glodvaka\Api\Save\SaveConflictException;
+use Glodvaka\Api\Save\SaveNotFoundException;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -28,9 +31,11 @@ final readonly class ApiErrorHandler
     ): ResponseInterface
     {
         [$status, $code] = match (true) {
-            $exception instanceof InvalidTokenException => [
-                401, 'invalid_token',
-            ],
+            $exception instanceof InvalidTokenException => [401, 'invalid_token'],
+
+            $exception instanceof SaveNotFoundException => [404, 'save_not_found'],
+            $exception instanceof SaveConflictException => [409, 'save_conflict'],
+            $exception instanceof InvalidSaveException => [400, 'invalid_save'],
 
             $exception instanceof HttpException => [
                 $exception->getCode(),
@@ -58,6 +63,11 @@ final readonly class ApiErrorHandler
 
         $body = ['error' => $code];
 
+        if ($exception instanceof SaveConflictException) {
+            $body['currentSaveId'] = $exception->currentSaveId;
+            $body['currentRevision'] = $exception->currentRevision;
+        }
+
         if ($displayErrorDetails) {
             $body['message'] = $exception->getMessage();
         }
@@ -65,10 +75,7 @@ final readonly class ApiErrorHandler
         $response = $this->responseFactory->createResponse($status);
 
         if ($status === 401) {
-            $response = $response->withHeader(
-                'WWW-Authenticate',
-                'Bearer',
-            );
+            $response = $response->withHeader('WWW-Authenticate', 'Bearer');
         }
 
         if ($exception instanceof \Slim\Exception\HttpMethodNotAllowedException) {
