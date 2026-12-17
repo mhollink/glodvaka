@@ -3,6 +3,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { AnalyticsSettings } from "@/analytics/AnalyticsSettings";
 import { useScreenView } from "@/analytics/use-screen-view";
+import { AccountSettings } from "@/features/auth/components/AccountSettings.tsx";
 import { CelebrationSettings } from "@/features/celebrations/components/CelebrationSettings";
 import { DevelopmentSettings } from "@/features/settings/DevelopmentSettings.tsx";
 
@@ -16,6 +17,8 @@ export function SettingsPage() {
       </Typography>
 
       <Divider />
+
+      <AccountSettings />
 
       <CelebrationSettings />
       <AnalyticsSettings />

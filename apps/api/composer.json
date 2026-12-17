@@ -41,10 +41,6 @@
     "db:migrate": "phinx migrate",
     "db:status": "phinx status",
     "db:rollback": "phinx rollback",
-    "verify": [
-      "composer validate --strict",
-      "@test",
-      "@analyse"
-    ]
+    "verify": ["composer validate --strict", "@test", "@analyse"]
   }
 }
