@@ -1,4 +1,4 @@
-import type { GameRuntime } from "@/game";
+import type { GameApplication } from "@/game/create-game-application";
 
 export type RuntimeOwnership =
   | { readonly status: "checking" }
@@ -7,7 +7,7 @@ export type RuntimeOwnership =
   | { readonly status: "releasing" }
   | {
       readonly status: "active";
-      readonly runtime: GameRuntime;
+      readonly runtime: GameApplication;
       readonly error?: string;
     }
   | { readonly status: "error"; readonly error: string };

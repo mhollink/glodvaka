@@ -6,6 +6,8 @@ import Typography from "@mui/material/Typography";
 import { useAuth } from "@/features/auth/use-auth";
 import type { SyncStatus } from "../sync-store";
 import { useSyncStore } from "../use-sync-store";
+import Button from "@mui/material/Button";
+import { useSync } from "../use-sync";
 
 const messages: Record<SyncStatus, string> = {
   idle: "Cloud synchronization has not started.",
@@ -23,11 +25,16 @@ const messages: Record<SyncStatus, string> = {
 
 export function CloudSaveSettings() {
   const { user } = useAuth();
+  const synchronization = useSync();
 
   const status = useSyncStore((state) => state.status);
   const error = useSyncStore((state) => state.error);
-
+  const decision = useSyncStore((state) => state.decision,);
   const lastSyncedAt = useSyncStore((state) => state.lastSyncedAt);
+
+  const busy =
+      status === "checking" ||
+      status === "syncing";
 
   if (!user) {
     return null;
@@ -55,6 +62,64 @@ export function CloudSaveSettings() {
             <Typography variant="body2" color="text.secondary">
               Last synchronized: {new Date(lastSyncedAt).toLocaleString()}
             </Typography>
+          )}
+
+          <Button
+              variant="outlined"
+              disabled={busy || !user.emailVerified}
+              onClick={() => void synchronization.inspect()}
+          >
+            Check cloud progression
+          </Button>
+
+          {decision === "initial-upload" && (
+              <>
+                <Alert severity="info">
+                  This account does not contain any saved progression.
+                  You can associate your current adventure with
+                  this account.
+                </Alert>
+
+                <Button
+                    variant="contained"
+                    disabled={busy}
+                    onClick={() => {
+                      if (
+                          window.confirm(
+                              "Associate your current progression with this account?",
+                          )
+                      ) {
+                        void synchronization.upload(true);
+                      }
+                    }}
+                >
+                  Associate local progression
+                </Button>
+              </>
+          )}
+
+          {decision === "upload" && (
+              <Button
+                  variant="contained"
+                  disabled={busy}
+                  onClick={() => void synchronization.upload()}
+              >
+                Synchronize now
+              </Button>
+          )}
+
+          {decision === "conflict" && (
+              <Alert severity="warning">
+                Both this device and your account contain progression.
+                Neither save has been overwritten.
+              </Alert>
+          )}
+
+          {decision === "account-mismatch" && (
+              <Alert severity="warning">
+                Your local progression is associated with another
+                account. Synchronization has been disabled.
+              </Alert>
           )}
 
           <Typography variant="caption" color="text.secondary">

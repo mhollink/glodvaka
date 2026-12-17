@@ -10,6 +10,7 @@ import { QuestCompletionNotifications } from "@/features/quests/QuestCompletionN
 import { GameProvider } from "@/game";
 import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
 import { PwaUpdatePrompt } from "@/pwa/PwaUpdatePrompt";
+import { SyncContext } from "@/features/cloud-save/sync-context";
 import { GameRuntimeController } from "./GameRuntimeController";
 import { GameStateGate } from "./GameStateGate";
 import { RuntimeOwnershipGate } from "./RuntimeOwnershipGate";
@@ -32,6 +33,10 @@ export function AppProviders({ coordinator, children }: Props) {
           <CssBaseline />
 
           {ownership.status === "active" ? (
+              <SyncContext.Provider
+                  value={ownership.runtime.synchronization}
+              >
+
             <GameProvider
               store={ownership.runtime.store}
               onReset={ownership.runtime.reset}
@@ -56,6 +61,7 @@ export function AppProviders({ coordinator, children }: Props) {
                 </GameStateGate>
               </CelebrationProvider>
             </GameProvider>
+              </SyncContext.Provider>
           ) : (
             <RuntimeOwnershipGate
               ownership={ownership}
