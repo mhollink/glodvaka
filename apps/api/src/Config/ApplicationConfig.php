@@ -7,6 +7,7 @@ namespace Glodvaka\Api\Config;
 final readonly class ApplicationConfig
 {
     /**
+     * @param non-empty-string $firebaseProjectId
      * @param list<string> $allowedOrigins
      */
     public function __construct(
@@ -15,6 +16,11 @@ final readonly class ApplicationConfig
         public string $firebaseProjectId,
         public array $allowedOrigins,
     ) {
+        if (trim($firebaseProjectId) === '') {
+            throw new \InvalidArgumentException(
+                'Firebase project ID cannot be empty',
+            );
+        }
     }
 
     public static function fromEnvironment(): self
