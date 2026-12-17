@@ -6,6 +6,8 @@ namespace Glodvaka\Api\Middleware;
 
 use Glodvaka\Api\Auth\InvalidTokenException;
 use Glodvaka\Api\Auth\TokenVerifier;
+use Glodvaka\Api\Config\ApplicationConfig;
+use Glodvaka\Api\User\UserService;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -18,8 +20,9 @@ final readonly class AuthorizationMiddleware implements MiddlewareInterface
 {
     public function __construct(
         private TokenVerifier $tokenVerifier,
-    )
-    {
+        private UserService $userService,
+        private ApplicationConfig $config,
+    ) {
     }
 
     public function process(
@@ -34,8 +37,12 @@ final readonly class AuthorizationMiddleware implements MiddlewareInterface
 
         $uid = $this->tokenVerifier->verify($matches[1]);
 
-        return $handler->handle(
-            $request->withAttribute('user_id', $uid),
+        $user = $this->userService->resolve(
+            provider: 'firebase:' . $this->config->firebaseProjectId,
+            providerUid: $uid,
         );
-    }
-}
+
+        return $handler->handle(
+            $request->withAttribute('user_id', $user->id),
+        );
+    }}
