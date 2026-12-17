@@ -21,7 +21,7 @@ final class Routes
     public static function register(App $app): void
     {
         $app->group(
-            '/api/v1',
+            '/v1',
             static function (RouteCollectorProxy $routes): void {
                 // Public endpoints
                 $routes->get('/health', HealthController::class);
