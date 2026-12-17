@@ -4,7 +4,7 @@ export function getAuthErrorMessage(error: unknown): string {
   if (!(error instanceof FirebaseError)) {
     return "An unexpected error occurred. Please try again.";
   }
-  
+
   switch (error.code) {
     case "auth/invalid-email":
       return "Please enter a valid email address.";
@@ -35,8 +35,6 @@ export function getAuthErrorMessage(error: unknown): string {
 
     case "auth/account-exists-with-different-credential":
       return "Please sign in using your existing account method.";
-
-
 
     default:
       return "Authentication failed. Please try again.";

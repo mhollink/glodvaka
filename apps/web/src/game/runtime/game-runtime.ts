@@ -13,6 +13,8 @@ export interface GameRuntimeDependencies extends InitializeGameDependencies {
   readonly execute: GameStoreDependencies["execute"];
   readonly analytics?: AnalyticsSink;
   readonly saveManager: Pick<SaveManager, "load" | "save">;
+
+  readonly beforeInitialize?: () => Promise<void>;
 }
 
 export function createGameRuntime(dependencies: GameRuntimeDependencies) {
@@ -43,6 +45,8 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
 
   async function initializeRuntime(): Promise<void> {
     try {
+      await dependencies.beforeInitialize?.();
+
       const initialized = await initializeGame(saveManager, dependencies);
 
       await persistSnapshot(initialized.game);
