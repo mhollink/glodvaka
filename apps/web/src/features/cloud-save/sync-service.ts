@@ -5,6 +5,7 @@ import {
   type LocalSaveRecord,
 } from "@/game/persistence/local-save-record";
 import type { CloudSaveApi } from "./cloud-save-api";
+import { CloudSaveApiError } from "./cloud-save-api-error";
 import type {
   CloudBackup,
   CloudSave,
@@ -28,6 +29,7 @@ interface Dependencies {
   readonly createApi: (uid: string) => CloudSaveApi;
   readonly getDevice: () => DeviceIdentity;
   readonly flushLocalSave: () => Promise<void>;
+  readonly createInitialGame: () => GameSave;
   readonly validateCloudSave: (cloud: CloudSave) => GameSave;
 }
 
@@ -176,6 +178,76 @@ export function createSyncService(dependencies: Dependencies) {
       return await install(uid, local, cloud);
     } finally {
       pending = false;
+    }
+  }
+
+  // Never send the discarded progression to the authenticated account.
+  // If the account is empty, only a newly generated game may be published.
+  async function switchAccount(uid: string): Promise<SyncInspection> {
+    if (pending) throw new Error("Synchronization already in progress.");
+    pending = true;
+
+    try {
+      assertIdentity(uid);
+      const inspection = await inspect();
+      assertIdentity(uid);
+
+      if (
+        inspection.uid !== uid ||
+        inspection.decision !== "account-mismatch" ||
+        !inspection.local
+      ) {
+        throw new Error(
+          "Account progression changed. Check cloud progression again.",
+        );
+      }
+
+      const cloud = inspection.cloud ?? (await createAccountSave(uid));
+
+      return await install(uid, inspection.local, cloud);
+    } finally {
+      pending = false;
+    }
+  }
+
+  async function createAccountSave(uid: string): Promise<CloudSave> {
+    assertIdentity(uid);
+    const api = dependencies.createApi(uid);
+    const game = dependencies.createInitialGame();
+    const device = dependencies.getDevice();
+
+    assertIdentity(uid);
+
+    try {
+      // Null identifiers mean create-only; an existing cloud save cannot
+      // be overwritten by this request.
+      const metadata = await api.synchronize(
+        {
+          saveId: null,
+          baseRevision: null,
+          schemaVersion: game.schemaVersion,
+          deviceId: device.id,
+          deviceName: device.name,
+          save: game,
+        },
+        AbortSignal.timeout(15_000),
+      );
+      assertIdentity(uid);
+
+      return { ...metadata, save: game };
+    } catch (error) {
+      // Another device may have initialized this account in the meantime.
+      // Retrieve its progression instead of replacing it.
+      if (!(error instanceof CloudSaveApiError) || error.status !== 409) {
+        throw error;
+      }
+
+      assertIdentity(uid);
+      const cloud = await api.retrieve(AbortSignal.timeout(10_000));
+      assertIdentity(uid);
+      if (!cloud) throw error;
+
+      return cloud;
     }
   }
 
@@ -333,6 +405,7 @@ export function createSyncService(dependencies: Dependencies) {
     inspect,
     upload,
     download,
+    switchAccount,
     resolve,
     listBackups,
     retrieveBackup,

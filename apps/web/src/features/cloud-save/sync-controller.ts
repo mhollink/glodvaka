@@ -191,6 +191,7 @@ export function createSyncController(dependencies: Dependencies) {
     },
     automatic,
     review,
+    switchAccount: (uid: string) => recover(() => service.switchAccount(uid)),
     resolve: (reviewed: SyncInspection, choice: ConflictChoice) =>
       recover(() => service.resolve(reviewed, choice)),
     listBackups: service.listBackups,

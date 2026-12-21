@@ -26,6 +26,7 @@ function setup(decision: SyncDecision) {
     inspect: vi.fn(async () => inspection),
     upload: vi.fn(async () => undefined),
     download: vi.fn(async () => inspection),
+    switchAccount: vi.fn(async (_uid: string) => inspection),
     resolve: vi.fn(async () => inspection),
     restoreBackup: vi.fn(async () => inspection),
     listBackups: vi.fn(async () => []),
@@ -33,15 +34,16 @@ function setup(decision: SyncDecision) {
       throw new Error("Not configured");
     }),
   };
+  const reloadFromSave = vi.fn((replace: () => Promise<boolean>) => replace());
   const controller = createSyncController({
     service,
     getCurrentUid,
     isOnline,
     flushLocalSave: async () => undefined,
-    reloadFromSave: (replace) => replace(),
+    reloadFromSave,
   });
   controller.accountChanged("user");
-  return { controller, service, getCurrentUid, isOnline };
+  return { controller, service, getCurrentUid, isOnline, reloadFromSave };
 }
 
 describe("automatic synchronization", () => {
@@ -63,6 +65,7 @@ describe("automatic synchronization", () => {
       await controller.automatic("user");
       expect(service.upload).not.toHaveBeenCalled();
       expect(service.download).not.toHaveBeenCalled();
+      expect(service.switchAccount).not.toHaveBeenCalled();
       expect(service.resolve).not.toHaveBeenCalled();
     },
   );
@@ -86,5 +89,32 @@ describe("automatic synchronization", () => {
       lastSyncedAt: null,
       error: null,
     });
+  });
+});
+
+describe("explicit account switching", () => {
+  it("runs the local replacement through runtime reload", async () => {
+    const { controller, service, reloadFromSave } = setup("account-mismatch");
+
+    await controller.switchAccount("user");
+
+    expect(reloadFromSave).toHaveBeenCalledTimes(1);
+    expect(service.switchAccount).toHaveBeenCalledExactlyOnceWith("user");
+    expect(service.resolve).not.toHaveBeenCalled();
+    expect(service.upload).not.toHaveBeenCalled();
+  });
+
+  it("reports a failed account switch without uploading old progression", async () => {
+    const { controller, service } = setup("account-mismatch");
+    service.switchAccount.mockRejectedValue(new Error("Creation failed"));
+
+    await controller.switchAccount("user");
+
+    expect(syncStore.getState()).toMatchObject({
+      status: "error",
+      error: "Unable to synchronize your progression.",
+    });
+    expect(service.upload).not.toHaveBeenCalled();
+    expect(service.resolve).not.toHaveBeenCalled();
   });
 });

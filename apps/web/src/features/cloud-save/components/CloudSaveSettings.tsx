@@ -2,8 +2,14 @@ import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { useState } from "react";
 import { useAuth } from "@/features/auth/use-auth";
 import { isDownloadDecision } from "../sync-decision";
 import type { SyncStatus } from "../sync-store";
@@ -139,10 +145,11 @@ export function CloudSaveSettings() {
           )}
 
           {decision === "account-mismatch" && (
-            <Alert severity="warning">
-              Your local progression is associated with another account.
-              Synchronization has been disabled.
-            </Alert>
+            <AccountMismatchWarning
+              key={user.uid}
+              uid={user.uid}
+              disabled={busy || !user.emailVerified || status === "offline"}
+            />
           )}
 
           {user.emailVerified && decision !== "account-mismatch" && (
@@ -156,5 +163,85 @@ export function CloudSaveSettings() {
         </Stack>
       </CardContent>
     </Card>
+  );
+}
+
+interface AccountMismatchWarningProps {
+  readonly uid: string;
+  readonly disabled: boolean;
+}
+
+function AccountMismatchWarning({
+  uid,
+  disabled,
+}: AccountMismatchWarningProps) {
+  const synchronization = useSync();
+  const [confirming, setConfirming] = useState(false);
+
+  return (
+    <>
+      <Alert severity="warning">
+        Your local progression is associated with another account and cannot be
+        synchronized with your current account. Sign in to the associated
+        account or{" "}
+        <Button
+          color="inherit"
+          variant="text"
+          size="small"
+          disabled={disabled}
+          sx={{
+            display: "inline",
+            minWidth: 0,
+            p: 0,
+            font: "inherit",
+            lineHeight: "inherit",
+            textDecoration: "underline",
+            textTransform: "none",
+            verticalAlign: "baseline",
+          }}
+          onClick={() => setConfirming(true)}
+        >
+          continue with your current account
+        </Button>
+        .
+      </Alert>
+
+      <Dialog
+        open={confirming}
+        onClose={() => setConfirming(false)}
+        fullWidth
+        maxWidth="xs"
+        aria-labelledby="account-switch-title"
+      >
+        <DialogTitle id="account-switch-title">
+          Replace local progression?
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Your local progression will be permanently discarded and replaced
+            with the cloud save associated with your signed-in account. If that
+            account has no cloud save yet, a fresh adventure will be created and
+            associated with it. Any unsynchronized local progression will be
+            lost. Existing cloud saves will not be affected.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button autoFocus onClick={() => setConfirming(false)}>
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            color="error"
+            disabled={disabled}
+            onClick={() => {
+              setConfirming(false);
+              void synchronization.switchAccount(uid);
+            }}
+          >
+            Replace local progression
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
   );
 }

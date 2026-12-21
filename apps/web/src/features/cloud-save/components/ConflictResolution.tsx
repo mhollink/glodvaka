@@ -4,6 +4,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
+import Snackbar from "@mui/material/Snackbar";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
@@ -13,7 +14,6 @@ import type { SyncInspection } from "../sync-service";
 import { useSync } from "../use-sync";
 import { useSyncStore } from "../use-sync-store";
 import { SaveSummary } from "./SaveSummary";
-import Snackbar from "@mui/material/Snackbar";
 
 export function ConflictResolution() {
   const { user } = useAuth();
@@ -66,19 +66,24 @@ function ConflictPrompt() {
 
   return (
     <>
-      <Snackbar open   anchorOrigin={{ vertical: "top", horizontal: "center" }}>
-      <Alert
-        severity="warning"
-        variant="filled"
-        action={
-          <Button color="inherit" size="small" disabled={busy} onClick={() => void review()}>
-            Compare saves
-          </Button>
-        }
-      >
-        {error ??
-          "Independent saves detected. Cloud synchronization is paused."}
-      </Alert>
+      <Snackbar open anchorOrigin={{ vertical: "top", horizontal: "center" }}>
+        <Alert
+          severity="warning"
+          variant="filled"
+          action={
+            <Button
+              color="inherit"
+              size="small"
+              disabled={busy}
+              onClick={() => void review()}
+            >
+              Compare saves
+            </Button>
+          }
+        >
+          {error ??
+            "Independent saves detected. Cloud synchronization is paused."}
+        </Alert>
       </Snackbar>
       <Dialog
         open={Boolean(reviewed)}
