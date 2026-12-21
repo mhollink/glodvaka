@@ -65,6 +65,7 @@ export function createGameApplication() {
 
     getDevice: getDeviceIdentity,
     flushLocalSave,
+    createInitialGame,
 
     validateCloudSave: (cloud) => {
       const reconciled = reconcileGameSave(cloud.save, gameContent);

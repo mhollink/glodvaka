@@ -2,6 +2,7 @@ import "fake-indexeddb/auto";
 import { describe, expect, it, vi } from "vitest";
 import { createIndexedDbSaveRepository } from "@/game/persistence/indexed-db-save-repository";
 import { createTestGame } from "@/test/fixtures/test-game";
+import { CloudSaveApiError } from "./cloud-save-api-error";
 import type { CloudSave } from "./cloud-save-types";
 import { createSyncService } from "./sync-service";
 
@@ -19,8 +20,12 @@ function setup() {
     save: game,
   };
   const getCurrentUid = vi.fn<() => string | null>(() => "test-user");
-  const retrieve = vi.fn(async () => cloud);
+  const retrieve = vi.fn(async (): Promise<CloudSave | null> => cloud);
   const validateCloudSave = vi.fn(() => game);
+  const synchronize = vi.fn(async () => cloud);
+  const freshGame = { ...game, id: "fresh-game", randomState: 44 };
+  const createInitialGame = vi.fn(() => freshGame);
+  const restoreBackup = vi.fn(async () => cloud);
   const resolve = vi.fn(async () => ({
     ...cloud,
     revision: cloud.revision + 1,
@@ -31,16 +36,17 @@ function setup() {
     getCurrentUid,
     createApi: () => ({
       retrieve,
-      synchronize: vi.fn(async () => cloud),
+      synchronize,
       resolve,
       listBackups: vi.fn(async () => []),
       retrieveBackup: vi.fn(async () => {
         throw new Error("Not configured");
       }),
-      restoreBackup: vi.fn(async () => cloud),
+      restoreBackup,
     }),
     getDevice: () => ({ id: "local-device", name: null }),
     flushLocalSave: async () => undefined,
+    createInitialGame,
     validateCloudSave,
   });
 
@@ -52,6 +58,10 @@ function setup() {
     getCurrentUid,
     retrieve,
     resolve,
+    synchronize,
+    restoreBackup,
+    createInitialGame,
+    freshGame,
     validateCloudSave,
   };
 }
@@ -241,5 +251,239 @@ describe("conflict resolution", () => {
       "Incompatible save",
     );
     expect(resolve).not.toHaveBeenCalled();
+  });
+});
+
+async function setupAccountMismatch() {
+  const fixture = setup();
+  const { repository, game } = fixture;
+
+  await repository.save({
+    ...game,
+    id: "other-account-save",
+    randomState: 43,
+  });
+
+  const local = await repository.loadRecord();
+  if (!local) throw new Error("Missing test save");
+
+  await repository.acknowledgeSync(local, {
+    ownerUid: "another-user",
+    saveId: 99,
+    revision: 5,
+    syncedGeneration: local.generation,
+    lastSyncedAt: "2026-12-01T10:00:00Z",
+  });
+
+  const before = await repository.loadRecord();
+  if (!before) throw new Error("Missing associated save");
+
+  return { ...fixture, before };
+}
+
+describe("explicit account switching", () => {
+  it("replaces another account's save without writing to the cloud", async () => {
+    const {
+      service,
+      repository,
+      cloud,
+      game,
+      before,
+      synchronize,
+      resolve,
+      restoreBackup,
+      createInitialGame,
+    } = await setupAccountMismatch();
+
+    const result = await service.switchAccount("test-user");
+
+    expect(result.decision).toBe("up-to-date");
+    expect(await repository.loadRecord()).toEqual(result.local);
+    expect(result.local?.lineageId).not.toBe(before.lineageId);
+    expect(result.local).toMatchObject({
+      game,
+      generation: 1,
+      sync: {
+        ownerUid: "test-user",
+        saveId: cloud.saveId,
+        revision: cloud.revision,
+        syncedGeneration: 1,
+      },
+    });
+    expect(synchronize).not.toHaveBeenCalled();
+    expect(createInitialGame).not.toHaveBeenCalled();
+    expect(resolve).not.toHaveBeenCalled();
+    expect(restoreBackup).not.toHaveBeenCalled();
+  });
+
+  it("does not allow normal downloads to replace another account", async () => {
+    const { service, repository, before } = await setupAccountMismatch();
+    const inspection = await service.inspect();
+
+    await expect(service.download(inspection)).rejects.toThrow(
+      "Download is not permitted: account-mismatch",
+    );
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("creates and associates a fresh save when the account is empty", async () => {
+    const {
+      service,
+      repository,
+      before,
+      retrieve,
+      synchronize,
+      resolve,
+      restoreBackup,
+      createInitialGame,
+      freshGame,
+      validateCloudSave,
+      cloud,
+    } = await setupAccountMismatch();
+    retrieve.mockResolvedValue(null);
+    const metadata = { ...cloud, revision: 1 };
+    synchronize.mockResolvedValue(metadata);
+    validateCloudSave.mockReturnValue(freshGame);
+
+    const result = await service.switchAccount("test-user");
+
+    expect(createInitialGame).toHaveBeenCalledTimes(1);
+    expect(synchronize).toHaveBeenCalledExactlyOnceWith(
+      {
+        saveId: null,
+        baseRevision: null,
+        schemaVersion: freshGame.schemaVersion,
+        deviceId: "local-device",
+        deviceName: null,
+        save: freshGame,
+      },
+      expect.any(AbortSignal),
+    );
+    expect(result.local?.lineageId).not.toBe(before.lineageId);
+    expect(result.local?.game).toEqual(freshGame);
+    expect(result.local?.sync).toMatchObject({
+      ownerUid: "test-user",
+      saveId: metadata.saveId,
+      revision: 1,
+      syncedGeneration: 1,
+    });
+    expect(result.decision).toBe("up-to-date");
+    expect(await repository.loadRecord()).toEqual(result.local);
+    expect(resolve).not.toHaveBeenCalled();
+    expect(restoreBackup).not.toHaveBeenCalled();
+  });
+
+  it("preserves the former local save when creation fails", async () => {
+    const { service, repository, before, retrieve, synchronize } =
+      await setupAccountMismatch();
+    retrieve.mockResolvedValue(null);
+    synchronize.mockRejectedValue(new Error("Creation failed"));
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow(
+      "Creation failed",
+    );
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("uses the existing cloud save if another device creates it first", async () => {
+    const { service, repository, retrieve, synchronize, cloud, game } =
+      await setupAccountMismatch();
+    retrieve.mockResolvedValueOnce(null).mockResolvedValueOnce(cloud);
+    synchronize.mockRejectedValue(new CloudSaveApiError(409, null));
+
+    const result = await service.switchAccount("test-user");
+
+    expect(synchronize).toHaveBeenCalledTimes(1);
+    expect(retrieve).toHaveBeenCalledTimes(2);
+    expect(result.local?.game).toEqual(game);
+    expect(result.local?.sync?.revision).toBe(cloud.revision);
+    expect(await repository.loadRecord()).toEqual(result.local);
+  });
+
+  it("does not install the new save after the authenticated user changes", async () => {
+    const {
+      service,
+      repository,
+      before,
+      retrieve,
+      synchronize,
+      getCurrentUid,
+      cloud,
+    } = await setupAccountMismatch();
+    retrieve.mockResolvedValue(null);
+    synchronize.mockImplementation(async () => {
+      getCurrentUid.mockReturnValue("third-user");
+      return cloud;
+    });
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow(
+      "Authenticated account changed",
+    );
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("preserves local progression when retrieval fails", async () => {
+    const { service, repository, before, retrieve } =
+      await setupAccountMismatch();
+    retrieve.mockRejectedValue(new Error("Offline"));
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow("Offline");
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("preserves local progression when the cloud save is invalid", async () => {
+    const { service, repository, before, validateCloudSave } =
+      await setupAccountMismatch();
+    validateCloudSave.mockImplementation(() => {
+      throw new Error("Incompatible save");
+    });
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow(
+      "Incompatible save",
+    );
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("rejects a stale confirmation from another authenticated account", async () => {
+    const { service, repository, before, getCurrentUid, retrieve } =
+      await setupAccountMismatch();
+    getCurrentUid.mockReturnValue("third-user");
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow(
+      "Authenticated account changed",
+    );
+    expect(retrieve).not.toHaveBeenCalled();
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("rejects a change of identity during validation", async () => {
+    const {
+      service,
+      repository,
+      before,
+      game,
+      getCurrentUid,
+      validateCloudSave,
+    } = await setupAccountMismatch();
+    validateCloudSave.mockImplementation(() => {
+      getCurrentUid.mockReturnValue("third-user");
+      return game;
+    });
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow(
+      "Authenticated account changed",
+    );
+    expect(await repository.loadRecord()).toEqual(before);
+  });
+
+  it("does not bypass normal conflict resolution for an independent save", async () => {
+    const { service, repository, game } = setup();
+    await repository.save(game);
+    const before = await repository.loadRecord();
+
+    await expect(service.switchAccount("test-user")).rejects.toThrow(
+      "Account progression changed",
+    );
+    expect(await repository.loadRecord()).toEqual(before);
   });
 });
