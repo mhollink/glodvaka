@@ -24,7 +24,7 @@ final class HealthControllerTest extends TestCase
         ]);
 
         $request = (new ServerRequestFactory())
-            ->createServerRequest('GET', '/api/v1/health');
+            ->createServerRequest('GET', '/v1/health');
 
         $response = $app->handle($request);
 
@@ -59,7 +59,7 @@ final class HealthControllerTest extends TestCase
         ]);
 
         $request = (new ServerRequestFactory())
-            ->createServerRequest('GET', '/api/v1/health');
+            ->createServerRequest('GET', '/v1/health');
 
         $response = $app->handle($request);
 
