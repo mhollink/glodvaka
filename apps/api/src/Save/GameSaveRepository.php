@@ -14,12 +14,12 @@ final readonly class GameSaveRepository
   {
   }
 
-  public function findByUserId(int $userId): ?GameSave
+  public function findByUserId(int $userId, bool $forUpdate = false): ?GameSave
   {
     $statement = $this->pdo->prepare('
             SELECT * FROM game_saves
             WHERE user_id = :user_id
-        ');
+        ' . ($forUpdate ? ' FOR UPDATE' : ''));
 
     $statement->execute(['user_id' => $userId]);
     $row = $statement->fetch(PDO::FETCH_ASSOC);
