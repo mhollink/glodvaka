@@ -140,7 +140,7 @@ export function createSyncService(dependencies: Dependencies) {
         revision: result.revision,
         syncedGeneration: snapshot.generation,
         lastSyncedAt: result.updatedAt,
-      });
+      }, () => assertIdentity(uid));
     } finally {
       pending = false;
     }

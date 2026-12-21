@@ -19,19 +19,25 @@ export function SyncLifecycleController({ runtime }: Props) {
     controller.accountChanged(uid);
     if (!uid) return;
 
+    let active = true;
     const lifecycle = createSyncLifecycle({
       synchronize: async () => {
         await runtime.initialize();
-        if (runtime.store.getState().status === "ready") {
+        if (active && runtime.store.getState().status === "ready") {
           await controller.automatic(uid);
         }
       },
       isVisible: () => document.visibilityState === "visible",
-      // Let the controller report offline status, without contacting the API.
-      isOnline: () => true,
+      isOnline: () => navigator.onLine,
     });
 
-    const trigger = () => { void lifecycle.trigger(); };
+    const trigger = () => {
+      if (!navigator.onLine) {
+        controller.markOffline(uid);
+        return;
+      }
+      void lifecycle.trigger();
+    };
     trigger();
 
     const timer = window.setInterval(trigger, CLOUD_SYNC_INTERVAL_MS);
@@ -40,6 +46,7 @@ export function SyncLifecycleController({ runtime }: Props) {
     document.addEventListener("visibilitychange", trigger);
 
     return () => {
+      active = false;
       lifecycle.stop();
       window.clearInterval(timer);
       window.removeEventListener("online", trigger);

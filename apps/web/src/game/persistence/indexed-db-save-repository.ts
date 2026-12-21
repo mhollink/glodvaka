@@ -57,6 +57,7 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
   async function acknowledgeSync(
     snapshot: LocalSaveRecord,
     metadata: SyncMetadata,
+    assertCanAcknowledge?: () => void,
   ): Promise<void> {
     await update<unknown>(
       SAVE_KEY,
@@ -71,6 +72,8 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
         ) {
           throw new Error("Local save changed during synchronization.");
         }
+
+        assertCanAcknowledge?.();
 
         return {
           ...current,
@@ -127,6 +130,7 @@ export interface IndexedDbSaveRepository extends GameSaveRepository {
   acknowledgeSync(
     snapshot: LocalSaveRecord,
     metadata: SyncMetadata,
+    assertCanAcknowledge?: () => void,
   ): Promise<void>;
 
   replace(
