@@ -10,61 +10,53 @@ import { createSyncService } from "@/features/cloud-save/sync-service";
 import { syncStore } from "@/features/cloud-save/sync-store";
 import { createIndexedDbSaveRepository } from "./persistence/indexed-db-save-repository";
 import { createSaveManager } from "./persistence/save-manager";
+import { reconcileGameSave } from "./persistence/save-reconciliation";
+import { isGameSave } from "./persistence/save-validation";
 import { createInitialGame } from "./runtime/create-initial-game";
-import { createGameRuntime } from "./runtime/game-runtime";
+import { createGameRuntime, type GameRuntime } from "./runtime/game-runtime";
 
 export type GameApplication = ReturnType<typeof createGameApplication>;
 
 export function createGameApplication() {
   const repository = createIndexedDbSaveRepository();
   const saveManager = createSaveManager(repository, gameContent);
-  const startupSync = createStartupSyncService({
-    restoreAuthentication: async () => {
-      await auth.authStateReady();
-      return auth.currentUser;
-    },
+  function getCurrentUid(): string | null {
+    const user = auth.currentUser;
 
-    getCurrentUid: () => auth.currentUser?.uid ?? null,
-    loadLocalSave: () => repository.load(),
-    retrieveCloudSave: async (uid, signal) => {
-      const user = auth.currentUser;
+    return user?.emailVerified ? user.uid : null;
+  }
 
-      if (!user || user.uid !== uid) {
-        throw new Error("Authenticated account changed.");
-      }
+  async function prepareLocalSave(): Promise<void> {
+    if (await repository.loadRecord()) {
+      return;
+    }
 
-      const api = createFirebaseCloudSaveApi(user);
+    const game = await saveManager.load();
 
-      return api.retrieve(signal);
-    },
+    if (game && !(await repository.loadRecord())) {
+      await saveManager.save(game);
+    }
+  }
 
-    setStatus: (state) => syncStore.setState(state),
-  });
+  async function flushLocalSave(): Promise<void> {
+    await runtime.save();
+    await saveManager.flush();
 
-  const runtime = createGameRuntime({
-    now: Date.now,
-    advance: advanceGame,
-    execute: executeCommand,
-    createInitialGame,
-    saveManager,
-    analytics: analyticsSink,
+    const state = runtime.store.getState();
 
-    beforeInitialize: startupSync.initialize,
-  });
+    if (state.status !== "ready" || state.storageError) {
+      throw new Error("Unable to persist the current game.");
+    }
+  }
 
   const syncService = createSyncService({
     repository,
-
-    getCurrentUid: () => {
-      const user = auth.currentUser;
-
-      return user?.emailVerified ? user.uid : null;
-    },
+    getCurrentUid,
 
     createApi: (uid) => {
       const user = auth.currentUser;
 
-      if (!user || user.uid !== uid) {
+      if (!user || user.uid !== uid || !user.emailVerified) {
         throw new Error("Authenticated account changed.");
       }
 
@@ -72,17 +64,38 @@ export function createGameApplication() {
     },
 
     getDevice: getDeviceIdentity,
+    flushLocalSave,
 
-    flushLocalSave: async () => {
-      await runtime.save();
-      await saveManager.flush();
+    validateCloudSave: (cloud) => {
+      const reconciled = reconcileGameSave(cloud.save, gameContent);
 
-      const state = runtime.store.getState();
-
-      if (state.status !== "ready" || state.storageError) {
-        throw new Error("Unable to persist the current game.");
+      if (
+        !isGameSave(reconciled, gameContent) ||
+        reconciled.schemaVersion !== cloud.schemaVersion
+      ) {
+        throw new Error("The cloud save is invalid or incompatible.");
       }
+
+      return reconciled;
     },
+  });
+
+  const startupSync = createStartupSyncService({
+    restoreAuthentication: () => auth.authStateReady(),
+    getCurrentUid,
+    prepareLocalSave,
+    service: syncService,
+    setStatus: (state) => syncStore.setState(state),
+  });
+
+  const runtime: GameRuntime = createGameRuntime({
+    now: Date.now,
+    advance: advanceGame,
+    execute: executeCommand,
+    createInitialGame,
+    saveManager,
+    analytics: analyticsSink,
+    beforeInitialize: startupSync.initialize,
   });
 
   const synchronization = createSyncController(syncService);

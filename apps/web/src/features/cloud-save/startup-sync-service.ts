@@ -1,21 +1,14 @@
 import { withTimeout } from "@/shared/utils/with-timeout";
-import type { CloudSave } from "./cloud-save-types";
-import { determineStartupSyncDecision } from "./startup-sync-decision";
+import { isDownloadDecision } from "./sync-decision";
+import type { SyncService } from "./sync-service";
+import { toSyncState } from "./sync-state";
 import type { SyncState } from "./sync-store";
 
-interface Identity {
-  readonly uid: string;
-  readonly emailVerified: boolean;
-}
-
 interface Dependencies {
-  readonly restoreAuthentication: () => Promise<Identity | null>;
+  readonly restoreAuthentication: () => Promise<void>;
   readonly getCurrentUid: () => string | null;
-  readonly loadLocalSave: () => Promise<unknown>;
-  readonly retrieveCloudSave: (
-    uid: string,
-    signal: AbortSignal,
-  ) => Promise<CloudSave | null>;
+  readonly prepareLocalSave: () => Promise<void>;
+  readonly service: Pick<SyncService, "inspect" | "download">;
   readonly setStatus: (state: Partial<SyncState>) => void;
 }
 
@@ -23,41 +16,42 @@ export function createStartupSyncService(dependencies: Dependencies) {
   async function initialize(): Promise<void> {
     dependencies.setStatus({
       status: "checking",
+      decision: null,
       error: null,
       lastSyncedAt: null,
     });
 
     try {
-      const result = await withTimeout(async (signal) => {
-        const user = await dependencies.restoreAuthentication();
+      await dependencies.prepareLocalSave();
 
-        if (!user?.emailVerified) {
-          return { status: "signed-out" } as const;
+      // Only time out read-only work: never race an IndexedDB replacement.
+      const inspection = await withTimeout(async (signal) => {
+        await dependencies.restoreAuthentication();
+
+        signal.throwIfAborted();
+
+        if (!dependencies.getCurrentUid()) {
+          return null;
         }
 
-        if (signal.aborted) {
-          throw new Error("Startup check cancelled.");
-        }
-
-        const local = await dependencies.loadLocalSave();
-
-        const cloud = await dependencies.retrieveCloudSave(user.uid, signal);
-
-        if (dependencies.getCurrentUid() !== user.uid) {
-          throw new Error("Authenticated account changed.");
-        }
-
-        return {
-          status: determineStartupSyncDecision(
-            local !== undefined && local !== null,
-            cloud !== null,
-          ),
-        };
+        return dependencies.service.inspect(signal);
       }, 5000);
 
-      dependencies.setStatus({
-        status: result.status,
-      });
+      if (!inspection) {
+        dependencies.setStatus({ status: "signed-out" });
+        return;
+      }
+
+      if (isDownloadDecision(inspection.decision)) {
+        dependencies.setStatus({ status: "syncing" });
+
+        const downloaded = await dependencies.service.download(inspection);
+
+        dependencies.setStatus(toSyncState(downloaded));
+        return;
+      }
+
+      dependencies.setStatus(toSyncState(inspection));
     } catch {
       dependencies.setStatus({
         status: "error",

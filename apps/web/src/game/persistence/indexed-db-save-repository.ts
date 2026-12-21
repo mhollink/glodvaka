@@ -84,6 +84,7 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
   async function replace(
     expected: LocalSaveRecord | null,
     replacement: LocalSaveRecord,
+    assertCanReplace?: () => void,
   ): Promise<void> {
     await update<unknown>(
       SAVE_KEY,
@@ -100,6 +101,8 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
         if (!matches) {
           throw new Error("Local save changed before replacement.");
         }
+
+        assertCanReplace?.();
 
         return replacement;
       },
