@@ -1,5 +1,6 @@
 import { CloudSaveApiError } from "./cloud-save-api-error";
 import type { SyncService } from "./sync-service";
+import { toSyncState } from "./sync-state";
 import { syncStore } from "./sync-store";
 
 export function createSyncController(service: SyncService) {
@@ -38,22 +39,7 @@ export function createSyncController(service: SyncService) {
   async function refreshStatus(): Promise<void> {
     const result = await service.inspect();
 
-    const status = {
-      "new-game": "unlinked",
-      "initial-upload": "unlinked",
-      "initial-download": "cloud-available",
-      "account-mismatch": "conflict",
-      "cloud-missing": "conflict",
-      conflict: "conflict",
-      upload: "pending",
-      download: "cloud-available",
-      "up-to-date": "synced",
-    } as const;
-
-    syncStore.setState({
-      decision: result.decision,
-      status: status[result.decision],
-    });
+    syncStore.setState(toSyncState(result));
   }
 
   return {
