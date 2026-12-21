@@ -36,7 +36,8 @@
     }
   },
   "scripts": {
-    "test": "phpunit tests --display-phpunit-notices --fail-on-all-issues",
+    "test": "phpunit --testsuite Unit --display-phpunit-notices --fail-on-all-issues",
+    "test:integration": "phpunit --testsuite Integration --display-phpunit-notices --fail-on-all-issues",
     "analyse": "phpstan analyse src --level=7",
     "db:migrate": "phinx migrate",
     "db:status": "phinx status",
