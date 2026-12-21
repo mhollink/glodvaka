@@ -16,80 +16,80 @@ use Throwable;
 
 final readonly class ApiErrorHandler
 {
-    public function __construct(
-        private ResponseFactoryInterface $responseFactory,
-    )
-    {
+  public function __construct(
+    private ResponseFactoryInterface $responseFactory,
+  )
+  {
+  }
+
+  public function __invoke(
+    ServerRequestInterface $request,
+    Throwable              $exception,
+    bool                   $displayErrorDetails,
+    bool                   $logErrors,
+    bool                   $logErrorDetails,
+  ): ResponseInterface
+  {
+    [$status, $code] = match (true) {
+      $exception instanceof InvalidTokenException => [401, 'invalid_token'],
+
+      $exception instanceof SaveNotFoundException => [404, 'save_not_found'],
+      $exception instanceof SaveConflictException => [409, 'save_conflict'],
+      $exception instanceof InvalidSaveException => [400, 'invalid_save'],
+
+      $exception instanceof HttpException => [
+        $exception->getCode(),
+        match ($exception->getCode()) {
+          400 => 'bad_request',
+          401 => 'unauthorized',
+          403 => 'forbidden',
+          404 => 'not_found',
+          405 => 'method_not_allowed',
+          default => 'http_error',
+        },
+      ],
+      default => [500, 'internal_error'],
+    };
+
+    if ($logErrors && $status >= 500) {
+      error_log(sprintf(
+        '%s: %s',
+        $exception::class,
+        $logErrorDetails
+          ? $exception->getMessage()
+          : 'Unexpected API error',
+      ));
     }
 
-    public function __invoke(
-        ServerRequestInterface $request,
-        Throwable              $exception,
-        bool                   $displayErrorDetails,
-        bool                   $logErrors,
-        bool                   $logErrorDetails,
-    ): ResponseInterface
-    {
-        [$status, $code] = match (true) {
-            $exception instanceof InvalidTokenException => [401, 'invalid_token'],
+    $body = ['error' => $code];
 
-            $exception instanceof SaveNotFoundException => [404, 'save_not_found'],
-            $exception instanceof SaveConflictException => [409, 'save_conflict'],
-            $exception instanceof InvalidSaveException => [400, 'invalid_save'],
-
-            $exception instanceof HttpException => [
-                $exception->getCode(),
-                match ($exception->getCode()) {
-                    400 => 'bad_request',
-                    401 => 'unauthorized',
-                    403 => 'forbidden',
-                    404 => 'not_found',
-                    405 => 'method_not_allowed',
-                    default => 'http_error',
-                },
-            ],
-            default => [500, 'internal_error'],
-        };
-
-        if ($logErrors && $status >= 500) {
-            error_log(sprintf(
-                '%s: %s',
-                $exception::class,
-                $logErrorDetails
-                    ? $exception->getMessage()
-                    : 'Unexpected API error',
-            ));
-        }
-
-        $body = ['error' => $code];
-
-        if ($exception instanceof SaveConflictException) {
-            $body['currentSaveId'] = $exception->currentSaveId;
-            $body['currentRevision'] = $exception->currentRevision;
-        }
-
-        if ($displayErrorDetails) {
-            $body['message'] = $exception->getMessage();
-
-            $previous = $exception->getPrevious();
-            if ($previous !== null) {
-                $body['cause'] = $previous->getMessage();
-            }
-        }
-
-        $response = $this->responseFactory->createResponse($status);
-
-        if ($status === 401) {
-            $response = $response->withHeader('WWW-Authenticate', 'Bearer');
-        }
-
-        if ($exception instanceof \Slim\Exception\HttpMethodNotAllowedException) {
-            $response = $response->withHeader(
-                'Allow',
-                implode(', ', $exception->getAllowedMethods()),
-            );
-        }
-
-        return ApiResponse::json($response, $body, $status);
+    if ($exception instanceof SaveConflictException) {
+      $body['currentSaveId'] = $exception->currentSaveId;
+      $body['currentRevision'] = $exception->currentRevision;
     }
+
+    if ($displayErrorDetails) {
+      $body['message'] = $exception->getMessage();
+
+      $previous = $exception->getPrevious();
+      if ($previous !== null) {
+        $body['cause'] = $previous->getMessage();
+      }
+    }
+
+    $response = $this->responseFactory->createResponse($status);
+
+    if ($status === 401) {
+      $response = $response->withHeader('WWW-Authenticate', 'Bearer');
+    }
+
+    if ($exception instanceof \Slim\Exception\HttpMethodNotAllowedException) {
+      $response = $response->withHeader(
+        'Allow',
+        implode(', ', $exception->getAllowedMethods()),
+      );
+    }
+
+    return ApiResponse::json($response, $body, $status);
+  }
 }

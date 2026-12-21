@@ -15,32 +15,32 @@ use Slim\Routing\RouteCollectorProxy;
 
 final class Routes
 {
-    /**
-     * @param App<ContainerInterface> $app
-     */
-    public static function register(App $app): void
-    {
-        $app->group(
-            '/v1',
-            static function (RouteCollectorProxy $routes): void {
-                // Public endpoints
-                $routes->get('/health', HealthController::class);
-                $routes->get('/config', ConfigController::class);
+  /**
+   * @param App<ContainerInterface> $app
+   */
+  public static function register(App $app): void
+  {
+    $app->group(
+      '/v1',
+      static function (RouteCollectorProxy $routes): void {
+        // Public endpoints
+        $routes->get('/health', HealthController::class);
+        $routes->get('/config', ConfigController::class);
 
-                // Authenticated endpoints
-                $routes->group(
-                    '',
-                    static function (RouteCollectorProxy $protected): void {
-                        $protected->get("/save", [GameSaveController::class, 'retrieveSave']);
-                        $protected->put("/save", [GameSaveController::class, 'updateSave']);
-                        $protected->post("/save/resolve", [GameSaveController::class, 'overwriteSave']);
-                        $protected->delete("/save", [GameSaveController::class, 'deleteSave']);
+        // Authenticated endpoints
+        $routes->group(
+          '',
+          static function (RouteCollectorProxy $protected): void {
+            $protected->get("/save", [GameSaveController::class, 'retrieveSave']);
+            $protected->put("/save", [GameSaveController::class, 'updateSave']);
+            $protected->post("/save/resolve", [GameSaveController::class, 'overwriteSave']);
+            $protected->delete("/save", [GameSaveController::class, 'deleteSave']);
 
-                        $protected->get("/backups", [GameSaveBackupController::class, 'retrieveBackups']);
-                        $protected->post("/backups/{id}/restore", [GameSaveBackupController::class, 'restoreBackup']);
-                    }
-                )->add(AuthorizationMiddleware::class);
-            }
-        );
-    }
+            $protected->get("/backups", [GameSaveBackupController::class, 'retrieveBackups']);
+            $protected->post("/backups/{id}/restore", [GameSaveBackupController::class, 'restoreBackup']);
+          }
+        )->add(AuthorizationMiddleware::class);
+      }
+    );
+  }
 }

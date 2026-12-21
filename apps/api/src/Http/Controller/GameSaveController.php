@@ -14,72 +14,78 @@ use Slim\Exception\HttpUnauthorizedException;
 
 final readonly class GameSaveController
 {
-    public function __construct(
-        private GameSaveService $service,
-        private SaveUpdateRequestParser $parser,
-    ) {
+  public function __construct(
+    private GameSaveService         $service,
+    private SaveUpdateRequestParser $parser,
+  )
+  {
+  }
+
+  public function retrieveSave(
+    ServerRequestInterface $request,
+    ResponseInterface      $response,
+  ): ResponseInterface
+  {
+    $userId = $this->userId($request);
+    $save = $this->service->retrieve($userId);
+
+    return ApiResponse::json(
+      $response,
+      GameSaveResponse::full($save),
+    )->withHeader('Cache-Control', 'no-store');
+  }
+
+  public function updateSave(
+    ServerRequestInterface $request,
+    ResponseInterface      $response,
+  ): ResponseInterface
+  {
+    $userId = $this->userId($request);
+    $update = $this->parser->parse($request);
+
+    $save = $this->service->synchronize($userId, $update);
+
+    return ApiResponse::json(
+      $response,
+      GameSaveResponse::metadata($save),
+      $update->saveId === null ? 201 : 200,
+    )->withHeader('Cache-Control', 'no-store');
+  }
+
+  public function overwriteSave(
+    ServerRequestInterface $request,
+    ResponseInterface      $response,
+  ): ResponseInterface
+  {
+    return ApiResponse::json(
+      $response,
+      ['error' => 'not_implemented'],
+      501,
+    );
+  }
+
+  public function deleteSave(
+    ServerRequestInterface $request,
+    ResponseInterface      $response,
+  ): ResponseInterface
+  {
+    return ApiResponse::json(
+      $response,
+      ['error' => 'not_implemented'],
+      501,
+    );
+  }
+
+  private function userId(
+    ServerRequestInterface $request,
+  ): int
+  {
+    $userId = $request->getAttribute('user_id');
+
+    if (!is_int($userId) || $userId < 1) {
+      throw new HttpUnauthorizedException($request);
     }
 
-    public function retrieveSave(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-    ): ResponseInterface {
-        $userId = $this->userId($request);
-        $save = $this->service->retrieve($userId);
-
-        return ApiResponse::json(
-            $response,
-            GameSaveResponse::full($save),
-        )->withHeader('Cache-Control', 'no-store');
-    }
-
-    public function updateSave(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-    ): ResponseInterface {
-        $userId = $this->userId($request);
-        $update = $this->parser->parse($request);
-
-        $save = $this->service->synchronize($userId, $update);
-
-        return ApiResponse::json(
-            $response,
-            GameSaveResponse::metadata($save),
-            $update->saveId === null ? 201 : 200,
-        )->withHeader('Cache-Control', 'no-store');
-    }
-
-    public function overwriteSave(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-    ): ResponseInterface {
-        return ApiResponse::json(
-            $response,
-            ['error' => 'not_implemented'],
-            501,
-        );
-    }
-
-    public function deleteSave(
-        ServerRequestInterface $request,
-        ResponseInterface $response,
-    ): ResponseInterface {
-        return ApiResponse::json(
-            $response,
-            ['error' => 'not_implemented'],
-            501,
-        );
-    }
-
-    private function userId(
-        ServerRequestInterface $request,
-    ): int {
-        $userId = $request->getAttribute('user_id');
-
-        if (!is_int($userId) || $userId < 1) {
-            throw new HttpUnauthorizedException($request);
-        }
-
-        return $userId;
-    }
+    return $userId;
+  }
 }

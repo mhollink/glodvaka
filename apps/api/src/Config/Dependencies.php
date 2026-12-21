@@ -14,23 +14,23 @@ use PDO;
 
 class Dependencies
 {
-    /**
-     * @return array<string, mixed>
-     */
-    public static function definitions(): array
-    {
-        return [
-            ApplicationConfig::class => static fn() => ApplicationConfig::fromEnvironment(),
+  /**
+   * @return array<string, mixed>
+   */
+  public static function definitions(): array
+  {
+    return [
+      ApplicationConfig::class => static fn() => ApplicationConfig::fromEnvironment(),
 
-            DatabaseConfig::class => static fn() => DatabaseConfig::fromEnvironment(),
+      DatabaseConfig::class => static fn() => DatabaseConfig::fromEnvironment(),
 
-            TokenVerifier::class => static fn(ApplicationConfig $config) => new FirebaseTokenVerifier(
-                IdTokenVerifier::createWithProjectId($config->firebaseProjectId),
-            ),
+      TokenVerifier::class => static fn(ApplicationConfig $config) => new FirebaseTokenVerifier(
+        IdTokenVerifier::createWithProjectId($config->firebaseProjectId),
+      ),
 
-            CorsMiddleware::class => static fn(ApplicationConfig $config) => new CorsMiddleware($config->allowedOrigins),
+      CorsMiddleware::class => static fn(ApplicationConfig $config) => new CorsMiddleware($config->allowedOrigins),
 
-            PDO::class => static fn(ConnectionFactory $factory) => $factory->create(),
-        ];
-    }
+      PDO::class => static fn(ConnectionFactory $factory) => $factory->create(),
+    ];
+  }
 }

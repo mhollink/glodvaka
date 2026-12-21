@@ -11,13 +11,13 @@ use Psr\Http\Message\ServerRequestInterface;
 class GameSaveBackupController
 {
 
-    public function retrieveBackups(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
-    {
-        return ApiResponse::json($response, ["error" => "not implemented"], 500);
-    }
+  public function retrieveBackups(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+  {
+    return ApiResponse::json($response, ["error" => "not implemented"], 500);
+  }
 
-    public function restoreBackup(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
-    {
-        return ApiResponse::json($response, ["error" => "not implemented"], 500);
-    }
+  public function restoreBackup(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+  {
+    return ApiResponse::json($response, ["error" => "not implemented"], 500);
+  }
 }
