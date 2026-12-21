@@ -5,6 +5,7 @@ import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useAuth } from "@/features/auth/use-auth";
+import { isDownloadDecision } from "../sync-decision";
 import type { SyncStatus } from "../sync-store";
 import { useSync } from "../use-sync";
 import { useSyncStore } from "../use-sync-store";
@@ -79,7 +80,7 @@ export function CloudSaveSettings() {
 
               <Button
                 variant="contained"
-                disabled={busy}
+                disabled={busy || !user.emailVerified}
                 onClick={() => {
                   if (
                     window.confirm(
@@ -98,11 +99,35 @@ export function CloudSaveSettings() {
           {decision === "upload" && (
             <Button
               variant="contained"
-              disabled={busy}
+              disabled={busy || !user.emailVerified}
               onClick={() => void synchronization.upload()}
             >
               Synchronize now
             </Button>
+          )}
+
+          {decision && isDownloadDecision(decision) && (
+            <>
+              <Alert severity="info">
+                A cloud save is available for this account. You can continue
+                your adventure using that progression.
+              </Alert>
+
+              <Button
+                variant="contained"
+                disabled={busy || !user.emailVerified}
+                onClick={() => void synchronization.download()}
+              >
+                Continue cloud progression
+              </Button>
+            </>
+          )}
+
+          {decision === "cloud-missing" && (
+            <Alert severity="warning">
+              The cloud save associated with your local progression could not
+              be found. Your local progression remains available.
+            </Alert>
           )}
 
           {decision === "conflict" && (
