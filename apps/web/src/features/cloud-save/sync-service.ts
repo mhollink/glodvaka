@@ -146,9 +146,7 @@ export function createSyncService(dependencies: Dependencies) {
     }
   }
 
-  async function download(
-    inspection: SyncInspection,
-  ): Promise<SyncInspection> {
+  async function download(inspection: SyncInspection): Promise<SyncInspection> {
     if (pending) {
       throw new Error("Synchronization already in progress.");
     }

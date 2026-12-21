@@ -110,7 +110,7 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
     );
   }
 
-  const repository = {
+  return {
     load,
     save,
     loadRecord,
@@ -118,11 +118,20 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
     replace,
 
     remove: async () => del(SAVE_KEY, getStore()),
-  } satisfies GameSaveRepository;
-
-  return repository;
+  } satisfies IndexedDbSaveRepository;
 }
 
-export type IndexedDbSaveRepository = ReturnType<
-  typeof createIndexedDbSaveRepository
->;
+export interface IndexedDbSaveRepository extends GameSaveRepository {
+  loadRecord(): Promise<LocalSaveRecord | null>;
+
+  acknowledgeSync(
+    snapshot: LocalSaveRecord,
+    metadata: SyncMetadata,
+  ): Promise<void>;
+
+  replace(
+    expected: LocalSaveRecord | null,
+    replacement: LocalSaveRecord,
+    assertCanReplace?: () => void,
+  ): Promise<void>;
+}

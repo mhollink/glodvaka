@@ -125,8 +125,8 @@ export function CloudSaveSettings() {
 
           {decision === "cloud-missing" && (
             <Alert severity="warning">
-              The cloud save associated with your local progression could not
-              be found. Your local progression remains available.
+              The cloud save associated with your local progression could not be
+              found. Your local progression remains available.
             </Alert>
           )}
 
