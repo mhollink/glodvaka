@@ -43,9 +43,11 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     return initialization;
   }
 
-  async function initializeRuntime(): Promise<void> {
+  async function initializeRuntime(runStartupCheck = true): Promise<void> {
     try {
-      await dependencies.beforeInitialize?.();
+      if (runStartupCheck) {
+        await dependencies.beforeInitialize?.();
+      }
 
       const initialized = await initializeGame(saveManager, dependencies);
 
@@ -57,6 +59,8 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
         offlineReport: initialized.offlineReport,
         recoveryNotice: initialized.recoveryNotice,
         runtimeError: null,
+        commandError: null,
+        deathNotice: null,
       });
       if (initialized.catchUp) {
         const { previous, result, until } = initialized.catchUp;
@@ -210,6 +214,52 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     }
   }
 
+  async function reloadFromSave(
+    replaceSave: () => Promise<boolean>,
+  ): Promise<boolean> {
+    if (yielding || resetting) {
+      throw new Error("The runtime is currently busy.");
+    }
+
+    const { game, status } = store.getState();
+
+    if (!game || status !== "ready") {
+      throw new Error("Game is not ready.");
+    }
+
+    yielding = true;
+
+    try {
+      analytics.flush();
+
+      // The save manager serializes writes, including earlier queued saves.
+      await saveManager.save(game);
+
+      if (!(await replaceSave())) {
+        return false;
+      }
+
+      store.setState({
+        status: "loading",
+        runtimeError: null,
+        commandError: null,
+        deathNotice: null,
+      });
+
+      await initializeRuntime(false);
+
+      const state = store.getState();
+
+      if (state.status !== "ready" || state.storageError) {
+        throw new Error("Unable to initialize the restored game.");
+      }
+
+      return true;
+    } finally {
+      yielding = false;
+    }
+  }
+
   async function prepareHandover(): Promise<void> {
     if (yielding) {
       throw new Error("Runtime handover already in progress.");
@@ -244,6 +294,7 @@ export function createGameRuntime(dependencies: GameRuntimeDependencies) {
     save,
     reset,
     prepareHandover,
+    reloadFromSave,
   };
 }
 

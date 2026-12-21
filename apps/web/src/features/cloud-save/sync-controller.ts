@@ -1,9 +1,19 @@
 import { CloudSaveApiError } from "./cloud-save-api-error";
-import type { SyncService } from "./sync-service";
+import { isDownloadDecision } from "./sync-decision";
+import type { SyncInspection, SyncService } from "./sync-service";
 import { toSyncState } from "./sync-state";
 import { syncStore } from "./sync-store";
 
-export function createSyncController(service: SyncService) {
+interface Dependencies {
+  readonly service: SyncService;
+  readonly flushLocalSave: () => Promise<void>;
+  readonly reloadFromSave: (
+    replaceSave: () => Promise<boolean>,
+  ) => Promise<boolean>;
+}
+
+export function createSyncController(dependencies: Dependencies) {
+  const { service } = dependencies;
   let running = false;
 
   async function execute(operation: () => Promise<void>): Promise<void> {
@@ -46,6 +56,7 @@ export function createSyncController(service: SyncService) {
     inspect: () =>
       execute(async () => {
         syncStore.setState({ status: "checking" });
+        await dependencies.flushLocalSave();
         await refreshStatus();
       }),
 
@@ -53,7 +64,32 @@ export function createSyncController(service: SyncService) {
       execute(async () => {
         syncStore.setState({ status: "syncing" });
         await service.upload(initial);
+        await dependencies.flushLocalSave();
         await refreshStatus();
+      }),
+
+    download: () =>
+      execute(async () => {
+        syncStore.setState({ status: "syncing" });
+
+        let downloaded: SyncInspection | undefined;
+
+        const replaced = await dependencies.reloadFromSave(async () => {
+          const inspection = await service.inspect();
+
+          if (!isDownloadDecision(inspection.decision)) {
+            syncStore.setState(toSyncState(inspection));
+            return false;
+          }
+
+          downloaded = await service.download(inspection);
+          return true;
+        });
+
+        if (replaced && downloaded) {
+          syncStore.setState(toSyncState(downloaded));
+          await refreshStatus();
+        }
       }),
   };
 }

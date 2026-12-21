@@ -98,7 +98,11 @@ export function createGameApplication() {
     beforeInitialize: startupSync.initialize,
   });
 
-  const synchronization = createSyncController(syncService);
+  const synchronization = createSyncController({
+    service: syncService,
+    flushLocalSave,
+    reloadFromSave: runtime.reloadFromSave,
+  });
 
   return {
     ...runtime,
