@@ -1,5 +1,5 @@
-import type { ConflictChoice } from "./cloud-save-types";
 import { CloudSaveApiError } from "./cloud-save-api-error";
+import type { ConflictChoice } from "./cloud-save-types";
 import { isDownloadDecision } from "./sync-decision";
 import type { SyncInspection, SyncService } from "./sync-service";
 import { toSyncState } from "./sync-state";
@@ -112,7 +112,9 @@ export function createSyncController(dependencies: Dependencies) {
     return reviewed;
   }
 
-  async function recover(operation: () => Promise<SyncInspection>): Promise<void> {
+  async function recover(
+    operation: () => Promise<SyncInspection>,
+  ): Promise<void> {
     await execute(async () => {
       publish({ status: "syncing" });
       let result: SyncInspection | undefined;
@@ -166,7 +168,8 @@ export function createSyncController(dependencies: Dependencies) {
       await dependencies.flushLocalSave();
 
       const inspection = await refreshStatus();
-      if (inspection.uid !== uid || uid !== dependencies.getCurrentUid()) return;
+      if (inspection.uid !== uid || uid !== dependencies.getCurrentUid())
+        return;
 
       if (inspection.decision === "upload") {
         publish({ status: "syncing" });

@@ -21,6 +21,10 @@ function setup() {
   const getCurrentUid = vi.fn<() => string | null>(() => "test-user");
   const retrieve = vi.fn(async () => cloud);
   const validateCloudSave = vi.fn(() => game);
+  const resolve = vi.fn(async () => ({
+    ...cloud,
+    revision: cloud.revision + 1,
+  }));
 
   const service = createSyncService({
     repository,
@@ -28,9 +32,11 @@ function setup() {
     createApi: () => ({
       retrieve,
       synchronize: vi.fn(async () => cloud),
-      resolve: vi.fn(async () => cloud),
+      resolve,
       listBackups: vi.fn(async () => []),
-      retrieveBackup: vi.fn(async () => { throw new Error("Not configured"); }),
+      retrieveBackup: vi.fn(async () => {
+        throw new Error("Not configured");
+      }),
       restoreBackup: vi.fn(async () => cloud),
     }),
     getDevice: () => ({ id: "local-device", name: null }),
@@ -45,6 +51,7 @@ function setup() {
     game,
     getCurrentUid,
     retrieve,
+    resolve,
     validateCloudSave,
   };
 }
@@ -178,5 +185,61 @@ describe("cloud save downloads", () => {
 
     await expect(service.inspect(controller.signal)).rejects.toThrow();
     expect(await repository.loadRecord()).toBeNull();
+  });
+});
+
+describe("conflict resolution", () => {
+  it("uses the reviewed revision and installs the returned revision", async () => {
+    const { service, repository, game, resolve } = setup();
+    await repository.save(game);
+    const reviewed = await service.inspect();
+
+    const result = await service.resolve(reviewed, "cloud");
+
+    expect(resolve).toHaveBeenCalledWith(
+      "cloud",
+      expect.objectContaining({ saveId: 1, baseRevision: 2, save: game }),
+      expect.any(AbortSignal),
+    );
+    expect(result.local?.sync?.revision).toBe(3);
+  });
+
+  it("rejects resolution if the cloud revision changed during review", async () => {
+    const { service, repository, game, cloud, retrieve, resolve } = setup();
+    await repository.save(game);
+    const reviewed = await service.inspect();
+    retrieve.mockResolvedValue({ ...cloud, revision: 3 });
+
+    await expect(service.resolve(reviewed, "local")).rejects.toThrow(
+      "Progression changed",
+    );
+    expect(resolve).not.toHaveBeenCalled();
+    expect(await repository.load()).toEqual(game);
+  });
+
+  it("rejects resolution after signing into another account", async () => {
+    const { service, repository, game, getCurrentUid, resolve } = setup();
+    await repository.save(game);
+    const reviewed = await service.inspect();
+    getCurrentUid.mockReturnValue("another-user");
+
+    await expect(service.resolve(reviewed, "local")).rejects.toThrow(
+      "Progression changed",
+    );
+    expect(resolve).not.toHaveBeenCalled();
+  });
+
+  it("validates the cloud choice before requesting conflict resolution", async () => {
+    const { service, repository, game, validateCloudSave, resolve } = setup();
+    await repository.save(game);
+    const reviewed = await service.inspect();
+    validateCloudSave.mockImplementation(() => {
+      throw new Error("Incompatible save");
+    });
+
+    await expect(service.resolve(reviewed, "cloud")).rejects.toThrow(
+      "Incompatible save",
+    );
+    expect(resolve).not.toHaveBeenCalled();
   });
 });

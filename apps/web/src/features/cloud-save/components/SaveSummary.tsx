@@ -23,12 +23,16 @@ export function SaveSummary({ title, device, save, savedAt }: Props) {
 
   const { character } = game;
   const totalLevel = Object.keys(gameContent.skills).reduce(
-    (total, id) => total + levelForSkill(character.skills, id), 0,
+    (total, id) => total + levelForSkill(character.skills, id),
+    0,
   );
   const experience = Object.values(character.skills).reduce(
-    (total, xp) => total + xp, 0,
+    (total, xp) => total + xp,
+    0,
   );
-  const node = gameContent.locations[character.nodeId] ?? gameContent.sites[character.nodeId];
+  const node =
+    gameContent.locations[character.nodeId] ??
+    gameContent.sites[character.nodeId];
   const activity = game.activeActivity
     ? gameContent.activities[game.activeActivity.activityId]?.name
     : null;
@@ -39,12 +43,19 @@ export function SaveSummary({ title, device, save, savedAt }: Props) {
         <Typography variant="h6">{title}</Typography>
         <Typography>{device}</Typography>
         <Typography variant="body2">
-          Last saved: {new Date(savedAt ?? game.lastSimulatedAt).toLocaleString()}
+          Last saved:{" "}
+          {new Date(savedAt ?? game.lastSimulatedAt).toLocaleString()}
         </Typography>
         <Typography variant="body2">Total skill level: {totalLevel}</Typography>
-        <Typography variant="body2">Total experience: {experience.toLocaleString()}</Typography>
-        <Typography variant="body2">Coins: {character.coins.toLocaleString()}</Typography>
-        <Typography variant="body2">Location: {node?.name ?? character.nodeId}</Typography>
+        <Typography variant="body2">
+          Total experience: {experience.toLocaleString()}
+        </Typography>
+        <Typography variant="body2">
+          Coins: {character.coins.toLocaleString()}
+        </Typography>
+        <Typography variant="body2">
+          Location: {node?.name ?? character.nodeId}
+        </Typography>
         <Typography variant="body2">Activity: {activity ?? "None"}</Typography>
       </Stack>
     </Paper>
