@@ -37,6 +37,7 @@ final class Routes
             $protected->delete("/save", [GameSaveController::class, 'deleteSave']);
 
             $protected->get("/backups", [GameSaveBackupController::class, 'retrieveBackups']);
+            $protected->get("/backups/{id}", [GameSaveBackupController::class, 'retrieveBackup']);
             $protected->post("/backups/{id}/restore", [GameSaveBackupController::class, 'restoreBackup']);
           }
         )->add(AuthorizationMiddleware::class);

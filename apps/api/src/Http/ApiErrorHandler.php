@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Glodvaka\Api\Http;
 
 use Glodvaka\Api\Auth\InvalidTokenException;
+use Glodvaka\Api\Save\BackupNotFoundException;
 use Glodvaka\Api\Save\InvalidSaveException;
 use Glodvaka\Api\Save\SaveConflictException;
 use Glodvaka\Api\Save\SaveNotFoundException;
@@ -33,6 +34,7 @@ final readonly class ApiErrorHandler
     [$status, $code] = match (true) {
       $exception instanceof InvalidTokenException => [401, 'invalid_token'],
 
+      $exception instanceof BackupNotFoundException => [404, 'backup_not_found'],
       $exception instanceof SaveNotFoundException => [404, 'save_not_found'],
       $exception instanceof SaveConflictException => [409, 'save_conflict'],
       $exception instanceof InvalidSaveException => [400, 'invalid_save'],

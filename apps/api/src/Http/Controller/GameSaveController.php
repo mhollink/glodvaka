@@ -7,7 +7,9 @@ namespace Glodvaka\Api\Http\Controller;
 use Glodvaka\Api\Http\ApiResponse;
 use Glodvaka\Api\Http\Request\SaveUpdateRequestParser;
 use Glodvaka\Api\Http\Response\GameSaveResponse;
+use Glodvaka\Api\Save\GameSaveRecoveryService;
 use Glodvaka\Api\Save\GameSaveService;
+use Glodvaka\Api\Save\InvalidSaveException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Exception\HttpUnauthorizedException;
@@ -17,6 +19,7 @@ final readonly class GameSaveController
   public function __construct(
     private GameSaveService         $service,
     private SaveUpdateRequestParser $parser,
+    private GameSaveRecoveryService $recovery,
   )
   {
   }
@@ -57,11 +60,16 @@ final readonly class GameSaveController
     ResponseInterface      $response,
   ): ResponseInterface
   {
-    return ApiResponse::json(
-      $response,
-      ['error' => 'not_implemented'],
-      501,
+    $choice = $request->getQueryParams()['choice'] ?? null;
+    if (!is_string($choice)) {
+      throw new InvalidSaveException('Conflict resolution choice required.');
+    }
+    $save = $this->recovery->resolve(
+      $this->userId($request), $this->parser->parse($request), $choice,
     );
+
+    return ApiResponse::json($response, GameSaveResponse::full($save))
+      ->withHeader('Cache-Control', 'no-store');
   }
 
   public function deleteSave(
