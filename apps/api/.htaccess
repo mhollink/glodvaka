@@ -1,0 +1,2 @@
+# The API project root is private. Only public/ is a web document root.
+Require all denied

@@ -2,3 +2,5 @@
 /.phpunit.cache/
 .env
 !.env.example
+/dist/
+/api-dist.tar.gz

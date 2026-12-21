@@ -10,7 +10,7 @@ rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
 
 cp composer.json composer.lock phinx.php "$DIST_DIR/"
-cp .env.example "$DIST_DIR/"
+cp .env.example .htaccess "$DIST_DIR/"
 
 cp -R src public migrations "$DIST_DIR/"
 

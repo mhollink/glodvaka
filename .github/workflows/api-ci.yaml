@@ -1,0 +1,107 @@
+name: Validate PHP API
+
+on:
+  workflow_call:
+    inputs:
+      build-distribution:
+        description: Build and attach the production distribution
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate PHP API
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: glodvaka_test
+          MARIADB_USER: glodvaka_test
+          MARIADB_PASSWORD: test-password
+          MARIADB_ROOT_PASSWORD: test-root-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    defaults:
+      run:
+        working-directory: apps/api
+
+    env:
+      APP_ENV: test
+      APP_DEBUG: "false"
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_DATABASE: glodvaka_test
+      DB_USERNAME: glodvaka_test
+      DB_PASSWORD: test-password
+      GLODVAKA_TEST_DB_DSN: "mysql:host=127.0.0.1;port=3306;dbname=glodvaka_test;charset=utf8mb4"
+      GLODVAKA_TEST_DB_USER: glodvaka_test
+      GLODVAKA_TEST_DB_PASSWORD: test-password
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql, mbstring, dom, xml, xmlwriter, curl, openssl
+          tools: composer:v2
+          ini-values: variables_order=EGPCS
+          coverage: none
+
+      - name: Locate Composer cache
+        id: composer-cache
+        run: echo "directory=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.directory }}
+          key: ${{ runner.os }}-php-8.3-composer-${{ hashFiles('apps/api/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php-8.3-composer-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Validate Composer, unit tests and static analysis
+        run: composer verify
+
+      - name: Apply migrations to disposable MariaDB
+        run: composer db:migrate
+
+      - name: Run integration tests
+        run: composer test:integration
+
+      - name: Build production distribution
+        run: |
+          composer build
+          test -f dist/public/index.php
+          test -f dist/public/.htaccess
+          test -f dist/.htaccess
+          test -f dist/vendor/autoload.php
+          test ! -f dist/.env
+          php -r "require 'dist/vendor/autoload.php'; exit(class_exists('Glodvaka\\Api\\Application') ? 0 : 1);"
+
+      - name: Package distribution for release
+        if: inputs.build-distribution
+        run: tar -czf api-dist.tar.gz -C dist .
+
+      # Archive rather than uploading dist/ directly, to retain .htaccess files.
+      - name: Upload API distribution
+        if: inputs.build-distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-dist
+          path: apps/api/api-dist.tar.gz
+          if-no-files-found: error
+          retention-days: 7
