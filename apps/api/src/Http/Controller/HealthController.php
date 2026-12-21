@@ -10,11 +10,11 @@ use Psr\Http\Message\ServerRequestInterface;
 
 final class HealthController
 {
-    public function __invoke(
-        ServerRequestInterface $request,
-        ResponseInterface      $response,
-    ): ResponseInterface
-    {
-        return ApiResponse::json($response, ["status" => "UP"]);
-    }
+  public function __invoke(
+    ServerRequestInterface $request,
+    ResponseInterface      $response,
+  ): ResponseInterface
+  {
+    return ApiResponse::json($response, ["status" => "UP"]);
+  }
 }
