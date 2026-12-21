@@ -2,19 +2,18 @@ import { gameContent } from "@glodvaka/content";
 import { advanceGame, executeCommand } from "@glodvaka/engine";
 import { analyticsSink } from "@/analytics/posthog";
 import { auth } from "@/features/auth/firebase";
+import { getDeviceIdentity } from "@/features/cloud-save/device-identity";
 import { createFirebaseCloudSaveApi } from "@/features/cloud-save/firebase-cloud-save-api";
 import { createStartupSyncService } from "@/features/cloud-save/startup-sync-service";
+import { createSyncController } from "@/features/cloud-save/sync-controller";
+import { createSyncService } from "@/features/cloud-save/sync-service";
 import { syncStore } from "@/features/cloud-save/sync-store";
 import { createIndexedDbSaveRepository } from "./persistence/indexed-db-save-repository";
 import { createSaveManager } from "./persistence/save-manager";
 import { createInitialGame } from "./runtime/create-initial-game";
 import { createGameRuntime } from "./runtime/game-runtime";
-import { createSyncService } from "@/features/cloud-save/sync-service";
-import { createSyncController } from "@/features/cloud-save/sync-controller";
-import { getDeviceIdentity } from "@/features/cloud-save/device-identity";
 
-export type GameApplication =
-    ReturnType<typeof createGameApplication>;
+export type GameApplication = ReturnType<typeof createGameApplication>;
 
 export function createGameApplication() {
   const repository = createIndexedDbSaveRepository();
@@ -42,7 +41,6 @@ export function createGameApplication() {
     setStatus: (state) => syncStore.setState(state),
   });
 
-
   const runtime = createGameRuntime({
     now: Date.now,
     advance: advanceGame,
@@ -60,9 +58,7 @@ export function createGameApplication() {
     getCurrentUid: () => {
       const user = auth.currentUser;
 
-      return user?.emailVerified
-          ? user.uid
-          : null;
+      return user?.emailVerified ? user.uid : null;
     },
 
     createApi: (uid) => {

@@ -6,11 +6,11 @@ import posthog from "posthog-js";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { AuthProvider } from "@/features/auth/AuthProvider.tsx";
 import { CelebrationProvider } from "@/features/celebrations/CelebrationProvider";
+import { SyncContext } from "@/features/cloud-save/sync-context";
 import { QuestCompletionNotifications } from "@/features/quests/QuestCompletionNotifications";
 import { GameProvider } from "@/game";
 import type { RuntimeCoordinator } from "@/game/runtime/ownership/runtime-coordinator";
 import { PwaUpdatePrompt } from "@/pwa/PwaUpdatePrompt";
-import { SyncContext } from "@/features/cloud-save/sync-context";
 import { GameRuntimeController } from "./GameRuntimeController";
 import { GameStateGate } from "./GameStateGate";
 import { RuntimeOwnershipGate } from "./RuntimeOwnershipGate";
@@ -33,35 +33,34 @@ export function AppProviders({ coordinator, children }: Props) {
           <CssBaseline />
 
           {ownership.status === "active" ? (
-              <SyncContext.Provider
-                  value={ownership.runtime.synchronization}
+            <SyncContext.Provider value={ownership.runtime.synchronization}>
+              <GameProvider
+                store={ownership.runtime.store}
+                onReset={ownership.runtime.reset}
               >
+                <CelebrationProvider store={ownership.runtime.store}>
+                  <GameRuntimeController runtime={ownership.runtime} />
 
-            <GameProvider
-              store={ownership.runtime.store}
-              onReset={ownership.runtime.reset}
-            >
-              <CelebrationProvider store={ownership.runtime.store}>
-                <GameRuntimeController runtime={ownership.runtime} />
+                  {import.meta.env.PROD && (
+                    <PwaUpdatePrompt
+                      prepareUpdate={ownership.runtime.prepareHandover}
+                    />
+                  )}
 
-                {import.meta.env.PROD && (
-                  <PwaUpdatePrompt
-                    prepareUpdate={ownership.runtime.prepareHandover}
-                  />
-                )}
+                  {ownership.error && (
+                    <Alert severity="error">{ownership.error}</Alert>
+                  )}
 
-                {ownership.error && (
-                  <Alert severity="error">{ownership.error}</Alert>
-                )}
-
-                <GameStateGate onReset={ownership.runtime.reset}>
-                  <QuestCompletionNotifications store={ownership.runtime.store}>
-                    {children}
-                  </QuestCompletionNotifications>
-                </GameStateGate>
-              </CelebrationProvider>
-            </GameProvider>
-              </SyncContext.Provider>
+                  <GameStateGate onReset={ownership.runtime.reset}>
+                    <QuestCompletionNotifications
+                      store={ownership.runtime.store}
+                    >
+                      {children}
+                    </QuestCompletionNotifications>
+                  </GameStateGate>
+                </CelebrationProvider>
+              </GameProvider>
+            </SyncContext.Provider>
           ) : (
             <RuntimeOwnershipGate
               ownership={ownership}

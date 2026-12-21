@@ -1,5 +1,5 @@
+import type { GameApplication } from "@/game/create-game-application.ts";
 import type { RuntimeOwnership } from "./runtime-ownership";
-import type {GameApplication} from "@/game/create-game-application.ts";
 
 const LOCK_NAME = "glodvaka:primary-runtime";
 const TAKEOVER_REQUESTED = "TAKEOVER_REQUESTED";

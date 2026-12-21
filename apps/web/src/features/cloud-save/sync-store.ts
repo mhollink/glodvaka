@@ -16,14 +16,14 @@ export type SyncStatus =
 
 export interface SyncState {
   readonly status: SyncStatus;
-readonly decision: SyncDecision | null;
-    readonly lastSyncedAt: string | null;
+  readonly decision: SyncDecision | null;
+  readonly lastSyncedAt: string | null;
   readonly error: string | null;
 }
 
 export const syncStore = createStore<SyncState>()(() => ({
   status: "idle",
-    decision: null,
+  decision: null,
   lastSyncedAt: null,
   error: null,
 }));

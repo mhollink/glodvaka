@@ -2,11 +2,12 @@ import { useContext } from "react";
 import { SyncContext } from "./sync-context";
 
 export function useSync() {
-    const context = useContext(SyncContext);
+  const context = useContext(SyncContext);
 
-    if (!context) {
-        throw new Error("useSync must be used within SyncContext.");
-    }
+  if (!context) {
+    throw new Error("useSync must be used within SyncContext.");
+  }
 
-    return context;
+  return context;
 }
+``

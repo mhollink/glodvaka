@@ -12,9 +12,7 @@ const DATABASE_NAME = "glodvaka";
 const STORE_NAME = "saves";
 const SAVE_KEY = "primary";
 
-export function createIndexedDbSaveRepository(
-    databaseName = DATABASE_NAME,
-) {
+export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
   let store: ReturnType<typeof createStore> | undefined;
 
   function getStore() {
@@ -25,9 +23,7 @@ export function createIndexedDbSaveRepository(
   async function load(): Promise<unknown> {
     const value = await get<unknown>(SAVE_KEY, getStore());
 
-    return isLocalSaveRecord(value)
-        ? value.game
-        : value;
+    return isLocalSaveRecord(value) ? value.game : value;
   }
 
   async function loadRecord(): Promise<LocalSaveRecord | null> {
@@ -38,74 +34,72 @@ export function createIndexedDbSaveRepository(
 
   async function save(game: GameSave): Promise<void> {
     await update<unknown>(
-        SAVE_KEY,
-        (current) => {
-          if (!isLocalSaveRecord(current)) {
-            return createLocalSaveRecord(game);
-          }
+      SAVE_KEY,
+      (current) => {
+        if (!isLocalSaveRecord(current)) {
+          return createLocalSaveRecord(game);
+        }
 
-          return {
-            ...current,
-            game,
-            generation: current.generation + 1,
-          } satisfies LocalSaveRecord;
-        },
-        getStore(),
+        return {
+          ...current,
+          game,
+          generation: current.generation + 1,
+        } satisfies LocalSaveRecord;
+      },
+      getStore(),
     );
   }
 
   async function acknowledgeSync(
-      snapshot: LocalSaveRecord,
-      metadata: SyncMetadata,
+    snapshot: LocalSaveRecord,
+    metadata: SyncMetadata,
   ): Promise<void> {
     await update<unknown>(
-        SAVE_KEY,
-        (current) => {
-          if (
-              !isLocalSaveRecord(current) ||
-              current.lineageId !== snapshot.lineageId ||
-              current.generation < snapshot.generation ||
-              current.sync?.ownerUid !== snapshot.sync?.ownerUid ||
-              current.sync?.saveId !== snapshot.sync?.saveId ||
-              current.sync?.revision !== snapshot.sync?.revision
-          ) {
-            throw new Error(
-                "Local save changed during synchronization.",
-            );
-          }
+      SAVE_KEY,
+      (current) => {
+        if (
+          !isLocalSaveRecord(current) ||
+          current.lineageId !== snapshot.lineageId ||
+          current.generation < snapshot.generation ||
+          current.sync?.ownerUid !== snapshot.sync?.ownerUid ||
+          current.sync?.saveId !== snapshot.sync?.saveId ||
+          current.sync?.revision !== snapshot.sync?.revision
+        ) {
+          throw new Error("Local save changed during synchronization.");
+        }
 
-          return {
-            ...current,
-            sync: metadata,
-          } satisfies LocalSaveRecord;
-        },
-        getStore(),
+        return {
+          ...current,
+          sync: metadata,
+        } satisfies LocalSaveRecord;
+      },
+      getStore(),
     );
   }
 
   async function replace(
-      expected: LocalSaveRecord | null,
-      replacement: LocalSaveRecord,
+    expected: LocalSaveRecord | null,
+    replacement: LocalSaveRecord,
   ): Promise<void> {
     await update<unknown>(
-        SAVE_KEY,
-        (current) => {
-          const matches = expected
-              ? isLocalSaveRecord(current) &&
-              current.lineageId === expected.lineageId &&
-              current.generation === expected.generation &&
-              current.sync?.revision === expected.sync?.revision &&
-              current.sync?.saveId === expected.sync?.saveId &&
-              current.sync?.ownerUid === expected.sync?.ownerUid
-              : current === undefined;
+      SAVE_KEY,
+      (current) => {
+        const matches = expected
+          ? isLocalSaveRecord(current) &&
+            current.lineageId === expected.lineageId &&
+            current.generation === expected.generation &&
+            current.sync?.revision === expected.sync?.revision &&
+            current.sync?.saveId === expected.sync?.saveId &&
+            current.sync?.ownerUid === expected.sync?.ownerUid
+          : current === undefined;
 
-          if (!matches) {
-            throw new Error("Local save changed before replacement.");
-          }
+        if (!matches) {
+          throw new Error("Local save changed before replacement.");
+        }
 
-          return replacement;
-        },
-        getStore(),
+        return replacement;
+      },
+      getStore(),
     );
   }
 
@@ -122,5 +116,6 @@ export function createIndexedDbSaveRepository(
   return repository;
 }
 
-export type IndexedDbSaveRepository =
-    ReturnType<typeof createIndexedDbSaveRepository>;
+export type IndexedDbSaveRepository = ReturnType<
+  typeof createIndexedDbSaveRepository
+>;
