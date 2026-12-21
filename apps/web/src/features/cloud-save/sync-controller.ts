@@ -27,6 +27,12 @@ export function createSyncController(dependencies: Dependencies) {
     }
   }
 
+  function assertOperationIdentity(): void {
+    if (!operationUid || operationUid !== dependencies.getCurrentUid()) {
+      throw new Error("Authenticated account changed.");
+    }
+  }
+
   function accountChanged(uid: string | null): void {
     queuedUid = null;
     syncStore.setState({
@@ -87,6 +93,7 @@ export function createSyncController(dependencies: Dependencies) {
   }
 
   async function refreshStatus(): Promise<SyncInspection> {
+    assertOperationIdentity();
     const result = await service.inspect();
 
     publish(toSyncState(result));
@@ -98,6 +105,7 @@ export function createSyncController(dependencies: Dependencies) {
     await execute(async () => {
       publish({ status: "checking" });
       await dependencies.flushLocalSave();
+      assertOperationIdentity();
       reviewed = await service.inspect();
       publish(toSyncState(reviewed));
     });
@@ -109,6 +117,7 @@ export function createSyncController(dependencies: Dependencies) {
       publish({ status: "syncing" });
       let result: SyncInspection | undefined;
       const replaced = await dependencies.reloadFromSave(async () => {
+        assertOperationIdentity();
         result = await operation();
         return true;
       });
@@ -126,6 +135,7 @@ export function createSyncController(dependencies: Dependencies) {
     let downloaded: SyncInspection | undefined;
 
     const replaced = await dependencies.reloadFromSave(async () => {
+      assertOperationIdentity();
       const inspection = await service.inspect();
 
       if (!isDownloadDecision(inspection.decision)) {
@@ -171,6 +181,11 @@ export function createSyncController(dependencies: Dependencies) {
 
   return {
     accountChanged,
+    markOffline: (uid: string) => {
+      if (uid === dependencies.getCurrentUid()) {
+        syncStore.setState({ status: "offline" });
+      }
+    },
     automatic,
     review,
     resolve: (reviewed: SyncInspection, choice: ConflictChoice) =>
@@ -189,6 +204,7 @@ export function createSyncController(dependencies: Dependencies) {
     upload: (initial = false) =>
       execute(async () => {
         publish({ status: "syncing" });
+        assertOperationIdentity();
         await service.upload(initial);
         await dependencies.flushLocalSave();
         await refreshStatus();
