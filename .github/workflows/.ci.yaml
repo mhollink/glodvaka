@@ -35,3 +35,7 @@ jobs:
 
       - name: Build application
         run: pnpm build
+
+  validate-api:
+    name: Validate PHP API
+    uses: ./.github/workflows/api-ci.yaml

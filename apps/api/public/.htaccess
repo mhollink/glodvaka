@@ -1,3 +1,6 @@
+# Override the project-root access restriction for the public entry point.
+Require all granted
+
 RewriteEngine On
 
 RewriteCond %{REQUEST_FILENAME} !-f
