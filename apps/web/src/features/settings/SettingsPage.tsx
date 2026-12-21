@@ -5,7 +5,6 @@ import { AnalyticsSettings } from "@/analytics/AnalyticsSettings";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { AccountSettings } from "@/features/auth/components/AccountSettings.tsx";
 import { CelebrationSettings } from "@/features/celebrations/components/CelebrationSettings";
-import { CloudSaveSettings } from "@/features/cloud-save/components/CloudSaveSettings.tsx";
 import { DevelopmentSettings } from "@/features/settings/DevelopmentSettings.tsx";
 
 export function SettingsPage() {
@@ -20,7 +19,6 @@ export function SettingsPage() {
       <Divider />
 
       <AccountSettings />
-      <CloudSaveSettings />
 
       <CelebrationSettings />
       <AnalyticsSettings />
