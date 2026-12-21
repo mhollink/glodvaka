@@ -28,6 +28,10 @@ function setup() {
     createApi: () => ({
       retrieve,
       synchronize: vi.fn(async () => cloud),
+      resolve: vi.fn(async () => cloud),
+      listBackups: vi.fn(async () => []),
+      retrieveBackup: vi.fn(async () => { throw new Error("Not configured"); }),
+      restoreBackup: vi.fn(async () => cloud),
     }),
     getDevice: () => ({ id: "local-device", name: null }),
     flushLocalSave: async () => undefined,

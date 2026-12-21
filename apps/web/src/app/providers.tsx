@@ -6,6 +6,7 @@ import posthog from "posthog-js";
 import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { AuthProvider } from "@/features/auth/AuthProvider.tsx";
 import { CelebrationProvider } from "@/features/celebrations/CelebrationProvider";
+import { ConflictResolution } from "@/features/cloud-save/components/ConflictResolution";
 import { SyncContext } from "@/features/cloud-save/sync-context";
 import { QuestCompletionNotifications } from "@/features/quests/QuestCompletionNotifications";
 import { GameProvider } from "@/game";
@@ -52,6 +53,7 @@ export function AppProviders({ coordinator, children }: Props) {
                   )}
 
                   <GameStateGate onReset={ownership.runtime.reset}>
+                    <ConflictResolution />
                     <QuestCompletionNotifications
                       store={ownership.runtime.store}
                     >

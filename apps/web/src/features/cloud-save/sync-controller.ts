@@ -1,3 +1,4 @@
+import type { ConflictChoice } from "./cloud-save-types";
 import { CloudSaveApiError } from "./cloud-save-api-error";
 import { isDownloadDecision } from "./sync-decision";
 import type { SyncInspection, SyncService } from "./sync-service";
@@ -52,7 +53,41 @@ export function createSyncController(dependencies: Dependencies) {
     syncStore.setState(toSyncState(result));
   }
 
+  async function review(): Promise<SyncInspection | undefined> {
+    let reviewed: SyncInspection | undefined;
+    await execute(async () => {
+      syncStore.setState({ status: "checking" });
+      await dependencies.flushLocalSave();
+      reviewed = await service.inspect();
+      syncStore.setState(toSyncState(reviewed));
+    });
+    return reviewed;
+  }
+
+  async function recover(operation: () => Promise<SyncInspection>): Promise<void> {
+    await execute(async () => {
+      syncStore.setState({ status: "syncing" });
+      let result: SyncInspection | undefined;
+      const replaced = await dependencies.reloadFromSave(async () => {
+        result = await operation();
+        return true;
+      });
+
+      if (replaced && result) {
+        syncStore.setState(toSyncState(result));
+        await refreshStatus();
+      }
+    });
+  }
+
   return {
+    review,
+    resolve: (reviewed: SyncInspection, choice: ConflictChoice) =>
+      recover(() => service.resolve(reviewed, choice)),
+    listBackups: service.listBackups,
+    retrieveBackup: service.retrieveBackup,
+    restoreBackup: (reviewed: SyncInspection, backupId: number) =>
+      recover(() => service.restoreBackup(reviewed, backupId)),
     inspect: () =>
       execute(async () => {
         syncStore.setState({ status: "checking" });

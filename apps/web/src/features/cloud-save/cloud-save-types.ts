@@ -28,3 +28,20 @@ export interface CloudSaveConflict {
   readonly currentSaveId: number | null;
   readonly currentRevision: number | null;
 }
+
+export type ConflictChoice = "local" | "cloud";
+
+export interface CloudBackupMetadata {
+  readonly backupId: number;
+  readonly saveId: number;
+  readonly revision: number | null;
+  readonly schemaVersion: number;
+  readonly deviceId: string | null;
+  readonly deviceName: string | null;
+  readonly reason: string;
+  readonly createdAt: string;
+}
+
+export interface CloudBackup extends CloudBackupMetadata {
+  readonly save: unknown;
+}
