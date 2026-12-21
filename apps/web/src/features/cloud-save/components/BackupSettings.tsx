@@ -7,6 +7,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import { MdHistory } from "react-icons/md";
 import type { CloudBackup, CloudBackupMetadata } from "../cloud-save-types";
 import type { SyncInspection } from "../sync-service";
 import { useSync } from "../use-sync";
@@ -16,6 +17,7 @@ import { SaveSummary } from "./SaveSummary";
 export function BackupSettings() {
   const synchronization = useSync();
   const status = useSyncStore((state) => state.status);
+  const [open, setOpen] = useState(false);
   const [items, setItems] = useState<CloudBackupMetadata[]>();
   const [more, setMore] = useState(false);
   const [preview, setPreview] = useState<{
@@ -40,6 +42,14 @@ export function BackupSettings() {
     } finally {
       setWorking(false);
     }
+  }
+
+  function openBackups() {
+    setItems(undefined);
+    setMore(false);
+    setPreview(undefined);
+    setOpen(true);
+    void load();
   }
 
   async function review(id: number) {
@@ -87,72 +97,122 @@ export function BackupSettings() {
   }
 
   return (
-    <Stack spacing={1}>
-      <Typography variant="h6">Save backups</Typography>
-      {error && <Alert severity="warning">{error}</Alert>}
-      <Button variant="outlined" disabled={busy} onClick={() => void load()}>
-        View save backups
+    <>
+      <Button
+        size="small"
+        variant="outlined"
+        startIcon={<MdHistory />}
+        disabled={busy}
+        onClick={openBackups}
+      >
+        Save backups
       </Button>
-      {items?.length === 0 && <Typography>No backups found.</Typography>}
-      {items?.map((backup) => (
-        <Stack
-          key={backup.backupId}
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-        >
-          <Typography variant="body2">
-            {new Date(backup.createdAt).toLocaleString()} ·{" "}
-            {backup.deviceName ?? "Unknown device"} ·{" "}
-            {backup.reason.replaceAll("_", " ")}
-          </Typography>
-          <Button disabled={busy} onClick={() => void review(backup.backupId)}>
-            Review
-          </Button>
-        </Stack>
-      ))}
-      {more && (
-        <Button
-          disabled={busy}
-          onClick={() => void load(items?.at(-1)?.backupId)}
-        >
-          Load older backups
-        </Button>
-      )}
       <Dialog
-        open={Boolean(preview)}
-        onClose={() => !busy && setPreview(undefined)}
+        open={open}
+        onClose={() => {
+          if (busy) return;
+          if (preview) setPreview(undefined);
+          else setOpen(false);
+        }}
+        aria-labelledby="save-backups-title"
         fullWidth
         maxWidth="sm"
       >
-        <DialogTitle>Restore previous progression</DialogTitle>
-        <DialogContent>
-          {preview && (
-            <SaveSummary
-              title="Backup"
-              device={preview.backup.deviceName ?? "Unknown device"}
-              savedAt={preview.backup.createdAt}
-              save={preview.backup.save}
-            />
+        <DialogTitle id="save-backups-title">
+          {preview ? "Restore previous progression" : "Save backups"}
+        </DialogTitle>
+        <DialogContent dividers>
+          {preview ? (
+            <>
+              <SaveSummary
+                title="Backup"
+                device={preview.backup.deviceName ?? "Unknown device"}
+                savedAt={preview.backup.createdAt}
+                save={preview.backup.save}
+              />
+              <Typography sx={{ mt: 2 }}>
+                Current cloud and independent local progression will be backed
+                up before restoration.
+              </Typography>
+            </>
+          ) : (
+            <Stack spacing={1}>
+              {error && <Alert severity="warning">{error}</Alert>}
+              {working && items === undefined && (
+                <Typography color="textSecondary">
+                  Loading backups...
+                </Typography>
+              )}
+              {items?.length === 0 && (
+                <Typography>No backups found.</Typography>
+              )}
+              {items?.map((backup) => (
+                <Stack
+                  key={backup.backupId}
+                  direction="row"
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                  spacing={1}
+                >
+                  <Stack sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                    <Typography variant="body2">
+                      {new Date(backup.createdAt).toLocaleString()}
+                    </Typography>
+                    <Typography variant="caption" color="textSecondary">
+                      {backup.deviceName ?? "Unknown device"} ·{" "}
+                      {backup.reason.replaceAll("_", " ")}
+                    </Typography>
+                  </Stack>
+                  <Button
+                    size="small"
+                    disabled={busy}
+                    onClick={() => void review(backup.backupId)}
+                  >
+                    Review
+                  </Button>
+                </Stack>
+              ))}
+            </Stack>
           )}
-          <Typography sx={{ mt: 2 }}>
-            Current cloud and independent local progression will be backed up
-            before restoration.
-          </Typography>
         </DialogContent>
         <DialogActions>
-          <Button disabled={busy} onClick={() => setPreview(undefined)}>
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            disabled={busy}
-            onClick={() => void restore()}
-          >
-            Restore backup
-          </Button>
+          {preview ? (
+            <>
+              <Button disabled={busy} onClick={() => setPreview(undefined)}>
+                Cancel
+              </Button>
+              <Button
+                variant="contained"
+                disabled={busy}
+                onClick={() => void restore()}
+              >
+                Restore backup
+              </Button>
+            </>
+          ) : (
+            <>
+              {error && items === undefined && (
+                <Button disabled={busy} onClick={() => void load()}>
+                  Retry
+                </Button>
+              )}
+              {more && (
+                <Button
+                  disabled={busy}
+                  onClick={() => void load(items?.at(-1)?.backupId)}
+                >
+                  Load older backups
+                </Button>
+              )}
+              <Button disabled={busy} onClick={() => setOpen(false)}>
+                Close
+              </Button>
+            </>
+          )}
         </DialogActions>
       </Dialog>
-    </Stack>
+    </>
   );
 }

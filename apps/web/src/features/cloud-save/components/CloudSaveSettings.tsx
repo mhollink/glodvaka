@@ -1,34 +1,31 @@
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
+import type { SxProps, Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import { MdCloudQueue, MdSync } from "react-icons/md";
 import { useAuth } from "@/features/auth/use-auth";
 import { isDownloadDecision } from "../sync-decision";
-import type { SyncStatus } from "../sync-store";
 import { useSync } from "../use-sync";
 import { useSyncStore } from "../use-sync-store";
 import { BackupSettings } from "./BackupSettings";
+import { SyncStatusChip } from "./SyncStatusChip";
 
-const messages: Record<SyncStatus, string> = {
-  idle: "Cloud synchronization has not started.",
-  checking: "Checking cloud progression...",
-  "signed-out": "Cloud synchronization is not active.",
-  offline: "Playing offline. Progression is stored locally.",
-  unlinked: "No cloud save is associated with this account.",
-  "cloud-available": "An existing cloud save is available.",
-  conflict: "Independent local and cloud saves were detected.",
-  pending: "Local changes are waiting to be synchronized.",
-  syncing: "Synchronizing progression...",
-  synced: "Your progression is synchronized.",
-  error: "Cloud synchronization is currently unavailable.",
+const actionAlertSx: SxProps<Theme> = {
+  flexWrap: { xs: "wrap", sm: "nowrap" },
+  "& .MuiAlert-message": { minWidth: 0, flex: 1 },
+  "& .MuiAlert-action": {
+    ml: "auto",
+    pl: { xs: 0, sm: 2 },
+    flexBasis: { xs: "100%", sm: "auto" },
+    justifyContent: "flex-end",
+  },
 };
 
 export function CloudSaveSettings() {
@@ -46,123 +43,155 @@ export function CloudSaveSettings() {
     return null;
   }
 
+  const disabled = busy || !user.emailVerified;
+  const requiresAttention =
+    decision === "initial-upload" ||
+    decision === "conflict" ||
+    decision === "cloud-missing" ||
+    decision === "account-mismatch" ||
+    (decision !== null && isDownloadDecision(decision));
+
   return (
-    <Card variant="outlined">
-      <CardContent>
-        <Stack spacing={2}>
-          <Typography variant="h6">Cloud synchronization</Typography>
-
-          <Alert
-            severity={
-              status === "synced"
-                ? "success"
-                : status === "error" || status === "conflict"
-                  ? "warning"
-                  : "info"
-            }
+    <Stack spacing={1.5}>
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        sx={{
+          alignItems: { xs: "stretch", sm: "center" },
+        }}
+        spacing={1}
+      >
+        <Stack sx={{ flex: 1, minWidth: 0 }} spacing={0.5}>
+          <Stack
+            direction="row"
+            useFlexGap
+            sx={{
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+            spacing={1}
           >
-            {error ?? messages[status]}
-          </Alert>
-
+            <MdCloudQueue size={22} />
+            <Typography variant="subtitle1">Cloud synchronization</Typography>
+            <SyncStatusChip
+              status={status}
+              emailVerified={user.emailVerified}
+            />
+          </Stack>
           {lastSyncedAt && (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               Last synchronized: {new Date(lastSyncedAt).toLocaleString()}
             </Typography>
           )}
-
-          <Button
-            variant="outlined"
-            disabled={busy || !user.emailVerified}
-            onClick={() => void synchronization.inspect()}
-          >
-            Check cloud progression
-          </Button>
-
-          {decision === "initial-upload" && (
-            <>
-              <Alert severity="info">
-                This account does not contain any saved progression. You can
-                associate your current adventure with this account.
-              </Alert>
-
-              <Button
-                variant="contained"
-                disabled={busy || !user.emailVerified}
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      "Associate your current progression with this account?",
-                    )
-                  ) {
-                    void synchronization.upload(true);
-                  }
-                }}
-              >
-                Associate local progression
-              </Button>
-            </>
+          {status === "offline" && (
+            <Typography variant="caption" color="textSecondary">
+              Playing offline. Progression is stored locally.
+            </Typography>
           )}
+        </Stack>
 
-          {decision === "upload" && (
-            <Button
-              variant="contained"
-              disabled={busy || !user.emailVerified}
-              onClick={() => void synchronization.upload()}
-            >
-              Synchronize now
-            </Button>
-          )}
-
-          {decision && isDownloadDecision(decision) && (
-            <>
-              <Alert severity="info">
-                A cloud save is available for this account. You can continue
-                your adventure using that progression.
-              </Alert>
-
-              <Button
-                variant="contained"
-                disabled={busy || !user.emailVerified}
-                onClick={() => void synchronization.download()}
-              >
-                Continue cloud progression
-              </Button>
-            </>
-          )}
-
-          {decision === "cloud-missing" && (
-            <Alert severity="warning">
-              The cloud save associated with your local progression could not be
-              found. Your local progression remains available.
-            </Alert>
-          )}
-
-          {decision === "conflict" && (
-            <Alert severity="warning">
-              Both this device and your account contain progression. Neither
-              save has been overwritten.
-            </Alert>
-          )}
-
-          {decision === "account-mismatch" && (
-            <AccountMismatchWarning
-              key={user.uid}
-              uid={user.uid}
-              disabled={busy || !user.emailVerified || status === "offline"}
-            />
-          )}
-
+        <Stack
+          direction="row"
+          useFlexGap
+          spacing={1}
+          sx={{
+            flexWrap: "wrap",
+            justifyContent: "flex-end",
+          }}
+        >
           {user.emailVerified && decision !== "account-mismatch" && (
             <BackupSettings key={user.uid} />
           )}
-
-          <Typography variant="caption" color="text.secondary">
-            Your local progression remains available without an internet
-            connection.
-          </Typography>
+          <Button
+            size="small"
+            variant="outlined"
+            startIcon={<MdSync />}
+            disabled={disabled}
+            onClick={() =>
+              void (requiresAttention
+                ? synchronization.inspect()
+                : synchronization.automatic(user.uid))
+            }
+          >
+            {requiresAttention ? "Check cloud progression" : "Sync now"}
+          </Button>
         </Stack>
-      </CardContent>
-    </Card>
+      </Stack>
+
+      {(error || status === "error") && (
+        <Alert severity="warning">
+          {error ?? "Cloud synchronization is currently unavailable."}
+        </Alert>
+      )}
+
+      {decision === "initial-upload" && (
+        <Alert
+          severity="info"
+          action={
+            <Button
+              size="small"
+              color="inherit"
+              disabled={disabled}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    "Associate your current progression with this account?",
+                  )
+                ) {
+                  void synchronization.upload(true);
+                }
+              }}
+            >
+              Associate local progression
+            </Button>
+          }
+          sx={actionAlertSx}
+        >
+          This account does not contain any saved progression. You can associate
+          your current adventure with this account.
+        </Alert>
+      )}
+
+      {decision && isDownloadDecision(decision) && (
+        <Alert
+          severity="info"
+          action={
+            <Button
+              size="small"
+              color="inherit"
+              disabled={disabled}
+              onClick={() => void synchronization.download()}
+            >
+              Continue cloud progression
+            </Button>
+          }
+          sx={actionAlertSx}
+        >
+          A cloud save is available for this account.
+        </Alert>
+      )}
+
+      {decision === "cloud-missing" && (
+        <Alert severity="warning">
+          The cloud save associated with your local progression could not be
+          found. Your local progression remains available.
+        </Alert>
+      )}
+
+      {decision === "conflict" && (
+        <Alert severity="warning">
+          Both this device and your account contain progression. Neither save
+          has been overwritten.
+        </Alert>
+      )}
+
+      {decision === "account-mismatch" && (
+        <AccountMismatchWarning
+          key={user.uid}
+          uid={user.uid}
+          disabled={disabled || status === "offline"}
+        />
+      )}
+    </Stack>
   );
 }
 
