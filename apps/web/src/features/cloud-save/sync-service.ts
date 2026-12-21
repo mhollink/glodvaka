@@ -1,4 +1,5 @@
 import type { IndexedDbSaveRepository } from "@/game/persistence/indexed-db-save-repository";
+import type { LocalSaveRecord } from "@/game/persistence/local-save-record";
 import type { CloudSaveApi } from "./cloud-save-api";
 import type { CloudSave } from "./cloud-save-types";
 import type { DeviceIdentity } from "./device-identity";
@@ -17,6 +18,8 @@ interface Dependencies {
 }
 
 export interface SyncInspection {
+  readonly uid: string;
+  readonly local: LocalSaveRecord | null;
   readonly decision: SyncDecision;
   readonly cloud: CloudSave | null;
 }
@@ -40,19 +43,25 @@ export function createSyncService(dependencies: Dependencies) {
     }
   }
 
-  async function inspect(): Promise<SyncInspection> {
+  async function inspect(
+    signal = AbortSignal.timeout(10_000),
+  ): Promise<SyncInspection> {
     const uid = requireUid();
     const api = dependencies.createApi(uid);
 
-    const cloud = await api.retrieve(AbortSignal.timeout(10_000));
+    const cloud = await api.retrieve(signal);
 
+    signal.throwIfAborted();
     assertIdentity(uid);
 
     const local = await dependencies.repository.loadRecord();
 
+    signal.throwIfAborted();
     assertIdentity(uid);
 
     return {
+      uid,
+      local,
       decision: determineSyncDecision(uid, local, cloud),
       cloud,
     };

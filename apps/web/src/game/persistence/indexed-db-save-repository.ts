@@ -40,6 +40,10 @@ export function createIndexedDbSaveRepository(databaseName = DATABASE_NAME) {
           return createLocalSaveRecord(game);
         }
 
+        if (JSON.stringify(current.game) === JSON.stringify(game)) {
+          return current;
+        }
+
         return {
           ...current,
           game,

@@ -61,3 +61,7 @@ export function determineSyncDecision(
 
   return "up-to-date";
 }
+
+export function isDownloadDecision(decision: SyncDecision): boolean {
+  return decision === "initial-download" || decision === "download";
+}
