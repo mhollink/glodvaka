@@ -100,6 +100,8 @@ export function createGameApplication() {
 
   const synchronization = createSyncController({
     service: syncService,
+    getCurrentUid,
+    isOnline: () => navigator.onLine,
     flushLocalSave,
     reloadFromSave: runtime.reloadFromSave,
   });

@@ -7,6 +7,7 @@ import { type PropsWithChildren, useSyncExternalStore } from "react";
 import { AuthProvider } from "@/features/auth/AuthProvider.tsx";
 import { CelebrationProvider } from "@/features/celebrations/CelebrationProvider";
 import { ConflictResolution } from "@/features/cloud-save/components/ConflictResolution";
+import { SyncLifecycleController } from "@/features/cloud-save/components/SyncLifecycleController";
 import { SyncContext } from "@/features/cloud-save/sync-context";
 import { QuestCompletionNotifications } from "@/features/quests/QuestCompletionNotifications";
 import { GameProvider } from "@/game";
@@ -41,6 +42,7 @@ export function AppProviders({ coordinator, children }: Props) {
               >
                 <CelebrationProvider store={ownership.runtime.store}>
                   <GameRuntimeController runtime={ownership.runtime} />
+                  <SyncLifecycleController runtime={ownership.runtime} />
 
                   {import.meta.env.PROD && (
                     <PwaUpdatePrompt
