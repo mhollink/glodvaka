@@ -9,6 +9,7 @@ import { isDownloadDecision } from "../sync-decision";
 import type { SyncStatus } from "../sync-store";
 import { useSync } from "../use-sync";
 import { useSyncStore } from "../use-sync-store";
+import { BackupSettings } from "./BackupSettings";
 
 const messages: Record<SyncStatus, string> = {
   idle: "Cloud synchronization has not started.",
@@ -143,6 +144,8 @@ export function CloudSaveSettings() {
               Synchronization has been disabled.
             </Alert>
           )}
+
+          {user.emailVerified && decision !== "account-mismatch" && <BackupSettings key={user.uid} />}
 
           <Typography variant="caption" color="text.secondary">
             Your local progression remains available without an internet

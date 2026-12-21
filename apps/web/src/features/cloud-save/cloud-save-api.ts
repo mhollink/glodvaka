@@ -1,8 +1,11 @@
 import { CloudSaveApiError } from "./cloud-save-api-error";
 import type {
+  CloudBackup,
+  CloudBackupMetadata,
   CloudSave,
   CloudSaveMetadata,
   CloudSaveUpdate,
+  ConflictChoice,
 } from "./cloud-save-types";
 
 interface Dependencies {
@@ -15,13 +18,14 @@ export function createCloudSaveApi(dependencies: Dependencies) {
   const baseUrl = dependencies.baseUrl.replace(/\/+$/, "");
 
   async function request(
-    method: "GET" | "PUT",
+    method: "GET" | "PUT" | "POST",
     body?: CloudSaveUpdate,
     signal?: AbortSignal,
+    path = "/save",
   ): Promise<Response> {
     const token = await dependencies.getIdToken();
 
-    return dependencies.fetch(`${baseUrl}/save`, {
+    return dependencies.fetch(`${baseUrl}${path}`, {
       method,
       signal,
       cache: "no-store",
@@ -76,9 +80,55 @@ export function createCloudSaveApi(dependencies: Dependencies) {
     return parseMetadata(await readResponse(response));
   }
 
+  async function resolve(
+    choice: ConflictChoice,
+    update: CloudSaveUpdate,
+    signal?: AbortSignal,
+  ): Promise<CloudSave> {
+    return parseCloudSave(await readResponse(
+      await request("POST", update, signal, `/save/resolve?choice=${choice}`),
+    ));
+  }
+
+  async function listBackups(
+    beforeId?: number,
+    signal?: AbortSignal,
+  ): Promise<CloudBackupMetadata[]> {
+    const path = beforeId ? `/backups?beforeId=${beforeId}` : "/backups";
+    const body = await readResponse(await request("GET", undefined, signal, path));
+
+    if (!Array.isArray(body)) throw new Error("Invalid backup list.");
+    return body.map(parseBackupMetadata);
+  }
+
+  async function retrieveBackup(id: number, signal?: AbortSignal): Promise<CloudBackup> {
+    const body = await readResponse(
+      await request("GET", undefined, signal, `/backups/${id}`),
+    );
+
+    if (!isRecord(body) || !isRecord(body.save)) {
+      throw new Error("Invalid backup response.");
+    }
+    return { ...parseBackupMetadata(body), save: body.save };
+  }
+
+  async function restoreBackup(
+    id: number,
+    update: CloudSaveUpdate,
+    signal?: AbortSignal,
+  ): Promise<CloudSave> {
+    return parseCloudSave(await readResponse(
+      await request("POST", update, signal, `/backups/${id}/restore`),
+    ));
+  }
+
   return {
     retrieve,
     synchronize,
+    resolve,
+    listBackups,
+    retrieveBackup,
+    restoreBackup,
   };
 }
 
@@ -125,6 +175,32 @@ function parseCloudSave(value: unknown): CloudSave {
   return {
     ...metadata,
     save: value.save,
+  };
+}
+
+function parseBackupMetadata(value: unknown): CloudBackupMetadata {
+  if (
+    !isRecord(value) ||
+    !isPositiveInteger(value.backupId) ||
+    !isPositiveInteger(value.saveId) ||
+    (value.revision !== null && !isPositiveInteger(value.revision)) ||
+    !isPositiveInteger(value.schemaVersion) ||
+    (value.deviceId !== null && typeof value.deviceId !== "string") ||
+    (value.deviceName !== null && typeof value.deviceName !== "string") ||
+    typeof value.reason !== "string" ||
+    typeof value.createdAt !== "string"
+  ) {
+    throw new Error("Invalid backup metadata.");
+  }
+  return {
+    backupId: value.backupId,
+    saveId: value.saveId,
+    revision: value.revision,
+    schemaVersion: value.schemaVersion,
+    deviceId: value.deviceId,
+    deviceName: value.deviceName,
+    reason: value.reason,
+    createdAt: value.createdAt,
   };
 }
 

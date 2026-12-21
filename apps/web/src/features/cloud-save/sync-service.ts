@@ -5,7 +5,7 @@ import {
   type LocalSaveRecord,
 } from "@/game/persistence/local-save-record";
 import type { CloudSaveApi } from "./cloud-save-api";
-import type { CloudSave } from "./cloud-save-types";
+import type { CloudBackup, CloudSave, CloudSaveUpdate, ConflictChoice } from "./cloud-save-types";
 import type { DeviceIdentity } from "./device-identity";
 import {
   determineSyncDecision,
@@ -164,33 +164,141 @@ export function createSyncService(dependencies: Dependencies) {
         throw new Error(`Download is not permitted: ${decision}`);
       }
 
-      const game = dependencies.validateCloudSave(cloud);
-      const record = createLocalSaveRecord(game);
-      const replacement: LocalSaveRecord = {
-        ...record,
-        // A reconciled snapshot must remain dirty until uploaded.
-        generation: game === cloud.save ? 1 : 2,
-        sync: {
-          ownerUid: uid,
-          saveId: cloud.saveId,
-          revision: cloud.revision,
-          syncedGeneration: 1,
-          lastSyncedAt: cloud.updatedAt,
-        },
-      };
+      return await install(uid, local, cloud);
+    } finally {
+      pending = false;
+    }
+  }
 
-      assertIdentity(uid);
+  async function install(
+    uid: string,
+    local: LocalSaveRecord | null,
+    cloud: CloudSave,
+  ): Promise<SyncInspection> {
+    const game = dependencies.validateCloudSave(cloud);
+    const record = createLocalSaveRecord(game);
+    const replacement: LocalSaveRecord = {
+      ...record,
+      // A reconciled snapshot must remain dirty until uploaded.
+      generation: game === cloud.save ? 1 : 2,
+      sync: {
+        ownerUid: uid,
+        saveId: cloud.saveId,
+        revision: cloud.revision,
+        syncedGeneration: 1,
+        lastSyncedAt: cloud.updatedAt,
+      },
+    };
 
-      await dependencies.repository.replace(local, replacement, () =>
-        assertIdentity(uid),
+    assertIdentity(uid);
+
+    await dependencies.repository.replace(local, replacement, () =>
+      assertIdentity(uid),
+    );
+
+    return {
+      uid,
+      local: replacement,
+      cloud,
+      decision: determineSyncDecision(uid, replacement, cloud),
+    };
+  }
+
+  function requireReviewedSave(
+    reviewed: SyncInspection,
+    current: SyncInspection,
+  ): { local: LocalSaveRecord; cloud: CloudSave } {
+    const { local, cloud } = current;
+    if (
+      !reviewed.local || !reviewed.cloud || !local || !cloud ||
+      reviewed.uid !== current.uid ||
+      reviewed.local.lineageId !== local.lineageId ||
+      reviewed.local.game.id !== local.game.id ||
+      reviewed.cloud.saveId !== cloud.saveId ||
+      reviewed.cloud.revision !== cloud.revision ||
+      current.decision === "account-mismatch"
+    ) {
+      throw new Error("Progression changed. Review the saves again.");
+    }
+    return { local, cloud };
+  }
+
+  function recoveryUpdate(local: LocalSaveRecord, cloud: CloudSave): CloudSaveUpdate {
+    const device = dependencies.getDevice();
+    return {
+      saveId: cloud.saveId,
+      baseRevision: cloud.revision,
+      schemaVersion: local.game.schemaVersion,
+      deviceId: device.id,
+      deviceName: device.name,
+      save: local.game,
+    };
+  }
+
+  async function resolve(
+    reviewed: SyncInspection,
+    choice: ConflictChoice,
+  ): Promise<SyncInspection> {
+    if (pending) throw new Error("Synchronization already in progress.");
+    pending = true;
+    try {
+      const current = await inspect();
+      const { local, cloud } = requireReviewedSave(reviewed, current);
+      if (current.decision !== "conflict") {
+        throw new Error("A conflict is no longer present.");
+      }
+      if (choice === "cloud") dependencies.validateCloudSave(cloud);
+      assertIdentity(current.uid);
+      const selected = await dependencies.createApi(current.uid).resolve(
+        choice, recoveryUpdate(local, cloud), AbortSignal.timeout(15_000),
       );
+      return await install(current.uid, local, selected);
+    } finally {
+      pending = false;
+    }
+  }
 
-      return {
-        uid,
-        local: replacement,
-        cloud,
-        decision: determineSyncDecision(uid, replacement, cloud),
-      };
+  async function listBackups(beforeId?: number) {
+    const uid = requireUid();
+    const result = await dependencies.createApi(uid).listBackups(
+      beforeId, AbortSignal.timeout(10_000),
+    );
+    assertIdentity(uid);
+    return result;
+  }
+
+  async function retrieveBackup(id: number): Promise<CloudBackup> {
+    const uid = requireUid();
+    const backup = await dependencies.createApi(uid).retrieveBackup(
+      id, AbortSignal.timeout(10_000),
+    );
+    assertIdentity(uid);
+    return backup;
+  }
+
+  async function restoreBackup(
+    reviewed: SyncInspection,
+    backupId: number,
+  ): Promise<SyncInspection> {
+    if (pending) throw new Error("Synchronization already in progress.");
+    pending = true;
+    try {
+      const current = await inspect();
+      const { local, cloud } = requireReviewedSave(reviewed, current);
+      const api = dependencies.createApi(current.uid);
+      const backup = await api.retrieveBackup(backupId, AbortSignal.timeout(10_000));
+      if (backup.saveId !== cloud.saveId) throw new Error("Backup belongs to another save.");
+      // Validate before asking the backend to overwrite anything.
+      dependencies.validateCloudSave({
+        ...cloud,
+        schemaVersion: backup.schemaVersion,
+        save: backup.save,
+      });
+      assertIdentity(current.uid);
+      const selected = await api.restoreBackup(
+        backupId, recoveryUpdate(local, cloud), AbortSignal.timeout(15_000),
+      );
+      return await install(current.uid, local, selected);
     } finally {
       pending = false;
     }
@@ -200,6 +308,10 @@ export function createSyncService(dependencies: Dependencies) {
     inspect,
     upload,
     download,
+    resolve,
+    listBackups,
+    retrieveBackup,
+    restoreBackup,
   };
 }
 
