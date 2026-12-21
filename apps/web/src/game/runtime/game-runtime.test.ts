@@ -340,3 +340,100 @@ describe("Game runtime persistence", () => {
     await expect(saveManager.load()).resolves.toEqual(previous);
   });
 });
+
+describe("Game runtime save replacement", () => {
+  it("pauses simulation and writes during restoration", async () => {
+    const { runtime, store, repository, saveManager, advance, now } = setup(
+      createTestGame(),
+    );
+
+    await runtime.initialize();
+    advance.mockClear();
+    const save = vi.spyOn(saveManager, "save");
+
+    const restored = {
+      ...createTestGame(),
+      id: "restored-save",
+      lastSimulatedAt: TEST_TIMESTAMP + 30_000,
+    };
+
+    await expect(
+      runtime.reloadFromSave(async () => {
+        const calls = save.mock.calls.length;
+        runtime.tick();
+        await runtime.save();
+
+        expect(advance).not.toHaveBeenCalled();
+        expect(save).toHaveBeenCalledTimes(calls);
+
+        await repository.save(restored);
+        return true;
+      }),
+    ).resolves.toBe(true);
+
+    expect(advance).toHaveBeenCalledExactlyOnceWith(restored, now());
+    expect(store.getState().game?.id).toBe("restored-save");
+    expect(await repository.load()).toEqual(store.getState().game);
+  });
+
+  it("resumes the existing game if replacement is refused", async () => {
+    const { runtime, store, advance, now } = setup(createTestGame());
+    await runtime.initialize();
+
+    const game = store.getState().game;
+
+    await expect(runtime.reloadFromSave(async () => false)).resolves.toBe(
+      false,
+    );
+    expect(store.getState().game).toEqual(game);
+
+    advance.mockClear();
+    now.mockReturnValue(TEST_TIMESTAMP + 120_000);
+    runtime.tick();
+
+    expect(advance).toHaveBeenCalledTimes(1);
+  });
+
+  it("continues playing the existing game if replacement fails", async () => {
+    const { runtime, store, advance, now } = setup(createTestGame());
+    await runtime.initialize();
+    const game = store.getState().game;
+
+    await expect(
+      runtime.reloadFromSave(async () => {
+        throw new Error("Download failed");
+      }),
+    ).rejects.toThrow("Download failed");
+
+    expect(store.getState().game).toEqual(game);
+
+    advance.mockClear();
+    now.mockReturnValue(TEST_TIMESTAMP + 120_000);
+    runtime.tick();
+
+    expect(advance).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks stale writes when restored data cannot load", async () => {
+    const { runtime, store, repository, saveManager } = setup(createTestGame());
+    await runtime.initialize();
+
+    const invalid = { ...createTestGame(), id: "" };
+
+    await expect(
+      runtime.reloadFromSave(async () => {
+        await repository.save(invalid);
+        return true;
+      }),
+    ).rejects.toThrow("Unable to initialize the restored game.");
+
+    expect(store.getState().status).toBe("error");
+
+    const save = vi.spyOn(saveManager, "save");
+    runtime.tick();
+    await runtime.save();
+
+    expect(save).not.toHaveBeenCalled();
+    expect(await repository.load()).toEqual(invalid);
+  });
+});
