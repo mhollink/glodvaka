@@ -11,7 +11,13 @@ export function createSyncLifecycle(dependencies: Dependencies) {
   let running = false;
 
   async function trigger(): Promise<void> {
-    if (stopped || running || !dependencies.isVisible() || !dependencies.isOnline()) return;
+    if (
+      stopped ||
+      running ||
+      !dependencies.isVisible() ||
+      !dependencies.isOnline()
+    )
+      return;
 
     running = true;
     try {

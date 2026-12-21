@@ -85,9 +85,11 @@ export function createCloudSaveApi(dependencies: Dependencies) {
     update: CloudSaveUpdate,
     signal?: AbortSignal,
   ): Promise<CloudSave> {
-    return parseCloudSave(await readResponse(
-      await request("POST", update, signal, `/save/resolve?choice=${choice}`),
-    ));
+    return parseCloudSave(
+      await readResponse(
+        await request("POST", update, signal, `/save/resolve?choice=${choice}`),
+      ),
+    );
   }
 
   async function listBackups(
@@ -95,13 +97,18 @@ export function createCloudSaveApi(dependencies: Dependencies) {
     signal?: AbortSignal,
   ): Promise<CloudBackupMetadata[]> {
     const path = beforeId ? `/backups?beforeId=${beforeId}` : "/backups";
-    const body = await readResponse(await request("GET", undefined, signal, path));
+    const body = await readResponse(
+      await request("GET", undefined, signal, path),
+    );
 
     if (!Array.isArray(body)) throw new Error("Invalid backup list.");
     return body.map(parseBackupMetadata);
   }
 
-  async function retrieveBackup(id: number, signal?: AbortSignal): Promise<CloudBackup> {
+  async function retrieveBackup(
+    id: number,
+    signal?: AbortSignal,
+  ): Promise<CloudBackup> {
     const body = await readResponse(
       await request("GET", undefined, signal, `/backups/${id}`),
     );
@@ -117,9 +124,11 @@ export function createCloudSaveApi(dependencies: Dependencies) {
     update: CloudSaveUpdate,
     signal?: AbortSignal,
   ): Promise<CloudSave> {
-    return parseCloudSave(await readResponse(
-      await request("POST", update, signal, `/backups/${id}/restore`),
-    ));
+    return parseCloudSave(
+      await readResponse(
+        await request("POST", update, signal, `/backups/${id}/restore`),
+      ),
+    );
   }
 
   return {

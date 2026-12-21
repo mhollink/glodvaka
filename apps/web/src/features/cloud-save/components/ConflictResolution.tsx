@@ -46,7 +46,12 @@ function ConflictPrompt() {
 
   async function resolve(choice: ConflictChoice) {
     if (!reviewed) return;
-    if (!window.confirm(`Continue with the ${choice} save? The discarded save will be backed up.`)) return;
+    if (
+      !window.confirm(
+        `Continue with the ${choice} save? The discarded save will be backed up.`,
+      )
+    )
+      return;
     setWorking(true);
     try {
       await synchronization.resolve(reviewed, choice);
@@ -60,35 +65,70 @@ function ConflictPrompt() {
 
   return (
     <>
-      <Alert severity="warning" action={
-        <Button color="inherit" disabled={busy} onClick={() => void review()}>
-          Compare saves
-        </Button>
-      }>
-        {error ?? "Independent saves detected. Cloud synchronization is paused."}
+      <Alert
+        severity="warning"
+        action={
+          <Button color="inherit" disabled={busy} onClick={() => void review()}>
+            Compare saves
+          </Button>
+        }
+      >
+        {error ??
+          "Independent saves detected. Cloud synchronization is paused."}
       </Alert>
-      <Dialog open={Boolean(reviewed)} onClose={() => !busy && setReviewed(undefined)} fullWidth maxWidth="md">
+      <Dialog
+        open={Boolean(reviewed)}
+        onClose={() => !busy && setReviewed(undefined)}
+        fullWidth
+        maxWidth="md"
+      >
         <DialogTitle>Choose your progression</DialogTitle>
         <DialogContent>
           {reviewed?.local && reviewed.cloud && (
             <Stack spacing={2}>
               <Typography>
-                Choose one save to continue. Changes on this device since this preview are included if you keep it.
-                The other save will be backed up.
+                Choose one save to continue. Changes on this device since this
+                preview are included if you keep it. The other save will be
+                backed up.
               </Typography>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                <SaveSummary title="Local save" device="This device" save={reviewed.local.game} />
-                <SaveSummary title="Cloud save" device={reviewed.cloud.deviceName ?? "Cloud device"} save={reviewed.cloud.save} savedAt={reviewed.cloud.updatedAt} />
+                <SaveSummary
+                  title="Local save"
+                  device="This device"
+                  save={reviewed.local.game}
+                />
+                <SaveSummary
+                  title="Cloud save"
+                  device={reviewed.cloud.deviceName ?? "Cloud device"}
+                  save={reviewed.cloud.save}
+                  savedAt={reviewed.cloud.updatedAt}
+                />
               </Stack>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                <Button variant="outlined" disabled={busy} onClick={() => void resolve("local")} fullWidth>Continue local save</Button>
-                <Button variant="contained" disabled={busy} onClick={() => void resolve("cloud")} fullWidth>Continue cloud save</Button>
+                <Button
+                  variant="outlined"
+                  disabled={busy}
+                  onClick={() => void resolve("local")}
+                  fullWidth
+                >
+                  Continue local save
+                </Button>
+                <Button
+                  variant="contained"
+                  disabled={busy}
+                  onClick={() => void resolve("cloud")}
+                  fullWidth
+                >
+                  Continue cloud save
+                </Button>
               </Stack>
             </Stack>
           )}
         </DialogContent>
         <DialogActions>
-          <Button disabled={busy} onClick={() => setReviewed(undefined)}>Decide later</Button>
+          <Button disabled={busy} onClick={() => setReviewed(undefined)}>
+            Decide later
+          </Button>
         </DialogActions>
       </Dialog>
     </>

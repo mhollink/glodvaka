@@ -145,7 +145,9 @@ export function CloudSaveSettings() {
             </Alert>
           )}
 
-          {user.emailVerified && decision !== "account-mismatch" && <BackupSettings key={user.uid} />}
+          {user.emailVerified && decision !== "account-mismatch" && (
+            <BackupSettings key={user.uid} />
+          )}
 
           <Typography variant="caption" color="text.secondary">
             Your local progression remains available without an internet
