@@ -13,6 +13,7 @@ export const steelPickaxe = {
     kind: "tool",
     slot: "tool",
     skillId: "mining",
+    toolType: "pickaxe",
     tier: 3,
     requirements: [{ skillId: "mining", level: 30 }],
   },

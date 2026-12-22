@@ -54,8 +54,7 @@ export const theFirstHearth = {
       title: "Preparing bread for the village",
       objectiveIds: ["gather-wheat", "mill-flour", "bake-bread"],
       guidance:
-        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. " +
-        "Bread requires Cooking level 3, so you may need to mill some extra flour first.",
+        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. ",
     },
     {
       id: "feed-the-hearth",
@@ -63,9 +62,13 @@ export const theFirstHearth = {
       objectiveIds: ["deliver-bread"],
     },
   ],
-  journal: ["Bring 30 bread to Astrid in Eldenvik."],
+  journal: [
+    "Bring 30 bread to Astrid in Eldenvik.",
+    "Bring 30 bread to Astrid in Eldenvik.",
+    "Bring 30 bread to Astrid in Eldenvik.",
+  ],
   rewards: {
-    coins: 1_400,
-    experience: [{ skillId: "cooking", amount: 375 }],
+    coins: 1_000,
+    experience: [{ skillId: "cooking", amount: 200 }],
   },
 } satisfies QuestDefinition;

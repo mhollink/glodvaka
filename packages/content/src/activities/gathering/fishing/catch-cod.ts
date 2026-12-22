@@ -8,6 +8,7 @@ export const catchCod = {
   durationMs: 24_000,
   experiencePerAction: 30,
   requirements: [{ skillId: "fishing", level: 30 }],
+  requiredTool: "fishing-rod",
   rewards: {
     kind: "fixed",
     drops: [{ itemId: "raw-cod", quantity: 1 }],

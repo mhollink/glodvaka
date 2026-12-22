@@ -13,6 +13,7 @@ export const frostsilverPickaxe = {
     kind: "tool",
     slot: "tool",
     skillId: "mining",
+    toolType: "pickaxe",
     tier: 6,
     requirements: [{ skillId: "mining", level: 60 }],
   },

@@ -7,7 +7,7 @@ import { bodil } from "./bodil/npc";
 import { brynja } from "./brynja/npc";
 import { dagny } from "./dagny/npc";
 import { edda } from "./edda/npc";
-import { eirik } from "./eirik/npc";
+import { eirikr } from "./eirik/npc";
 import { embla } from "./embla/npc";
 import { gorm } from "./gorm/npc";
 import { haldor } from "./haldor/npc";
@@ -30,7 +30,7 @@ export const goldvaleNpcs = [
   astrid,
   torsten,
   sigrid,
-  eirik,
+  eirikr,
   vidar,
   haldor,
   ragnar,

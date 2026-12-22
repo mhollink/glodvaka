@@ -8,6 +8,7 @@ export const chopWillow = {
   durationMs: 16_000,
   experiencePerAction: 20,
   requirements: [{ skillId: "woodcutting", level: 30 }],
+  requiredTool: "hatchet",
   rewards: {
     kind: "all",
     rewards: [

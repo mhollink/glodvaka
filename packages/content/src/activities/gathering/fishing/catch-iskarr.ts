@@ -8,6 +8,7 @@ export const catchIskarr = {
   durationMs: 45_000,
   experiencePerAction: 120,
   requirements: [{ skillId: "fishing", level: 60 }],
+  requiredTool: "fishing-rod",
   rewards: {
     kind: "fixed",
     drops: [{ itemId: "raw-iskarr", quantity: 1 }],

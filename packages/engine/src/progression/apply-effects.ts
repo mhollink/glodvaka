@@ -12,6 +12,8 @@ export function applyEffect(
   switch (effect.kind) {
     case "start-quest":
       return startQuest(state, effect.questId, context);
+    case "give-item":
+      return state; // TODO: IMPLEMENTED ITEM GIFTING
     case "complete-objective":
       return completeQuestObjective(
         state,

@@ -13,6 +13,7 @@ export const steelHatchet = {
     kind: "tool",
     slot: "tool",
     skillId: "woodcutting",
+    toolType: "hatchet",
     tier: 3,
     requirements: [{ skillId: "woodcutting", level: 30 }],
   },

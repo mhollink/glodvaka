@@ -34,7 +34,7 @@ export function ActivityList({ entries, source = "unknown" }: Props) {
   const skills = useGameStore(selectSkills);
   const character = useGameStore(selectCharacter);
   const bank = useGameStore(selectBank);
-  const [hideMissingMaterials, setHideMissingMaterials] = useState(false);
+  const [hideMissingMaterials, setHideMissingMaterials] = useState(true);
 
   const activeActivityId = useGameStore((state) => {
     const activity = state.game?.activeActivity;
