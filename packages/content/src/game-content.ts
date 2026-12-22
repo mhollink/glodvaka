@@ -24,7 +24,7 @@ import type { GameContent } from "./types";
 import { locations, regions, routes, sites } from "./world";
 
 export const gameContent = buildGameContent({
-  version: "0.2.0",
+  version: "0.9.0",
   respawnLocationId: "eldenvik",
   items,
   lootTables,

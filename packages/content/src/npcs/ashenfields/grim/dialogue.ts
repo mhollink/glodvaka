@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { fishBeneathTheCinders } from "../../../quests/fish-beneath-the-cinders";
+import { fishBeneathTheCinders } from "../../../quests/__archived/fish-beneath-the-cinders";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const grimDialogue = {

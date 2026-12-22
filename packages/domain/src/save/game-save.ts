@@ -9,7 +9,7 @@ import {
 } from "../shared/validation";
 import type { TravelSession } from "../world/travel-session";
 
-export const SAVE_SCHEMA_VERSION = 1 as const;
+export const SAVE_SCHEMA_VERSION = 2 as const;
 
 export interface GameSave {
   readonly schemaVersion: typeof SAVE_SCHEMA_VERSION;

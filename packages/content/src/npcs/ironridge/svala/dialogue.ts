@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { grainOfTheMountain } from "../../../quests/grain-of-the-mountain";
+import { grainOfTheMountain } from "../../../quests/__archived/grain-of-the-mountain";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const svalaDialogue = {

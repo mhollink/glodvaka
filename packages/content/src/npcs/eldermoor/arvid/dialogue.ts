@@ -1,6 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { woodOlderThanMemory } from "../../../quests/__archived/wood-older-than-memory";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
-import { woodOlderThanMemory } from "../../../quests/wood-older-than-memory";
 
 export const arvidDialogue = {
   entryNodeId: "greeting",

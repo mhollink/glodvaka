@@ -1,6 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aFishermansTale } from "../../../quests/a-fishermans-tale";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import { aFishermansTale } from "../../../quests/tutorials/005-a-fishermans-tale";
 
 export const leifDialogue = {
   entryNodeId: "greeting",
