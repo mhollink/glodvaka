@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aMastersMeasure } from "../../../quests/a-masters-measure";
+import { aMastersMeasure } from "../../../quests/__archived/a-masters-measure";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const gunnarDialogue = {

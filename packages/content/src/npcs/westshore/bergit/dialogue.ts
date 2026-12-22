@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aKnotAcrossTheSea } from "../../../quests/a-knot-across-the-sea";
+import { aKnotAcrossTheSea } from "../../../quests/__archived/a-knot-across-the-sea";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const bergitDialogue = {

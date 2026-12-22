@@ -1,9 +1,8 @@
 import type { GameContent } from "@glodvaka/content";
+import { type GameSave, SAVE_SCHEMA_VERSION } from "@glodvaka/domain";
 import { isActivityAvailableAtNode } from "@glodvaka/engine";
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+import { isRecord } from "@/game/persistence/is-record.ts";
+import { migrateGameSave } from "@/game/persistence/migration";
 
 /** Existing unstacked slots must be merged before strict save validation. */
 function consolidateStackableInventory(
@@ -134,10 +133,14 @@ export function reconcileGameSave(
   value: unknown,
   content: GameContent,
 ): unknown {
-  return reconcileOperationalSave(
-    consolidateStackableInventory(reconcileProgressionFlags(value), content),
+  const migrated = migrateGameSave(value);
+  const withProgressionFlags = reconcileProgressionFlags(migrated);
+  const withConsolidatedInventory = consolidateStackableInventory(
+    withProgressionFlags,
     content,
   );
+
+  return reconcileOperationalSave(withConsolidatedInventory, content);
 }
 
 function reconcileOperationalSave(
@@ -220,8 +223,6 @@ function reconcileOperationalSave(
 
   return value;
 }
-
-import { type GameSave, SAVE_SCHEMA_VERSION } from "@glodvaka/domain";
 
 export type SaveRecoveryNotice =
   | {

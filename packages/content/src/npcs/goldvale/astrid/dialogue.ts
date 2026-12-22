@@ -182,12 +182,7 @@ export const astridDialogue = {
       text:
         "You will find him in Oakridge. He is an unusual man, always collecting old stones and " +
         "listening to stories others would rather forget. Tell him Astrid sent you.",
-      onEnter: [
-        {
-          kind: "set-flag",
-          flagId: "astrid-referred-vidar",
-        },
-      ],
+      onEnter: [{ kind: "set-flag", flagId: "astrid-referred-vidar" }],
       choices: [
         {
           text: "Thank you. I will seek him out.",

@@ -1,6 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { silverUnderSnow } from "../../../quests/__archived/silver-under-snow";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
-import { silverUnderSnow } from "../../../quests/silver-under-snow";
 
 export const arneDialogue = {
   entryNodeId: "greeting",

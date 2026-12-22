@@ -1,6 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { theWeightOfIron } from "../../../quests/__archived/the-weight-of-iron";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
-import { theWeightOfIron } from "../../../quests/the-weight-of-iron";
 
 export const stenDialogue = {
   entryNodeId: "greeting",

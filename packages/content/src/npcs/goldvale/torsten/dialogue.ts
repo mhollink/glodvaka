@@ -1,6 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aShieldForTheRoad } from "../../../quests/a-shield-for-the-road";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import { aShieldForTheRoad } from "../../../quests/tutorials/004-a-shield-for-the-road";
 
 export const torstenDialogue = {
   entryNodeId: "greeting",

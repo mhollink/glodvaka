@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aMealFromTheAsh } from "../../../quests/a-meal-from-the-ash";
+import { aMealFromTheAsh } from "../../../quests/__archived/a-meal-from-the-ash";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const signyDialogue = {

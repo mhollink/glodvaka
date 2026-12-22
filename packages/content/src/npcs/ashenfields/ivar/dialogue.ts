@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { fireInTheMetal } from "../../../quests/fire-in-the-metal";
+import { fireInTheMetal } from "../../../quests/__archived/fire-in-the-metal";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const ivarDialogue = {
