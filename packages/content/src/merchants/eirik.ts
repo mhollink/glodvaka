@@ -13,11 +13,11 @@ import { silversteelHatchet } from "../items/silversteel-hatchet";
 import { silversteelPickaxe } from "../items/silversteel-pickaxe";
 import { steelHatchet } from "../items/steel-hatchet";
 import { steelPickaxe } from "../items/steel-pickaxe";
-import { eirik } from "../npcs/goldvale/eirik/npc";
+import { eirikr } from "../npcs/goldvale/eirik/npc";
 
-export const eirikMerchant = {
-  id: "eirik-merchant",
-  npcId: eirik.id,
+export const eirikrMerchant = {
+  id: "eirikr-merchant",
+  npcId: eirikr.id,
   buys: [
     brassAxe.id,
     brassPickaxe.id,

@@ -8,6 +8,7 @@ export const mineCopper = {
   durationMs: 12_000,
   experiencePerAction: 6,
   requirements: [{ skillId: "mining", level: 1 }],
+  requiredTool: "pickaxe",
   rewards: {
     kind: "all",
     rewards: [

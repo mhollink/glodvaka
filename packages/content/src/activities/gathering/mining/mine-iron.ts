@@ -8,6 +8,7 @@ export const mineIron = {
   durationMs: 18_000,
   experiencePerAction: 15,
   requirements: [{ skillId: "mining", level: 15 }],
+  requiredTool: "pickaxe",
   rewards: {
     kind: "all",
     rewards: [

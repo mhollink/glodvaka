@@ -8,6 +8,7 @@ export const catchFlounder = {
   durationMs: 10_000,
   experiencePerAction: 5,
   requirements: [{ skillId: "fishing", level: 1 }],
+  requiredTool: "fishing-rod",
   rewards: {
     kind: "fixed",
     drops: [{ itemId: "raw-flounder", quantity: 1 }],

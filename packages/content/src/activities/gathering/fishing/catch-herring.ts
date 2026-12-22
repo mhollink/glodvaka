@@ -8,6 +8,7 @@ export const catchHerring = {
   durationMs: 12_000,
   experiencePerAction: 10,
   requirements: [{ skillId: "fishing", level: 15 }],
+  requiredTool: "fishing-rod",
   rewards: {
     kind: "fixed",
     drops: [{ itemId: "raw-herring", quantity: 1 }],

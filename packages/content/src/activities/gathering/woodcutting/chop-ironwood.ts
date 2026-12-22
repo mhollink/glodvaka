@@ -8,6 +8,7 @@ export const chopIronwood = {
   durationMs: 45_000,
   experiencePerAction: 120,
   requirements: [{ skillId: "woodcutting", level: 60 }],
+  requiredTool: "hatchet",
   rewards: {
     kind: "all",
     rewards: [

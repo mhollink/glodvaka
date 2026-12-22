@@ -8,6 +8,7 @@ export const catchHalibut = {
   durationMs: 40_000,
   experiencePerAction: 80,
   requirements: [{ skillId: "fishing", level: 50 }],
+  requiredTool: "fishing-rod",
   rewards: {
     kind: "fixed",
     drops: [{ itemId: "raw-halibut", quantity: 1 }],

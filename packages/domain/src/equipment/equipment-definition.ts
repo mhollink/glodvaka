@@ -15,6 +15,8 @@ export const EQUIPMENT_SLOTS = [
   "tool",
 ] as const;
 
+export type ToolType = "hatchet" | "pickaxe" | "fishing-rod";
+
 export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
 
 export interface EquipmentBonuses {
@@ -46,6 +48,7 @@ export interface ToolEquipmentDefinition extends BaseEquipmentDefinition {
   readonly kind: "tool";
   readonly slot: "tool";
   readonly skillId: SkillId;
+  readonly toolType: ToolType;
   readonly tier: number;
 }
 

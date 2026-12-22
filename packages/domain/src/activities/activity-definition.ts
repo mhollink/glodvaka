@@ -1,3 +1,4 @@
+import type { ToolType } from "../equipment/equipment-definition";
 import type { ItemQuantity } from "../items/item-quantity";
 import type { LootNode } from "../loot/loot-node";
 import type { SkillId } from "../skills/skill";
@@ -8,6 +9,7 @@ interface BaseActivityDefinition {
   readonly id: string;
   readonly name: string;
   readonly requirements?: readonly SkillRequirement[];
+  readonly requiredTool?: ToolType;
 }
 
 interface SkillingActivityDefinition extends BaseActivityDefinition {

@@ -8,6 +8,7 @@ export const mineFrostsilver = {
   durationMs: 45_000,
   experiencePerAction: 120,
   requirements: [{ skillId: "mining", level: 60 }],
+  requiredTool: "pickaxe",
   rewards: {
     kind: "all",
     rewards: [

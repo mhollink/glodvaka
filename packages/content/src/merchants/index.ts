@@ -2,7 +2,7 @@ import type { MerchantDefinition } from "@glodvaka/domain";
 import { alfhildMerchant } from "./alfhild";
 import { aslakMerchant } from "./aslak";
 import { bergitMerchant } from "./bergit";
-import { eirikMerchant } from "./eirik";
+import { eirikrMerchant } from "./eirik";
 import { eydunMerchant } from "./eydun";
 import { hakonMerchant } from "./hakon";
 import { haldorMerchant } from "./haldor";
@@ -20,7 +20,7 @@ export const merchants = [
   haldorMerchant,
   ingaMerchant,
   halvardMerchant,
-  eirikMerchant,
+  eirikrMerchant,
   oddvarMerchant,
   aslakMerchant,
   ormMerchant,

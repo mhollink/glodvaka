@@ -1,28 +1,57 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { chopBirch } from "../../activities/gathering/woodcutting/chop-birch";
+import { birchLog } from "../../items/birch-log";
+import { astrid } from "../../npcs/goldvale/astrid/npc";
+import { eirikr } from "../../npcs/goldvale/eirik/npc";
 
 export const theFirstHearth = {
-  id: "the-first-hearth",
-  name: "The First Hearth",
+  id: "a-warming-hearth",
+  name: "A warming hearth",
   description:
-    "Help Astrid prepare food for the inhabitants and travellers of Eldenvik.",
-  startNpcId: "astrid",
-  completionNpcId: "astrid",
+    "Provide the hearth of Eldenvik with additional lumber to keep everyone warm.",
+  startNpcId: astrid.id,
+  completionNpcId: astrid.id,
   objectives: [
     {
-      id: "deliver-bread",
+      id: "first-tools",
+      kind: "speak-to-npc",
+      npcId: eirikr.id,
+      description: "Speak Eirikr in Oakridge",
+    },
+    {
+      id: "gather-timber",
+      kind: "gather-items",
+      itemId: birchLog.id,
+      activityId: chopBirch.id,
+      quantity: 50,
+      description: "Collect 50 birch logs from Oakridge Woods",
+    },
+    {
+      id: "deliver-timber",
       kind: "deliver-items",
-      description: "Bring 30 loaves of bread to Astrid.",
-      items: [{ itemId: "bread", quantity: 30 }],
+      items: [{ itemId: birchLog.id, quantity: 50 }],
+      description: "Deliver the lumber to Astrid in Eldenvik",
     },
   ],
   stages: [
     {
-      id: "feed-the-hearth",
-      title: "Feed the hearth",
-      objectiveIds: ["deliver-bread"],
+      id: "getting-ready",
+      title: "Your first tools",
+      objectiveIds: ["first-tools"],
       guidance:
-        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. " +
-        "Bread requires Cooking level 3, so you may need to mill some extra flour first.",
+        "Eirikr will get you started with your first tools to get you started cutting wood.",
+    },
+    {
+      id: "getting-timber",
+      title: "Collecting the lumber",
+      objectiveIds: ["gather-timber"],
+      guidance:
+        "You can equip the hatched at the bank, the closest bank from Oakridge is in Eldenvik",
+    },
+    {
+      id: "delivering-timber",
+      title: "Adding fuel to the fire",
+      objectiveIds: ["deliver-timber"],
     },
   ],
   journal: ["Bring 30 bread to Astrid in Eldenvik."],
