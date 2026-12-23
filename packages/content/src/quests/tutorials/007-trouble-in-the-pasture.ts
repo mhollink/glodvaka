@@ -47,5 +47,6 @@ export const troubleInThePasture = {
   rewards: {
     coins: 1_500,
     experience: [{ skillId: "strength", amount: 1250 }],
+    unlocks: ["Further adventures throughout the world"],
   },
 } satisfies QuestDefinition;

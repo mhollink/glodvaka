@@ -1,4 +1,8 @@
-import type { QuestDefinition, RequirementDefinition } from "@glodvaka/domain";
+import type {
+  QuestDefinition,
+  QuestStatusRequirement,
+  RequirementDefinition,
+} from "@glodvaka/domain";
 
 /** A quest offer must satisfy the same requirements as starting the quest. */
 export function questStartRequirements(
@@ -10,7 +14,7 @@ export function questStartRequirements(
   ];
 }
 
-export function questComplete(quest: QuestDefinition): RequirementDefinition {
+export function questComplete(quest: QuestDefinition): QuestStatusRequirement {
   return { kind: "quest-status", status: "completed", questId: quest.id };
 }
 

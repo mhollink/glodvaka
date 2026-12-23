@@ -8,8 +8,8 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { LuMessageCircle } from "react-icons/lu";
-import { getMerchantForNpc } from "@/features/merchants/merchant-catalog";
-import { selectDispatch, useGameStore } from "@/game";
+import { getAvailableMerchantForNpc } from "@/features/merchants/merchant-catalog";
+import { selectDispatch, selectGame, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
 import { NpcDialogueDialog } from "./NpcDialogueDialog";
 
@@ -19,6 +19,7 @@ interface Props {
 }
 
 export function NpcList({ npcs, canInteract }: Props) {
+  const game = useGameStore(selectGame);
   const [selectedNpcId, setSelectedNpcId] = useState<string | null>(null);
   const dispatch = useGameStore(selectDispatch);
 
@@ -54,7 +55,7 @@ export function NpcList({ npcs, canInteract }: Props) {
                 sx={{ alignItems: "center", flexWrap: "wrap" }}
               >
                 <Typography variant="subtitle2">{npc.name}</Typography>
-                {getMerchantForNpc(gameContent, npc.id) && (
+                {getAvailableMerchantForNpc(game, gameContent, npc.id) && (
                   <Chip size="small" variant="outlined" label="Merchant" />
                 )}
               </Stack>

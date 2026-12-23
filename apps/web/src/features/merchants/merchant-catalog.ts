@@ -2,10 +2,15 @@ import type { GameContent } from "@glodvaka/content";
 import {
   type BankStorage,
   countBankItem,
+  type GameSave,
   type ItemDefinition,
   type MerchantDefinition,
 } from "@glodvaka/domain";
-import { getItemBuyPrice, getItemSellPrice } from "@glodvaka/engine";
+import {
+  getItemBuyPrice,
+  getItemSellPrice,
+  meetsRequirement,
+} from "@glodvaka/engine";
 
 /** Directions are from the player's perspective. */
 export type TradeDirection = "buy" | "sell";
@@ -14,6 +19,22 @@ export interface MerchantEntry {
   readonly item: ItemDefinition;
   readonly bankQuantity: number;
   readonly unitPrice: number;
+}
+
+export function getAvailableMerchantForNpc(
+  game: GameSave,
+  content: GameContent,
+  npcId: string,
+): MerchantDefinition | undefined {
+  const merchant = getMerchantForNpc(content, npcId);
+
+  if (!merchant) return undefined;
+
+  const available = (merchant.requirements ?? []).every((requirement) =>
+    meetsRequirement(game, requirement, content),
+  );
+
+  return available ? merchant : undefined;
 }
 
 export function getMerchantForNpc(

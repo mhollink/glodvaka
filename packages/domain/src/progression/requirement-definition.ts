@@ -11,6 +11,7 @@ export interface QuestStatusRequirement {
   readonly kind: "quest-status";
   readonly questId: string;
   readonly status: QuestStatus;
+  readonly description?: string;
 }
 
 export interface QuestReadyRequirement {

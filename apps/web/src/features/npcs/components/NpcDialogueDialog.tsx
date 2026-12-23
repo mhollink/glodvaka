@@ -16,7 +16,7 @@ import Typography from "@mui/material/Typography";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { LuChevronRight, LuKeyboard, LuStore } from "react-icons/lu";
 import { MerchantDialog } from "@/features/merchants/components/MerchantDialog";
-import { getMerchantForNpc } from "@/features/merchants/merchant-catalog";
+import { getAvailableMerchantForNpc } from "@/features/merchants/merchant-catalog";
 import { useDeferQuestCompletionNotifications } from "@/features/quests/quest-completion-context";
 import { selectDispatch, selectGame, useGameStore } from "@/game";
 import { NpcAvatar } from "./NpcAvatar";
@@ -35,7 +35,7 @@ export function NpcDialogueDialog({ npc, onClose }: Props) {
 
   const [nodeId, setNodeId] = useState(dialogue.entryNodeId);
   const [merchantOpen, setMerchantOpen] = useState(false);
-  const merchant = getMerchantForNpc(gameContent, npc.id);
+  const merchant = getAvailableMerchantForNpc(game, gameContent, npc.id);
   const merchantAccessError =
     game && merchant
       ? getMerchantAccessError(game, gameContent, merchant)

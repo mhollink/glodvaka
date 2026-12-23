@@ -1,4 +1,5 @@
 import type { MerchantDefinition } from "@glodvaka/domain";
+import { tutorialCompleted } from "../quests/tutorials";
 import { alfhildMerchant } from "./alfhild";
 import { aslakMerchant } from "./aslak";
 import { bergitMerchant } from "./bergit";
@@ -15,8 +16,10 @@ import { nannaMerchant } from "./nanna";
 import { oddvarMerchant } from "./oddvar";
 import { ormMerchant } from "./orm";
 import { signeMerchant } from "./signe";
+import {questComplete} from "../quests/quest-start-requirements";
+import {aBurdenWorthCarrying} from "../quests/other/a-burden-worth-carrying";
 
-export const merchants = [
+const merchantDefinitions: MerchantDefinition[] = [
   haldorMerchant,
   ingaMerchant,
   halvardMerchant,
@@ -33,4 +36,11 @@ export const merchants = [
   nannaMerchant,
   eydunMerchant,
   signeMerchant,
-] satisfies MerchantDefinition[];
+];
+
+export const merchants = merchantDefinitions.map(
+  (merchant): MerchantDefinition => ({
+    ...merchant,
+    requirements: [questComplete(aBurdenWorthCarrying), ...(merchant.requirements ?? [])],
+  }),
+);
