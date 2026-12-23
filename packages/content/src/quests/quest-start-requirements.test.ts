@@ -25,12 +25,9 @@ describe("Quest start requirements", () => {
     ]);
   });
 
-  it("gates accepting choices with every explicit skill requirement", () => {
+  it("gates every accepting choice with all quest start requirements", () => {
     for (const quest of quests) {
-      const skillRequirements = (quest.requirements ?? []).filter(
-        (requirement) => requirement.kind === "skill-level",
-      );
-      if (skillRequirements.length === 0) continue;
+      const requirements = questStartRequirements(quest);
       const npc = gameContent.npcs[quest.startNpcId];
       if (!npc) throw new Error(`Unknown NPC: ${quest.startNpcId}`);
       for (const node of Object.values(npc.dialogue.nodes)) {
@@ -46,7 +43,7 @@ describe("Quest start requirements", () => {
             )
           )
             continue;
-          for (const requirement of skillRequirements) {
+          for (const requirement of requirements) {
             expect(choice.requirements, quest.id).toContainEqual(requirement);
           }
         }

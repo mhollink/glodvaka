@@ -39,7 +39,8 @@ export const troubleInThePasture = {
       id: "boars",
       title: "Protect the fields",
       objectiveIds: ["boars"],
-      guidance: "Fight wild boars in Oakridge Woods.",
+      guidance:
+        "Equip your gear at a bank, bring food and defeat 12 wild boars in Oakridge Woods. Return to Ragnar in Eldenvik.",
     },
   ],
   journal: ["Ask Gorm what damaged the field.", "Defeat 12 wild boars."],

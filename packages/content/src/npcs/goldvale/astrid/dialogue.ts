@@ -1,4 +1,7 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import { theFirstHearth } from "../../../quests/tutorials/001-the-first-hearth";
+import { fuelForTheFire } from "../../../quests/tutorials/002-fuel-for-the-fire";
 
 export const astridDialogue = {
   entryNodeId: "greeting",
@@ -6,6 +9,28 @@ export const astridDialogue = {
     greeting: {
       text: "Come, traveller. Rest a while by the fire. The world can wait.",
       choices: [
+        {
+          text: "Can I help at the hearth?",
+          nextNodeId: "food-shortage",
+          requirements: questStartRequirements(theFirstHearth),
+        },
+        {
+          text: "I've brought the bread.",
+          nextNodeId: "bread-completed",
+          requirements: [{ kind: "quest-ready", questId: "the-first-hearth" }],
+          effects: [{ kind: "complete-quest", questId: "the-first-hearth" }],
+        },
+        {
+          text: "Could you remind me about the firewood?",
+          nextNodeId: "firewood-advice",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: fuelForTheFire.id,
+              status: "active",
+            },
+          ],
+        },
         {
           text: "Who are you?",
           nextNodeId: "about-astrid",
@@ -65,13 +90,7 @@ export const astridDialogue = {
         {
           text: "Is there anything I can do to help?",
           nextNodeId: "food-shortage",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-first-hearth",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(theFirstHearth),
         },
         {
           text: "Tell me about Goldvale.",
@@ -89,14 +108,18 @@ export const astridDialogue = {
         {
           text: "Perhaps I could help.",
           nextNodeId: "bread-preparations",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-first-hearth",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(theFirstHearth),
           effects: [{ kind: "start-quest", questId: "the-first-hearth" }],
+        },
+        {
+          text: "I could use a few coins. What needs doing?",
+          nextNodeId: "bread-business",
+          requirements: questStartRequirements(theFirstHearth),
+        },
+        {
+          text: "I've never baked a loaf in my life.",
+          nextNodeId: "bread-beginner",
+          requirements: questStartRequirements(theFirstHearth),
         },
         {
           text: "Perhaps another time.",
@@ -105,14 +128,56 @@ export const astridDialogue = {
       ],
     },
 
+    "bread-business": {
+      text: "Honest work deserves honest pay. You'll have some coins when the loaves are here, and a little bread of your own besides.",
+      choices: [
+        {
+          text: "Then we have a bargain.",
+          nextNodeId: "bread-preparations",
+          requirements: questStartRequirements(theFirstHearth),
+          effects: [{ kind: "start-quest", questId: theFirstHearth.id }],
+        },
+        { text: "Not just now.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "bread-beginner": {
+      text: "Neither had I, once. Inga still tells the story of my first loaf, though it becomes blacker with every telling. Begin with flour and the rest will follow.",
+      choices: [
+        {
+          text: "I'll give it a try.",
+          nextNodeId: "bread-preparations",
+          requirements: questStartRequirements(theFirstHearth),
+          effects: [{ kind: "start-quest", questId: theFirstHearth.id }],
+        },
+        { text: "I'll come back when I'm ready.", nextNodeId: "farewell" },
+      ],
+    },
+
     "bread-preparations": {
-      text: "Thirty loaves should see us through. Gather wheat at Sunfield Farm, use the mill in Sunmead and bake at our hearth.",
+      text:
+        "Gather a hundred wheat at Sunfield Farm and mill it into flour in Sunmead. " +
+        "That will make fifty loaves of bread. You can bake them here. " +
+        "If you bring me thirty and then you can keep the other twenty for your own journey.",
       choices: [
         {
           text: "I have brought the bread.",
           nextNodeId: "bread-completed",
           requirements: [{ kind: "quest-ready", questId: "the-first-hearth" }],
           effects: [{ kind: "complete-quest", questId: "the-first-hearth" }],
+        },
+        { text: "Where do I begin?", nextNodeId: "bread-directions" },
+        { text: "I'd better get to work.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "bread-directions": {
+      text: "The wheat grows at Sunfield Farm. Bodil's mill is in Sunmead. When the flour is ready, come back to Eldenvik's hearth to bake. The bank can hold what you can't carry.",
+      choices: [
+        { text: "I'll manage from here.", nextNodeId: "farewell" },
+        {
+          text: "Remind me of the quantities.",
+          nextNodeId: "bread-preparations",
         },
       ],
     },
@@ -121,7 +186,14 @@ export const astridDialogue = {
       text:
         "Ah, the smell of freshly baked bread. You've done a kindness for many people today. " +
         "Take these coins, and may the road be kind to you.",
-      choices: [{ text: "I was glad to help.", nextNodeId: "farewell" }],
+      choices: [
+        { text: "I was glad to help.", nextNodeId: "after-first-hearth" },
+        {
+          text: "What's kept the hearth so busy?",
+          nextNodeId: "after-first-hearth",
+        },
+        { text: "I'll be on my way.", nextNodeId: "farewell" },
+      ],
     },
 
     "fresh-lumber": {
@@ -146,17 +218,26 @@ export const astridDialogue = {
 
     humble: {
       text: "You'd be surprised how few people think that way. A village is built upon small acts of kindness, not grand deeds sung about in distant halls.",
-      choices: [],
+      choices: [
+        { text: "What should I learn next?", nextNodeId: "next-tools" },
+        { text: "Until next time.", nextNodeId: "farewell" },
+      ],
     },
 
     ambitious: {
       text: "Is that so? Perhaps Edda will have some competition before long! Though I suspect she'll make you carry a few more bundles before she admits it.",
-      choices: [],
+      choices: [
+        { text: "What should I learn next?", nextNodeId: "next-tools" },
+        { text: "Until next time.", nextNodeId: "farewell" },
+      ],
     },
 
     complaining: {
       text: "And spoil the surprise? Certainly not! At least you've earned yourself a warm place to rest those aching shoulders.",
-      choices: [],
+      choices: [
+        { text: "What should I learn next?", nextNodeId: "next-tools" },
+        { text: "Until next time.", nextNodeId: "farewell" },
+      ],
     },
 
     "after-first-hearth": {
@@ -166,13 +247,7 @@ export const astridDialogue = {
         {
           text: "Is there anything else I can do?",
           nextNodeId: "lumber",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "fuel-for-the-fire",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(fuelForTheFire),
         },
       ],
     },
@@ -186,14 +261,36 @@ export const astridDialogue = {
         {
           text: "Perhaps I could help Edda gather some firewood?",
           nextNodeId: "help-firewood",
-          effects: [{ kind: "start-quest", questId: "fuel-for-the-fire" }],
+          requirements: questStartRequirements(fuelForTheFire),
+          effects: [{ kind: "start-quest", questId: fuelForTheFire.id }],
         },
+        {
+          text: "What happened to the woodcutters?",
+          nextNodeId: "lumber-demand",
+        },
+        {
+          text: "I'm afraid I have other things to do.",
+          nextNodeId: "farewell",
+        },
+      ],
+    },
+
+    "lumber-demand": {
+      text: "There is nothing wrong with their work. There are simply more people at the hearth this season. Edda can't be in two places at once, whatever she might tell you.",
+      choices: [
+        {
+          text: "I'll give her a hand.",
+          nextNodeId: "help-firewood",
+          requirements: questStartRequirements(fuelForTheFire),
+          effects: [{ kind: "start-quest", questId: fuelForTheFire.id }],
+        },
+        { text: "Perhaps later.", nextNodeId: "farewell" },
       ],
     },
 
     "help-firewood": {
       text:
-        "I'm sure she'd appreciate an extra pair of hands. You'll find her in Oakridge. Tell her I sent you, " +
+        "I'm sure she'd appreciate an extra pair of hands. You'll find her in Oakridge Woods. Tell her I sent you, " +
         "and don't let her convince you to carry half the forest back on your own!",
       choices: [],
     },
@@ -263,6 +360,24 @@ export const astridDialogue = {
           text: "Thank you. I will seek him out.",
           nextNodeId: "farewell",
         },
+      ],
+    },
+
+    "next-tools": {
+      text: "Ask Eirikr in Oakridge about making tools of your own. The old hatchet served you well, but you needn't rely on other people's cast-offs forever.",
+      choices: [{ text: "I'll speak to him.", nextNodeId: "farewell" }],
+    },
+
+    "firewood-advice": {
+      text: "Edda should know what still needs doing. If you've already met her, Eirikr can provide a hatchet. Equip any hatchet at a bank, then cut fifty birch logs and bring them here.",
+      choices: [
+        {
+          text: "I've brought the lumber.",
+          nextNodeId: "fresh-lumber",
+          requirements: [{ kind: "quest-ready", questId: fuelForTheFire.id }],
+          effects: [{ kind: "complete-quest", questId: fuelForTheFire.id }],
+        },
+        { text: "I'll get back to it.", nextNodeId: "farewell" },
       ],
     },
 

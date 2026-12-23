@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import { troubleInThePasture } from "../../../quests/tutorials/007-trouble-in-the-pasture";
 
 export const ragnarDialogue = {
   entryNodeId: "greeting",
@@ -14,13 +16,7 @@ export const ragnarDialogue = {
         {
           text: "Have the farms been quiet lately?",
           nextNodeId: "broken-fences",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "trouble-in-the-pasture",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(troubleInThePasture),
         },
         {
           text: "What did you want me to ask Gorm?",
@@ -93,13 +89,7 @@ export const ragnarDialogue = {
         {
           text: "Is there trouble around the farms as well?",
           nextNodeId: "broken-fences",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "trouble-in-the-pasture",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(troubleInThePasture),
         },
         {
           text: "Has Gorm had any more trouble with the boars?",
@@ -204,6 +194,24 @@ export const ragnarDialogue = {
       choices: [{ text: "Thank you for your time.", nextNodeId: "farewell" }],
     },
 
+    "broken-fences-bold": {
+      text: "Don't go looking for danger before you know what you're dealing with. Gorm is at Sunfield Farm. Listen first, draw your weapon second.",
+      choices: [
+        {
+          text: "Understood. I'll speak to him.",
+          nextNodeId: "broken-fences-agreed",
+          requirements: questStartRequirements(troubleInThePasture),
+          effects: [{ kind: "start-quest", questId: troubleInThePasture.id }],
+        },
+        { text: "Let me prepare first.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "pasture-next": {
+      text: "You've shown that you can look after yourself and help others. Go where the road takes you. Haldor here in Eldenvik might help with a larger pack if you find yourself running out of room.",
+      choices: [{ text: "I'll keep that in mind.", nextNodeId: "farewell" }],
+    },
+
     farewell: {
       text: "Keep your wits about you out there.",
       choices: [],
@@ -232,14 +240,12 @@ export const ragnarDialogue = {
         {
           text: "I'll speak to Gorm first.",
           nextNodeId: "broken-fences-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "trouble-in-the-pasture",
-              status: "not-started",
-            },
-          ],
-          effects: [{ kind: "start-quest", questId: "trouble-in-the-pasture" }],
+          requirements: questStartRequirements(troubleInThePasture),
+          effects: [{ kind: "start-quest", questId: troubleInThePasture.id }],
+        },
+        {
+          text: "Finally, something more dangerous than a chicken.",
+          nextNodeId: "broken-fences-bold",
         },
         {
           text: "I need to make some preparations first.",
@@ -319,6 +325,7 @@ export const ragnarDialogue = {
             },
           ],
         },
+        { text: "What should I do now?", nextNodeId: "pasture-next" },
         { text: "I will leave you to it.", nextNodeId: "farewell" },
       ],
       onEnter: [{ kind: "complete-quest", questId: "trouble-in-the-pasture" }],

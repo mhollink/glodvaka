@@ -175,6 +175,7 @@ import { oakHandle } from "./oak-handle";
 import { oakLog } from "./oak-log";
 import { oakPlank } from "./oak-plank";
 import { oakShield } from "./oak-shield";
+import { oldRod } from "./old-rod";
 import { outlawDispatch } from "./outlaw-dispatch";
 import { outlawSignetRing } from "./outlaw-signet-ring";
 import { pineHandle } from "./pine-handle";
@@ -270,6 +271,7 @@ import { wolfPelt } from "./wolf-pelt";
 import { woodlandAmulet } from "./woodland-amulet";
 import { worldbreaker } from "./worldbreaker";
 import { wornHatchet } from "./worn-hatchet";
+import { wornPickaxe } from "./worn-pickaxe";
 import { yarrow } from "./yarrow";
 import { yewHandle } from "./yew-handle";
 import { yewLog } from "./yew-log";
@@ -529,7 +531,9 @@ export const items = [
   rootOfYggdrasil,
   birchHandle,
   brassPickaxe,
+  oldRod,
   wornHatchet,
+  wornPickaxe,
   oakHandle,
   ironPickaxe,
   ironHatchet,

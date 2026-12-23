@@ -6,7 +6,7 @@ import { theFirstHearth } from "./001-the-first-hearth";
 
 export const fuelForTheFire = {
   id: "fuel-for-the-fire",
-  name: "Fuel for the fire",
+  name: "Fuel for the Fire",
   description:
     "Provide the hearth of Eldenvik with additional lumber to keep everyone warm and fed.",
   startNpcId: "astrid",
@@ -17,13 +17,13 @@ export const fuelForTheFire = {
       id: "helping-hand",
       kind: "speak-to-npc",
       npcId: "edda",
-      description: "Speak Edda in the Oakridge woods",
+      description: "Speak with Edda in Oakridge Woods.",
     },
     {
       id: "first-tools",
       kind: "speak-to-npc",
       npcId: "eirikr",
-      description: "Speak Eirikr in Oakridge",
+      description: "Speak with Eirikr in Oakridge about a hatchet.",
     },
     {
       id: "gather-timber",
@@ -45,21 +45,22 @@ export const fuelForTheFire = {
       id: "helping-hands",
       title: "Lending a hand",
       objectiveIds: ["helping-hand"],
-      guidance: "Speak with Edda in Oakridge woods; Tell her Astrid sent you.",
+      guidance:
+        "Speak with Edda in Oakridge Woods and tell her Astrid sent you.",
     },
     {
       id: "getting-ready",
       title: "Your first tools",
       objectiveIds: ["first-tools"],
       guidance:
-        "Eirikr will get you started with your first tools to get you started cutting wood.",
+        "Eirikr in Oakridge can spare a worn hatchet to get you started.",
     },
     {
       id: "getting-timber",
       title: "Collecting the lumber",
       objectiveIds: ["gather-timber"],
       guidance:
-        "You can equip the hatched at the bank, the closest bank from Oakridge is in Eldenvik",
+        "Equip your hatchet at a bank, then cut 50 birch logs in Oakridge Woods. Eldenvik has a bank.",
     },
     {
       id: "delivering-timber",
@@ -67,7 +68,11 @@ export const fuelForTheFire = {
       objectiveIds: ["deliver-timber"],
     },
   ],
-  journal: ["Bring 30 bread to Astrid in Eldenvik."],
+  journal: [
+    "Speak with Edda in Oakridge Woods.",
+    "Obtain a hatchet from Eirikr in Oakridge.",
+    "Gather 50 birch logs and deliver them to Astrid in Eldenvik.",
+  ],
   rewards: {
     coins: 700,
     experience: [{ skillId: "woodcutting", amount: 375 }],

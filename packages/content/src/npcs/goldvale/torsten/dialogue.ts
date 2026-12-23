@@ -8,6 +8,11 @@ export const torstenDialogue = {
     greeting: {
       text: "Mind the sparks. If you have come to admire the forge, do it from the other side of the anvil.",
       choices: [
+        {
+          text: "Eirikr taught me to make tools. Can you teach me to make armour?",
+          nextNodeId: "first-armour",
+          requirements: questStartRequirements(aShieldForTheRoad),
+        },
         { text: "What do you forge here?", nextNodeId: "forge" },
         { text: "Why did you choose Riverbend?", nextNodeId: "riverbend" },
         {
@@ -87,7 +92,7 @@ export const torstenDialogue = {
       choices: [
         { text: "What about some simple tools?", nextNodeId: "tools" },
         {
-          text: "Eirik helped me make some tools. Could you teach me to make armour?",
+          text: "Eirikr helped me make some tools. Could you teach me to make armour?",
           nextNodeId: "first-armour",
           requirements: questStartRequirements(aShieldForTheRoad),
         },
@@ -108,7 +113,7 @@ export const torstenDialogue = {
 
     tools: {
       text:
-        "Metal is only part of a good tool. For handles and fittings, speak to Eirik at the workshop in" +
+        "Metal is only part of a good tool. For handles and fittings, speak to Eirikr at the workshop in" +
         " Oakridge. He notices faults that even I miss, though you need not tell him I said that.",
       choices: [
         { text: "Where does he get his timber?", nextNodeId: "timber" },
@@ -132,6 +137,23 @@ export const torstenDialogue = {
         { text: "What do you forge here?", nextNodeId: "forge" },
         { text: "I will leave you to your work.", nextNodeId: "farewell" },
       ],
+    },
+
+    "first-armour-bold": {
+      text: "Aye, and something that can swing back. Keep your feet on the ground and food in your pack. Make the gear first. I won't have you testing a sword that still lives in an ore vein.",
+      choices: [
+        {
+          text: "I'll start at the forge.",
+          nextNodeId: "first-armour-agreed",
+          requirements: questStartRequirements(aShieldForTheRoad),
+        },
+        { text: "I should prepare first.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "next-fishing": {
+      text: "A decent blade keeps you alive in a fight, but food keeps you fighting. Leif fishes on the Elden River. Ask him to show you how to feed yourself without always buying provisions.",
+      choices: [{ text: "I'll find Leif.", nextNodeId: "farewell" }],
     },
 
     farewell: {
@@ -183,6 +205,10 @@ export const torstenDialogue = {
         {
           text: "Why chickens of all things?",
           nextNodeId: "first-armour-questions",
+        },
+        {
+          text: "Finally, something I can swing at.",
+          nextNodeId: "first-armour-bold",
         },
         {
           text: "I should get some more practice at the forge first.",
@@ -258,7 +284,17 @@ export const torstenDialogue = {
         "Good. You know how to make a blade, protect yourself and use the gear in a fight. Keep what " +
         "you make and repair your mistakes in the workshop rather than learning them on the road. A " +
         "weapon you understand is worth more than a fine blade you have never used.",
-      choices: [],
+      choices: [
+        {
+          text: "What should I do before taking on bigger foes?",
+          nextNodeId: "next-fishing",
+        },
+        {
+          text: "Those chickens won't be telling the tale.",
+          nextNodeId: "next-fishing",
+        },
+        { text: "Thanks for the lesson.", nextNodeId: "farewell" },
+      ],
       onEnter: [{ kind: "complete-quest", questId: "a-shield-for-the-road" }],
     },
 

@@ -23,11 +23,11 @@ export const sigridDialogue = {
       text:
         "At the sawmill in Oakridge, logs are turned into useful timber. " +
         "Each tree grows differently, and the cut matters just as much as " +
-        "the wood itself. Eirik would complain for a week if I " +
+        "the wood itself. Eirikr would complain for a week if I " +
         "brought him poor stock.",
       choices: [
         {
-          text: "Who is Eirik?",
+          text: "Who is Eirikr?",
           nextNodeId: "eirik",
         },
         {
@@ -41,7 +41,7 @@ export const sigridDialogue = {
       text:
         "He is the toolmaker in Oakridge. He turns our timber into things people can " +
         "actually carry and use. Torsten supplies the metal; I supply the wood; " +
-        "Eirik makes sure the pieces belong together.",
+        "Eirikr makes sure the pieces belong together.",
       choices: [
         {
           text: "How can I learn woodcutting?",
