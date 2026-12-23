@@ -70,6 +70,24 @@ export const gormDialogue = {
             },
           ],
         },
+        {
+          text: "Looks like something had quite an appetite. What was it?",
+          nextNodeId: "torn-field-heard",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: "trouble-in-the-pasture",
+              objectiveId: "report",
+            },
+          ],
+          effects: [
+            {
+              kind: "complete-objective",
+              questId: "trouble-in-the-pasture",
+              objectiveId: "report",
+            },
+          ],
+        },
         { text: "Let us discuss it another time.", nextNodeId: "farewell" },
       ],
     },
@@ -84,6 +102,11 @@ export const gormDialogue = {
           text: "I'll deal with the boars and let Ragnar know.",
           nextNodeId: "farewell",
         },
+        {
+          text: "Twelve boars should buy you some peace.",
+          nextNodeId: "farewell",
+        },
+        { text: "I'll prepare before I go.", nextNodeId: "farewell" },
       ],
     },
   },

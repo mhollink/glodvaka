@@ -63,11 +63,12 @@ describe("Journal filters", () => {
     const ash = gameContent.quests["more-than-a-morsel"];
     if (!ash) throw new Error("Missing quest fixture");
     const entry = getQuestJournalEntry(game, ash);
-    expect(entry.startLocation).toBe("Goldvale / Eldenvik / Astrid");
+    expect(entry.startLocation).toBe("Goldvale / Eldenvik / Bjarne");
     expect(entry.status).toBe("locked");
     expect(entry.requirements).toEqual([
       { label: "Complete A Fisherman's Tale", met: false },
       { label: "Cooking level 12 (currently 1)", met: false },
+      { label: "Foraging level 5 (currently 1)", met: false },
     ]);
     expect(getJournalQuests(game, [ash], "available")).toEqual([]);
     const trained: GameSave = {
@@ -83,7 +84,11 @@ describe("Journal filters", () => {
       },
       character: {
         ...game.character,
-        skills: { ...game.character.skills, cooking: experienceForLevel(50) },
+        skills: {
+          ...game.character.skills,
+          cooking: experienceForLevel(12),
+          foraging: experienceForLevel(5),
+        },
       },
     };
     expect(getQuestJournalEntry(trained, ash).status).toBe("available");

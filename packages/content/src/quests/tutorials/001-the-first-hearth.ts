@@ -18,7 +18,7 @@ export const theFirstHearth = {
     {
       id: "gather-wheat",
       kind: "gather-items",
-      description: "Gather 100 bales of wheat",
+      description: "Gather 100 bales of wheat at Sunfield Farm.",
       activityId: gatherWheat.id,
       itemId: wheat.id,
       quantity: 100,
@@ -26,7 +26,7 @@ export const theFirstHearth = {
     {
       id: "mill-flour",
       kind: "produce-items",
-      description: "Mill the gathered wheat into flour",
+      description: "Mill 25 flour in Sunmead.",
       activityId: millFlour.id,
       itemId: flour.id,
       quantity: 25,
@@ -34,7 +34,7 @@ export const theFirstHearth = {
     {
       id: "bake-bread",
       kind: "produce-items",
-      description: "Bake bread at the hearth of Eldenvik",
+      description: "Bake 50 loaves of bread at the hearth of Eldenvik.",
       activityId: bakeBread.id,
       itemId: bread.id,
       nodeId: eldenvik.id,
@@ -53,7 +53,7 @@ export const theFirstHearth = {
       title: "Preparing bread for the village",
       objectiveIds: ["gather-wheat", "mill-flour", "bake-bread"],
       guidance:
-        "Gather wheat at Sunfield Farm, mill flour in Sunmead and bake bread in Eldenvik. ",
+        "Gather 100 wheat at Sunfield Farm, mill 25 flour in Sunmead and bake 50 loaves in Eldenvik. Bread requires Cooking level 3.",
     },
     {
       id: "feed-the-hearth",
@@ -61,7 +61,12 @@ export const theFirstHearth = {
       objectiveIds: ["deliver-bread"],
     },
   ],
-  journal: ["Bring 30 bread to Astrid in Eldenvik."],
+  journal: [
+    "Gather 100 wheat at Sunfield Farm.",
+    "Mill 25 flour in Sunmead.",
+    "Bake 50 bread in Eldenvik.",
+    "Bring 30 bread to Astrid; keep the remaining loaves.",
+  ],
   rewards: {
     coins: 500,
     experience: [{ skillId: "cooking", amount: 250 }],

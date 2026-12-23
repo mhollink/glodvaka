@@ -14,7 +14,7 @@ export const toolsOfTheTrade: QuestDefinition = {
   id: "tools-of-the-trade",
   name: "Tools of the Trade",
   description:
-    "Learn the crafts behind a reliable pair of gathering tools with Eirik's guidance.",
+    "Learn the crafts behind a reliable pair of gathering tools with Eirikr's guidance.",
   startNpcId: "eirikr",
   completionNpcId: "eirikr",
   requirements: [questComplete(fuelForTheFire)],
@@ -65,7 +65,7 @@ export const toolsOfTheTrade: QuestDefinition = {
       title: "Working the metal",
       objectiveIds: ["make-brass"],
       guidance:
-        "Mine copper and zinc at the Copper Mine, then smelt brass at Riverbend's forge. " +
+        "Equip your worn pickaxe at a bank, mine copper and zinc at the Copper Mine, then smelt brass at Riverbend's forge. " +
         "Each ingot requires two copper ore and one zinc ore. " +
         "You will need Smithing level 3 to forge your tools, " +
         "so consider making extra ingots while you are here.",
@@ -79,7 +79,12 @@ export const toolsOfTheTrade: QuestDefinition = {
         "Both tools are yours to keep.",
     },
   ],
-  journal: ["Craft two birch handles, four brass ingots and both brass tools."],
+  journal: [
+    "Eirikr gives you a worn pickaxe. Equip it at a bank before mining.",
+    "Craft two birch handles in Oakridge.",
+    "Smelt at least four brass ingots and reach Smithing level 3.",
+    "Forge a brass pickaxe and a brass hatchet in Riverbend.",
+  ],
   rewards: {
     experience: [
       { skillId: "woodworking", amount: 700 },

@@ -13,7 +13,7 @@ export const brynjaDialogue = {
       ],
     },
     conversation: {
-      text: "Handles, fittings and little things that keep larger tools together. Eirik takes great pride in the finished tools; I take pride in the parts.",
+      text: "Handles, fittings and little things that keep larger tools together. Eirikr takes great pride in the finished tools; I take pride in the parts.",
       choices: [],
     },
   },

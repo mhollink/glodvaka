@@ -248,10 +248,23 @@ function collectLootItemIds(
  */
 function findObtainableItems(): ReadonlySet<string> {
   const obtainable = new Set<string>();
-  const giftedItems = ["worn-hatchet"];
-
-  for (const giftedItem of giftedItems) {
-    obtainable.add(giftedItem);
+  for (const npc of Object.values(gameContent.npcs)) {
+    for (const node of Object.values(npc.dialogue.nodes)) {
+      const effects = [
+        ...(node.onEnter ?? []),
+        ...node.choices.flatMap((choice) => choice.effects ?? []),
+      ];
+      for (const effect of effects) {
+        if (effect.kind === "give-item") {
+          expect(gameContent.items[effect.itemId], npc.id).toBeDefined();
+          expect(
+            Number.isSafeInteger(effect.quantity) && effect.quantity > 0,
+            npc.id,
+          ).toBe(true);
+          obtainable.add(effect.itemId);
+        }
+      }
+    }
   }
 
   for (const quest of Object.values(gameContent.quests)) {

@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aBurdenWorthCarrying } from "../../../quests/other/a-burden-worth-carrying";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const haldorDialogue = {
   entryNodeId: "greeting",
@@ -65,13 +67,7 @@ export const haldorDialogue = {
         {
           text: "Perhaps I could use a larger pack.",
           nextNodeId: "pack-repairs",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-burden-worth-carrying",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aBurdenWorthCarrying),
         },
         { text: "I will bear that in mind.", nextNodeId: "farewell" },
       ],
@@ -129,13 +125,7 @@ export const haldorDialogue = {
         {
           text: "Could you reinforce mine as well?",
           nextNodeId: "pack-repairs",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-burden-worth-carrying",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aBurdenWorthCarrying),
         },
         {
           text: "Can I come back for a larger pack later?",
@@ -151,13 +141,7 @@ export const haldorDialogue = {
         {
           text: "What materials are you missing?",
           nextNodeId: "pack-repairs-request",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-burden-worth-carrying",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aBurdenWorthCarrying),
         },
         { text: "I hope you find what you need.", nextNodeId: "farewell" },
       ],
@@ -185,13 +169,7 @@ export const haldorDialogue = {
         {
           text: "I'll see what I can find.",
           nextNodeId: "pack-repairs-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-burden-worth-carrying",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aBurdenWorthCarrying),
         },
         { text: "I should think about that first.", nextNodeId: "farewell" },
       ],
@@ -206,13 +184,7 @@ export const haldorDialogue = {
         {
           text: "That sounds like a fair bargain.",
           nextNodeId: "pack-repairs-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-burden-worth-carrying",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aBurdenWorthCarrying),
         },
         {
           text: "Where could I find the materials?",

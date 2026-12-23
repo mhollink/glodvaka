@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import { toolsOfTheTrade } from "../../../quests/tutorials/003-tools-of-the-trade";
 
 export const eirikrDialogue = {
   entryNodeId: "greeting",
@@ -6,6 +8,11 @@ export const eirikrDialogue = {
     greeting: {
       text: "Ah, a customer with all their fingers. Excellent. Let us try to keep it that way.",
       choices: [
+        {
+          text: "I've helped restock the hearth. Can you teach me to make my own tools?",
+          nextNodeId: "learning",
+          requirements: questStartRequirements(toolsOfTheTrade),
+        },
         {
           text: "What are you working on?",
           nextNodeId: "workshop",
@@ -82,6 +89,7 @@ export const eirikrDialogue = {
         {
           text: "Can you teach me to make tools?",
           nextNodeId: "learning",
+          requirements: questStartRequirements(toolsOfTheTrade),
         },
         {
           text: "Where do your materials come from?",
@@ -98,6 +106,7 @@ export const eirikrDialogue = {
         {
           text: "Can you teach me to make tools?",
           nextNodeId: "learning",
+          requirements: questStartRequirements(toolsOfTheTrade),
         },
         {
           text: "I will visit them.",
@@ -113,8 +122,18 @@ export const eirikrDialogue = {
       choices: [
         {
           text: "Show me how.",
-          nextNodeId: "tool-instructions",
-          effects: [{ kind: "start-quest", questId: "tools-of-the-trade" }],
+          nextNodeId: "accept-tools",
+          requirements: questStartRequirements(toolsOfTheTrade),
+        },
+        {
+          text: "I'm not keen on depending on borrowed tools.",
+          nextNodeId: "independent-tools",
+          requirements: questStartRequirements(toolsOfTheTrade),
+        },
+        {
+          text: "How am I supposed to get metal without a pickaxe?",
+          nextNodeId: "pickaxe-question",
+          requirements: questStartRequirements(toolsOfTheTrade),
         },
         {
           text: "Remind me what I need.",
@@ -140,12 +159,42 @@ export const eirikrDialogue = {
         {
           text: "Anything will do.",
           nextNodeId: "first-tool",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "fuel-for-the-fire",
+              stageId: "getting-ready",
+            },
+          ],
         },
+        {
+          text: "An old hatchet? Is it safe to use?",
+          nextNodeId: "old-hatchet",
+        },
+        { text: "I will come back for it.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "old-hatchet": {
+      text: "I said old, not broken. I've checked the wedge myself. It won't win any prizes, but it will bring a birch down.",
+      choices: [
+        {
+          text: "Fair enough. Thank you.",
+          nextNodeId: "first-tool",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "fuel-for-the-fire",
+              stageId: "getting-ready",
+            },
+          ],
+        },
+        { text: "Perhaps later.", nextNodeId: "farewell" },
       ],
     },
 
     "first-tool": {
-      text: "Here we are. It's seen better days, but the handle is sound and the blade still has an edge. Take it. Every craft begins with a humble tool, after all.",
+      text: "Here we are. It's seen better days, but the handle is sound and the blade still has an edge. Take it. Every craft begins with a humble tool, after all. Equip it at a bank before you go cutting.",
       choices: [],
       onEnter: [
         { kind: "give-item", itemId: "worn-hatchet", quantity: 1 },
@@ -160,8 +209,9 @@ export const eirikrDialogue = {
     "tool-instructions": {
       text:
         "Start with two birch handles. Cut birch in the nearby woods and use our sawmill and workshop here in Oakridge. " +
-        "Next, make four brass ingots at Torsten's forge in Riverbend. " +
-        "Finally forge a hatchet and a pickaxe. Come back when you're done; both tools are yours.",
+        "Then mine copper and zinc at the Copper Mine and make at least four brass ingots at Torsten's forge in Riverbend. " +
+        "Each ingot takes two copper ore and one zinc ore. You need Smithing level three to forge the tools, so make extra ingots if you need the practice. " +
+        "Finally, make a brass hatchet and pickaxe and return to me. Both tools are yours to keep.",
       choices: [{ text: "I'll get to work.", nextNodeId: "farewell" }],
     },
 
@@ -169,7 +219,14 @@ export const eirikrDialogue = {
       text:
         "Well done. You now know why a sound tool takes more than one craft. " +
         "Keep them in good condition, and they will repay the effort on every swing.",
-      choices: [{ text: "Thank you for teaching me.", nextNodeId: "farewell" }],
+      choices: [
+        { text: "Thank you for teaching me.", nextNodeId: "next-armour" },
+        {
+          text: "I reckon I'm ready to make something bigger.",
+          nextNodeId: "next-armour",
+        },
+        { text: "I'll take good care of them.", nextNodeId: "farewell" },
+      ],
     },
 
     "after-tools": {
@@ -221,6 +278,46 @@ export const eirikrDialogue = {
           nextNodeId: "farewell",
         },
       ],
+    },
+
+    "independent-tools": {
+      text: "Good. Borrowed tools tend to break precisely when their owner comes looking for them. Learn to make your own and you'll never have to rely on mine.",
+      choices: [
+        {
+          text: "Let's get started.",
+          nextNodeId: "accept-tools",
+          requirements: questStartRequirements(toolsOfTheTrade),
+        },
+        { text: "I'll think on it.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "pickaxe-question": {
+      text: "By asking someone who keeps spare tools. I've an old pickaxe that won't impress a miner, but it will get copper and zinc out of the ground.",
+      choices: [
+        {
+          text: "That sounds like a good start.",
+          nextNodeId: "accept-tools",
+          requirements: questStartRequirements(toolsOfTheTrade),
+        },
+        { text: "I'll come back later.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "accept-tools": {
+      text:
+        "Here, take this worn pickaxe. The point has seen better days, but it will do for copper and zinc. " +
+        "Equip it at a bank before mining, just as you did with your hatchet. Now, let me explain what we're making.",
+      onEnter: [
+        { kind: "start-quest", questId: toolsOfTheTrade.id },
+        { kind: "give-item", itemId: "worn-pickaxe", quantity: 1 },
+      ],
+      choices: [{ text: "I'm listening.", nextNodeId: "tool-instructions" }],
+    },
+
+    "next-armour": {
+      text: "Torsten can show you how to make weapons and armour next. Find him in Riverbend when you're ready. Smithing four and Woodworking five should see you through.",
+      choices: [{ text: "I'll speak with Torsten.", nextNodeId: "farewell" }],
     },
 
     farewell: {

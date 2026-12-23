@@ -8,6 +8,11 @@ export const leifDialogue = {
     greeting: {
       text: "The fish have no interest in how impatient you are.",
       choices: [
+        {
+          text: "Could you teach me how to catch my own food?",
+          nextNodeId: "river-supper",
+          requirements: questStartRequirements(aFishermansTale),
+        },
         { text: "Have you always fished here?", nextNodeId: "conversation" },
         { text: "What can I catch in the Elden River?", nextNodeId: "river" },
         {
@@ -93,6 +98,23 @@ export const leifDialogue = {
       ],
     },
 
+    "old-rod-question": {
+      text: "I've a spare rod in the reeds. It isn't pretty, but the line is good. Take it when you're ready to fish and bring it to a bank to equip it.",
+      choices: [
+        {
+          text: "I'd be grateful for that.",
+          nextNodeId: "river-supper-agreed",
+          requirements: questStartRequirements(aFishermansTale),
+        },
+        { text: "I'll return when I'm ready.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "next-meal": {
+      text: "Bjarne in Eldenvik knows a few ways to make a proper meal out of bread and fish. You'll need Cooking twelve and Foraging five for his lesson. Bake a few more loaves and gather wheat if you need the practice.",
+      choices: [{ text: "I'll look for Bjarne.", nextNodeId: "farewell" }],
+    },
+
     farewell: {
       text: "Good fishing, traveller.",
       choices: [],
@@ -138,8 +160,12 @@ export const leifDialogue = {
           requirements: questStartRequirements(aFishermansTale),
         },
         {
-          text: "Do I need to start with pike instead?",
+          text: "Surely I can handle a pike?",
           nextNodeId: "river-supper-questions",
+        },
+        {
+          text: "I don't have a fishing rod.",
+          nextNodeId: "old-rod-question",
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },
       ],
@@ -147,15 +173,21 @@ export const leifDialogue = {
 
     "river-supper-agreed": {
       text:
-        "Good. Start with the catch. Don't let a slow morning convince you the river is empty. If you " +
-        "need practice at the hearth, Astrid's advice about flour and bread is worth remembering.",
-      choices: [],
-      onEnter: [{ kind: "start-quest", questId: "a-fishermans-tale" }],
+        "Here, take my old rod. Equip it at a bank before casting your first line. " +
+        "Catch twenty bream here, then cook them at a hearth. Don't let a slow morning convince you the river is empty.",
+      choices: [
+        { text: "Thanks, Leif.", nextNodeId: "farewell" },
+        { text: "A full day's catch coming up.", nextNodeId: "farewell" },
+      ],
+      onEnter: [
+        { kind: "start-quest", questId: aFishermansTale.id },
+        { kind: "give-item", itemId: "old-rod", quantity: 1 },
+      ],
     },
 
     "river-supper-advice": {
       text:
-        "If you haven't caught your twenty bream yet, stay with the river. After that, a hearth and a " +
+        "Equip your rod at a bank if you haven't already. If you haven't caught twenty bream yet, stay with the river. After that, a hearth and a " +
         "little cooking practice are all you need. Cook twenty, and keep the food for the road.",
       choices: [
         {
@@ -174,9 +206,18 @@ export const leifDialogue = {
     "river-supper-settled": {
       text:
         "Then you've learned something worth keeping. A traveller who can feed himself from a river " +
-        "won't have to depend on a merchant at every turn. If you ever make it to Westshore, ask Bergit" +
-        " about coastal fish. The sea has lessons I can't teach you.",
-      choices: [],
+        "won't have to depend on a merchant at every turn. Keep some of those cooked bream for your next meal.",
+      choices: [
+        {
+          text: "What else can I make with my catch?",
+          nextNodeId: "next-meal",
+        },
+        {
+          text: "I think I've had enough plain fish for a while.",
+          nextNodeId: "next-meal",
+        },
+        { text: "Thank you for teaching me.", nextNodeId: "farewell" },
+      ],
       onEnter: [{ kind: "complete-quest", questId: "a-fishermans-tale" }],
     },
 
@@ -184,7 +225,13 @@ export const leifDialogue = {
       text:
         "That's good to hear. People often think the best fisherman is the one who lands the largest " +
         "fish. I reckon it's the one who seldom goes hungry.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
+      choices: [
+        {
+          text: "What else can I make with my catch?",
+          nextNodeId: "next-meal",
+        },
+        { text: "Until next time.", nextNodeId: "farewell" },
+      ],
     },
   },
 } satisfies DialogueDefinition;
