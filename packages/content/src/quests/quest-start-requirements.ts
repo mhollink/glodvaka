@@ -9,3 +9,7 @@ export function questStartRequirements(
     ...(quest.requirements ?? []),
   ];
 }
+
+export function questComplete(quest: QuestDefinition): RequirementDefinition {
+  return { kind: "quest-status", status: "completed", questId: quest.id };
+}

@@ -97,7 +97,7 @@ function validateRequirement(requirement: RequirementDefinition): void {
 }
 
 function validateEffect(effect: EffectDefinition, npcId: string): void {
-  if (effect.kind === "set-flag") return;
+  if (effect.kind === "set-flag" || effect.kind === "give-item") return;
   const quest = gameContent.quests[effect.questId];
   expect(quest, effect.questId).toBeDefined();
   switch (effect.kind) {

@@ -62,11 +62,7 @@ export const theFirstHearth = {
       objectiveIds: ["deliver-bread"],
     },
   ],
-  journal: [
-    "Bring 30 bread to Astrid in Eldenvik.",
-    "Bring 30 bread to Astrid in Eldenvik.",
-    "Bring 30 bread to Astrid in Eldenvik.",
-  ],
+  journal: ["Bring 30 bread to Astrid in Eldenvik."],
   rewards: {
     coins: 1_000,
     experience: [{ skillId: "cooking", amount: 200 }],

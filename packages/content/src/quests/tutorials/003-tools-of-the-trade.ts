@@ -1,13 +1,15 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { questComplete } from "../quest-start-requirements";
+import { fuelForTheFire } from "./002-fuel-for-the-fire";
 
-export const toolsOfTheTrade = {
+export const toolsOfTheTrade: QuestDefinition = {
   id: "tools-of-the-trade",
   name: "Tools of the Trade",
   description:
     "Learn the crafts behind a reliable pair of gathering tools with Eirik's guidance.",
-  startNpcId: "eirik",
-  completionNpcId: "eirik",
-  requirements: [{ kind: "skill-level", skillId: "smithing", level: 3 }],
+  startNpcId: "eirikr",
+  completionNpcId: "eirikr",
+  requirements: [questComplete(fuelForTheFire)],
   objectives: [
     {
       id: "craft-handles",

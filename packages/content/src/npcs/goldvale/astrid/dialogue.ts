@@ -120,7 +120,41 @@ export const astridDialogue = {
 
     "after-first-hearth": {
       text: "The hearth has been busy, and nobody has gone hungry. Small kindnesses travel further than we expect.",
-      choices: [{ text: "I'm glad to hear it.", nextNodeId: "farewell" }],
+      choices: [
+        { text: "I'm glad to hear it.", nextNodeId: "farewell" },
+        {
+          text: "Is there anything else I can do?",
+          nextNodeId: "lumber",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "fuel-for-the-fire",
+              status: "not-started",
+            },
+          ],
+        },
+      ],
+    },
+
+    lumber: {
+      text:
+        "Fuel for the hearth is slowly running out. Edda normally provides us with lumber from the Oakridge forest, " +
+        "but lately she's been struggling to keep up with demand. Bread may keep our bellies full, but it does little to " +
+        "keep us warm through the night.",
+      choices: [
+        {
+          text: "Perhaps I could help Edda gather some firewood?",
+          nextNodeId: "help-firewood",
+          effects: [{ kind: "start-quest", questId: "fuel-for-the-fire" }],
+        },
+      ],
+    },
+
+    "help-firewood": {
+      text:
+        "I'm sure she'd appreciate an extra pair of hands. You'll find her in Oakridge. Tell her I sent you, " +
+        "and don't let her convince you to carry half the forest back on your own!",
+      choices: [],
     },
 
     "about-goldvale": {

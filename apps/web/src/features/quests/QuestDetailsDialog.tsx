@@ -88,7 +88,7 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
                 >
                   <Box
                     sx={{
-                      color: requirement.met ? "success" : "warning",
+                      color: requirement.met ? "success.main" : "warning.main",
                     }}
                   >
                     {requirement.met ? (
@@ -135,9 +135,9 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
                       height: 5,
                       borderRadius: 2,
                       bgcolor: entry.completed
-                        ? "success"
+                        ? "success.main"
                         : i === index
-                          ? "primary"
+                          ? "primary.main"
                           : "action.disabledBackground",
                     }}
                   />

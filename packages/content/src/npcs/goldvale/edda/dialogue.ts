@@ -15,6 +15,17 @@ export const eddaDialogue = {
           nextNodeId: "woodland",
         },
         {
+          text: "Astrid sent me. She mentioned you could use some help gathering firewood.",
+          nextNodeId: "firewood",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "fuel-for-the-fire",
+              stageId: "helping-hands",
+            },
+          ],
+        },
+        {
           text: "I'll leave you to it.",
           nextNodeId: "farewell",
         },
@@ -22,7 +33,7 @@ export const eddaDialogue = {
     },
 
     conversation: {
-      text: "Much of it ends up in Oakridge. Eirik always has another tool to put together, and Brynja makes use of the smaller pieces.",
+      text: "Much of it ends up in Oakridge and Eldenvik. The hearth always needs fuel, and Eirik needs it to put our tools together.",
       choices: [
         {
           text: "Does the type of timber matter?",
@@ -37,6 +48,39 @@ export const eddaDialogue = {
           nextNodeId: "farewell",
         },
       ],
+    },
+
+    firewood: {
+      text: "Ah, word travels quickly around the hearth. She's right, though. It seems I can barely fell a tree before someone comes asking for another bundle of wood.",
+      choices: [
+        {
+          text: "Is there anything I need before I could help?",
+          nextNodeId: "tools",
+          effects: [
+            {
+              kind: "complete-objective",
+              objectiveId: "helping-hand",
+              questId: "fuel-for-the-fire",
+            },
+          ],
+        },
+        {
+          text: "Where should I start?",
+          nextNodeId: "tools",
+          effects: [
+            {
+              kind: "complete-objective",
+              objectiveId: "helping-hand",
+              questId: "fuel-for-the-fire",
+            },
+          ],
+        },
+      ],
+    },
+
+    tools: {
+      text: "Well, unless you intend to knock down a birch with your bare hands, you'll need a hatchet first. Speak with Eirikr. He might have something lying around that he can spare.",
+      choices: [],
     },
 
     woodland: {
