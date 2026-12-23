@@ -1,9 +1,6 @@
 import type { QuestDefinition } from "@glodvaka/domain";
 import { chopBirch } from "../../activities/gathering/woodcutting/chop-birch";
 import { birchLog } from "../../items/birch-log";
-import { astrid } from "../../npcs/goldvale/astrid/npc";
-import { edda } from "../../npcs/goldvale/edda/npc";
-import { eirikr } from "../../npcs/goldvale/eirik/npc";
 import { questComplete } from "../quest-start-requirements";
 import { theFirstHearth } from "./001-the-first-hearth";
 
@@ -12,20 +9,20 @@ export const fuelForTheFire = {
   name: "Fuel for the fire",
   description:
     "Provide the hearth of Eldenvik with additional lumber to keep everyone warm and fed.",
-  startNpcId: astrid.id,
-  completionNpcId: astrid.id,
+  startNpcId: "astrid",
+  completionNpcId: "astrid",
   requirements: [questComplete(theFirstHearth)],
   objectives: [
     {
       id: "helping-hand",
       kind: "speak-to-npc",
-      npcId: edda.id,
+      npcId: "edda",
       description: "Speak Edda in the Oakridge woods",
     },
     {
       id: "first-tools",
       kind: "speak-to-npc",
-      npcId: eirikr.id,
+      npcId: "eirikr",
       description: "Speak Eirikr in Oakridge",
     },
     {

@@ -1,12 +1,18 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
+import { aFishermansTale } from "./005-a-fishermans-tale";
 
-export const theFirstHearth = {
-  id: "the-first-hearth",
-  name: "The First Hearth",
+export const moreThanMorsel = {
+  id: "more-than-a-morsel",
+  name: "More Than a Morsel",
   description:
     "Help Astrid prepare food for the inhabitants and travellers of Eldenvik.",
   startNpcId: "astrid",
   completionNpcId: "astrid",
+  requirements: [
+    questComplete(aFishermansTale),
+    minimalSkillLevel("cooking", 12),
+  ],
   objectives: [
     {
       id: "deliver-bread",
@@ -27,7 +33,7 @@ export const theFirstHearth = {
   ],
   journal: ["Bring 30 bread to Astrid in Eldenvik."],
   rewards: {
-    coins: 1_400,
-    experience: [{ skillId: "cooking", amount: 375 }],
+    coins: 2_500,
+    experience: [{ skillId: "cooking", amount: 775 }],
   },
 } satisfies QuestDefinition;

@@ -91,6 +91,7 @@ import { cookBeefStew } from "./production/cooking/cook-beef-stew";
 import { cookBilberryBread } from "./production/cooking/cook-bilberry-bread";
 import { cookBlackbriarPie } from "./production/cooking/cook-blackbriar-pie";
 import { cookBream } from "./production/cooking/cook-bream";
+import { cookBreamOnHearthbread } from "./production/cooking/cook-bream-on-hearthbread";
 import { cookChanterelleSoup } from "./production/cooking/cook-chanterelle-soup";
 import { cookChicken } from "./production/cooking/cook-chicken";
 import { cookChickenFlatbread } from "./production/cooking/cook-chicken-flatbread";
@@ -342,6 +343,7 @@ export const activities = [
   cookHerring,
   cookPike,
   cookPork,
+  cookBreamOnHearthbread,
   millFlour,
   makeBrassIngots,
   smithBrassSword,

@@ -15,9 +15,10 @@ import { formatDuration } from "@/shared/utils/format-duration";
 
 interface Props {
   readonly nodeId: string;
+  readonly label?: string;
 }
 
-export function TravelAction({ nodeId }: Props) {
+export function TravelAction({ nodeId, label = "Travel" }: Props) {
   const currentNodeId = useGameStore(selectNodeId);
   const travelTo = useGameStore(selectTravelTo);
 
@@ -107,7 +108,7 @@ export function TravelAction({ nodeId }: Props) {
         startIcon={<LuFootprints size={16} />}
         onClick={() => travelTo(nodeId)}
       >
-        Travel · {formatDuration(routeDuration(route))}
+        {label} · {formatDuration(routeDuration(route))}
       </Button>
     </Tooltip>
   );

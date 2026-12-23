@@ -12,6 +12,7 @@ export interface QuestRewards {
   readonly coins?: number;
   readonly experience?: readonly QuestExperienceReward[];
   readonly items?: readonly ItemQuantity[];
+  readonly unlocks?: readonly string[];
 }
 
 export interface QuestStageDefinition {

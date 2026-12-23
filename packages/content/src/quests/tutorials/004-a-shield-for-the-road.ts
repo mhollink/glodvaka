@@ -1,50 +1,55 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { smithBrassHelmet } from "../../activities/production/smithing/smith-brass-helmet";
+import { smithBrassSword } from "../../activities/production/smithing/smith-brass-sword";
+import { craftBirchShield } from "../../activities/production/woodworking/craft-birch-shield";
+import { birchShield } from "../../items/birch-shield";
+import { brassHelmet } from "../../items/brass-helmet";
+import { brassSword } from "../../items/brass-sword";
+import { chicken } from "../../monsters/chicken";
+import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
+import { toolsOfTheTrade } from "./003-tools-of-the-trade";
 
 export const aShieldForTheRoad = {
   id: "a-shield-for-the-road",
   name: "A Shield for the Road",
   description:
-    "Learn to make your own weapon, helmet and shield before testing them in the field.",
+    "Learn to make your own weapon and armour before testing them in the field.",
   startNpcId: "torsten",
   completionNpcId: "torsten",
   requirements: [
-    {
-      kind: "quest-status",
-      questId: "tools-of-the-trade",
-      status: "completed",
-    },
-    { kind: "skill-level", skillId: "smithing", level: 4 },
-    { kind: "skill-level", skillId: "woodworking", level: 5 },
+    questComplete(toolsOfTheTrade),
+    minimalSkillLevel("smithing", 4),
+    minimalSkillLevel("woodworking", 5),
   ],
   objectives: [
     {
       id: "forge-1",
       kind: "produce-items",
-      activityId: "smith-brass-sword",
-      itemId: "brass-sword",
+      activityId: smithBrassSword.id,
+      itemId: brassSword.id,
       quantity: 1,
       description: "Forge a brass sword.",
     },
     {
       id: "forge-2",
       kind: "produce-items",
-      activityId: "smith-brass-helmet",
-      itemId: "brass-helmet",
+      activityId: smithBrassHelmet.id,
+      itemId: brassHelmet.id,
       quantity: 1,
       description: "Forge a brass open helm.",
     },
     {
       id: "shield",
       kind: "produce-items",
-      activityId: "craft-birch-shield",
-      itemId: "birch-shield",
+      activityId: craftBirchShield.id,
+      itemId: birchShield.id,
       quantity: 1,
       description: "Craft a birch shield.",
     },
     {
       id: "practice",
       kind: "kill-monsters",
-      monsterId: "chicken",
+      monsterId: chicken.id,
       quantity: 10,
       description: "Defeat 10 chickens.",
     },
@@ -79,11 +84,10 @@ export const aShieldForTheRoad = {
     "Defeat 10 chickens.",
   ],
   rewards: {
-    coins: 1_500,
     experience: [
-      { skillId: "smithing", amount: 450 },
-      { skillId: "woodworking", amount: 300 },
-      { skillId: "defense", amount: 225 },
+      { skillId: "smithing", amount: 225 },
+      { skillId: "attack", amount: 450 },
+      { skillId: "defense", amount: 450 },
     ],
   },
 } satisfies QuestDefinition;

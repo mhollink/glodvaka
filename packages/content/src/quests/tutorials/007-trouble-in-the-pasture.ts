@@ -1,4 +1,7 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { questComplete } from "../quest-start-requirements";
+import { aShieldForTheRoad } from "./004-a-shield-for-the-road";
+import { moreThanMorsel } from "./006-more-than-morsel";
 
 export const troubleInThePasture = {
   id: "trouble-in-the-pasture",
@@ -6,6 +9,10 @@ export const troubleInThePasture = {
   description: "Investigate the damaged fences reported by a farmer.",
   startNpcId: "ragnar",
   completionNpcId: "ragnar",
+  requirements: [
+    questComplete(aShieldForTheRoad),
+    questComplete(moreThanMorsel),
+  ],
   objectives: [
     {
       id: "report",
@@ -38,6 +45,6 @@ export const troubleInThePasture = {
   journal: ["Ask Gorm what damaged the field.", "Defeat 12 wild boars."],
   rewards: {
     coins: 1_500,
-    experience: [{ skillId: "strength", amount: 500 }],
+    experience: [{ skillId: "strength", amount: 1250 }],
   },
 } satisfies QuestDefinition;

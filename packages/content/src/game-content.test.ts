@@ -248,12 +248,18 @@ function collectLootItemIds(
  */
 function findObtainableItems(): ReadonlySet<string> {
   const obtainable = new Set<string>();
-  const activities = Object.values(gameContent.activities);
+  const giftedItems = ["worn-hatchet"];
+
+  for (const giftedItem of giftedItems) {
+    obtainable.add(giftedItem);
+  }
+
   for (const quest of Object.values(gameContent.quests)) {
     for (const reward of quest.rewards.items ?? [])
       obtainable.add(reward.itemId);
   }
 
+  const activities = Object.values(gameContent.activities);
   for (const activity of activities) {
     if (activity.kind === "gathering") {
       collectLootItemIds(activity.rewards, obtainable);

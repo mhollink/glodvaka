@@ -5,7 +5,6 @@ import { millFlour } from "../../activities/production/cooking/mill-flour";
 import { bread } from "../../items/bread";
 import { flour } from "../../items/flour";
 import { wheat } from "../../items/wheat";
-import { astrid } from "../../npcs/goldvale/astrid/npc";
 import { eldenvik } from "../../world/goldvale/locations/eldenvik";
 
 export const theFirstHearth = {
@@ -13,8 +12,8 @@ export const theFirstHearth = {
   name: "The First Hearth",
   description:
     "Help Astrid prepare food for the inhabitants and travellers of Eldenvik.",
-  startNpcId: astrid.id,
-  completionNpcId: astrid.id,
+  startNpcId: "astrid",
+  completionNpcId: "astrid",
   objectives: [
     {
       id: "gather-wheat",

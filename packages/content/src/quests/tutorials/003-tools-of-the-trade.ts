@@ -1,4 +1,12 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { makeBrassIngots } from "../../activities/production/smithing/make-brass-ingots";
+import { smithBrassAxe } from "../../activities/production/smithing/smith-brass-axe";
+import { smithBrassPickaxe } from "../../activities/production/smithing/smith-brass-pickaxe";
+import { craftBirchHandle } from "../../activities/production/woodworking/craft-birch-handle";
+import { birchHandle } from "../../items/birch-handle";
+import { brassAxe } from "../../items/brass-axe";
+import { brassIngot } from "../../items/brass-ingot";
+import { brassPickaxe } from "../../items/brass-pickaxe";
 import { questComplete } from "../quest-start-requirements";
 import { fuelForTheFire } from "./002-fuel-for-the-fire";
 
@@ -15,32 +23,32 @@ export const toolsOfTheTrade: QuestDefinition = {
       id: "craft-handles",
       kind: "produce-items",
       description: "Craft 2 birch handles.",
-      activityId: "craft-birch-handle",
-      itemId: "birch-handle",
+      activityId: craftBirchHandle.id,
+      itemId: birchHandle.id,
       quantity: 2,
     },
     {
       id: "make-brass",
       kind: "produce-items",
       description: "Smelt 4 brass ingots.",
-      activityId: "melt-brass-ingots",
-      itemId: "brass-ingot",
+      activityId: makeBrassIngots.id,
+      itemId: brassIngot.id,
       quantity: 4,
     },
     {
       id: "make-pickaxe",
       kind: "produce-items",
       description: "Create a Brass Pickaxe.",
-      activityId: "smith-brass-pickaxe",
-      itemId: "brass-pickaxe",
+      activityId: smithBrassPickaxe.id,
+      itemId: brassPickaxe.id,
       quantity: 1,
     },
     {
       id: "make-hatchet",
       kind: "produce-items",
       description: "Create a Brass Hatchet.",
-      activityId: "smith-brass-axe",
-      itemId: "brass-axe",
+      activityId: smithBrassAxe.id,
+      itemId: brassAxe.id,
       quantity: 1,
     },
   ],
