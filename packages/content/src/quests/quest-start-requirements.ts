@@ -13,3 +13,14 @@ export function questStartRequirements(
 export function questComplete(quest: QuestDefinition): RequirementDefinition {
   return { kind: "quest-status", status: "completed", questId: quest.id };
 }
+
+export function minimalSkillLevel(
+  skillId: string,
+  level: number,
+): RequirementDefinition {
+  return {
+    kind: "skill-level",
+    skillId,
+    level: Math.min(Math.max(level, 1), 99),
+  };
+}

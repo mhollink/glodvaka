@@ -15,7 +15,7 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useId } from "react";
-import { LuCheck, LuCircle, LuCoins } from "react-icons/lu";
+import { LuCheck, LuCircle, LuCoins, LuLockOpen } from "react-icons/lu";
 import { TravelAction } from "@/features/world/components/TravelAction";
 import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
 import { SkillIcon } from "@/shared/components/SkillIcon.tsx";
@@ -65,16 +65,6 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
           </Stack>
           {unstarted ? (
             <Stack spacing={1}>
-              <Typography
-                variant="subtitle1"
-                color={
-                  entry.status === "locked" ? "warning.main" : "success.main"
-                }
-              >
-                {entry.status === "locked"
-                  ? "Quest locked"
-                  : "Available to start"}
-              </Typography>
               <Typography variant="subtitle2">Requirements</Typography>
               {entry.requirements.length === 0 && (
                 <Typography variant="body2">No requirements.</Typography>
@@ -215,6 +205,17 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
                   {gameContent.skills[reward.skillId]?.name ?? reward.skillId}{" "}
                   XP
                 </Typography>
+              </Stack>
+            ))}
+            {(quest.rewards.unlocks ?? []).map((reward) => (
+              <Stack
+                key={reward}
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
+                <LuLockOpen size={20} />
+                <Typography variant="body2">{reward}</Typography>
               </Stack>
             ))}
           </Stack>

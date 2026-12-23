@@ -131,7 +131,7 @@ function JournalPageInner({ game }: { game: GameSave }) {
               : `No ${filter} quests. Check All for other quests and their requirements.`}
           </Typography>
         )}
-        {visible.map(({ quest, status, startLocation, requirements }) => {
+        {visible.map(({ quest, status, requirements }) => {
           const unmet = requirements.filter((requirement) => !requirement.met);
 
           const content = (
@@ -152,9 +152,6 @@ function JournalPageInner({ game }: { game: GameSave }) {
               </Stack>
               <Typography variant="body2" color="textSecondary">
                 {quest.description}
-              </Typography>
-              <Typography variant="caption" color="textSecondary">
-                Starts: {startLocation}
               </Typography>
               {status === "locked" && (
                 <Stack spacing={0.25}>

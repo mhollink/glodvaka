@@ -60,20 +60,30 @@ describe("Journal filters", () => {
     expect(getJournalQuests(game, quests, "available")).toEqual([quests[0]]);
   });
   it("resolves the starting region, node and NPC; shows unmet levels", () => {
-    const ash = gameContent.quests["a-meal-from-the-ash"];
+    const ash = gameContent.quests["more-than-a-morsel"];
     if (!ash) throw new Error("Missing quest fixture");
     const entry = getQuestJournalEntry(game, ash);
-    expect(entry.startLocation).toBe("Ashenfields / Reykdal / Signy");
+    expect(entry.startLocation).toBe("Goldvale / Eldenvik / Astrid");
     expect(entry.status).toBe("locked");
     expect(entry.requirements).toEqual([
-      { label: "Foraging level 50 (currently 1)", met: false },
+      { label: "Complete A Fisherman's Tale", met: false },
+      { label: "Cooking level 12 (currently 1)", met: false },
     ]);
     expect(getJournalQuests(game, [ash], "available")).toEqual([]);
     const trained: GameSave = {
       ...game,
+      quests: {
+        ...game.quests,
+        "a-fishermans-tale": {
+          status: "completed",
+          startedAt: 0,
+          completedAt: 0,
+          objectiveProgress: {},
+        },
+      },
       character: {
         ...game.character,
-        skills: { ...game.character.skills, foraging: experienceForLevel(50) },
+        skills: { ...game.character.skills, cooking: experienceForLevel(50) },
       },
     };
     expect(getQuestJournalEntry(trained, ash).status).toBe("available");

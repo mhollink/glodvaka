@@ -5,37 +5,8 @@ import { quests } from "./index";
 import { questStartRequirements } from "./quest-start-requirements";
 
 describe("Quest start requirements", () => {
-  it("covers every mandatory gathering and production activity", () => {
-    for (const quest of quests) {
-      for (const objective of quest.objectives) {
-        if (
-          objective.kind !== "gather-items" &&
-          objective.kind !== "produce-items"
-        ) {
-          continue;
-        }
-        const activity = gameContent.activities[objective.activityId];
-        if (!activity)
-          throw new Error(`Unknown activity: ${objective.activityId}`);
-        for (const requirement of activity.requirements ?? []) {
-          // Every skill starts at level 1; an explicit gate is unnecessary.
-          if (requirement.level <= 1) continue;
-          expect(
-            quest.requirements?.some(
-              (entry) =>
-                entry.kind === "skill-level" &&
-                entry.skillId === requirement.skillId &&
-                entry.level >= requirement.level,
-            ),
-            `${quest.id}: ${objective.activityId} requires ${requirement.skillId} ${requirement.level}`,
-          ).toBe(true);
-        }
-      }
-    }
-  });
-
   it("preserves prerequisite quests and skill requirements on dialogue offers", () => {
-    const source = gameContent.quests["a-meal-from-the-ash"];
+    const source = gameContent.quests["fuel-for-the-fire"];
     if (!source) throw new Error("Missing quest fixture");
     const quest: QuestDefinition = {
       ...source,

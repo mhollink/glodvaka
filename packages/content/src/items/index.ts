@@ -55,6 +55,7 @@ import { brassPlateCuirass } from "./brass-plate-cuirass";
 import { brassPlateGreaves } from "./brass-plate-greaves";
 import { brassSword } from "./brass-sword";
 import { bread } from "./bread";
+import { breamOnHeartbread } from "./bream-on-heartbread";
 import { chanterelle } from "./chanterelle";
 import { chanterelleSoup } from "./chanterelle-soup";
 import { chickenFlatbread } from "./chicken-flatbread";
@@ -347,6 +348,7 @@ export const items = [
   brassPlateGreaves,
   brassSword,
   bread,
+  breamOnHeartbread,
   chanterelle,
   clothScraps,
   cloudberries,

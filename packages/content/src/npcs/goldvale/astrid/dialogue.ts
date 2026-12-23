@@ -125,8 +125,9 @@ export const astridDialogue = {
     },
 
     "fresh-lumber": {
-      text: "Oh, wonderful! Edda must have been grateful for the help. And by the looks of your hands, " +
-          "you've learned a thing or two about wielding a hatchet.",
+      text:
+        "Oh, wonderful! Edda must have been grateful for the help. And by the looks of your hands, " +
+        "you've learned a thing or two about wielding a hatchet.",
       choices: [
         {
           text: "It was the least I could do.",
@@ -134,30 +135,29 @@ export const astridDialogue = {
         },
         {
           text: "I think I'm getting rather good at woodcutting.",
-          nextNodeId: "ambitious"
+          nextNodeId: "ambitious",
         },
         {
           text: "You could have warned me how much work chopping wood is.",
-          nextNodeId: "complaining"
-        }
+          nextNodeId: "complaining",
+        },
       ],
     },
 
     humble: {
       text: "You'd be surprised how few people think that way. A village is built upon small acts of kindness, not grand deeds sung about in distant halls.",
-      choices: []
+      choices: [],
     },
 
     ambitious: {
       text: "Is that so? Perhaps Edda will have some competition before long! Though I suspect she'll make you carry a few more bundles before she admits it.",
-      choices: []
+      choices: [],
     },
 
     complaining: {
       text: "And spoil the surprise? Certainly not! At least you've earned yourself a warm place to rest those aching shoulders.",
-      choices: []
+      choices: [],
     },
-
 
     "after-first-hearth": {
       text: "The hearth has been busy, and nobody has gone hungry. Small kindnesses travel further than we expect.",
