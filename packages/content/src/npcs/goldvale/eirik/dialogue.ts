@@ -1,6 +1,4 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { questStartRequirements } from "../../../quests/quest-start-requirements";
-import { toolsOfTheTrade } from "../../../quests/tutorials/003-tools-of-the-trade";
 
 export const eirikrDialogue = {
   entryNodeId: "greeting",
@@ -15,6 +13,17 @@ export const eirikrDialogue = {
         {
           text: "How did you learn your craft?",
           nextNodeId: "history",
+        },
+        {
+          text: "Edda sent me to find a hatchet.",
+          nextNodeId: "tool-requirements",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "fuel-for-the-fire",
+              stageId: "getting-ready",
+            },
+          ],
         },
         {
           text: "Remind me how to make the tools.",
@@ -105,7 +114,6 @@ export const eirikrDialogue = {
         {
           text: "Show me how.",
           nextNodeId: "tool-instructions",
-          requirements: questStartRequirements(toolsOfTheTrade),
           effects: [{ kind: "start-quest", questId: "tools-of-the-trade" }],
         },
         {
@@ -122,6 +130,29 @@ export const eirikrDialogue = {
         {
           text: "What are you working on?",
           nextNodeId: "workshop",
+        },
+      ],
+    },
+
+    "tool-requirements": {
+      text: "Did she now? Let me have a look. Most of my tools are spoken for, but I believe I have an old hatchet somewhere.",
+      choices: [
+        {
+          text: "Anything will do.",
+          nextNodeId: "first-tool",
+        },
+      ],
+    },
+
+    "first-tool": {
+      text: "Here we are. It's seen better days, but the handle is sound and the blade still has an edge. Take it. Every craft begins with a humble tool, after all.",
+      choices: [],
+      onEnter: [
+        { kind: "give-item", itemId: "worn-hatchet", quantity: 1 },
+        {
+          kind: "complete-objective",
+          questId: "fuel-for-the-fire",
+          objectiveId: "first-tools",
         },
       ],
     },

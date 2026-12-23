@@ -268,6 +268,7 @@ import { wolfFang } from "./wolf-fang";
 import { wolfPelt } from "./wolf-pelt";
 import { woodlandAmulet } from "./woodland-amulet";
 import { worldbreaker } from "./worldbreaker";
+import { wornHatchet } from "./worn-hatchet";
 import { yarrow } from "./yarrow";
 import { yewHandle } from "./yew-handle";
 import { yewLog } from "./yew-log";
@@ -526,6 +527,7 @@ export const items = [
   rootOfYggdrasil,
   birchHandle,
   brassPickaxe,
+  wornHatchet,
   oakHandle,
   ironPickaxe,
   ironHatchet,

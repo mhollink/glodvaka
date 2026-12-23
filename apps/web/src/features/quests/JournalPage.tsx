@@ -1,4 +1,5 @@
 import { gameContent } from "@glodvaka/content";
+import type { GameSave } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
@@ -9,7 +10,7 @@ import Stack from "@mui/material/Stack";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuBookOpen } from "react-icons/lu";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { selectGame, useGameStore } from "@/game";
@@ -24,9 +25,14 @@ import { QuestDetailsDialog } from "./QuestDetailsDialog";
 export function JournalPage() {
   useScreenView("journal");
   const game = useGameStore(selectGame);
+
+  if (!game) return null;
+  return <JournalPageInner game={game} />;
+}
+
+function JournalPageInner({ game }: { game: GameSave }) {
   const [filter, setFilter] = useState<QuestFilter>("active");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  if (!game) return null;
 
   const quests = Object.values(gameContent.quests);
   const entries = quests.map((quest) => getQuestJournalEntry(game, quest));
@@ -35,6 +41,15 @@ export function JournalPage() {
   const completed = filterJournalEntries(entries, "completed").length;
   const visible = filterJournalEntries(entries, filter);
   const selected = selectedId ? gameContent.quests[selectedId] : undefined;
+
+  useEffect(() => {
+    if (active !== 0) return;
+    if (available !== 0) {
+      setFilter("available");
+      return;
+    }
+    setFilter("all");
+  }, [active, available]);
 
   return (
     <Stack spacing={3}>

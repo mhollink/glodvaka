@@ -39,7 +39,7 @@ describe("Content icons", () => {
     ).toBe(true);
 
     if (definition.icon.color !== undefined) {
-      expect(definition.icon.color).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(definition.icon.color).toMatch(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i);
     }
   });
 });

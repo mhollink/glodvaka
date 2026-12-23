@@ -1,4 +1,9 @@
-import type { EffectDefinition, GameSave } from "@glodvaka/domain";
+import {
+  depositBankItems,
+  type EffectDefinition,
+  type GameSave,
+} from "@glodvaka/domain";
+import { tryAddItems } from "../loot/store-loot";
 import { completeQuest } from "../quests/complete-quest";
 import { completeQuestObjective } from "../quests/complete-quest-objective";
 import { startQuest } from "../quests/start-quest";
@@ -12,8 +17,30 @@ export function applyEffect(
   switch (effect.kind) {
     case "start-quest":
       return startQuest(state, effect.questId, context);
-    case "give-item":
-      return state; // TODO: IMPLEMENTED ITEM GIFTING
+    case "give-item": {
+      const items = [{ itemId: effect.itemId, quantity: effect.quantity }];
+
+      const backpack = tryAddItems(
+        state.character.backpack,
+        context.content,
+        items,
+      );
+
+      if (backpack === null) {
+        return {
+          ...state,
+          bank: depositBankItems(state.bank, items),
+        };
+      }
+
+      return {
+        ...state,
+        character: {
+          ...state.character,
+          backpack,
+        },
+      };
+    }
     case "complete-objective":
       return completeQuestObjective(
         state,
