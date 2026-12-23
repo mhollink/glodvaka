@@ -59,22 +59,16 @@ export const aShieldForTheRoad = {
       id: "forge",
       title: "At the anvil",
       objectiveIds: ["forge-1", "forge-2"],
-      guidance:
-        "Use Riverbend's forge. Brass swords require Smithing 2 and open helms require Smithing 4.",
     },
     {
       id: "shield",
       title: "A shield of your own",
       objectiveIds: ["shield"],
-      guidance:
-        "Saw birch planks and craft the shield at Oakridge's workshop (Woodworking 5).",
     },
     {
       id: "practice",
       title: "First sparring",
       objectiveIds: ["practice"],
-      guidance:
-        "Equip at a bank if you meet the equipment requirements, then fight chickens at Sunfield Farm.",
     },
   ],
   journal: [
