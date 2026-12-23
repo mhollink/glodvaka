@@ -73,10 +73,9 @@ export const toolsOfTheTrade: QuestDefinition = {
   ],
   journal: ["Craft two birch handles, four brass ingots and both brass tools."],
   rewards: {
-    coins: 1_000,
     experience: [
-      { skillId: "woodworking", amount: 300 },
-      { skillId: "smithing", amount: 300 },
+      { skillId: "woodworking", amount: 700 },
+      { skillId: "smithing", amount: 700 },
     ],
   },
 } satisfies QuestDefinition;

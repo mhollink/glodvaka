@@ -72,7 +72,7 @@ export const fuelForTheFire = {
   ],
   journal: ["Bring 30 bread to Astrid in Eldenvik."],
   rewards: {
-    coins: 1_400,
-    experience: [{ skillId: "cooking", amount: 375 }],
+    coins: 700,
+    experience: [{ skillId: "woodcutting", amount: 375 }],
   },
 } satisfies QuestDefinition;

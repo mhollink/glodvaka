@@ -26,6 +26,12 @@ export const astridDialogue = {
           ],
         },
         {
+          text: "I've brought some lumber for the hearth.",
+          nextNodeId: "fresh-lumber",
+          requirements: [{ kind: "quest-ready", questId: "fuel-for-the-fire" }],
+          effects: [{ kind: "complete-quest", questId: "fuel-for-the-fire" }],
+        },
+        {
           text: "How is everyone at the hearth?",
           nextNodeId: "after-first-hearth",
           requirements: [
@@ -117,6 +123,41 @@ export const astridDialogue = {
         "Take these coins, and may the road be kind to you.",
       choices: [{ text: "I was glad to help.", nextNodeId: "farewell" }],
     },
+
+    "fresh-lumber": {
+      text: "Oh, wonderful! Edda must have been grateful for the help. And by the looks of your hands, " +
+          "you've learned a thing or two about wielding a hatchet.",
+      choices: [
+        {
+          text: "It was the least I could do.",
+          nextNodeId: "humble",
+        },
+        {
+          text: "I think I'm getting rather good at woodcutting.",
+          nextNodeId: "ambitious"
+        },
+        {
+          text: "You could have warned me how much work chopping wood is.",
+          nextNodeId: "complaining"
+        }
+      ],
+    },
+
+    humble: {
+      text: "You'd be surprised how few people think that way. A village is built upon small acts of kindness, not grand deeds sung about in distant halls.",
+      choices: []
+    },
+
+    ambitious: {
+      text: "Is that so? Perhaps Edda will have some competition before long! Though I suspect she'll make you carry a few more bundles before she admits it.",
+      choices: []
+    },
+
+    complaining: {
+      text: "And spoil the surprise? Certainly not! At least you've earned yourself a warm place to rest those aching shoulders.",
+      choices: []
+    },
+
 
     "after-first-hearth": {
       text: "The hearth has been busy, and nobody has gone hungry. Small kindnesses travel further than we expect.",

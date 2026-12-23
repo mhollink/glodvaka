@@ -64,7 +64,7 @@ export const theFirstHearth = {
   ],
   journal: ["Bring 30 bread to Astrid in Eldenvik."],
   rewards: {
-    coins: 1_000,
-    experience: [{ skillId: "cooking", amount: 200 }],
+    coins: 500,
+    experience: [{ skillId: "cooking", amount: 250 }],
   },
 } satisfies QuestDefinition;
