@@ -1,6 +1,6 @@
 import type { QuestDefinition } from "@glodvaka/domain";
-import { questComplete } from "../quest-start-requirements";
-import { troubleInThePasture } from "../tutorials/007-trouble-in-the-pasture";
+
+import { tutorialCompleted } from "../tutorials/tutorial-completed";
 
 export const aBurdenWorthCarrying = {
   id: "a-burden-worth-carrying",
@@ -9,7 +9,7 @@ export const aBurdenWorthCarrying = {
     "Help Haldor replenish his packing supplies and unlock permanent backpack upgrades.",
   startNpcId: "haldor",
   completionNpcId: "haldor",
-  requirements: [questComplete(troubleInThePasture)],
+  requirements: [tutorialCompleted()],
   objectives: [
     {
       id: "supplies",
@@ -33,6 +33,6 @@ export const aBurdenWorthCarrying = {
   journal: ["Bring Haldor 10 cloth scraps and 12 birch planks."],
   rewards: {
     coins: 500,
-    unlocks: ["Access to Haldors backpack-upgrades"],
+    unlocks: ["Trading with merchants", "Access to Haldors backpack-upgrades"],
   },
 } satisfies QuestDefinition;

@@ -18,9 +18,7 @@ import { gormDialogue } from "../npcs/goldvale/gorm/dialogue";
 import { leifDialogue } from "../npcs/goldvale/leif/dialogue";
 import { ragnarDialogue } from "../npcs/goldvale/ragnar/dialogue";
 import { torstenDialogue } from "../npcs/goldvale/torsten/dialogue";
-import {
-  questStartRequirements,
-} from "./quest-start-requirements";
+import { questStartRequirements } from "./quest-start-requirements";
 import { tutorialQuests } from "./tutorials";
 import { toolsOfTheTrade } from "./tutorials/003-tools-of-the-trade";
 import { aFishermansTale } from "./tutorials/005-a-fishermans-tale";

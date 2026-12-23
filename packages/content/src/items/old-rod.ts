@@ -7,7 +7,7 @@ export const oldRod = {
   description:
     "A crooked rod with a carefully mended line. It has weathered many quiet mornings beside the Elden River.",
   stackable: false,
-  icon: { name: "fish", color: "#9D8F60" },
+  icon: { name: "fishingRod", color: "#9D8F60" },
   equipment: {
     kind: "tool",
     slot: "tool",

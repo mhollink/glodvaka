@@ -49,8 +49,7 @@ export const leifDialogue = {
     river: {
       text:
         "Pike and bream are found here. A pike looks as though it resents being caught, while a bream " +
-        "looks surprised by the whole affair. Start with whichever catch your fishing experience " +
-        "allows.",
+        "looks surprised by the whole affair. Start with whichever fish you think you can catch.",
       choices: [
         { text: "Why did you leave the coast?", nextNodeId: "rolf" },
         { text: "What makes a good fisherman?", nextNodeId: "patience" },
@@ -151,8 +150,7 @@ export const leifDialogue = {
     "river-supper-request": {
       text:
         "Bream. They're forgiving enough for a beginner. Catch twenty here in the Elden River, then " +
-        "cook twenty at a hearth. You'll need Cooking level five before you can cook them properly. " +
-        "They're yours to eat; I won't take a single one.",
+        "cook twenty at a hearth. They're yours to eat; I won't take a single one.",
       choices: [
         {
           text: "I'll give it a try.",

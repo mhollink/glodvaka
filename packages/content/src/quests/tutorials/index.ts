@@ -16,3 +16,5 @@ export const tutorialQuests = [
   moreThanMorsel,
   troubleInThePasture,
 ] satisfies QuestDefinition[];
+
+export { tutorialCompleted } from "./tutorial-completed";

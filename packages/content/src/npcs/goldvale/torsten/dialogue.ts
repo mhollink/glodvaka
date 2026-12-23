@@ -192,10 +192,9 @@ export const torstenDialogue = {
 
     "first-armour-request": {
       text:
-        "Forge a brass sword and an open helm here at Riverbend. You'll need Smithing level four for " +
-        "the helm. Then make a birch shield at Oakridge's workshop; Woodworking five should do it. Once" +
-        " those are made, put your equipment on at a bank and try your hand against ten chickens at " +
-        "Sunfield Farm. Better a pecked ankle than a wolf at your throat.",
+        "Forge a brass sword and an open helm here at Riverbend. Then make a birch shield at Oakridge's workshop; " +
+        "Woodworking five should do it. Once those are made, put your equipment on at a bank and try your hand " +
+        "against ten chickens at Sunfield Farm. Better a pecked ankle than a wolf at your throat.",
       choices: [
         {
           text: "I'll make the gear myself.",
@@ -228,8 +227,8 @@ export const torstenDialogue = {
     "first-armour-advice": {
       text:
         "The sword and helm come from brass ingots at this forge; the shield needs birch planks at " +
-        "Oakridge. When all three are made, take them to a bank to equip what your levels allow. Only " +
-        "then go after the chickens. Keep the gear when you're done.",
+        "Oakridge. When all three are made, take them to a bank to equip. Only then go after the chickens. " +
+        "You may keep the gear when you're done.",
       choices: [
         {
           text: "Which part should I make first?",

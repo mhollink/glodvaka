@@ -15,6 +15,7 @@ import {
   GiClosedBarbute,
   GiFireAxe,
   GiFishingNet,
+  GiFishingPole,
   GiGauntlet,
   GiGemNecklace,
   GiGemPendant,
@@ -138,6 +139,7 @@ const iconRegistry: Readonly<Record<string, IconType>> = {
   // Tools
   pickaxe: GiWarPick,
   hatchet: GiFireAxe,
+  fishingRod: GiFishingPole,
   fishnet: GiFishingNet,
 };
 

@@ -210,7 +210,6 @@ export const eirikrDialogue = {
       text:
         "Start with two birch handles. Cut birch in the nearby woods and use our sawmill and workshop here in Oakridge. " +
         "Then mine copper and zinc at the Copper Mine and make at least four brass ingots at Torsten's forge in Riverbend. " +
-        "Each ingot takes two copper ore and one zinc ore. You need Smithing level three to forge the tools, so make extra ingots if you need the practice. " +
         "Finally, make a brass hatchet and pickaxe and return to me. Both tools are yours to keep.",
       choices: [{ text: "I'll get to work.", nextNodeId: "farewell" }],
     },

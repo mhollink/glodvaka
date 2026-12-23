@@ -44,6 +44,8 @@ function requirementLabel(
       return `${skill?.name ?? requirement.skillId} level ${requirement.level} (currently ${level})`;
     }
     case "quest-status": {
+      if (requirement.description) return requirement.description;
+
       const name =
         content.quests[requirement.questId]?.name ?? requirement.questId;
       return requirement.status === "completed"
