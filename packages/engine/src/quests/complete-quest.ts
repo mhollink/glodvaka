@@ -57,7 +57,9 @@ export function completeQuest(
       throw new Error(`Unknown quest reward item: ${reward.itemId}`);
     }
   }
-  bank = depositBankItems(bank, quest.rewards.items ?? []);
+  const completionRewards = (quest.rewards.items ?? [])
+      .filter((reward) => !reward.givenDuringQuest);
+  bank = depositBankItems(bank, completionRewards);
 
   return {
     ...state,

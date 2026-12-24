@@ -8,6 +8,10 @@ import { brassSword } from "../../items/brass-sword";
 import { chicken } from "../../monsters/chicken";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { toolsOfTheTrade } from "./003-tools-of-the-trade";
+import {smithBrassMailShirt} from "../../activities/production/smithing/smith-brass-mail-shirt";
+import {brassMailShirt} from "../../items/brass-mail-shirt";
+import {smithBrassMailLeggings} from "../../activities/production/smithing/smith-brass-mail-leggings";
+import {brassMailLeggings} from "../../items/brass-mail-leggings";
 
 export const aShieldForTheRoad = {
   id: "a-shield-for-the-road",
@@ -39,6 +43,22 @@ export const aShieldForTheRoad = {
       description: "Forge a brass open helm.",
     },
     {
+      id: "forge-3",
+      kind: "produce-items",
+      activityId: smithBrassMailShirt.id,
+      itemId: brassMailShirt.id,
+      quantity: 1,
+      description: "Forge a brass mail shirt.",
+    },
+    {
+      id: "forge-4",
+      kind: "produce-items",
+      activityId: smithBrassMailLeggings.id,
+      itemId: brassMailLeggings.id,
+      quantity: 1,
+      description: "Forge brass mail leggings.",
+    },
+    {
       id: "shield",
       kind: "produce-items",
       activityId: craftBirchShield.id,
@@ -58,7 +78,7 @@ export const aShieldForTheRoad = {
     {
       id: "forge",
       title: "At the anvil",
-      objectiveIds: ["forge-1", "forge-2"],
+      objectiveIds: ["forge-1", "forge-2", "forge-3", "forge-4"],
     },
     {
       id: "shield",
@@ -73,7 +93,7 @@ export const aShieldForTheRoad = {
   ],
   journal: [
     "Forge a brass sword.",
-    "Forge a brass open helm.",
+    "Forge a set of brass armour.",
     "Craft a birch shield.",
     "Defeat 10 chickens.",
   ],
