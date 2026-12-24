@@ -1,7 +1,6 @@
 import type { MerchantDefinition } from "@glodvaka/domain";
 import { aBurdenWorthCarrying } from "../quests/other/a-burden-worth-carrying";
 import { questComplete } from "../quests/quest-start-requirements";
-import { tutorialCompleted } from "../quests/tutorials";
 import { alfhildMerchant } from "./alfhild";
 import { aslakMerchant } from "./aslak";
 import { bergitMerchant } from "./bergit";

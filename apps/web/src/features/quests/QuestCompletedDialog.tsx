@@ -26,7 +26,9 @@ export function QuestCompletedDialog({ quest, onClose }: Props) {
   const descriptionId = useId();
   const { coins, experience = [], items = [] } = quest.rewards;
   const itemQuantities = new Map<string, number>();
-  for (const { itemId, quantity } of items.filter(item => !item.givenDuringQuest)) {
+  for (const { itemId, quantity } of items.filter(
+    (item) => !item.givenDuringQuest,
+  )) {
     itemQuantities.set(itemId, (itemQuantities.get(itemId) ?? 0) + quantity);
   }
   const hasRewards =

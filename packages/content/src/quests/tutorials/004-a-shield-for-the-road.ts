@@ -1,17 +1,17 @@
 import type { QuestDefinition } from "@glodvaka/domain";
 import { smithBrassHelmet } from "../../activities/production/smithing/smith-brass-helmet";
+import { smithBrassMailLeggings } from "../../activities/production/smithing/smith-brass-mail-leggings";
+import { smithBrassMailShirt } from "../../activities/production/smithing/smith-brass-mail-shirt";
 import { smithBrassSword } from "../../activities/production/smithing/smith-brass-sword";
 import { craftBirchShield } from "../../activities/production/woodworking/craft-birch-shield";
 import { birchShield } from "../../items/birch-shield";
 import { brassHelmet } from "../../items/brass-helmet";
+import { brassMailLeggings } from "../../items/brass-mail-leggings";
+import { brassMailShirt } from "../../items/brass-mail-shirt";
 import { brassSword } from "../../items/brass-sword";
 import { chicken } from "../../monsters/chicken";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { toolsOfTheTrade } from "./003-tools-of-the-trade";
-import {smithBrassMailShirt} from "../../activities/production/smithing/smith-brass-mail-shirt";
-import {brassMailShirt} from "../../items/brass-mail-shirt";
-import {smithBrassMailLeggings} from "../../activities/production/smithing/smith-brass-mail-leggings";
-import {brassMailLeggings} from "../../items/brass-mail-leggings";
 
 export const aShieldForTheRoad = {
   id: "a-shield-for-the-road",

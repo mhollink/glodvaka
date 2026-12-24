@@ -76,6 +76,12 @@ export function CombatFoodConfiguration({
 
       <Typography variant="subtitle2">Combat preparation</Typography>
 
+      {!value && (
+        <Alert severity="error">
+          Your character will fight without automatic healing and may die!
+        </Alert>
+      )}
+
       <TextField
         select
         fullWidth
@@ -113,12 +119,6 @@ export function CombatFoodConfiguration({
           </MenuItem>
         ))}
       </TextField>
-
-      {!value && (
-        <Alert severity="info">
-          Your character will fight without automatic healing.
-        </Alert>
-      )}
 
       {value && (
         <>
