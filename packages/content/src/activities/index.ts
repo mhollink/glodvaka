@@ -234,12 +234,16 @@ import { smithSteelSword } from "./production/smithing/smith-steel-sword";
 import { craftArrowShafts } from "./production/woodworking/craft-arrow-shafts";
 import { craftBirchHandle } from "./production/woodworking/craft-birch-handle";
 import { craftBirchShield } from "./production/woodworking/craft-birch-shield";
+import { craftElderwoodArrowShafts } from "./production/woodworking/craft-elderwood-arrow-shafts";
 import { craftElderwoodHandle } from "./production/woodworking/craft-elderwood-handle";
 import { craftElderwoodShield } from "./production/woodworking/craft-elderwood-shield";
+import { craftIronwoodArrowShafts } from "./production/woodworking/craft-ironwood-arrow-shafts";
 import { craftIronwoodHandle } from "./production/woodworking/craft-ironwood-handle";
 import { craftIronwoodShield } from "./production/woodworking/craft-ironwood-shield";
+import { craftOakArrowShafts } from "./production/woodworking/craft-oak-arrow-shafts";
 import { craftOakHandle } from "./production/woodworking/craft-oak-handle";
 import { craftOakShield } from "./production/woodworking/craft-oak-shield";
+import { craftPineArrowShafts } from "./production/woodworking/craft-pine-arrow-shafts";
 import { craftPineHandle } from "./production/woodworking/craft-pine-handle";
 import { craftPineShield } from "./production/woodworking/craft-pine-shield";
 import { craftReinforcedBirchShield } from "./production/woodworking/craft-reinforced-birch-shield";
@@ -249,10 +253,19 @@ import { craftReinforcedOakShield } from "./production/woodworking/craft-reinfor
 import { craftReinforcedPineShield } from "./production/woodworking/craft-reinforced-pine-shield";
 import { craftReinforcedWillowShield } from "./production/woodworking/craft-reinforced-willow-shield";
 import { craftReinforcedYewShield } from "./production/woodworking/craft-reinforced-yew-shield";
+import { craftWillowArrowShafts } from "./production/woodworking/craft-willow-arrow-shafts";
 import { craftWillowHandle } from "./production/woodworking/craft-willow-handle";
 import { craftWillowShield } from "./production/woodworking/craft-willow-shield";
+import { craftYewArrowShafts } from "./production/woodworking/craft-yew-arrow-shafts";
 import { craftYewHandle } from "./production/woodworking/craft-yew-handle";
 import { craftYewShield } from "./production/woodworking/craft-yew-shield";
+import { fletchBlackIronArrows } from "./production/woodworking/fletch-black-iron-arrows";
+import { fletchBrassArrows } from "./production/woodworking/fletch-brass-arrows";
+import { fletchEmbersteelArrows } from "./production/woodworking/fletch-embersteel-arrows";
+import { fletchFrostsilverArrows } from "./production/woodworking/fletch-frostsilver-arrows";
+import { fletchIronArrows } from "./production/woodworking/fletch-iron-arrows";
+import { fletchSilversteelArrows } from "./production/woodworking/fletch-silversteel-arrows";
+import { fletchSteelArrows } from "./production/woodworking/fletch-steel-arrows";
 import { craftBirchPlank } from "./production/woodworking/make-birch-plank";
 import { craftElderwoodPlank } from "./production/woodworking/make-elderwood-plank";
 import { craftIronwoodPlank } from "./production/woodworking/make-ironwood-plank";
@@ -260,6 +273,7 @@ import { craftOakPlank } from "./production/woodworking/make-oak-plank";
 import { craftPinePlank } from "./production/woodworking/make-pine-plank";
 import { craftWillowPlank } from "./production/woodworking/make-willow-plank";
 import { craftYewPlank } from "./production/woodworking/make-yew-plank";
+
 export const activities = [
   cookAshcapHunterStew,
   cookBeefStew,
@@ -445,6 +459,12 @@ export const activities = [
   smithEmbersteelPlateGreaves,
   smithEmbersteelPlateCuirass,
   craftArrowShafts,
+  craftOakArrowShafts,
+  craftWillowArrowShafts,
+  craftPineArrowShafts,
+  craftYewArrowShafts,
+  craftIronwoodArrowShafts,
+  craftElderwoodArrowShafts,
   craftBirchPlank,
   craftBirchShield,
   craftOakPlank,
@@ -466,6 +486,13 @@ export const activities = [
   craftElderwoodPlank,
   craftElderwoodShield,
   craftReinforcedElderwoodShield,
+  fletchBrassArrows,
+  fletchIronArrows,
+  fletchSteelArrows,
+  fletchBlackIronArrows,
+  fletchSilversteelArrows,
+  fletchFrostsilverArrows,
+  fletchEmbersteelArrows,
   fightForestSpider,
   fightGiantSpider,
   fightMountainWolf,

@@ -1,7 +1,7 @@
 import type { MerchantDefinition } from "@glodvaka/domain";
-import { arrow } from "../items/arrow";
 import { arrowShaft } from "../items/arrow-shaft";
 import { bones } from "../items/bones";
+import { brassArrow } from "../items/brass-arrow";
 import { bread } from "../items/bread";
 import { clothScraps } from "../items/cloth-scraps";
 import { cookedBeef } from "../items/cooked-beef";
@@ -22,8 +22,9 @@ export const haldorMerchant = {
     bones.id,
     feather.id,
     clothScraps.id,
-    arrow.id,
+    brassArrow.id,
     arrowShaft.id,
+    feather.id,
   ],
   sells: [bread.id, flour.id, cookedChicken.id],
   backpackUpgrades: haldorBackpackUpgrades,
