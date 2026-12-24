@@ -1,5 +1,7 @@
 import type {
+  DialogueChoiceDefinition,
   DialogueDefinition,
+  QuestStatus,
   RequirementDefinition,
 } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
@@ -21,8 +23,10 @@ import { torstenDialogue } from "../npcs/goldvale/torsten/dialogue";
 import { questStartRequirements } from "./quest-start-requirements";
 import { tutorialQuests } from "./tutorials";
 import { toolsOfTheTrade } from "./tutorials/003-tools-of-the-trade";
+import { aShieldForTheRoad } from "./tutorials/004-a-shield-for-the-road";
 import { aFishermansTale } from "./tutorials/005-a-fishermans-tale";
 import { moreThanMorsel } from "./tutorials/006-more-than-morsel";
+import { troubleInThePasture } from "./tutorials/007-trouble-in-the-pasture";
 
 const dialogues: Readonly<Record<string, DialogueDefinition>> = {
   astrid: astridDialogue,
@@ -36,6 +40,113 @@ const dialogues: Readonly<Record<string, DialogueDefinition>> = {
 };
 
 describe("Beginner quests", () => {
+  it("directs both completed tutorial branches to Ragnar", () => {
+    const torstenChoices = torstenDialogue.nodes["first-armour-settled"].choices;
+    expect(
+      torstenChoices.filter((choice) => choice.nextNodeId === "next-ragnar"),
+    ).toHaveLength(2);
+    expect(torstenDialogue.nodes["next-ragnar"].text).toContain("Ragnar");
+    expect(bjarneDialogue.nodes["meal-next"].text).toContain("Ragnar");
+  });
+
+  it("only offers Ragnar's work when both branches are complete, otherwise giving relevant advice", () => {
+    // All the readiness choices are quest-status conditions. Evaluate these
+    // against the progression combinations, without depending on the engine.
+    function available(
+      choices: readonly DialogueChoiceDefinition[],
+      statuses: Readonly<Record<string, QuestStatus>>,
+    ): string[] {
+      return choices
+        .filter((choice) =>
+          (choice.requirements ?? []).every((requirement) => {
+            if (requirement.kind !== "quest-status") {
+              throw new Error("Unexpected readiness requirement");
+            }
+            return (
+              (statuses[requirement.questId] ?? "not-started") ===
+              requirement.status
+            );
+          }),
+        )
+        .map((choice) => choice.nextNodeId);
+    }
+
+    const greetingChoices = ragnarDialogue.nodes.greeting.choices.filter(
+      (choice) => choice.nextNodeId === "ready-for-the-road",
+    );
+    const readinessChoices =
+      ragnarDialogue.nodes["ready-for-the-road"].choices;
+    const cases: ReadonlyArray<{
+      armour: QuestStatus;
+      fishing: QuestStatus;
+      meals: QuestStatus;
+      next: string;
+    }> = [
+      {
+        armour: "completed",
+        fishing: "not-started",
+        meals: "not-started",
+        next: "preparing-provisions",
+      },
+      {
+        armour: "completed",
+        fishing: "active",
+        meals: "not-started",
+        next: "preparing-provisions",
+      },
+      {
+        armour: "completed",
+        fishing: "completed",
+        meals: "not-started",
+        next: "better-provisions",
+      },
+      {
+        armour: "completed",
+        fishing: "completed",
+        meals: "active",
+        next: "better-provisions",
+      },
+      {
+        armour: "not-started",
+        fishing: "completed",
+        meals: "completed",
+        next: "preparing-equipment",
+      },
+      {
+        armour: "active",
+        fishing: "completed",
+        meals: "completed",
+        next: "preparing-equipment",
+      },
+      {
+        armour: "completed",
+        fishing: "completed",
+        meals: "completed",
+        next: "broken-fences",
+      },
+    ];
+    for (const { armour, fishing, meals, next } of cases) {
+      const statuses = {
+        [aShieldForTheRoad.id]: armour,
+        [aFishermansTale.id]: fishing,
+        [moreThanMorsel.id]: meals,
+      };
+      expect(available(greetingChoices, statuses)).toContain(
+        "ready-for-the-road",
+      );
+      expect(available(readinessChoices, statuses)).toEqual([next, "farewell"]);
+      for (const status of ["active", "completed"] as const) {
+        expect(
+          available(greetingChoices, {
+            ...statuses,
+            [troubleInThePasture.id]: status,
+          }),
+        ).toEqual([]);
+      }
+    }
+    expect(available(greetingChoices, {})).toEqual([]);
+  });
+
   it("has reachable start and completion choices for every tutorial", () => {
     for (const quest of tutorialQuests) {
       const dialogue = dialogues[quest.startNpcId];

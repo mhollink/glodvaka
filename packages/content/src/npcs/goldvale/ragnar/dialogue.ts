@@ -1,5 +1,11 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { questStartRequirements } from "../../../quests/quest-start-requirements";
+import {
+  questComplete,
+  questStartRequirements,
+} from "../../../quests/quest-start-requirements";
+import { aShieldForTheRoad } from "../../../quests/tutorials/004-a-shield-for-the-road";
+import { aFishermansTale } from "../../../quests/tutorials/005-a-fishermans-tale";
+import { moreThanMorsel } from "../../../quests/tutorials/006-more-than-morsel";
 import { troubleInThePasture } from "../../../quests/tutorials/007-trouble-in-the-pasture";
 
 export const ragnarDialogue = {
@@ -8,6 +14,30 @@ export const ragnarDialogue = {
     greeting: {
       text: "If you are heading beyond the farms, make sure your weapon is ready.",
       choices: [
+        {
+          text: "Torsten helped me make my equipment. Is there anything I can do for the watch?",
+          nextNodeId: "ready-for-the-road",
+          requirements: [
+            questComplete(aShieldForTheRoad),
+            {
+              kind: "quest-status",
+              questId: troubleInThePasture.id,
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "Bjarne told me you might have work for a traveller.",
+          nextNodeId: "ready-for-the-road",
+          requirements: [
+            questComplete(moreThanMorsel),
+            {
+              kind: "quest-status",
+              questId: troubleInThePasture.id,
+              status: "not-started",
+            },
+          ],
+        },
         { text: "What threatens Goldvale?", nextNodeId: "conversation" },
         {
           text: "How should I prepare for a fight?",
@@ -145,6 +175,121 @@ export const ragnarDialogue = {
         },
         { text: "Have you served outside Goldvale?", nextNodeId: "knut" },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "ready-for-the-road": {
+      text:
+        "I'm always in need of people who can look after themselves. A sound blade and sturdy armour " +
+        "are only half of what keeps a traveller alive. You must also know how to feed yourself when " +
+        "the road takes you far from a hearth. How are you fixed for both?",
+      choices: [
+        {
+          text: "I've made my own gear and learned to prepare provisions. Have you any work for me?",
+          nextNodeId: "broken-fences",
+          requirements: questStartRequirements(troubleInThePasture),
+        },
+        {
+          text: "I could use a more reliable supply of food.",
+          nextNodeId: "preparing-provisions",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: aFishermansTale.id,
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "I'm still learning how to fish with Leif.",
+          nextNodeId: "preparing-provisions",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: aFishermansTale.id,
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "I can catch and cook fish, but not much else.",
+          nextNodeId: "better-provisions",
+          requirements: [
+            questComplete(aFishermansTale),
+            {
+              kind: "quest-status",
+              questId: moreThanMorsel.id,
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "I'm still working on Bjarne's recipe.",
+          nextNodeId: "better-provisions",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: moreThanMorsel.id,
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "I can feed myself, but I need proper equipment.",
+          nextNodeId: "preparing-equipment",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: aShieldForTheRoad.id,
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "I'm still working on my armour.",
+          nextNodeId: "preparing-equipment",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: aShieldForTheRoad.id,
+              status: "active",
+            },
+          ],
+        },
+        { text: "I'll make sure I'm prepared.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "preparing-provisions": {
+      text:
+        "Leif fishes on the Elden River. Learn how to catch and cook your own supper from him. " +
+        "A traveller who can feed themselves from a river won't go hungry the moment a merchant " +
+        "is out of reach.",
+      choices: [
+        { text: "I'll speak with Leif.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "ready-for-the-road" },
+      ],
+    },
+
+    "better-provisions": {
+      text:
+        "Then speak with Bjarne here in Eldenvik. He's spent more nights on the road than most of " +
+        "my watchmen, and he knows how to make a proper meal from what the land provides. Just don't " +
+        "ask how big the fish was in his last story.",
+      choices: [
+        { text: "I'll learn what I can from him.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "ready-for-the-road" },
+      ],
+    },
+
+    "preparing-equipment": {
+      text:
+        "Torsten at the Riverbend forge can show you how to make a blade and armour you can trust. " +
+        "If you still need to learn how to make your own tools, speak to Eirikr in Oakridge first. " +
+        "Come back when you're prepared; the watch can wait.",
+      choices: [
+        { text: "I'll get my equipment ready.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "ready-for-the-road" },
       ],
     },
 
