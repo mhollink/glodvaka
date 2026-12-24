@@ -86,7 +86,7 @@ export const toolsOfTheTrade: QuestDefinition = {
     "Forge a brass pickaxe and a brass hatchet in Riverbend.",
   ],
   rewards: {
-    items: [{itemId: "worn-pickaxe", quantity: 1, givenDuringQuest: true}],
+    items: [{ itemId: "worn-pickaxe", quantity: 1, givenDuringQuest: true }],
     experience: [
       { skillId: "woodworking", amount: 700 },
       { skillId: "smithing", amount: 700 },

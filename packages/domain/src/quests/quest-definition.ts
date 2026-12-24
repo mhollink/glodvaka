@@ -13,7 +13,6 @@ export interface QuestItemReward extends ItemQuantity {
   readonly givenDuringQuest?: boolean;
 }
 
-
 export interface QuestRewards {
   readonly coins?: number;
   readonly experience?: readonly QuestExperienceReward[];

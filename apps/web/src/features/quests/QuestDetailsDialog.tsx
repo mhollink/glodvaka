@@ -192,10 +192,15 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
                     {gameContent.items[reward.itemId]?.name ?? reward.itemId}
                   </Typography>
                   {reward.givenDuringQuest && (
-                      <Typography variant="body2" color="textSecondary" sx={{fontSize: "0.75rem"}}>Given during the quest</Typography>
+                    <Typography
+                      variant="body2"
+                      color="textSecondary"
+                      sx={{ fontSize: "0.75rem" }}
+                    >
+                      Given during the quest
+                    </Typography>
                   )}
                 </Box>
-
               </Stack>
             ))}
             {(quest.rewards.experience ?? []).map((reward) => (
