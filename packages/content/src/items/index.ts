@@ -1,7 +1,6 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 import { ancientAmulet } from "./ancient-amulet";
-import { arrow } from "./arrow";
 import { arrowShaft } from "./arrow-shaft";
 import { ashcap } from "./ashcap";
 import { ashcapHunterStew } from "./ashcap-hunter-stew";
@@ -16,6 +15,7 @@ import { birchHandle } from "./birch-handle";
 import { birchLog } from "./birch-log";
 import { birchPlank } from "./birch-plank";
 import { birchShield } from "./birch-shield";
+import { blackIronArrow } from "./black-iron-arrow";
 import { blackIronBattleaxe } from "./black-iron-battleaxe";
 import { blackIronBoots } from "./black-iron-boots";
 import { blackIronFullHelm } from "./black-iron-full-helm";
@@ -38,6 +38,7 @@ import { blackbriarPie } from "./blackbriar-pie";
 import { boarHide } from "./boar-hide";
 import { boarTusk } from "./boar-tusk";
 import { bones } from "./bones";
+import { brassArrow } from "./brass-arrow";
 import { brassAxe } from "./brass-axe";
 import { brassBattleaxe } from "./brass-battleaxe";
 import { brassBoots } from "./brass-boots";
@@ -92,6 +93,7 @@ import { elderwoodPlank } from "./elderwood-plank";
 import { elderwoodShield } from "./elderwood-shield";
 import { eldormGrandFeast } from "./eldorm-grand-feast";
 import { emberbloom } from "./emberbloom";
+import { embersteelArrow } from "./embersteel-arrow";
 import { embersteelBattleaxe } from "./embersteel-battleaxe";
 import { embersteelBoots } from "./embersteel-boots";
 import { embersteelFullHelm } from "./embersteel-full-helm";
@@ -114,6 +116,7 @@ import { feather } from "./feather";
 import { flour } from "./flour";
 import { frostboundGreatShield } from "./frostbound-great-shield";
 import { frostboundRing } from "./frostbound-ring";
+import { frostsilverArrow } from "./frostsilver-arrow";
 import { frostsilverBattleaxe } from "./frostsilver-battleaxe";
 import { frostsilverBoots } from "./frostsilver-boots";
 import { frostsilverFullHelm } from "./frostsilver-full-helm";
@@ -139,6 +142,7 @@ import { huldrasFeast } from "./huldras-feast";
 import { hunterStew } from "./hunter-stew";
 import { infernalCuirass } from "./infernal-cuirass";
 import { inscribedBarrowShard } from "./inscribed-barrow-shard";
+import { ironArrow } from "./iron-arrow";
 import { ironBattleaxe } from "./iron-battleaxe";
 import { ironBoots } from "./iron-boots";
 import { ironFullHelm } from "./iron-full-helm";
@@ -215,6 +219,7 @@ import { scorchedCitadelSeal } from "./scorched-citadel-seal";
 import { seaLettuce } from "./sea-lettuce";
 import { silverOre } from "./silver-ore";
 import { silverleaf } from "./silverleaf";
+import { silversteelArrow } from "./silversteel-arrow";
 import { silversteelBattleaxe } from "./silversteel-battleaxe";
 import { silversteelBoots } from "./silversteel-boots";
 import { silversteelFullHelm } from "./silversteel-full-helm";
@@ -233,6 +238,7 @@ import { silversteelPlateGreaves } from "./silversteel-plate-greaves";
 import { silversteelSword } from "./silversteel-sword";
 import { spiderSilk } from "./spider-silk";
 import { spiritroot } from "./spiritroot";
+import { steelArrow } from "./steel-arrow";
 import { steelBattleaxe } from "./steel-battleaxe";
 import { steelBoots } from "./steel-boots";
 import { steelFullHelm } from "./steel-full-helm";
@@ -306,7 +312,7 @@ export const items = [
   porkAndMorelStew,
   salmonAndKelp,
   ancientAmulet,
-  arrow,
+  brassArrow,
   arrowShaft,
   ashcap,
   bearClaw,
@@ -558,4 +564,10 @@ export const items = [
   missingMinersPendant,
   raiderCargoManifest,
   scorchedCitadelSeal,
+  ironArrow,
+  steelArrow,
+  blackIronArrow,
+  silversteelArrow,
+  embersteelArrow,
+  frostsilverArrow,
 ] satisfies ItemDefinition[];

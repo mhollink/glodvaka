@@ -15,7 +15,7 @@ export const theSerpentsHead = {
       kind: "deliver-items",
       npcId: "ragnar",
       items: [
-        { itemId: "leather", quantity: 25 },
+        { itemId: "cowhide", quantity: 25 },
         { itemId: "brass-ingot", quantity: 20 },
         { itemId: "bilberry-bread", quantity: 30 },
       ],
