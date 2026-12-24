@@ -74,7 +74,7 @@ describe("NPC dialogue", () => {
     for (const npc of npcs) {
       for (const [nodeId, node] of Object.entries(npc.dialogue.nodes)) {
         expect(node.choices.length, `${npc.id}: ${nodeId}`).toBeLessThanOrEqual(
-          npc.id === "ragnar" ? 10 : 9, // Ragnar has 10 options, but those will never be active at the same time.
+          npc.id === "ragnar" ? 12 : 9, // Ragnar has 12 options, but those will never be active at the same time.
         );
       }
     }

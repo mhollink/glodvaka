@@ -52,7 +52,10 @@ function validateRequirement(requirement: RequirementDefinition): void {
 
     case "quest-status":
     case "quest-ready":
-      expect(gameContent.quests[requirement.questId]).toBeDefined();
+      expect(
+        gameContent.quests[requirement.questId],
+        `${requirement.questId}`,
+      ).toBeDefined();
       return;
     case "quest-stage":
       expect(

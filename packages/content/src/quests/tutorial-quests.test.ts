@@ -41,7 +41,8 @@ const dialogues: Readonly<Record<string, DialogueDefinition>> = {
 
 describe("Beginner quests", () => {
   it("directs both completed tutorial branches to Ragnar", () => {
-    const torstenChoices = torstenDialogue.nodes["first-armour-settled"].choices;
+    const torstenChoices =
+      torstenDialogue.nodes["first-armour-settled"].choices;
     expect(
       torstenChoices.filter((choice) => choice.nextNodeId === "next-ragnar"),
     ).toHaveLength(2);
@@ -74,8 +75,7 @@ describe("Beginner quests", () => {
     const greetingChoices = ragnarDialogue.nodes.greeting.choices.filter(
       (choice) => choice.nextNodeId === "ready-for-the-road",
     );
-    const readinessChoices =
-      ragnarDialogue.nodes["ready-for-the-road"].choices;
+    const readinessChoices = ragnarDialogue.nodes["ready-for-the-road"].choices;
     const cases: ReadonlyArray<{
       armour: QuestStatus;
       fishing: QuestStatus;
