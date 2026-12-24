@@ -52,6 +52,7 @@ export const aFishermansTale = {
     "Cook 20 bream at a hearth; keep the food.",
   ],
   rewards: {
+    items: [{itemId: "old-rod", quantity: 1, givenDuringQuest: true}],
     experience: [
       { skillId: "fishing", amount: 270 },
       { skillId: "cooking", amount: 300 },

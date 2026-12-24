@@ -75,6 +75,7 @@ export const fuelForTheFire = {
   ],
   rewards: {
     coins: 700,
+    items: [{itemId: "worn-hatchet", quantity: 1, givenDuringQuest: true}],
     experience: [{ skillId: "woodcutting", amount: 375 }],
   },
 } satisfies QuestDefinition;

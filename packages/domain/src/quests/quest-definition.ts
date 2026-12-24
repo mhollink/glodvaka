@@ -8,10 +8,16 @@ export interface QuestExperienceReward {
   readonly amount: number;
 }
 
+export interface QuestItemReward extends ItemQuantity {
+  /** Granted through dialogue during the quest. */
+  readonly givenDuringQuest?: boolean;
+}
+
+
 export interface QuestRewards {
   readonly coins?: number;
   readonly experience?: readonly QuestExperienceReward[];
-  readonly items?: readonly ItemQuantity[];
+  readonly items?: readonly QuestItemReward[];
   readonly unlocks?: readonly string[];
 }
 
