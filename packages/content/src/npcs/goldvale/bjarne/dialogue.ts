@@ -241,7 +241,10 @@ export const bjarneDialogue = {
     },
 
     "meal-next": {
-      text: "Speak to Ragnar in Eldenvik. He's always looking for people who can look after themselves. Take your meals, bring that gear you made, and remember that coming home is the best part of any adventure.",
+      text:
+        "Speak to Ragnar here in Eldenvik. He's always looking for people who can look after themselves. " +
+        "Take your meals and make sure you've decent gear before you set out. Remember that coming home " +
+        "is the best part of any adventure.",
       choices: [{ text: "I'll see what he needs.", nextNodeId: "farewell" }],
     },
 

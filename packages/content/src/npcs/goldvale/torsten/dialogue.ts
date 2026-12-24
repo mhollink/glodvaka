@@ -151,9 +151,15 @@ export const torstenDialogue = {
       ],
     },
 
-    "next-fishing": {
-      text: "A decent blade keeps you alive in a fight, but food keeps you fighting. Leif fishes on the Elden River. Ask him to show you how to feed yourself without always buying provisions.",
-      choices: [{ text: "I'll find Leif.", nextNodeId: "farewell" }],
+    "next-ragnar": {
+      text:
+        "You've learned the foundations of an honest smith's craft. There is still much to discover, " +
+        "but knowing how to make a weapon is only half the journey. Speak to Ragnar in Eldenvik. " +
+        "He may have better use for that blade than the chickens did.",
+      choices: [
+        { text: "I'll see what he needs.", nextNodeId: "farewell" },
+        { text: "Thanks for everything, Torsten.", nextNodeId: "farewell" },
+      ],
     },
 
     farewell: {
@@ -192,9 +198,9 @@ export const torstenDialogue = {
 
     "first-armour-request": {
       text:
-        "Forge a brass sword and an open helm here at Riverbend. Then make a birch shield at Oakridge's workshop; " +
-        "Woodworking five should do it. Once those are made, put your equipment on at a bank and try your hand " +
-        "against ten chickens at Sunfield Farm. Better a pecked ankle than a wolf at your throat.",
+        "Forge a brass sword, an open helm, a mail shirt and a pair of mail leggings here in Riverbend. " +
+        "Then make a birch shield at Oakridge's workshop. Once your gear is ready, equip it at a bank " +
+        "and try your hand against ten chickens at Sunfield Farm. Better a pecked ankle than a wolf at your throat.",
       choices: [
         {
           text: "I'll make the gear myself.",
@@ -218,17 +224,17 @@ export const torstenDialogue = {
 
     "first-armour-agreed": {
       text:
-        "That's the spirit. Start at the forge, not the battlefield. Make the sword and helm first; the" +
-        " shield comes next. Keep enough food with you when you finally leave town.",
+        "That's the spirit. Start at the forge, not the battlefield. Make the sword, helm and mail armour first; " +
+        "the shield comes next. Keep enough food with you when you finally leave town.",
       choices: [],
       onEnter: [{ kind: "start-quest", questId: "a-shield-for-the-road" }],
     },
 
     "first-armour-advice": {
       text:
-        "The sword and helm come from brass ingots at this forge; the shield needs birch planks at " +
-        "Oakridge. When all three are made, take them to a bank to equip. Only then go after the chickens. " +
-        "You may keep the gear when you're done.",
+        "You'll need eleven brass ingots for your sword, helm, mail shirt and leggings. The shield needs " +
+        "three birch planks at Oakridge. When everything is made, equip your gear at a bank before " +
+        "going after the chickens. The equipment is yours to keep.",
       choices: [
         {
           text: "Which part should I make first?",
@@ -286,11 +292,11 @@ export const torstenDialogue = {
       choices: [
         {
           text: "What should I do before taking on bigger foes?",
-          nextNodeId: "next-fishing",
+          nextNodeId: "next-ragnar",
         },
         {
           text: "Those chickens won't be telling the tale.",
-          nextNodeId: "next-fishing",
+          nextNodeId: "next-ragnar",
         },
         { text: "Thanks for the lesson.", nextNodeId: "farewell" },
       ],
@@ -301,13 +307,27 @@ export const torstenDialogue = {
       text:
         "A smith's first useful armour is something to remember. Not because it is beautiful, but " +
         "because you know every strike that went into it. You'll do better still with the next metal.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
+      choices: [
+        {
+          text: "Where should I put my new equipment to use?",
+          nextNodeId: "next-ragnar",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "trouble-in-the-pasture",
+              status: "not-started",
+            },
+          ],
+        },
+        { text: "Until next time.", nextNodeId: "farewell" },
+      ],
     },
 
     "first-armour-forge-guidance": {
       text:
-        "Sword and open helm here at Riverbend. A sword needs Smithing two, a helm four. The rest can " +
-        "wait until you have learned to make those.",
+        "Come to the Riverbend forge with eleven brass ingots. Make a sword, an open helm, a mail shirt " +
+        "and a pair of mail leggings. The work takes patience, but the road is no place to discover " +
+        "where you have left yourself unprotected.",
       choices: [
         { text: "I understand.", nextNodeId: "first-armour-advice" },
         { text: "I will make ready.", nextNodeId: "farewell" },
@@ -316,8 +336,8 @@ export const torstenDialogue = {
 
     "first-armour-shield-guidance": {
       text:
-        "Saw birch logs into planks, then use Oakridge’s workshop to craft the birch shield. " +
-        "Woodworking five is enough. After that, go to a bank to equip your gear.",
+        "Saw birch logs into three planks, then shape them into a shield at Oakridge's workshop. " +
+        "After that, take your gear to a bank and put it on.",
       choices: [
         { text: "I understand.", nextNodeId: "first-armour-advice" },
         { text: "I will make ready.", nextNodeId: "farewell" },

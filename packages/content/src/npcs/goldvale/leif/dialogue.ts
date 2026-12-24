@@ -110,7 +110,10 @@ export const leifDialogue = {
     },
 
     "next-meal": {
-      text: "Bjarne in Eldenvik knows a few ways to make a proper meal out of bread and fish. You'll need Cooking twelve and Foraging five for his lesson. Bake a few more loaves and gather wheat if you need the practice.",
+      text:
+        "Bjarne in Eldenvik knows a few ways to make a proper meal out of bread and fish. " +
+        "He has a fondness for wild berries too. If you haven't spent much time at the hearth or in " +
+        "the meadows, a little practice won't hurt before you speak to him.",
       choices: [{ text: "I'll look for Bjarne.", nextNodeId: "farewell" }],
     },
 
