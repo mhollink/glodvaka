@@ -5,7 +5,7 @@ export const cookHerring = {
   kind: "production",
   name: "Cook Herring",
   skillId: "cooking",
-  durationMs: 7000,
+  durationMs: 7500,
   experiencePerAction: 8,
   requiredFacility: ["hearth"],
   requirements: [

@@ -1,10 +1,10 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
 export const embersteelArrow = {
-  value: 45,
+  value: 46,
   id: "embersteel-arrow",
   category: "ammunition",
-  tier: 6,
+  tier: 7,
   description:
     "A feathered messenger, swift enough to settle an argument from a distance.",
   name: "Embersteel Arrow",

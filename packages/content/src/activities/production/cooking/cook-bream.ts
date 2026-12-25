@@ -6,7 +6,7 @@ export const cookBream = {
   name: "Cook Bream",
   skillId: "cooking",
   durationMs: 8000,
-  experiencePerAction: 7,
+  experiencePerAction: 6,
   requiredFacility: ["hearth"],
   requirements: [
     {

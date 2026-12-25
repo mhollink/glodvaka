@@ -12,6 +12,6 @@ export const cookedHerring = {
   icon: { name: "fish", color: "#C5A38A" },
   consumable: {
     kind: "food",
-    heals: 4,
+    heals: 7,
   },
 } satisfies ItemDefinition;

@@ -24,7 +24,7 @@ export const noSaveHaven = {
       items: [
         { itemId: "beef-stew", quantity: 200 },
         { itemId: "steel-ingot", quantity: 50 },
-        { itemId: "steel-arrows", quantity: 500 },
+        { itemId: "steel-arrow", quantity: 500 },
       ],
     },
     {

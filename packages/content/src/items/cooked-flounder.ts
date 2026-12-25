@@ -14,6 +14,6 @@ export const cookedFlounder = {
   },
   consumable: {
     kind: "food",
-    heals: 4,
+    heals: 6,
   },
 } satisfies ItemDefinition;
