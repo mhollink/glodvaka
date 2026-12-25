@@ -3,7 +3,7 @@ import type { ProductionActivityDefinition } from "@glodvaka/domain";
 export const craftWillowArrowShafts = {
   id: "craft-willow-arrow-shafts",
   kind: "production",
-  name: "Craft Arrow Shafts",
+  name: "Craft Arrow Shafts (Willow)",
   skillId: "woodworking",
   durationMs: 12_000,
   experiencePerAction: 16,

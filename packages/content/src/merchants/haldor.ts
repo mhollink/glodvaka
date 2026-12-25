@@ -24,7 +24,6 @@ export const haldorMerchant = {
     clothScraps.id,
     brassArrow.id,
     arrowShaft.id,
-    feather.id,
   ],
   sells: [bread.id, flour.id, cookedChicken.id],
   backpackUpgrades: haldorBackpackUpgrades,

@@ -6,7 +6,7 @@ export const cookElderberries = {
   name: "Cook Elderberries",
   skillId: "cooking",
   durationMs: 20000,
-  experiencePerAction: 15,
+  experiencePerAction: 17,
   requiredFacility: ["hearth"],
   requirements: [
     {

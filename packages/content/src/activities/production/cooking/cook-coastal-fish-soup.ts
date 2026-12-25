@@ -6,7 +6,7 @@ export const cookCoastalFishSoup = {
   name: "Cook Coastal Fish Soup",
   skillId: "cooking",
   durationMs: 15000,
-  experiencePerAction: 16,
+  experiencePerAction: 18,
   requiredFacility: ["hearth"],
   requirements: [
     {

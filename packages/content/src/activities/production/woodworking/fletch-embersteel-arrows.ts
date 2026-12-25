@@ -6,7 +6,7 @@ export const fletchEmbersteelArrows = {
   name: "Fletch Embersteel Arrows",
   skillId: "woodworking",
   durationMs: 30_000,
-  experiencePerAction: 20,
+  experiencePerAction: 203,
   requiredFacility: ["workshop"],
   requirements: [{ skillId: "woodworking", level: 80 }],
   inputs: [

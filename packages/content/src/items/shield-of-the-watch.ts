@@ -9,7 +9,7 @@ export const shieldOfTheWatch = {
     "Bestowed upon those whose service has brought peace to the roads, the coast and the mountain passes.",
   name: "Shield of the Watch",
   stackable: false,
-  icon: { name: "sword", color: "#D3DCEB" },
+  icon: { name: "ring", color: "#7D8065" },
   equipment: {
     kind: "wearable",
     slot: "ring",
