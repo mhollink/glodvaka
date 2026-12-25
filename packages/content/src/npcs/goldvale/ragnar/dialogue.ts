@@ -3,10 +3,12 @@ import {
   questComplete,
   questStartRequirements,
 } from "../../../quests/quest-start-requirements";
+import { honourAmongThieves } from "../../../quests/thieves-and-robbers/001-honour-among-thieves";
 import { aShieldForTheRoad } from "../../../quests/tutorials/004-a-shield-for-the-road";
 import { aFishermansTale } from "../../../quests/tutorials/005-a-fishermans-tale";
 import { moreThanMorsel } from "../../../quests/tutorials/006-more-than-morsel";
 import { troubleInThePasture } from "../../../quests/tutorials/007-trouble-in-the-pasture";
+import { thievesAndRobbersDialogueNodes } from "./thieves-and-robbers";
 
 export const ragnarDialogue = {
   entryNodeId: "greeting",
@@ -67,40 +69,9 @@ export const ragnarDialogue = {
           ],
         },
         {
-          text: "Are the wolves still a concern?",
-          nextNodeId: "daylight-wolves-advice",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "active",
-            },
-          ],
-        },
-        {
-          text: "I've dealt with the wolves and brought the fangs.",
-          nextNodeId: "daylight-wolves-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "wolves-at-the-gate" },
-          ],
-        },
-        {
-          text: "What should I look for at the camp?",
-          nextNodeId: "outlaw-supplies-advice",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "active",
-            },
-          ],
-        },
-        {
-          text: "I've recovered the sealed dispatch.",
-          nextNodeId: "outlaw-supplies-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "honour-among-thieves" },
-          ],
+          text: "Is there any work for the watch?",
+          nextNodeId: "watch-business",
+          requirements: [questComplete(troubleInThePasture)],
         },
         { text: "I'll leave you to it.", nextNodeId: "farewell" },
       ],
@@ -135,29 +106,7 @@ export const ragnarDialogue = {
         {
           text: "You mentioned the woods have been unsettled.",
           nextNodeId: "daylight-wolves",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "trouble-in-the-pasture",
-              status: "completed",
-            },
-          ],
-        },
-        {
-          text: "I still wonder what disturbed the wolves.",
-          nextNodeId: "daylight-wolves-afterwards",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
+          requirements: [questComplete(troubleInThePasture)],
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -301,31 +250,9 @@ export const ragnarDialogue = {
       choices: [
         { text: "Have you served outside Goldvale?", nextNodeId: "knut" },
         {
-          text: "Do the outlaws have someone helping them?",
-          nextNodeId: "outlaw-supplies",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
-        },
-        {
-          text: "Have you heard anything from Knut?",
-          nextNodeId: "outlaw-supplies-afterwards",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "completed",
-            },
-          ],
+          text: "Is there anything I can do about the outlaws?",
+          nextNodeId: "watch-business",
+          requirements: [questComplete(troubleInThePasture)],
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -457,18 +384,11 @@ export const ragnarDialogue = {
         {
           text: "What else have you noticed in the woods?",
           nextNodeId: "daylight-wolves",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "trouble-in-the-pasture",
-              status: "completed",
-            },
-          ],
+        },
+        {
+          text: "Is there more work for the watch?",
+          nextNodeId: "watch-business",
+          requirements: questStartRequirements(honourAmongThieves),
         },
         { text: "What should I do now?", nextNodeId: "pasture-next" },
         { text: "I will leave you to it.", nextNodeId: "farewell" },
@@ -490,235 +410,12 @@ export const ragnarDialogue = {
         "can't explain.",
       choices: [
         {
-          text: "What can we do about them?",
-          nextNodeId: "daylight-wolves-request",
+          text: "What about the men troubling the roads?",
+          nextNodeId: "watch-business",
+          requirements: [questComplete(troubleInThePasture)],
         },
-        { text: "I will think about it.", nextNodeId: "farewell" },
+        { text: "I'll keep my eyes open.", nextNodeId: "farewell" },
       ],
-    },
-
-    "daylight-wolves-request": {
-      text:
-        "Go to Wolf Clearing and bring down twenty grey wolves. Bring me three of their fangs " +
-        "afterwards; I want something to compare with the older accounts. If they're ordinary animals, " +
-        "we can at least rule out one explanation.",
-      choices: [
-        {
-          text: "I'll see what I can learn from the pack.",
-          nextNodeId: "daylight-wolves-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "trouble-in-the-pasture",
-              status: "completed",
-            },
-          ],
-          effects: [{ kind: "start-quest", questId: "wolves-at-the-gate" }],
-        },
-        { text: "I will come back when I am ready.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "daylight-wolves-agreed": {
-      text:
-        "Don't mistake a wolf for a chicken. Check your food and equipment before you leave, and turn " +
-        "back if you're outmatched.",
-      choices: [],
-    },
-
-    "daylight-wolves-advice": {
-      text:
-        "The watch is staying alert. Deal with twenty grey wolves at Wolf Clearing, then bring three " +
-        "fangs. Fangs you've already stored in the bank will count, but I want the patrol done first.",
-      choices: [
-        {
-          text: "I've dealt with the wolves and brought the fangs.",
-          nextNodeId: "daylight-wolves-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "wolves-at-the-gate" },
-          ],
-        },
-        { text: "I had better get back to it.", nextNodeId: "farewell" },
-        {
-          text: "There was something else I wanted to ask.",
-          nextNodeId: "greeting",
-        },
-      ],
-    },
-
-    "daylight-wolves-settled": {
-      text:
-        "Ordinary grey wolves, by the look of these. That's reassuring, though it doesn't explain their" +
-        " boldness. Freydis keeps the watch in Frosthollow. If your road takes you north, tell her what" +
-        " we've seen here.",
-      choices: [
-        {
-          text: "Is there anything else putting the roads at risk?",
-          nextNodeId: "outlaw-supplies",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
-        },
-        { text: "I will leave you to it.", nextNodeId: "farewell" },
-      ],
-      onEnter: [{ kind: "complete-quest", questId: "wolves-at-the-gate" }],
-    },
-
-    "daylight-wolves-afterwards": {
-      text:
-        "So do I. It is worth comparing the stories from different regions before deciding there is one" +
-        " cause behind them. Freydis might have heard more than I have.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
-    },
-
-    "outlaw-supplies": {
-      text:
-        "Some of those men once worked honest trades. That makes it all the more troubling that they're" +
-        " so well supplied. They're not just hungry travellers stealing a loaf. Someone seems to know " +
-        "where to send provisions and when.",
-      choices: [
-        {
-          text: "Could we find out who is supplying them?",
-          nextNodeId: "outlaw-supplies-request",
-        },
-        { text: "I will think about it.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "outlaw-supplies-questions": {
-      text:
-        "If I only replace one leader with another, the farmers gain a week of quiet at best. Find out " +
-        "who is keeping these men fed and armed, and we may stand a chance of stopping the raids for " +
-        "longer.",
-      choices: [
-        {
-          text: "You're right. I'll look for the letter.",
-          nextNodeId: "outlaw-supplies-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
-        },
-        { text: "I should think about that first.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "outlaw-supplies-request": {
-      text:
-        "First break up the camp by defeating twenty-five outlaws. Once their leader has fewer men to " +
-        "hide behind, look for a sealed dispatch among his belongings. Bring it to me unopened if you " +
-        "can. A letter may tell us more than another empty camp.",
-      choices: [
-        {
-          text: "I'll look for that dispatch.",
-          nextNodeId: "outlaw-supplies-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
-        },
-        {
-          text: "Why not just arrest the leader?",
-          nextNodeId: "outlaw-supplies-questions",
-        },
-        { text: "I will come back when I am ready.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "outlaw-supplies-agreed": {
-      text:
-        "Start with the men at the Outlaw Camp, then go after the leader. I need evidence about their " +
-        "suppliers, not an impressive story about a fight.",
-      choices: [],
-      onEnter: [{ kind: "start-quest", questId: "honour-among-thieves" }],
-    },
-
-    "outlaw-supplies-advice": {
-      text:
-        "A sealed dispatch, but their leader is the one likely to have it. Disrupt the camp first. " +
-        "After that, keep looking until you've recovered the document and bring it here.",
-      choices: [
-        {
-          text: "Which part of the camp should I deal with first?",
-          nextNodeId: "outlaw-supplies-camp-guidance",
-          requirements: [
-            {
-              kind: "quest-stage",
-              questId: "honour-among-thieves",
-              stageId: "camp",
-            },
-          ],
-        },
-        {
-          text: "The camp is disrupted. Who has the letter?",
-          nextNodeId: "outlaw-supplies-dispatch-guidance",
-          requirements: [
-            {
-              kind: "quest-stage",
-              questId: "honour-among-thieves",
-              stageId: "dispatch",
-            },
-          ],
-        },
-        {
-          text: "I've recovered the sealed dispatch.",
-          nextNodeId: "outlaw-supplies-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "honour-among-thieves" },
-          ],
-        },
-        { text: "I had better get back to it.", nextNodeId: "farewell" },
-        {
-          text: "There was something else I wanted to ask.",
-          nextNodeId: "greeting",
-        },
-      ],
-    },
-
-    "outlaw-supplies-settled": {
-      text:
-        "This seal means nothing to me, but I recognise the coast mentioned here. Knut in Skjoldvik " +
-        "ought to hear about this. We once kept watch together; he'll know what to make of it. The camp" +
-        " is only one part of the trouble.",
-      choices: [],
-      onEnter: [{ kind: "complete-quest", questId: "honour-among-thieves" }],
-    },
-
-    "outlaw-supplies-afterwards": {
-      text:
-        "Not yet. The road to Westshore is long, and I would rather a reliable person carried the news " +
-        "than send it with the next stranger who happens to pass through.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
     },
 
     "broken-fences-report-guidance": {
@@ -739,24 +436,6 @@ export const ragnarDialogue = {
       ],
     },
 
-    "outlaw-supplies-camp-guidance": {
-      text:
-        "The ordinary outlaws. Twenty-five should disrupt their camp. Do not spend all your supplies " +
-        "trying to get to the leader before you have finished that work.",
-      choices: [
-        { text: "I understand.", nextNodeId: "outlaw-supplies-advice" },
-        { text: "I will make ready.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "outlaw-supplies-dispatch-guidance": {
-      text:
-        "Look among the leader’s belongings. Bring me the sealed dispatch if it turns up; I need to see" +
-        " who is providing them with supplies.",
-      choices: [
-        { text: "I understand.", nextNodeId: "outlaw-supplies-advice" },
-        { text: "I will make ready.", nextNodeId: "farewell" },
-      ],
-    },
+    ...thievesAndRobbersDialogueNodes,
   },
 } satisfies DialogueDefinition;
