@@ -9,11 +9,11 @@ export const zombie = {
   id: "zombie",
   name: "Zombie",
   combat: {
-    maxHitpoints: 20,
+    maxHitpoints: 25,
     attackType: "melee",
-    attackIntervalMs: 5_000,
-    maxHit: 4,
-    accuracy: 0.4,
+    attackIntervalMs: 6_000,
+    maxHit: 5,
+    accuracy: 0.45,
     defense: {
       magic: 10,
       melee: 25,
@@ -26,21 +26,20 @@ export const zombie = {
       { kind: "fixed", drops: [{ itemId: "bones", quantity: 1 }] },
       currencyRange(3, 8),
       {
-        kind: "weighted",
-        entries: [
-          { weight: 40, reward: quantityRange("cloth-scraps", 1, 3) },
-          { weight: 60, reward: { kind: "nothing" } },
-        ],
+        kind: "conditional",
+        oneIn: 5,
+        success: quantityRange("cloth-scraps", 3, 8),
+        failure: { kind: "nothing" }
       },
       {
         kind: "weighted",
         entries: [
-          { weight: 2, reward: fixedDrop("brass-sword") },
-          { weight: 2, reward: fixedDrop("brass-helmet") },
-          { weight: 2, reward: fixedDrop("leather-boots") },
-          { weight: 2, reward: fixedDrop("brass-pickaxe") },
-          { weight: 1, reward: fixedDrop("brass-mail-shirt") },
-          { weight: 119, reward: { kind: "nothing" } },
+          { weight: 4, reward: fixedDrop("brass-sword") },
+          { weight: 4, reward: fixedDrop("brass-helmet") },
+          { weight: 6, reward: fixedDrop("leather-boots") },
+          { weight: 2, reward: fixedDrop("brass-mail-shirt") },
+          { weight: 1, reward: fixedDrop("brass-mail-leggings") },
+          { weight: 110, reward: { kind: "nothing" } },
         ],
       },
       {

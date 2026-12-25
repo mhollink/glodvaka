@@ -34,13 +34,6 @@ export const outlaw = {
       {
         kind: "weighted",
         entries: [
-          { weight: 40, reward: quantityRange("cloth-scraps", 2, 4) },
-          { weight: 60, reward: { kind: "nothing" } },
-        ],
-      },
-      {
-        kind: "weighted",
-        entries: [
           { weight: 4, reward: fixedDrop("brass-sword") },
           { weight: 4, reward: fixedDrop("brass-axe") },
           { weight: 2, reward: fixedDrop("brass-helmet") },
