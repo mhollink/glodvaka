@@ -22,12 +22,12 @@ export const raiderCaptain = {
         requirements: [
           {
             kind: "quest-status",
-            questId: "the-coast-watch",
+            questId: "the-gathering-storm",
             status: "active",
           },
           {
             kind: "quest-stage",
-            questId: "the-coast-watch",
+            questId: "the-gathering-storm",
             stageId: "manifest",
           },
         ],

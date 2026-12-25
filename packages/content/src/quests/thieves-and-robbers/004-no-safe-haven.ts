@@ -1,14 +1,20 @@
 import type { QuestDefinition } from "@glodvaka/domain";
-import { questComplete } from "../quest-start-requirements";
+import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { theGatheringStorm } from "./003-the-gathering-storm";
 
-export const noSaveHaven = {
-  id: "no-save-haven",
-  name: "No Save Haven",
+export const noSafeHaven = {
+  id: "no-safe-haven",
+  name: "No Safe Haven",
   description: "Eradicate the remaining stronghold of organised banditry.",
   startNpcId: "knut",
   completionNpcId: "ragnar",
-  requirements: [questComplete(theGatheringStorm)],
+  requirements: [
+    questComplete(theGatheringStorm),
+    minimalSkillLevel("smithing", 30),
+    minimalSkillLevel("woodworking", 35),
+    minimalSkillLevel("mining", 30),
+    minimalSkillLevel("foraging", 15),
+  ],
   objectives: [
     {
       id: "next-steps",
@@ -57,28 +63,31 @@ export const noSaveHaven = {
       id: "discuss-next-steps",
       title: "Planning the next step",
       objectiveIds: ["next-steps"],
+      guidance: "Speak with Ragnar in Eldenvik about the cargo manifest.",
     },
     {
       id: "getting-ready",
       title: "Provisioning the Expedition",
       objectiveIds: ["preparing"],
+      guidance: "Gather and deliver the supplies requested by Ragnar.",
     },
     {
       id: "first-attack",
       title: "Into the Mountains",
       objectiveIds: ["attack-1"],
-      guidance: "Fight the bandits at their own turn in Ironridge.",
+      guidance: "Defeat Mountain Bandits at Broken Pick Mine, near Sindergard.",
     },
     {
       id: "resupplying",
       title: "Sustain the Campaign",
       objectiveIds: ["reprovision"],
-      guidance: "Resupply Ragnar's men back in Eldenvik.",
+      guidance: "Return to Ragnar in Eldenvik with additional provisions.",
     },
     {
       id: "final-push",
       title: "The final push",
       objectiveIds: ["attack-2"],
+      guidance: "Return to Broken Pick Mine and defeat the remaining bandits.",
     },
   ],
   journal: [
@@ -93,6 +102,12 @@ export const noSaveHaven = {
         itemId: "shield-of-the-watch",
         quantity: 1,
       },
+    ],
+    experience: [
+      { skillId: "attack", amount: 8_000 },
+      { skillId: "strength", amount: 8_000 },
+      { skillId: "defense", amount: 8_000 },
+      { skillId: "constitution", amount: 16_000 },
     ],
   },
 } satisfies QuestDefinition;
