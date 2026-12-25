@@ -217,6 +217,8 @@ import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
 import { scorchedCitadelSeal } from "./scorched-citadel-seal";
 import { seaLettuce } from "./sea-lettuce";
+import { serpentsBane } from "./serpents-bane";
+import { shieldOfTheWatch } from "./shield-of-the-watch";
 import { silverOre } from "./silver-ore";
 import { silverleaf } from "./silverleaf";
 import { silversteelArrow } from "./silversteel-arrow";
@@ -570,4 +572,6 @@ export const items = [
   silversteelArrow,
   embersteelArrow,
   frostsilverArrow,
+  serpentsBane,
+  shieldOfTheWatch,
 ] satisfies ItemDefinition[];

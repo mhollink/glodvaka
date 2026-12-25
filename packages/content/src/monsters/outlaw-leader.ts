@@ -22,16 +22,16 @@ export const outlawLeader = {
       {
         kind: "quest-item",
         itemId: "outlaw-dispatch",
-        oneIn: 5,
+        oneIn: 10,
         requirements: [
           {
             kind: "quest-status",
-            questId: "honour-among-thieves",
+            questId: "the-serpents-head",
             status: "active",
           },
           {
             kind: "quest-stage",
-            questId: "honour-among-thieves",
+            questId: "the-serpents-head",
             stageId: "dispatch",
           },
         ],
