@@ -6,7 +6,7 @@ export const craftOakArrowShafts = {
   name: "Craft Arrow Shafts",
   skillId: "woodworking",
   durationMs: 12_000,
-  experiencePerAction: 19,
+  experiencePerAction: 10,
   requiredFacility: ["workshop"],
   requirements: [{ skillId: "woodworking", level: 15 }],
   inputs: [{ itemId: "oak-log", quantity: 1 }],
