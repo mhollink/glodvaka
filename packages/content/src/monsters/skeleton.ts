@@ -22,17 +22,18 @@ export const skeleton = {
       { kind: "fixed", drops: [{ itemId: "bones", quantity: 1 }] },
       {
         kind: "conditional",
-        oneIn: 2,
-        success: quantityRange("arrow", 3, 6),
+        oneIn: 20,
+        success: quantityRange("arrow", 2, 4),
         failure: { kind: "nothing" },
       },
       {
         kind: "weighted",
         entries: [
+          { weight: 5, reward: quantityRange("cloth-scraps", 1, 2) },
           { weight: 2, reward: fixedDrop("brass-sword") },
-          { weight: 2, reward: fixedDrop("brass-axe") },
+          { weight: 2, reward: fixedDrop("birch-shield") },
           { weight: 1, reward: fixedDrop("brass-mail-shirt") },
-          { weight: 123, reward: { kind: "nothing" } },
+          { weight: 90, reward: { kind: "nothing" } },
         ],
       },
     ],
