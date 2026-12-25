@@ -49,7 +49,12 @@ export const theSerpentsHead = {
   ],
   rewards: {
     coins: 7_500,
-    items: [], // TODO: Add a fun gift on completion, special weapon around tier 2.5 or something else to help the player
+    items: [
+      {
+        itemId: "serpents-bane",
+        quantity: 1,
+      },
+    ],
     experience: [{ skillId: "strength", amount: 2400 }],
   },
 } satisfies QuestDefinition;

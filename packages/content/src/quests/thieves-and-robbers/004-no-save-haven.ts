@@ -88,6 +88,11 @@ export const noSaveHaven = {
   ],
   rewards: {
     coins: 50_000,
-    items: [], // TODO: Add something for the user to look forward to
+    items: [
+      {
+        itemId: "shield-of-the-watch",
+        quantity: 1,
+      },
+    ],
   },
 } satisfies QuestDefinition;
