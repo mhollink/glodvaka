@@ -4,7 +4,7 @@ import { honourAmongThieves } from "./001-honour-among-thieves";
 
 export const theSerpentsHead = {
   id: "the-serpents-head",
-  name: "The Serpents Head",
+  name: "The Serpent's Head",
   description: "Confront the outlaw leader and discover the wider threat.",
   startNpcId: "ragnar",
   completionNpcId: "ragnar",
@@ -33,6 +33,7 @@ export const theSerpentsHead = {
       id: "preparing",
       title: "Preparing for the Hunt",
       objectiveIds: ["prepare"],
+      guidance: "Deliver the required materials to Ragnar in Eldenvik."
     },
     {
       id: "dispatch",

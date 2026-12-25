@@ -1,5 +1,5 @@
 import type { QuestDefinition } from "@glodvaka/domain";
-import { questComplete } from "../quest-start-requirements";
+import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { theSerpentsHead } from "./002-the-serpents-head";
 
 export const theGatheringStorm = {
@@ -9,7 +9,16 @@ export const theGatheringStorm = {
     "Raiders are preparing increasingly ambitious attacks. Its time to take the fight to them.",
   startNpcId: "knut",
   completionNpcId: "knut",
-  requirements: [questComplete(theSerpentsHead)],
+  requirements: [
+    questComplete(theSerpentsHead),
+    minimalSkillLevel("smithing", 16),
+    minimalSkillLevel("woodworking", 20),
+    minimalSkillLevel("cooking", 18),
+    minimalSkillLevel("mining", 15),
+    minimalSkillLevel("woodcutting", 15),
+    minimalSkillLevel("fishing", 15),
+    minimalSkillLevel("foraging", 10),
+  ],
   objectives: [
     {
       id: "preparing",
@@ -20,6 +29,7 @@ export const theGatheringStorm = {
         { itemId: "iron-arrow", quantity: 500 },
         { itemId: "coastal-fish-soup", quantity: 100 },
       ],
+      npcId: "knut",
       description: "Prepare the settlement for an attack",
     },
     {
@@ -55,11 +65,13 @@ export const theGatheringStorm = {
       id: "prepare",
       title: "Arming the Settlement",
       objectiveIds: ["preparing"],
+      guidance: "Bring the requested materials to Knut in Skjoldvik."
     },
     {
       id: "landing",
       title: "Break Their Advance",
       objectiveIds: ["landing-1", "landing-2"],
+      guidance: "Defeat the Raiders at Raider's Landing"
     },
     {
       id: "manifest",
