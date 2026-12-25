@@ -1,4 +1,11 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import {
+  questComplete,
+  questStartRequirements,
+} from "../../../quests/quest-start-requirements";
+import { theSerpentsHead } from "../../../quests/thieves-and-robbers/002-the-serpents-head";
+import { theGatheringStorm } from "../../../quests/thieves-and-robbers/003-the-gathering-storm";
+import { noSafeHaven } from "../../../quests/thieves-and-robbers/004-no-safe-haven";
 
 export const knutDialogue = {
   entryNodeId: "greeting",
@@ -8,36 +15,51 @@ export const knutDialogue = {
       choices: [
         { text: "Have you served elsewhere?", nextNodeId: "conversation" },
         {
-          text: "I've come from Ragnar's watch in Goldvale.",
-          nextNodeId: "missing-manifest",
+          text: "Ragnar sent me from Goldvale with news of a sealed dispatch.",
+          nextNodeId: "storm-offer",
           requirements: [
+            questComplete(theSerpentsHead),
             {
               kind: "quest-status",
-              questId: "the-coast-watch",
+              questId: theGatheringStorm.id,
               status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "completed",
             },
           ],
         },
         {
-          text: "What should I look for at Raiders' Landing?",
-          nextNodeId: "missing-manifest-advice",
+          text: "About the raids along the coast...",
+          nextNodeId: "storm-progress",
           requirements: [
             {
               kind: "quest-status",
-              questId: "the-coast-watch",
+              questId: theGatheringStorm.id,
               status: "active",
             },
           ],
         },
         {
-          text: "I've recovered the captain's cargo manifest.",
-          nextNodeId: "missing-manifest-settled",
-          requirements: [{ kind: "quest-ready", questId: "the-coast-watch" }],
+          text: "Have you learned anything else from the manifest?",
+          nextNodeId: "haven-offer",
+          requirements: [
+            questComplete(theGatheringStorm),
+            {
+              kind: "quest-status",
+              questId: noSafeHaven.id,
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "About the bandits in Ironridge...",
+          nextNodeId: "haven-advice",
+          requirements: [
+            { kind: "quest-status", questId: noSafeHaven.id, status: "active" },
+          ],
+        },
+        {
+          text: "Ragnar and I have dealt with the bandits at Broken Pick Mine.",
+          nextNodeId: "haven-afterwards",
+          requirements: [questComplete(noSafeHaven)],
         },
         { text: "I will leave you to it.", nextNodeId: "farewell" },
       ],
@@ -46,35 +68,10 @@ export const knutDialogue = {
     conversation: {
       text:
         "Ragnar and I once shared a watch in Goldvale. He took the inland roads, while I came here to " +
-        "keep an eye on the coast.",
+        "keep an eye on the coast. We used to argue about which was worse, a night in the rain " +
+        "or a night in the snow. Neither of us ever won that argument.",
       choices: [
-        {
-          text: "Ragnar found a dispatch pointing to the coast.",
-          nextNodeId: "missing-manifest",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-coast-watch",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "completed",
-            },
-          ],
-        },
-        {
-          text: "Has the manifest helped the coast watch?",
-          nextNodeId: "missing-manifest-afterwards",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-coast-watch",
-              status: "completed",
-            },
-          ],
-        },
+        { text: "I had something else to discuss.", nextNodeId: "greeting" },
         { text: "I will leave you to it.", nextNodeId: "farewell" },
       ],
     },
@@ -84,127 +81,284 @@ export const knutDialogue = {
       choices: [],
     },
 
-    "missing-manifest": {
+    "storm-offer": {
       text:
-        "Ragnar, eh? He never sent word unless it was worth hearing. Cargo has been going missing here," +
-        " and raiders seem to know exactly where it ought to arrive. I've begun to wonder who is " +
-        "telling them what to look for.",
+        "Ragnar, eh? He never sent word unless it was worth hearing. Cargo has been going missing here, " +
+        "and the raiders seem to know exactly when it ought to arrive. If that seal marks " +
+        "goods destined for the outlaws inland, our problems may be one and the same.",
       choices: [
         {
-          text: "Could we recover something that shows where the cargo goes?",
-          nextNodeId: "missing-manifest-request",
+          text: "Then we should put a stop to these shipments.",
+          nextNodeId: "storm-request",
         },
-        { text: "I will think about it.", nextNodeId: "farewell" },
+        {
+          text: "How do you intend to defend the coast?",
+          nextNodeId: "storm-reasons",
+        },
+        { text: "I'll return when I can help.", nextNodeId: "farewell" },
       ],
     },
 
-    "missing-manifest-request": {
+    "storm-reasons": {
       text:
-        "Disrupt the landing parties first: twenty-five coastal raiders and fifteen raider archers. " +
-        "Once they are thinned, search the raider captain for his cargo manifest. Bring that paper to " +
-        "me. Names and destinations might do more good than another pile of weapons.",
+        "We have sailors willing to stand watch and fishermen willing to take up arms, " +
+        "but willingness won't put a shield in a man's hand. We must supply the settlement " +
+        "before we take the fight to the landing parties.",
       choices: [
         {
-          text: "I'll see if I can get hold of the manifest.",
-          nextNodeId: "missing-manifest-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-coast-watch",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "honour-among-thieves",
-              status: "completed",
-            },
-          ],
-          effects: [{ kind: "start-quest", questId: "the-coast-watch" }],
+          text: "Tell me what needs to be gathered.",
+          nextNodeId: "storm-request",
         },
-        { text: "I will come back when I am ready.", nextNodeId: "farewell" },
+        { text: "I'll think on it.", nextNodeId: "farewell" },
       ],
     },
 
-    "missing-manifest-agreed": {
+    "storm-request": {
       text:
-        "Good. Don't rush the captain before the landing parties are dealt with. I promised Ragnar I'd " +
-        "take any news he sent seriously; see that you make it back with yours.",
-      choices: [],
-    },
-
-    "missing-manifest-advice": {
-      text:
-        "Deal with the raiders and archers first, then find the captain's manifest. I don't need " +
-        "whatever trinkets he keeps. I need to know where those goods were supposed to go.",
+        "I need twenty-five iron short swords, fifteen reinforced oak shields, five hundred iron " +
+        "arrows and a hundred bowls of coastal fish soup. Once the watch is armed and fed, " +
+        "we can move against the raiders at Raider's Landing near Havngard. After that, " +
+        "we'll find where the stolen cargo is being sent.",
       choices: [
         {
-          text: "Which raiders do we need to deal with?",
-          nextNodeId: "missing-manifest-landing-guidance",
+          text: "I can supply the watch and take the fight to the raiders.",
+          nextNodeId: "storm-agreed",
+          requirements: questStartRequirements(theGatheringStorm),
+          effects: [{ kind: "start-quest", questId: theGatheringStorm.id }],
+        },
+        {
+          text: "What should I learn before taking on this work?",
+          nextNodeId: "storm-readiness",
+        },
+        { text: "I'll come back when I'm prepared.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "storm-readiness": {
+      text:
+        "You'll want to be comfortable working iron and shaping oak, both at the forge and " +
+        "the woodworking bench. Practise gathering the timber and ore yourself, and make " +
+        "sure you know how to fish, forage and cook a good meal. I need someone who can " +
+        "keep an entire watch supplied, not just swing a sword.",
+      choices: [
+        { text: "I'll hone those trades.", nextNodeId: "farewell" },
+        { text: "Let's go over what you need.", nextNodeId: "storm-request" },
+      ],
+    },
+
+    "storm-agreed": {
+      text:
+        "Good. Deliver all four kinds of supplies to me here in Skjoldvik. Goods you've " +
+        "set aside in the bank will do; don't carry a whole armoury on your back. " +
+        "By the time you leave for the landing, the watch will be ready.",
+      choices: [
+        { text: "About our preparations...", nextNodeId: "storm-progress" },
+        { text: "I'll get to work.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "storm-progress": {
+      text: "What news of our work against the raiders?",
+      choices: [
+        {
+          text: "Remind me what supplies the watch needs.",
+          nextNodeId: "storm-supplies",
           requirements: [
             {
               kind: "quest-stage",
-              questId: "the-coast-watch",
+              questId: theGatheringStorm.id,
+              stageId: "prepare",
+            },
+          ],
+        },
+        {
+          text: "I've brought the swords, shields, arrows and soup.",
+          nextNodeId: "storm-supplies-delivered",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: theGatheringStorm.id,
+              objectiveId: "preparing",
+            },
+          ],
+          effects: [
+            {
+              kind: "complete-objective",
+              questId: theGatheringStorm.id,
+              objectiveId: "preparing",
+            },
+          ],
+        },
+        {
+          text: "Which raiders do we need to deal with first?",
+          nextNodeId: "storm-landing",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: theGatheringStorm.id,
               stageId: "landing",
             },
           ],
         },
         {
-          text: "What should I look for on the captain?",
-          nextNodeId: "missing-manifest-manifest-guidance",
+          text: "The landing parties have fallen. What about their captains?",
+          nextNodeId: "storm-manifest",
           requirements: [
             {
               kind: "quest-stage",
-              questId: "the-coast-watch",
+              questId: theGatheringStorm.id,
               stageId: "manifest",
             },
           ],
         },
         {
-          text: "I've recovered the captain's cargo manifest.",
-          nextNodeId: "missing-manifest-settled",
-          requirements: [{ kind: "quest-ready", questId: "the-coast-watch" }],
+          text: "The captains have fallen, and I've recovered their cargo manifest.",
+          nextNodeId: "storm-settled",
+          requirements: [
+            {
+              kind: "quest-ready",
+              questId: theGatheringStorm.id,
+            },
+          ],
+          effects: [{ kind: "complete-quest", questId: theGatheringStorm.id }],
         },
-        { text: "I had better get back to it.", nextNodeId: "farewell" },
+        { text: "I'll get back to it.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "greeting" },
+      ],
+    },
+
+    "storm-supplies": {
+      text:
+        "Twenty-five iron short swords, fifteen reinforced oak shields, five hundred iron " +
+        "arrows and a hundred portions of coastal fish soup. Bring them here together. " +
+        "A well-fed watchman with a good shield is worth his weight in silver.",
+      choices: [
+        { text: "About those supplies...", nextNodeId: "storm-progress" },
+        { text: "I'll return with the rest.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "storm-supplies-delivered": {
+      text:
+        "Now there's a sight for sore eyes. The archers will have arrows to spare, and " +
+        "the watch won't have to choose between a shield and a hot meal. It's time " +
+        "to confront the raiders.",
+      choices: [
+        { text: "Where should I go?", nextNodeId: "storm-landing" },
+        { text: "I'll make my way there.", nextNodeId: "farewell" },
+      ],
+    },
+
+    "storm-landing": {
+      text:
+        "Raider's Landing, near Havngard. Defeat a hundred coastal raiders and sixty raider " +
+        "archers. Once both groups have been dealt with, you can turn your attention " +
+        "to their captains.",
+      choices: [
+        { text: "I'll see it done.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "storm-progress" },
+      ],
+    },
+
+    "storm-manifest": {
+      text:
+        "The captains are the ones keeping these men together. Defeat twenty of them " +
+        "and recover their cargo manifest. You'll need both the captains dealt with " +
+        "and the manifest in your possession before I can consider our work finished. " +
+        "Keep looking if the paper hasn't turned up yet.",
+      choices: [
+        { text: "I'll bring it back to Skjoldvik.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "storm-progress" },
+      ],
+    },
+
+    "storm-settled": {
+      text:
+        "Look here. They've crossed out the coastal destinations, but the same payment marks " +
+        "appear alongside shipments bound for Ironridge. And here, Broken Pick Mine. " +
+        "That isn't a merchant's warehouse. Ragnar was right: we've cut off the coast, " +
+        "but we may have found where the stolen goods were being held.",
+      choices: [
         {
-          text: "There was something else I wanted to ask.",
-          nextNodeId: "greeting",
+          text: "What should we do about the mine?",
+          nextNodeId: "haven-offer",
+          requirements: [
+            questComplete(theGatheringStorm),
+            {
+              kind: "quest-status",
+              questId: noSafeHaven.id,
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "The coast should be safer now, at least.",
+          nextNodeId: "farewell",
         },
       ],
     },
 
-    "missing-manifest-settled": {
+    "haven-offer": {
       text:
-        "These aren't random shipments. There are repeated destinations here, though some names mean " +
-        "nothing to me. Solveig should hear about it. Ragnar was right to look past the men at the " +
-        "camp; we still haven't found the whole chain.",
-      choices: [],
-      onEnter: [{ kind: "complete-quest", questId: "the-coast-watch" }],
-    },
-
-    "missing-manifest-afterwards": {
-      text:
-        "It has given us some routes worth watching. That isn't the same as knowing who planned the " +
-        "raids, but it's a better start than chasing every sail that comes into view.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
-    },
-
-    "missing-manifest-landing-guidance": {
-      text:
-        "Twenty-five of the coastal raiders and fifteen archers. Thin the landing parties first; only " +
-        "then look for the captain’s papers.",
+        "Broken Pick Mine lies near Sindergard in Ironridge. If the manifest is right, " +
+        "the bandits there were receiving goods from the coast and supplying the outlaws " +
+        "in Goldvale. Ragnar knows the inland roads far better than I do. He should hear " +
+        "what we've found before we take this any further.",
       choices: [
-        { text: "I understand.", nextNodeId: "missing-manifest-advice" },
-        { text: "I will make ready.", nextNodeId: "farewell" },
+        {
+          text: "I'll return to Ragnar and help him bring this to an end.",
+          nextNodeId: "haven-agreed",
+          requirements: questStartRequirements(noSafeHaven),
+          effects: [{ kind: "start-quest", questId: noSafeHaven.id }],
+        },
+        {
+          text: "How should I prepare for a campaign that far inland?",
+          nextNodeId: "haven-readiness",
+        },
+        { text: "I'll need some time before leaving.", nextNodeId: "farewell" },
       ],
     },
 
-    "missing-manifest-manifest-guidance": {
+    "haven-readiness": {
       text:
-        "His cargo manifest. Not his ring, not his weapon. Something that records where the shipments " +
-        "were meant to go.",
+        "The men will need better equipment than we could spare here. Learn to work steel, " +
+        "shape the materials for finer arrows, and gather the ore and other provisions " +
+        "a long expedition requires. When you're confident in those trades, return to me.",
       choices: [
-        { text: "I understand.", nextNodeId: "missing-manifest-advice" },
-        { text: "I will make ready.", nextNodeId: "farewell" },
+        { text: "I'll prepare myself.", nextNodeId: "farewell" },
+        { text: "Tell me again what we found.", nextNodeId: "haven-offer" },
+      ],
+    },
+
+    "haven-agreed": {
+      text:
+        "Find Ragnar in Eldenvik. Tell him the manifest points to Broken Pick Mine near " +
+        "Sindergard. He'll know what men and supplies the inland campaign will need. " +
+        "I have my watch to look after here, but you've my gratitude and Ragnar's trust.",
+      choices: [
+        { text: "I'll speak to Ragnar.", nextNodeId: "farewell" },
+        { text: "Before I leave...", nextNodeId: "greeting" },
+      ],
+    },
+
+    "haven-advice": {
+      text:
+        "Ragnar in Eldenvik is overseeing the inland expedition. If you've not yet spoken " +
+        "with him, tell him about the mine named in the manifest. Otherwise follow his " +
+        "instructions and report your progress to him.",
+      choices: [
+        { text: "I'll keep Ragnar informed.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "greeting" },
+      ],
+    },
+
+    "haven-afterwards": {
+      text:
+        "So the old watch has its roads back, and we have our coast. You've done more " +
+        "for the people of these lands than most would dare attempt. Next time you see " +
+        "Ragnar, tell him he still owes me a drink.",
+      choices: [
+        { text: "I'll be sure to remember that.", nextNodeId: "farewell" },
       ],
     },
   },

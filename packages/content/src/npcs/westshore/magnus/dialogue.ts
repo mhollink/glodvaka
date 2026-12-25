@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { questComplete } from "../../../quests/quest-start-requirements";
+import { theGatheringStorm } from "../../../quests/thieves-and-robbers/003-the-gathering-storm";
 
 export const magnusDialogue = {
   entryNodeId: "greeting",
@@ -44,11 +46,7 @@ export const magnusDialogue = {
               questId: "the-tide-keeps-its-dead",
               status: "completed",
             },
-            {
-              kind: "quest-status",
-              questId: "the-coast-watch",
-              status: "completed",
-            },
+            questComplete(theGatheringStorm),
           ],
         },
         {
@@ -105,11 +103,7 @@ export const magnusDialogue = {
               questId: "the-tide-keeps-its-dead",
               status: "completed",
             },
-            {
-              kind: "quest-status",
-              questId: "the-coast-watch",
-              status: "completed",
-            },
+            questComplete(theGatheringStorm),
           ],
         },
         { text: "I should think about that first.", nextNodeId: "farewell" },
@@ -137,11 +131,7 @@ export const magnusDialogue = {
               questId: "the-tide-keeps-its-dead",
               status: "completed",
             },
-            {
-              kind: "quest-status",
-              questId: "the-coast-watch",
-              status: "completed",
-            },
+            questComplete(theGatheringStorm),
           ],
         },
         {

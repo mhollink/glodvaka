@@ -33,7 +33,7 @@ export const theSerpentsHead = {
       id: "preparing",
       title: "Preparing for the Hunt",
       objectiveIds: ["prepare"],
-      guidance: "Deliver the required materials to Ragnar in Eldenvik."
+      guidance: "Deliver the required materials to Ragnar in Eldenvik.",
     },
     {
       id: "dispatch",

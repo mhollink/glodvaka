@@ -39,7 +39,7 @@ export const honourAmongThieves = {
       id: "preparations",
       title: "Prepare the watch",
       objectiveIds: ["supplies", "repairs"],
-      guidance: "Bring the required materials to Ragnar in Eldenvik."
+      guidance: "Bring the required materials to Ragnar in Eldenvik.",
     },
     {
       id: "camp",

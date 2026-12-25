@@ -65,13 +65,13 @@ export const theGatheringStorm = {
       id: "prepare",
       title: "Arming the Settlement",
       objectiveIds: ["preparing"],
-      guidance: "Bring the requested materials to Knut in Skjoldvik."
+      guidance: "Bring the requested materials to Knut in Skjoldvik.",
     },
     {
       id: "landing",
       title: "Break Their Advance",
       objectiveIds: ["landing-1", "landing-2"],
-      guidance: "Defeat the Raiders at Raider's Landing"
+      guidance: "Defeat the Raiders at Raider's Landing",
     },
     {
       id: "manifest",
