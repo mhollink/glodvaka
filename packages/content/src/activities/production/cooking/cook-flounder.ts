@@ -11,7 +11,7 @@ export const cookFlounder = {
   requirements: [
     {
       skillId: "cooking",
-      level: 3,
+      level: 5,
     },
   ],
   inputs: [

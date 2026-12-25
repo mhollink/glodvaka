@@ -3,7 +3,7 @@ import type { ProductionActivityDefinition } from "@glodvaka/domain";
 export const cookElderberries = {
   id: "cook-elderberries",
   kind: "production",
-  name: "Cook Cooked Elderberries",
+  name: "Cook Elderberries",
   skillId: "cooking",
   durationMs: 20000,
   experiencePerAction: 15,
@@ -11,7 +11,7 @@ export const cookElderberries = {
   requirements: [
     {
       skillId: "cooking",
-      level: 1,
+      level: 5,
     },
   ],
   inputs: [

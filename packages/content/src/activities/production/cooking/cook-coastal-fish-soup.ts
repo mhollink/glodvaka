@@ -11,7 +11,7 @@ export const cookCoastalFishSoup = {
   requirements: [
     {
       skillId: "cooking",
-      level: 14,
+      level: 18,
     },
   ],
   inputs: [
