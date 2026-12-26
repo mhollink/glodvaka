@@ -22,12 +22,13 @@ export interface MerchantEntry {
 }
 
 export function getAvailableMerchantForNpc(
-  game: GameSave,
+  game: GameSave | null,
   content: GameContent,
   npcId: string,
 ): MerchantDefinition | undefined {
-  const merchant = getMerchantForNpc(content, npcId);
+  if (!game) return undefined;
 
+  const merchant = getMerchantForNpc(content, npcId);
   if (!merchant) return undefined;
 
   const available = (merchant.requirements ?? []).every((requirement) =>
