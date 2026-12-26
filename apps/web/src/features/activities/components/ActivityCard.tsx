@@ -249,7 +249,7 @@ function ActivityStatistics({ entry, equipment }: ActivityStatisticsProps) {
 }
 
 function hasToolEquipped(
-  requiredTool: ToolType,
+  requiredTool: ToolType | undefined,
   equipment: Equipment,
 ): boolean {
   if (!requiredTool) return true;
