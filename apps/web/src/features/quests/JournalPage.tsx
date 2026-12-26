@@ -155,15 +155,17 @@ function JournalPageInner({ game }: { game: GameSave }) {
               </Typography>
               {status === "locked" && (
                 <Stack spacing={0.25}>
-                  {unmet.map((requirement) => (
-                    <Typography
-                      key={requirement.label}
-                      variant="caption"
-                      color="warning"
-                    >
-                      Requires: {requirement.label}
-                    </Typography>
-                  ))}
+                  {unmet
+                    .filter((requirement) => requirement.type === "quest")
+                    .map((requirement) => (
+                      <Typography
+                        key={requirement.label}
+                        variant="caption"
+                        color="warning"
+                      >
+                        Requires: {requirement.label}
+                      </Typography>
+                    ))}
                 </Stack>
               )}
             </Stack>
