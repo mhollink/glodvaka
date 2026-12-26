@@ -2,21 +2,21 @@ export const westshoreCoordinates = {
   // Settlements
   northport: [76, 27],
   fiskeby: [45, 12],
-  havngard: [55, 31],
+  havngard: [45, 55],
   ravnvik: [29, 39],
-  skjoldvik: [50, 51],
-  sundby: [71, 55],
+  skjoldvik: [60, 65],
+  sundby: [71, 59],
 
   // Activity sites
   "westshore-whitebark-woods": [71, 12],
   "westshore-windveil-grove": [79, 71],
   "westshore-saltwater-cove": [29, 16],
   "westshore-greywater-coast": [13, 35],
-  "westshore-silverstream": [87, 39],
+  "westshore-silverstream": [70, 42],
 
   // Combat expansion
-  "westshore-raiders-landing": [41, 32],
-  "westshore-drowned-barrow": [59, 7],
+  "westshore-raiders-landing": [30, 65],
+  "westshore-drowned-barrow": [46, 80],
 } as const;
 
 export const westshoreGatewayCoordinates = {
