@@ -219,6 +219,7 @@ import { runeFragment } from "./rune-fragment";
 import { runicBlade } from "./runic-blade";
 import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
+import { saltWornLocket } from "./salt-worn-locket";
 import { scorchedCitadelSeal } from "./scorched-citadel-seal";
 import { seaLettuce } from "./sea-lettuce";
 import { seafarersBoots } from "./seafarers-boots";
@@ -588,4 +589,5 @@ export const items = [
   seafarersBoots,
   fragmentOfABurialRune,
   waterloggedRunestone,
+  saltWornLocket,
 ] satisfies ItemDefinition[];

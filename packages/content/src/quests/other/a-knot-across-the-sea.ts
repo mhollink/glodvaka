@@ -1,4 +1,6 @@
 import type { QuestDefinition } from "@glodvaka/domain";
+import { minimalSkillLevel } from "../quest-start-requirements";
+import { tutorialCompleted } from "../tutorials";
 
 export const aKnotAcrossTheSea = {
   id: "a-knot-across-the-sea",
@@ -7,10 +9,7 @@ export const aKnotAcrossTheSea = {
     "Learn what distinguishes coastal fishing from the rivers of Goldvale.",
   startNpcId: "bergit",
   completionNpcId: "bergit",
-  requirements: [
-    { kind: "quest-status", questId: "a-fishermans-tale", status: "completed" },
-    { kind: "skill-level", skillId: "fishing", level: 30 },
-  ],
+  requirements: [tutorialCompleted(), minimalSkillLevel("fishing", 30)],
   objectives: [
     {
       id: "catch-1",
@@ -18,8 +17,8 @@ export const aKnotAcrossTheSea = {
       activityId: "catch-herring",
       itemId: "raw-herring",
       quantity: 30,
-      description: "Catch 30 herring.",
       nodeId: "westshore-greywater-coast",
+      description: "Catch 30 herring at Greywater Coast.",
     },
     {
       id: "catch-2",
@@ -27,8 +26,8 @@ export const aKnotAcrossTheSea = {
       activityId: "catch-cod",
       itemId: "raw-cod",
       quantity: 20,
-      description: "Catch 20 cod.",
       nodeId: "westshore-greywater-coast",
+      description: "Catch 20 cod at Greywater Coast.",
     },
     {
       id: "market",
@@ -37,30 +36,30 @@ export const aKnotAcrossTheSea = {
         { itemId: "raw-herring", quantity: 10 },
         { itemId: "raw-cod", quantity: 10 },
       ],
-      description: "Deliver 10 raw herring and 10 raw cod.",
+      description: "Deliver 10 raw herring and 10 raw cod to Bergit.",
     },
   ],
   stages: [
     {
       id: "catch",
-      title: "Coastal catches",
+      title: "Coastal Catches",
       objectiveIds: ["catch-1", "catch-2"],
-      guidance: "Fish for herring and cod at Greywater Coast.",
+      guidance: "Fish for thirty herring and twenty cod at Greywater Coast.",
     },
     {
       id: "market",
-      title: "For the fishmonger",
+      title: "For the Fishmonger",
       objectiveIds: ["market"],
-      guidance: "Bring ten raw herring and ten raw cod to Bergit in Fiskeby.",
+      guidance:
+        "Bring ten raw herring and ten raw cod to Bergit in Fiskeby. Keep the remaining fish.",
     },
   ],
   journal: [
-    "Catch 30 herring.",
-    "Catch 20 cod.",
-    "Deliver 10 raw herring and 10 raw cod.",
+    "Fish for thirty herring and twenty cod at Greywater Coast.",
+    "Bring ten raw herring and ten raw cod to Bergit in Fiskeby. Keep the remaining fish.",
   ],
   rewards: {
-    coins: 11_000,
-    experience: [{ skillId: "fishing", amount: 3_600 }],
+    coins: 6_500,
+    experience: [{ skillId: "fishing", amount: 3_000 }],
   },
 } satisfies QuestDefinition;

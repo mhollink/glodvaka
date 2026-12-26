@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aKnotAcrossTheSea } from "../../../quests/__archived/a-knot-across-the-sea";
+import { aKnotAcrossTheSea } from "../../../quests/other/a-knot-across-the-sea";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const bergitDialogue = {
@@ -25,6 +25,22 @@ export const bergitDialogue = {
           nextNodeId: "coastal-catch-settled",
           requirements: [
             { kind: "quest-ready", questId: "a-knot-across-the-sea" },
+          ],
+        },
+        {
+          text: "Could you teach me about coastal fishing?",
+          nextNodeId: "coastal-catch",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "trouble-in-the-pasture",
+              status: "completed",
+            },
+            {
+              kind: "quest-status",
+              questId: "a-knot-across-the-sea",
+              status: "not-started",
+            },
           ],
         },
         { text: "I will leave you to it.", nextNodeId: "farewell" },

@@ -15,6 +15,40 @@ export const giantCrab = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "salt-worn-locket",
+        oneIn: 10,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "borrowed-by-the-tide",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "borrowed-by-the-tide",
+            stageId: "rocks",
+          },
+        ],
+      },
+      {
+        kind: "quest-item",
+        itemId: "salt-worn-locket",
+        oneIn: 10,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "borrowed-by-the-tide",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "borrowed-by-the-tide",
+            stageId: "identify",
+          },
+        ],
+      },
       currencyRange(11, 22),
       {
         kind: "conditional",

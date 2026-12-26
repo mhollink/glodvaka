@@ -15,6 +15,27 @@ export const ingridDialogue = {
           nextNodeId: "inn",
         },
         {
+          text: "Siv helped me find this locket. Is it yours?",
+          nextNodeId: "locket-returned",
+          requirements: [
+            { kind: "quest-ready", questId: "borrowed-by-the-tide" },
+          ],
+          effects: [
+            { kind: "complete-quest", questId: "borrowed-by-the-tide" },
+          ],
+        },
+        {
+          text: "How is your old locket?",
+          nextNodeId: "locket-afterwards",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "borrowed-by-the-tide",
+              status: "completed",
+            },
+          ],
+        },
+        {
           text: "I'll leave you to it.",
           nextNodeId: "farewell",
         },
@@ -84,6 +105,30 @@ export const ingridDialogue = {
     farewell: {
       text: "There is always another story when you return.",
       choices: [],
+    },
+    "locket-returned": {
+      text:
+        "Oh! I thought the sea had taken it for good. My sister gave me that locket when I " +
+        "first came to Northport. I lost the chain during a storm and never thought I'd see it " +
+        "again. Thank you, truly. Tell Siv she can have supper here whenever she likes.",
+      choices: [
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+        { text: "I'm glad it found its way home.", nextNodeId: "farewell" },
+      ],
+    },
+    "locket-afterwards": {
+      text:
+        "I've had the clasp mended and tucked it away somewhere safe. The next storm can take a " +
+        "different thing, thank you very much.",
+      choices: [
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
     },
   },
 } satisfies DialogueDefinition;

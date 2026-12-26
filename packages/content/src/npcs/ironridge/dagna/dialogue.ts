@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { theKilnNeverSleeps } from "../../../quests/other/the-kiln-never-sleeps";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const dagnaDialogue = {
   entryNodeId: "greeting",
@@ -23,6 +25,22 @@ export const dagnaDialogue = {
           nextNodeId: "cold-kiln-settled",
           requirements: [
             { kind: "quest-ready", questId: "the-kiln-never-sleeps" },
+          ],
+        },
+        {
+          text: "Do you need help keeping the kiln burning?",
+          nextNodeId: "cold-kiln-request",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "trouble-in-the-pasture",
+              status: "completed",
+            },
+            {
+              kind: "quest-status",
+              questId: "the-kiln-never-sleeps",
+              status: "not-started",
+            },
           ],
         },
         { text: "I will leave you to it.", nextNodeId: "farewell" },
@@ -75,13 +93,7 @@ export const dagnaDialogue = {
         {
           text: "I'll bring fuel for the next firing.",
           nextNodeId: "cold-kiln-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-kiln-never-sleeps",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(theKilnNeverSleeps),
           effects: [{ kind: "start-quest", questId: "the-kiln-never-sleeps" }],
         },
         { text: "I will come back when I am ready.", nextNodeId: "farewell" },

@@ -1,5 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
-import { aMealFromTheAsh } from "../../../quests/__archived/a-meal-from-the-ash";
+import { aMealFromTheAsh } from "../../../quests/other/a-meal-from-the-ash";
 import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const signyDialogue = {
@@ -11,7 +11,7 @@ export const signyDialogue = {
         { text: "Who gathers here?", nextNodeId: "conversation" },
         { text: "Isn't it already hot enough here?", nextNodeId: "hearth" },
         {
-          text: "Which ingredients are you waiting for?",
+          text: "What did you want me to prepare?",
           nextNodeId: "ashland-supper-advice",
           requirements: [
             {
@@ -22,10 +22,26 @@ export const signyDialogue = {
           ],
         },
         {
-          text: "I've brought the ashcaps and the pork.",
+          text: "I've prepared the ten Ashcap Hunter Stews.",
           nextNodeId: "ashland-supper-settled",
           requirements: [
             { kind: "quest-ready", questId: "a-meal-from-the-ash" },
+          ],
+        },
+        {
+          text: "Is there anything I could prepare for the hearth?",
+          nextNodeId: "ashland-supper",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "trouble-in-the-pasture",
+              status: "completed",
+            },
+            {
+              kind: "quest-status",
+              questId: "a-meal-from-the-ash",
+              status: "not-started",
+            },
           ],
         },
         { text: "I'll leave you to it.", nextNodeId: "farewell" },
@@ -102,9 +118,9 @@ export const signyDialogue = {
 
     "ashland-supper": {
       text:
-        "Ashcap mushrooms grow in the hollows. Hervor taught me which ones to look for. They might not " +
-        "look appetising to somebody from Goldvale, but I have seen a whole table brighten when a pot " +
-        "of something warm comes out of the hearth.",
+        "Ashcap mushrooms grow in the hollows. Hervor taught me which ones to look for, and Sunniva has " +
+        "been studying them at Cinderbloom Hollow. They might not look appetising to somebody from " +
+        "Goldvale, but they make a fine stew.",
       choices: [
         {
           text: "Could I gather some ingredients for you?",
@@ -116,12 +132,12 @@ export const signyDialogue = {
 
     "ashland-supper-request": {
       text:
-        "Gather twenty ashcaps yourself at Cinderbloom Hollow, then bring them here with twenty cooked " +
-        "pork. I want to show you that this land isn't quite as barren as it seems. Once you know where" +
-        " the food comes from, you may never look at the wastes in the same way again.",
+        "Speak with Sunniva at Cinderbloom Hollow about the ashcaps. Gather twenty mushrooms there, then " +
+        "prepare ten Ashcap Hunter Stews using cooked bear meat and bread. Bring the stews here to " +
+        "the hearth. I want to show you that this land isn't as barren as it seems.",
       choices: [
         {
-          text: "I'll gather the mushrooms and bring some pork.",
+          text: "I'll speak with Sunniva and prepare the stews.",
           nextNodeId: "ashland-supper-agreed",
           requirements: questStartRequirements(aMealFromTheAsh),
           effects: [{ kind: "start-quest", questId: "a-meal-from-the-ash" }],
@@ -132,18 +148,18 @@ export const signyDialogue = {
 
     "ashland-supper-agreed": {
       text:
-        "Thank you. Start with the ashcaps in the hollow; the pork can come from your stores. Come back" +
-        " with both, and let me see what I can do with them.",
+        "Thank you. Sunniva will tell you about the ashcaps at the hollow. Gather twenty, then cook ten " +
+        "stews with the bear meat and bread. You're welcome to use the hearth here in Reykdal.",
       choices: [],
     },
 
     "ashland-supper-advice": {
       text:
-        "Twenty ashcaps gathered at Cinderbloom Hollow and twenty cooked pork. Hervor would be pleased " +
-        "to know you've had a look at the things growing here for yourself.",
+        "Speak with Sunniva in Cinderbloom Hollow first. Then gather twenty ashcaps there and cook ten " +
+        "Ashcap Hunter Stews with them, cooked bear meat and bread. Bring the prepared meals here.",
       choices: [
         {
-          text: "I've brought the ashcaps and the pork.",
+          text: "I've prepared the ten Ashcap Hunter Stews.",
           nextNodeId: "ashland-supper-settled",
           requirements: [
             { kind: "quest-ready", questId: "a-meal-from-the-ash" },
