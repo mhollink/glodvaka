@@ -13,6 +13,7 @@ import {
 } from "@glodvaka/engine";
 
 export type QuestFilter = "all" | "available" | "active" | "completed";
+export type RequirementType = "skill-level" | "has-items" | "quest" | "flag";
 export type JournalQuestStatus =
   | "locked"
   | "available"
@@ -22,6 +23,7 @@ export type JournalQuestStatus =
 
 interface JournalRequirement {
   readonly label: string;
+  readonly type: RequirementType;
   readonly met: boolean;
 }
 
@@ -30,6 +32,20 @@ export interface JournalQuestEntry {
   readonly status: JournalQuestStatus;
   readonly startLocation: string;
   readonly requirements: readonly JournalRequirement[];
+}
+
+function requirementType(requirement: RequirementDefinition): RequirementType {
+  switch (requirement.kind) {
+    case "skill-level":
+    case "has-items":
+    case "flag":
+      return requirement.kind;
+    case "quest-ready":
+    case "quest-status":
+    case "quest-objective-ready":
+    case "quest-stage":
+      return "quest";
+  }
 }
 
 function requirementLabel(
@@ -81,6 +97,7 @@ export function getQuestJournalEntry(
 ): JournalQuestEntry {
   const requirements = (quest.requirements ?? []).map((requirement) => ({
     label: requirementLabel(game, requirement, content),
+    type: requirementType(requirement),
     met: meetsRequirement(game, requirement, content),
   }));
   const progress = getQuestStatus(game, quest.id);
