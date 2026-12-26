@@ -15,23 +15,6 @@ export const frostWraith = {
   loot: {
     kind: "all",
     rewards: [
-      {
-        kind: "quest-item",
-        itemId: "winter-court-token",
-        oneIn: 8,
-        requirements: [
-          {
-            kind: "quest-status",
-            questId: "the-king-without-a-name",
-            status: "active",
-          },
-          {
-            kind: "quest-stage",
-            questId: "the-king-without-a-name",
-            stageId: "token",
-          },
-        ],
-      },
       currencyRange(50, 100),
       {
         kind: "conditional",

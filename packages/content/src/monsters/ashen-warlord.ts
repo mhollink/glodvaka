@@ -15,23 +15,6 @@ export const ashenWarlord = {
   loot: {
     kind: "all",
     rewards: [
-      {
-        kind: "quest-item",
-        itemId: "scorched-citadel-seal",
-        oneIn: 8,
-        requirements: [
-          {
-            kind: "quest-status",
-            questId: "the-scorched-record",
-            status: "active",
-          },
-          {
-            kind: "quest-stage",
-            questId: "the-scorched-record",
-            stageId: "seal",
-          },
-        ],
-      },
       fixedDrop("bones"),
       currencyRange(75, 150),
       {
