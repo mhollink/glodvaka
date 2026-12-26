@@ -31,9 +31,9 @@ describe("loot discovery", () => {
     const skeleton = gameContent.monsters.skeleton;
     if (!skeleton) throw new Error("Missing skeleton");
     expect(drop(skeleton.loot, "arrow")).toMatchObject({
-      probability: 0.5,
-      minQuantity: 3,
-      maxQuantity: 6,
+      probability: 0.05,
+      minQuantity: 2,
+      maxQuantity: 4,
       guaranteed: false,
     });
     expect(drop(skeleton.loot, "brass-sword").probability).toBeCloseTo(2 / 128);

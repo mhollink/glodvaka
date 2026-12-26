@@ -66,9 +66,17 @@ describe("Journal filters", () => {
     expect(entry.startLocation).toBe("Goldvale / Eldenvik / Bjarne");
     expect(entry.status).toBe("locked");
     expect(entry.requirements).toEqual([
-      { label: "Complete A Fisherman's Tale", met: false },
-      { label: "Cooking level 12 (currently 1)", met: false },
-      { label: "Foraging level 5 (currently 1)", met: false },
+      { label: "Complete A Fisherman's Tale", type: "quest", met: false },
+      {
+        label: "Cooking level 12 (currently 1)",
+        type: "skill-level",
+        met: false,
+      },
+      {
+        label: "Foraging level 5 (currently 1)",
+        type: "skill-level",
+        met: false,
+      },
     ]);
     expect(getJournalQuests(game, [ash], "available")).toEqual([]);
     const trained: GameSave = {
@@ -99,6 +107,7 @@ describe("Journal filters", () => {
     if (!shield) throw new Error("Missing quest fixture");
     expect(getQuestJournalEntry(game, shield).requirements).toContainEqual({
       label: "Complete Tools of the Trade",
+      type: "quest",
       met: false,
     });
   });
