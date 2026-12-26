@@ -82,6 +82,7 @@ import { cookedPork } from "./cooked-pork";
 import { cookedSalmon } from "./cooked-salmon";
 import { cookedTrout } from "./cooked-trout";
 import { copperOre } from "./copper-ore";
+import { corruptedHeart } from "./corrupted-heart";
 import { cowhide } from "./cowhide";
 import { drownedAmulet } from "./drowned-amulet";
 import { dulse } from "./dulse";
@@ -211,6 +212,7 @@ import { reinforcedPineShield } from "./reinforced-pine-shield";
 import { reinforcedWillowShield } from "./reinforced-willow-shield";
 import { reinforcedYewShield } from "./reinforced-yew-shield";
 import { rootOfYggdrasil } from "./root-of-yggdrasil";
+import { rootwardensGrips } from "./rootwardens-grips";
 import { runeFragment } from "./rune-fragment";
 import { runicBlade } from "./runic-blade";
 import { runicCore } from "./runic-core";
@@ -258,6 +260,7 @@ import { steelPlateCuirass } from "./steel-plate-cuirass";
 import { steelPlateGreaves } from "./steel-plate-greaves";
 import { steelSword } from "./steel-sword";
 import { stoneheartRing } from "./stoneheart-ring";
+import { taintedFrostFang } from "./tainted-frost-fang";
 import { trollHide } from "./troll-hide";
 import { uncutAmethyst } from "./uncut-amethyst";
 import { uncutEmberstone } from "./uncut-emberstone";
@@ -574,4 +577,7 @@ export const items = [
   frostsilverArrow,
   serpentsBane,
   shieldOfTheWatch,
+  taintedFrostFang,
+  corruptedHeart,
+  rootwardensGrips,
 ] satisfies ItemDefinition[];

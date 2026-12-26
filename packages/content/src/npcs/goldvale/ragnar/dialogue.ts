@@ -8,6 +8,7 @@ import { aShieldForTheRoad } from "../../../quests/tutorials/004-a-shield-for-th
 import { aFishermansTale } from "../../../quests/tutorials/005-a-fishermans-tale";
 import { moreThanMorsel } from "../../../quests/tutorials/006-more-than-morsel";
 import { troubleInThePasture } from "../../../quests/tutorials/007-trouble-in-the-pasture";
+import { unnaturalHungerDialogueNodes } from "./an-unnatural-hunger";
 import { thievesAndRobbersDialogueNodes } from "./thieves-and-robbers";
 
 export const ragnarDialogue = {
@@ -403,21 +404,6 @@ export const ragnarDialogue = {
       choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
     },
 
-    "daylight-wolves": {
-      text:
-        "The wolves. A few have been following the roads even in daylight. That isn't unheard of, but " +
-        "the watch keeps hearing the same story from different travellers. I don't like patterns I " +
-        "can't explain.",
-      choices: [
-        {
-          text: "What about the men troubling the roads?",
-          nextNodeId: "watch-business",
-          requirements: [questComplete(troubleInThePasture)],
-        },
-        { text: "I'll keep my eyes open.", nextNodeId: "farewell" },
-      ],
-    },
-
     "broken-fences-report-guidance": {
       text: "Sunfield Farm. Ask him about the damaged field before you start hunting anything.",
       choices: [
@@ -437,5 +423,6 @@ export const ragnarDialogue = {
     },
 
     ...thievesAndRobbersDialogueNodes,
+    ...unnaturalHungerDialogueNodes,
   },
 } satisfies DialogueDefinition;

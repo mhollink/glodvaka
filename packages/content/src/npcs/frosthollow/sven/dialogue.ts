@@ -1,4 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { unnaturalHungerDialogueNodes } from "./an-unnatural-hunger";
 
 export const svenDialogue = {
   entryNodeId: "greeting",
@@ -12,13 +13,24 @@ export const svenDialogue = {
           nextNodeId: "tracks",
         },
         {
-          text: "Freydis sent me to ask about the frost wolf tracks.",
-          nextNodeId: "circling-trails-discussion",
+          text: "I'd like to discuss the unusual behaviour of the wolves.",
+          nextNodeId: "hunger-business",
           requirements: [
             {
-              kind: "quest-objective-ready",
-              questId: "a-northern-warning",
-              objectiveId: "tracks",
+              kind: "quest-status",
+              questId: "against-their-nature",
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "About the wolves of Frosthollow...",
+          nextNodeId: "hunger-business",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "against-their-nature",
+              status: "completed",
             },
           ],
         },
@@ -51,13 +63,24 @@ export const svenDialogue = {
           nextNodeId: "trapping",
         },
         {
-          text: "Freydis sent me to ask about the frost wolf tracks.",
-          nextNodeId: "circling-trails-discussion",
+          text: "I'd like to discuss the unusual behaviour of the wolves.",
+          nextNodeId: "hunger-business",
           requirements: [
             {
-              kind: "quest-objective-ready",
-              questId: "a-northern-warning",
-              objectiveId: "tracks",
+              kind: "quest-status",
+              questId: "against-their-nature",
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "About the wolves of Frosthollow...",
+          nextNodeId: "hunger-business",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "against-their-nature",
+              status: "completed",
             },
           ],
         },
@@ -92,45 +115,6 @@ export const svenDialogue = {
       choices: [],
     },
 
-    "circling-trails-discussion": {
-      text:
-        "Look at the ground near the old trail. A wolf following a herd leaves a trail that makes " +
-        "sense. Lately I have found tracks circling places where people walk, even when the herds have " +
-        "gone elsewhere.",
-      choices: [
-        {
-          text: "Have you seen them doing that more than once?",
-          nextNodeId: "circling-trails-heard",
-          requirements: [
-            {
-              kind: "quest-objective-ready",
-              questId: "a-northern-warning",
-              objectiveId: "tracks",
-            },
-          ],
-          effects: [
-            {
-              kind: "complete-objective",
-              questId: "a-northern-warning",
-              objectiveId: "tracks",
-            },
-          ],
-        },
-        { text: "Let us discuss it another time.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "circling-trails-heard": {
-      text:
-        "More than once, and on days when no prey came through. That is what bothers me. Tell Freydis I" +
-        " don't know why they're doing it; I only know where I've seen it. If you help thin the pack, " +
-        "stay alert on the way back through Rimewood.",
-      choices: [
-        {
-          text: "I'll let her know exactly what you've observed.",
-          nextNodeId: "farewell",
-        },
-      ],
-    },
+    ...unnaturalHungerDialogueNodes,
   },
 } satisfies DialogueDefinition;
