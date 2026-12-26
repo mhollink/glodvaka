@@ -37,17 +37,6 @@ export const runaDialogue = {
           ],
         },
         {
-          text: "Magnus wondered which sailors' stories about the far coast agreed.",
-          nextNodeId: "tower-without-light-discussion",
-          requirements: [
-            {
-              kind: "quest-objective-ready",
-              questId: "beyond-the-grey-horizon",
-              objectiveId: "tales",
-            },
-          ],
-        },
-        {
           text: "I'll leave you to it.",
           nextNodeId: "farewell",
         },
@@ -97,17 +86,6 @@ export const runaDialogue = {
         {
           text: "Have you heard of the Drowned Barrow?",
           nextNodeId: "barrow",
-        },
-        {
-          text: "Magnus wondered which sailors' stories about the far coast agreed.",
-          nextNodeId: "tower-without-light-discussion",
-          requirements: [
-            {
-              kind: "quest-objective-ready",
-              questId: "beyond-the-grey-horizon",
-              objectiveId: "tales",
-            },
-          ],
         },
         {
           text: "There was something else I wanted to ask.",
@@ -274,46 +252,6 @@ export const runaDialogue = {
     farewell: {
       text: "May the tide bring you home.",
       choices: [],
-    },
-    "tower-without-light-discussion": {
-      text:
-        "Very few of them, when it comes to the shapes of the stones. One sailor drew a circle on my " +
-        "table with his finger; another insisted there was a straight wall. Yet there is something that" +
-        " appears in more than one account that I cannot explain away quite so easily.",
-      choices: [
-        {
-          text: "What did they both remember?",
-          nextNodeId: "tower-without-light-heard",
-          requirements: [
-            {
-              kind: "quest-objective-ready",
-              questId: "beyond-the-grey-horizon",
-              objectiveId: "tales",
-            },
-          ],
-          effects: [
-            {
-              kind: "complete-objective",
-              questId: "beyond-the-grey-horizon",
-              objectiveId: "tales",
-            },
-          ],
-        },
-        { text: "Let us discuss it another time.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "tower-without-light-heard": {
-      text:
-        "An unlit tower. Neither could say whether it stood on an island or a headland, and neither " +
-        "agreed on the shape of the stones nearby. That is all I can tell you without adding details of" +
-        " my own. If Solveig records it, let her record the uncertainty as well.",
-      choices: [
-        {
-          text: "I'll make sure her account includes that.",
-          nextNodeId: "farewell",
-        },
-      ],
     },
   },
 } satisfies DialogueDefinition;

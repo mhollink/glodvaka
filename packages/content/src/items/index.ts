@@ -144,7 +144,6 @@ import { huldrasCrown } from "./huldras-crown";
 import { huldrasFeast } from "./huldras-feast";
 import { hunterStew } from "./hunter-stew";
 import { infernalCuirass } from "./infernal-cuirass";
-import { inscribedBarrowShard } from "./inscribed-barrow-shard";
 import { ironArrow } from "./iron-arrow";
 import { ironBattleaxe } from "./iron-battleaxe";
 import { ironBoots } from "./iron-boots";
@@ -171,7 +170,6 @@ import { iskarrFeast } from "./iskarr-feast";
 import { jotunnBattleaxe } from "./jotunn-battleaxe";
 import { kelp } from "./kelp";
 import { leatherBoots } from "./leather-boots";
-import { missingMinersPendant } from "./missing-miners-pendant";
 import { mooncap } from "./mooncap";
 import { mooncapStew } from "./mooncap-stew";
 import { moonwort } from "./moonwort";
@@ -220,7 +218,6 @@ import { runicBlade } from "./runic-blade";
 import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
 import { saltWornLocket } from "./salt-worn-locket";
-import { scorchedCitadelSeal } from "./scorched-citadel-seal";
 import { seaLettuce } from "./sea-lettuce";
 import { seafarersBoots } from "./seafarers-boots";
 import { serpentsBane } from "./serpents-bane";
@@ -281,7 +278,6 @@ import { willowHandle } from "./willow-handle";
 import { willowLog } from "./willow-log";
 import { willowPlank } from "./willow-plank";
 import { willowShield } from "./willow-shield";
-import { winterCourtToken } from "./winter-court-token";
 import { wolfFang } from "./wolf-fang";
 import { wolfPelt } from "./wolf-pelt";
 import { woodlandAmulet } from "./woodland-amulet";
@@ -569,11 +565,7 @@ export const items = [
   embersteelPickaxe,
   embersteelHatchet,
   outlawDispatch,
-  inscribedBarrowShard,
-  winterCourtToken,
-  missingMinersPendant,
   raiderCargoManifest,
-  scorchedCitadelSeal,
   ironArrow,
   steelArrow,
   blackIronArrow,
