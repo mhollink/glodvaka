@@ -9,6 +9,7 @@ import { aFishermansTale } from "../../../quests/tutorials/005-a-fishermans-tale
 import { moreThanMorsel } from "../../../quests/tutorials/006-more-than-morsel";
 import { troubleInThePasture } from "../../../quests/tutorials/007-trouble-in-the-pasture";
 import { unnaturalHungerDialogueNodes } from "./an-unnatural-hunger";
+import { unrestlessDialogueNodes } from "./the-unrestless";
 import { thievesAndRobbersDialogueNodes } from "./thieves-and-robbers";
 
 export const ragnarDialogue = {
@@ -108,6 +109,17 @@ export const ragnarDialogue = {
           text: "You mentioned the woods have been unsettled.",
           nextNodeId: "daylight-wolves",
           requirements: [questComplete(troubleInThePasture)],
+        },
+        {
+          text: "Vidar needs the watch prepared to face the draugar.",
+          nextNodeId: "draugar-watch",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "echoes-of-the-fallen",
+              stageId: "preparing-against-dead",
+            },
+          ],
         },
         { text: "Thank you for your time.", nextNodeId: "farewell" },
       ],
@@ -424,5 +436,6 @@ export const ragnarDialogue = {
 
     ...thievesAndRobbersDialogueNodes,
     ...unnaturalHungerDialogueNodes,
+    ...unrestlessDialogueNodes,
   },
 } satisfies DialogueDefinition;

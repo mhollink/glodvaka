@@ -6,30 +6,37 @@ export const runaDialogue = {
     greeting: {
       text: "The tide brings back things people thought were lost.",
       choices: [
-        { text: "What do sailors tell you?", nextNodeId: "conversation" },
+        {
+          text: "What do sailors tell you?",
+          nextNodeId: "conversation",
+        },
         {
           text: "Do sailors have their own traditions?",
           nextNodeId: "customs",
         },
         {
-          text: "What did people see near the Drowned Barrow?",
-          nextNodeId: "drowned-offerings-advice",
+          text: "Vidar sent me to ask about the figures in the water.",
+          nextNodeId: "sea-discussion",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: "what-the-sea-keeps",
+              objectiveId: "runa",
+            },
+          ],
+        },
+        {
+          text: "About the lost shipments...",
+          nextNodeId: "sea-progress",
           requirements: [
             {
               kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
+              questId: "what-the-sea-keeps",
               status: "active",
             },
           ],
         },
         {
-          text: "I've dealt with the drowned warriors and seers.",
-          nextNodeId: "drowned-offerings-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "the-tide-keeps-its-dead" },
-          ],
-        },
-        {
           text: "Magnus wondered which sailors' stories about the far coast agreed.",
           nextNodeId: "tower-without-light-discussion",
           requirements: [
@@ -40,199 +47,234 @@ export const runaDialogue = {
             },
           ],
         },
-        { text: "I'll leave you to it.", nextNodeId: "farewell" },
+        {
+          text: "I'll leave you to it.",
+          nextNodeId: "farewell",
+        },
       ],
     },
-
     conversation: {
       text:
         "Some speak of worked stone beneath unfamiliar waters. I cannot tell whether they have " +
         "discovered something ancient or simply seen rocks through tired eyes.",
       choices: [
-        { text: "What do they mean by worked stone?", nextNodeId: "submerged" },
-        { text: "Have you heard of the Drowned Barrow?", nextNodeId: "barrow" },
-        { text: "Thank you for your time.", nextNodeId: "farewell" },
-      ],
-    },
-
-    customs: {
-      text:
-        "Some leave a small token at Havngard before departure. Others touch the same stone whenever " +
-        "they return. I do not insist that everyone share the same beliefs; I am simply pleased when " +
-        "they come home.",
-      choices: [
-        { text: "What do they mean by worked stone?", nextNodeId: "submerged" },
-        { text: "Have you heard of the Drowned Barrow?", nextNodeId: "barrow" },
         {
-          text: "Astrid's people once made offerings at a barrow. Is it much the same here?",
-          nextNodeId: "drowned-offerings",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-forgotten-barrow",
-              status: "completed",
-            },
-          ],
-        },
-        { text: "Thank you for your time.", nextNodeId: "farewell" },
-      ],
-    },
-
-    submerged: {
-      text:
-        "They describe regular shapes and lines that seem too deliberate to be natural. Yet two sailors" +
-        " describing the same place rarely agree on what they saw. I collect the accounts rather than " +
-        "decide which one is true.",
-      choices: [
-        { text: "Have you heard of the Drowned Barrow?", nextNodeId: "barrow" },
-        {
-          text: "Magnus wondered which sailors' stories about the far coast agreed.",
-          nextNodeId: "tower-without-light-discussion",
-          requirements: [
-            {
-              kind: "quest-objective-ready",
-              questId: "beyond-the-grey-horizon",
-              objectiveId: "tales",
-            },
-          ],
-        },
-        { text: "Thank you for your time.", nextNodeId: "farewell" },
-      ],
-    },
-
-    barrow: {
-      text:
-        "People speak of it in quieter voices than they use for ordinary wrecks. There are stories of " +
-        "graves near the water, but whether they belong to the same history as the distant stones is " +
-        "something I cannot say.",
-      choices: [
-        {
-          text: "Have the dead there begun to trouble the living?",
-          nextNodeId: "drowned-offerings",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-forgotten-barrow",
-              status: "completed",
-            },
-          ],
+          text: "What do they mean by worked stone?",
+          nextNodeId: "submerged",
         },
         {
-          text: "Do you think the dead at the barrow have found peace?",
-          nextNodeId: "drowned-offerings-afterwards",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
-              status: "completed",
-            },
-          ],
+          text: "Have you heard of the Drowned Barrow?",
+          nextNodeId: "barrow",
         },
-        { text: "Thank you for your time.", nextNodeId: "farewell" },
-      ],
-    },
-
-    farewell: {
-      text: "May the tide bring you home.",
-      choices: [],
-    },
-
-    "drowned-offerings": {
-      text:
-        "We remember those who never came home. Some leave a token, others speak a name over the water." +
-        " Lately, people near the Drowned Barrow have seen things that make them afraid to visit at " +
-        "all. The dead have enough sorrow without driving the living away from their memories.",
-      choices: [
-        {
-          text: "Is there a way to make it safer?",
-          nextNodeId: "drowned-offerings-request",
-        },
-        { text: "I will think about it.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "drowned-offerings-request": {
-      text:
-        "Deal with twenty of the drowned warriors, then ten of the drowned seers. They are the ones " +
-        "people speak of most quietly. The Drowned Barrow is not a place to seek adventure for its own " +
-        "sake. Come back when you've confronted both, and leave the offerings where they lie.",
-      choices: [
-        {
-          text: "I'll try to make the barrow safer.",
-          nextNodeId: "drowned-offerings-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-forgotten-barrow",
-              status: "completed",
-            },
-          ],
-          effects: [
-            { kind: "start-quest", questId: "the-tide-keeps-its-dead" },
-          ],
-        },
-        { text: "I will come back when I am ready.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "drowned-offerings-agreed": {
-      text:
-        "Take care. I ask you to protect those who come to remember, not to decide what the dead " +
-        "deserve. There is a difference.",
-      choices: [],
-    },
-
-    "drowned-offerings-advice": {
-      text:
-        "Warriors first, and stranger figures farther among the graves. Deal with the warriors before " +
-        "the ten seers. I hope that, once they are less of a threat, the living can visit without fear.",
-      choices: [
-        {
-          text: "I've dealt with the drowned warriors and seers.",
-          nextNodeId: "drowned-offerings-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "the-tide-keeps-its-dead" },
-          ],
-        },
-        { text: "I had better get back to it.", nextNodeId: "farewell" },
         {
           text: "There was something else I wanted to ask.",
           nextNodeId: "greeting",
         },
       ],
     },
-
-    "drowned-offerings-settled": {
+    customs: {
       text:
-        "Thank you. People may feel able to go there again. I still wonder what links the barrow to the" +
-        " stones sailors describe beyond our coast. Magnus has heard some of those accounts as well. " +
-        "For now it is enough that a family can remember someone without being afraid.",
+        "Some leave a small token at Havngard before departure. Others touch the same stone " +
+        "whenever they return. I do not insist that everyone share the same beliefs; I am " +
+        "simply pleased when they come home.",
+      choices: [
+        {
+          text: "Have you heard of the Drowned Barrow?",
+          nextNodeId: "barrow",
+        },
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
+    },
+    submerged: {
+      text:
+        "They describe regular shapes and lines that seem too deliberate to be natural. Yet two " +
+        "sailors describing the same place rarely agree on what they saw. I collect the " +
+        "accounts rather than decide which one is true.",
+      choices: [
+        {
+          text: "Have you heard of the Drowned Barrow?",
+          nextNodeId: "barrow",
+        },
+        {
+          text: "Magnus wondered which sailors' stories about the far coast agreed.",
+          nextNodeId: "tower-without-light-discussion",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: "beyond-the-grey-horizon",
+              objectiveId: "tales",
+            },
+          ],
+        },
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
+    },
+    barrow: {
+      text:
+        "People speak of it in quieter voices than they use for ordinary wrecks. There are " +
+        "stories of graves near the water, but whether they belong to the same history as the " +
+        "distant stones is something I cannot say.",
+      choices: [
+        {
+          text: "Vidar heard of figures emerging from the waters.",
+          nextNodeId: "sea-discussion",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: "what-the-sea-keeps",
+              objectiveId: "runa",
+            },
+          ],
+        },
+        {
+          text: "What do we know of the lost cargo?",
+          nextNodeId: "sea-progress",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "what-the-sea-keeps",
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
+    },
+    "sea-discussion": {
+      text:
+        "Fishing boats returning here have been forced to abandon their routes. People say that " +
+        "figures rose from the shallows near the Drowned Barrow. Several boats were badly " +
+        "damaged, and the last shipment of fish never made it home.",
+      choices: [
+        {
+          text: "Are there witnesses?",
+          nextNodeId: "sea-witness",
+        },
+        {
+          text: "Can I help the harbour?",
+          nextNodeId: "sea-witness",
+        },
+        {
+          text: "I'll return when I'm ready.",
+          nextNodeId: "farewell",
+        },
+      ],
+    },
+    "sea-witness": {
+      text:
+        "Sigrun survived one of the attacks. She's sheltering near the Drowned Barrow with a " +
+        "handful of others, watching for boats to return. First bring one hundred and fifty raw " +
+        "herring and a hundred oak planks here. We must replace the missing catch and mend the " +
+        "damaged boats.",
+      choices: [
+        {
+          text: "I'll help replace the shipments and repair the boats.",
+          nextNodeId: "sea-heard",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: "what-the-sea-keeps",
+              objectiveId: "runa",
+            },
+          ],
+          effects: [
+            {
+              kind: "complete-objective",
+              questId: "what-the-sea-keeps",
+              objectiveId: "runa",
+            },
+          ],
+        },
+        {
+          text: "I'll return when I'm ready.",
+          nextNodeId: "farewell",
+        },
+      ],
+    },
+    "sea-heard": {
+      text:
+        "You have my thanks. Bring the herring and oak planks here to Havngard. I'll divide " +
+        "them among the crews and arrange the repairs.",
+      choices: [
+        {
+          text: "About those supplies...",
+          nextNodeId: "sea-progress",
+        },
+        {
+          text: "I'll return when I'm ready.",
+          nextNodeId: "farewell",
+        },
+      ],
+    },
+    "sea-progress": {
+      text:
+        "The crews need the catch restored and sound timber to repair their boats. Once those " +
+        "needs are met, Sigrun can tell you what happened on the shore.",
+      choices: [
+        {
+          text: "I've brought the herring and oak planks.",
+          nextNodeId: "sea-supplied",
+          requirements: [
+            {
+              kind: "quest-objective-ready",
+              questId: "what-the-sea-keeps",
+              objectiveId: "shipments",
+            },
+          ],
+          effects: [
+            {
+              kind: "complete-objective",
+              questId: "what-the-sea-keeps",
+              objectiveId: "shipments",
+            },
+          ],
+        },
+        {
+          text: "Where can I find Sigrun?",
+          nextNodeId: "sea-supplied",
+          requirements: [
+            {
+              kind: "quest-stage",
+              questId: "what-the-sea-keeps",
+              stageId: "survivors",
+            },
+          ],
+        },
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
+    },
+    "sea-supplied": {
+      text:
+        "We have what we need to start the repairs. Find Sigrun on the safe edge of the Drowned " +
+        "Barrow. She saw things that none of the other sailors can quite make sense of. Please " +
+        "listen to her before you draw any conclusions.",
+      choices: [
+        {
+          text: "I'll find her at the barrow.",
+          nextNodeId: "farewell",
+        },
+        {
+          text: "There was something else I wanted to ask.",
+          nextNodeId: "greeting",
+        },
+      ],
+    },
+    farewell: {
+      text: "May the tide bring you home.",
       choices: [],
-      onEnter: [{ kind: "complete-quest", questId: "the-tide-keeps-its-dead" }],
     },
-
-    "drowned-offerings-afterwards": {
-      text:
-        "I wouldn't claim that. But the living have a little peace, and that is something we can " +
-        "actually see. Leave the other question open for a while.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
-    },
-
     "tower-without-light-discussion": {
       text:
         "Very few of them, when it comes to the shapes of the stones. One sailor drew a circle on my " +

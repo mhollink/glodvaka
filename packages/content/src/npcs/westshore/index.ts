@@ -15,6 +15,7 @@ import { njord } from "./njord/npc";
 import { roald } from "./roald/npc";
 import { rolf } from "./rolf/npc";
 import { runa } from "./runa/npc";
+import { sigrun } from "./sigrun/npc";
 import { siv } from "./siv/npc";
 import { solveig } from "./solveig/npc";
 import { viggo } from "./viggo/npc";
@@ -39,4 +40,5 @@ export const westshoreNpcs = [
   rolf,
   siv,
   frode,
+  sigrun,
 ] satisfies NpcDefinition[];
