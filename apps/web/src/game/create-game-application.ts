@@ -8,6 +8,7 @@ import { createStartupSyncService } from "@/features/cloud-save/startup-sync-ser
 import { createSyncController } from "@/features/cloud-save/sync-controller";
 import { createSyncService } from "@/features/cloud-save/sync-service";
 import { syncStore } from "@/features/cloud-save/sync-store";
+import { isRecord } from "@/game/persistence/is-record.ts";
 import { createIndexedDbSaveRepository } from "./persistence/indexed-db-save-repository";
 import { createSaveManager } from "./persistence/save-manager";
 import { reconcileGameSave } from "./persistence/save-reconciliation";
@@ -68,12 +69,16 @@ export function createGameApplication() {
     createInitialGame,
 
     validateCloudSave: (cloud) => {
+      if (
+        !isRecord(cloud.save) ||
+        cloud.save.schemaVersion !== cloud.schemaVersion
+      ) {
+        throw new Error("The cloud save is invalid or incompatible.");
+      }
+
       const reconciled = reconcileGameSave(cloud.save, gameContent);
 
-      if (
-        !isGameSave(reconciled, gameContent) ||
-        reconciled.schemaVersion !== cloud.schemaVersion
-      ) {
+      if (!isGameSave(reconciled, gameContent)) {
         throw new Error("The cloud save is invalid or incompatible.");
       }
 
