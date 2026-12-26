@@ -1,38 +1,74 @@
 import type { QuestDefinition } from "@glodvaka/domain";
-
-import { tutorialCompleted } from "../tutorials/tutorial-completed";
+import { minimalSkillLevel } from "../quest-start-requirements";
+import { tutorialCompleted } from "../tutorials";
 
 export const aBurdenWorthCarrying = {
   id: "a-burden-worth-carrying",
   name: "A Burden Worth Carrying",
   description:
-    "Help Haldor replenish his packing supplies and unlock permanent backpack upgrades.",
+    "Help Haldor reopen his store by repairing his workshop and bringing supplies.",
   startNpcId: "haldor",
   completionNpcId: "haldor",
-  requirements: [tutorialCompleted()],
+  requirements: [
+    tutorialCompleted(),
+    minimalSkillLevel("woodcutting", 15),
+    minimalSkillLevel("woodworking", 5),
+  ],
   objectives: [
+    {
+      id: "planks",
+      kind: "deliver-items",
+      items: [{ itemId: "oak-plank", quantity: 50 }],
+      npcId: "haldor",
+      description: "Deliver 50 oak planks to repair Haldor's workshop.",
+    },
     {
       id: "supplies",
       kind: "deliver-items",
       items: [
-        { itemId: "cloth-scraps", quantity: 10 },
-        { itemId: "birch-plank", quantity: 12 },
+        { itemId: "flour", quantity: 100 },
+        { itemId: "feather", quantity: 250 },
+        { itemId: "cowhide", quantity: 50 },
       ],
-      description: "Bring Haldor 10 cloth scraps and 12 birch planks.",
+      npcId: "haldor",
+      description: "Bring Haldor some stock so he can reopen his store.",
+    },
+    {
+      id: "upgrades",
+      kind: "deliver-items",
+      items: [
+        { itemId: "spider-silk", quantity: 75 },
+        { itemId: "cloth-scraps", quantity: 100 },
+        { itemId: "brass-ingot", quantity: 50 },
+      ],
+      npcId: "haldor",
+      description: "Bring Haldor materials to repair and upgrade your bag.",
     },
   ],
   stages: [
     {
-      id: "supplies",
-      title: "Repair supplies",
+      id: "repairs",
+      title: "Repair the workshop",
+      objectiveIds: ["planks"],
+    },
+    {
+      id: "stock",
+      title: "Supply the store",
       objectiveIds: ["supplies"],
-      guidance:
-        "Cloth scraps drop from enemies; birch planks can be made from birch logs at a sawmill. Buy or gather the supplies and bring them to Haldor.",
+    },
+    {
+      id: "backpack",
+      title: "Upgrade your backpack",
+      objectiveIds: ["upgrades"],
     },
   ],
-  journal: ["Bring Haldor 10 cloth scraps and 12 birch planks."],
+  journal: [
+    "Bring Haldor 50 oak planks for repairs",
+    "Deliver wares for Haldors travellers store",
+    "Provide Haldor materials to upgrade your backpack",
+  ],
   rewards: {
-    coins: 500,
+    coins: 1200,
     unlocks: ["Trading with merchants", "Access to Haldors backpack-upgrades"],
   },
 } satisfies QuestDefinition;
