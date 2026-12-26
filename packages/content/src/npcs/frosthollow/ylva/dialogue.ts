@@ -1,4 +1,6 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { aHearthAgainstTheCold } from "../../../quests/other/a-hearth-against-the-cold";
+import { questStartRequirements } from "../../../quests/quest-start-requirements";
 
 export const ylvaDialogue = {
   entryNodeId: "greeting",
@@ -20,10 +22,26 @@ export const ylvaDialogue = {
           ],
         },
         {
-          text: "I've brought the berries and the cooked meat.",
+          text: "I've brought the pike and cloudberry pies.",
           nextNodeId: "miners-supper-settled",
           requirements: [
             { kind: "quest-ready", questId: "a-hearth-against-the-cold" },
+          ],
+        },
+        {
+          text: "Can I help keep the hearth supplied?",
+          nextNodeId: "miners-supper",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "trouble-in-the-pasture",
+              status: "completed",
+            },
+            {
+              kind: "quest-status",
+              questId: "a-hearth-against-the-cold",
+              status: "not-started",
+            },
           ],
         },
         { text: "I'll leave you to it.", nextNodeId: "farewell" },
@@ -124,20 +142,14 @@ export const ylvaDialogue = {
 
     "miners-supper-request": {
       text:
-        "Thirty cloudberries and twenty pieces of cooked bear meat would be a welcome addition. The " +
-        "berries grow in Rimewood, and bear meat needs a hearth. If you have those supplies already, " +
-        "I'll gladly take them from your bank. It is the meal that matters, not how you came by it.",
+        "Twenty portions of cooked pike and fifteen cloudberry pies would be a welcome addition. Pike " +
+        "can be caught at the Silverpeak Fjords, and cloudberries grow in Rimewood Forest. You'll " +
+        "need flour for the pies. If you've already prepared the meals, your banked supplies will do.",
       choices: [
         {
           text: "I'll see what I can bring.",
           nextNodeId: "miners-supper-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-hearth-against-the-cold",
-              status: "not-started",
-            },
-          ],
+          requirements: questStartRequirements(aHearthAgainstTheCold),
           effects: [
             { kind: "start-quest", questId: "a-hearth-against-the-cold" },
           ],
@@ -155,11 +167,11 @@ export const ylvaDialogue = {
 
     "miners-supper-advice": {
       text:
-        "We still need the cloudberries and cooked bear meat. You needn't carry them all the way to my " +
-        "door if they are safely in the bank.",
+        "We still need twenty cooked pike and fifteen cloudberry pies. You needn't carry them all the " +
+        "way to my door if they are safely in the bank.",
       choices: [
         {
-          text: "I've brought the berries and the cooked meat.",
+          text: "I've brought the pike and cloudberry pies.",
           nextNodeId: "miners-supper-settled",
           requirements: [
             { kind: "quest-ready", questId: "a-hearth-against-the-cold" },
