@@ -43,7 +43,7 @@ export const magnusDialogue = {
             },
             {
               kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
+              questId: "beneath-the-tide",
               status: "completed",
             },
             questComplete(theGatheringStorm),
@@ -100,7 +100,7 @@ export const magnusDialogue = {
             },
             {
               kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
+              questId: "beneath-the-tide",
               status: "completed",
             },
             questComplete(theGatheringStorm),
@@ -128,7 +128,7 @@ export const magnusDialogue = {
             },
             {
               kind: "quest-status",
-              questId: "the-tide-keeps-its-dead",
+              questId: "beneath-the-tide",
               status: "completed",
             },
             questComplete(theGatheringStorm),

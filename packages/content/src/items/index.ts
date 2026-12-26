@@ -1,5 +1,6 @@
 import type { ItemDefinition } from "@glodvaka/domain";
 
+import { amuletOfQuietRest } from "./amulet-of-quiet-rest";
 import { ancientAmulet } from "./ancient-amulet";
 import { arrowShaft } from "./arrow-shaft";
 import { ashcap } from "./ashcap";
@@ -115,6 +116,7 @@ import { embersteelSword } from "./embersteel-sword";
 import { eternalEmber } from "./eternal-ember";
 import { feather } from "./feather";
 import { flour } from "./flour";
+import { fragmentOfABurialRune } from "./fragment-of-a-burial-rune";
 import { frostboundGreatShield } from "./frostbound-great-shield";
 import { frostboundRing } from "./frostbound-ring";
 import { frostsilverArrow } from "./frostsilver-arrow";
@@ -219,6 +221,7 @@ import { runicCore } from "./runic-core";
 import { salmonAndKelp } from "./salmon-and-kelp";
 import { scorchedCitadelSeal } from "./scorched-citadel-seal";
 import { seaLettuce } from "./sea-lettuce";
+import { seafarersBoots } from "./seafarers-boots";
 import { serpentsBane } from "./serpents-bane";
 import { shieldOfTheWatch } from "./shield-of-the-watch";
 import { silverOre } from "./silver-ore";
@@ -271,6 +274,7 @@ import { uncutJasper } from "./uncut-jasper";
 import { uncutRuby } from "./uncut-ruby";
 import { uncutSapphire } from "./uncut-sapphire";
 import { valerian } from "./valerian";
+import { waterloggedRunestone } from "./waterlogged-runestone";
 import { wheat } from "./wheat";
 import { willowHandle } from "./willow-handle";
 import { willowLog } from "./willow-log";
@@ -580,4 +584,8 @@ export const items = [
   taintedFrostFang,
   corruptedHeart,
   rootwardensGrips,
+  amuletOfQuietRest,
+  seafarersBoots,
+  fragmentOfABurialRune,
+  waterloggedRunestone,
 ] satisfies ItemDefinition[];

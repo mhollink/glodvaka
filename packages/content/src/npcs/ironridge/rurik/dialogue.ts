@@ -65,7 +65,7 @@ export const rurikDialogue = {
         },
         { text: "Who built these places?", nextNodeId: "ancestors" },
         {
-          text: "Vidar found a mirrored mark in the Old Barrow.",
+          text: "Vidar found similar markings on burial stones and a runestone from the coast.",
           nextNodeId: "survey-marks",
           requirements: [
             {
@@ -75,7 +75,7 @@ export const rurikDialogue = {
             },
             {
               kind: "quest-status",
-              questId: "whispers-in-stone",
+              questId: "beneath-the-tide",
               status: "completed",
             },
             {
@@ -139,7 +139,7 @@ export const rurikDialogue = {
             },
             {
               kind: "quest-status",
-              questId: "whispers-in-stone",
+              questId: "beneath-the-tide",
               status: "completed",
             },
             {
@@ -189,7 +189,7 @@ export const rurikDialogue = {
             },
             {
               kind: "quest-status",
-              questId: "whispers-in-stone",
+              questId: "beneath-the-tide",
               status: "completed",
             },
             {

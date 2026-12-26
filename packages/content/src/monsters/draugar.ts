@@ -23,18 +23,23 @@ export const draugar = {
   loot: {
     kind: "all",
     rewards: [
-      // {
-      //   kind: "quest-item",
-      //   itemId: "inscribed-barrow-shard",
-      //   oneIn: 6,
-      //   requirements: [
-      //     {
-      //       kind: "quest-status",
-      //       questId: "whispers-in-stone",
-      //       status: "not-started",
-      //     },
-      //   ],
-      // },
+      {
+        kind: "quest-item",
+        itemId: "fragment-of-a-burial-rune",
+        oneIn: 100,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "echoes-of-the-fallen",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "echoes-of-the-fallen",
+            stageId: "back-to-sleep",
+          },
+        ],
+      },
       { kind: "fixed", drops: [{ itemId: "bones", quantity: 1 }] },
       currencyRange(12, 25),
       {

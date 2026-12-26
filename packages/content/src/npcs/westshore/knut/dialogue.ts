@@ -6,6 +6,7 @@ import {
 import { theSerpentsHead } from "../../../quests/thieves-and-robbers/002-the-serpents-head";
 import { theGatheringStorm } from "../../../quests/thieves-and-robbers/003-the-gathering-storm";
 import { noSafeHaven } from "../../../quests/thieves-and-robbers/004-no-safe-haven";
+import { unrestlessDialogueNodes } from "./the-unrestless";
 
 export const knutDialogue = {
   entryNodeId: "greeting",
@@ -60,6 +61,17 @@ export const knutDialogue = {
           text: "Ragnar and I have dealt with the bandits at Broken Pick Mine.",
           nextNodeId: "haven-afterwards",
           requirements: [questComplete(noSafeHaven)],
+        },
+        {
+          text: "Sigrun described the drowned warriors and seers.",
+          nextNodeId: "drowned-duty",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "what-the-sea-keeps",
+              status: "completed",
+            },
+          ],
         },
         { text: "I will leave you to it.", nextNodeId: "farewell" },
       ],
@@ -361,5 +373,6 @@ export const knutDialogue = {
         { text: "I'll be sure to remember that.", nextNodeId: "farewell" },
       ],
     },
+    ...unrestlessDialogueNodes,
   },
 } satisfies DialogueDefinition;

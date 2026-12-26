@@ -15,6 +15,40 @@ export const drownedSeer = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "waterlogged-runestone",
+        oneIn: 20,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "beneath-the-tide",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "beneath-the-tide",
+            stageId: "breaking-the-tide",
+          },
+        ],
+      },
+      {
+        kind: "quest-item",
+        itemId: "waterlogged-runestone",
+        oneIn: 20,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "beneath-the-tide",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "beneath-the-tide",
+            stageId: "comparing-runes",
+          },
+        ],
+      },
       currencyRange(42, 85),
       {
         kind: "conditional",
