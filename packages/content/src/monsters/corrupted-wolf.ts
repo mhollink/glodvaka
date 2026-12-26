@@ -15,6 +15,23 @@ export const corruptedWolf = {
   loot: {
     kind: "all",
     rewards: [
+      {
+        kind: "quest-item",
+        itemId: "corrupted-heart",
+        oneIn: 180,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "the-twisted-wilds",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "the-twisted-wilds",
+            stageId: "corrupted-wolves",
+          },
+        ],
+      },
       fixedDrop("bones"),
       fixedDrop("wolf-pelt"),
       currencyRange(32, 65),

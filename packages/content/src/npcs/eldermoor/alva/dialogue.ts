@@ -1,4 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { unnaturalHungerDialogueNodes } from "./an-unnatural-hunger";
 
 export const alvaDialogue = {
   entryNodeId: "greeting",
@@ -8,6 +9,28 @@ export const alvaDialogue = {
       choices: [
         { text: "What are you studying?", nextNodeId: "conversation" },
         { text: "How do you compare the markings?", nextNodeId: "research" },
+        {
+          text: "I'd like to discuss the corruption of the woodland.",
+          nextNodeId: "corruption-business",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "beneath-the-roots",
+              status: "active",
+            },
+          ],
+        },
+        {
+          text: "About the corruption in Eldermoor...",
+          nextNodeId: "corruption-business",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "beneath-the-roots",
+              status: "completed",
+            },
+          ],
+        },
         {
           text: "What did you need to compare the marks?",
           nextNodeId: "boundary-marks-advice",
@@ -371,5 +394,6 @@ export const alvaDialogue = {
         { text: "I will make ready.", nextNodeId: "farewell" },
       ],
     },
+    ...unnaturalHungerDialogueNodes,
   },
 } satisfies DialogueDefinition;

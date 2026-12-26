@@ -15,6 +15,42 @@ export const frostWolf = {
   loot: {
     kind: "all",
     rewards: [
+      // The same unique fang can be found during the hunt or afterwards.
+      // These stages are mutually exclusive, so each encounter gets only one roll.
+      {
+        kind: "quest-item",
+        itemId: "tainted-frost-fang",
+        oneIn: 20,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "howls-in-the-frost",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "howls-in-the-frost",
+            stageId: "thin-pack",
+          },
+        ],
+      },
+      {
+        kind: "quest-item",
+        itemId: "tainted-frost-fang",
+        oneIn: 20,
+        requirements: [
+          {
+            kind: "quest-status",
+            questId: "howls-in-the-frost",
+            status: "active",
+          },
+          {
+            kind: "quest-stage",
+            questId: "howls-in-the-frost",
+            stageId: "evidence",
+          },
+        ],
+      },
       fixedDrop("bones"),
       fixedDrop("wolf-pelt"),
       currencyRange(27, 55),

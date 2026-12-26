@@ -1,4 +1,5 @@
 import type { DialogueDefinition } from "@glodvaka/domain";
+import { unnaturalHungerDialogueNodes } from "./an-unnatural-hunger";
 
 export const yrsaDialogue = {
   entryNodeId: "greeting",
@@ -7,6 +8,33 @@ export const yrsaDialogue = {
       text: "A pretty plant is not necessarily a harmless one.",
       choices: [
         { text: "How do I learn about herbs?", nextNodeId: "conversation" },
+        {
+          text: "Sven suggested I speak to you about the wolves.",
+          nextNodeId: "root-offer",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "howls-in-the-frost",
+              status: "completed",
+            },
+            {
+              kind: "quest-status",
+              questId: "beneath-the-roots",
+              status: "not-started",
+            },
+          ],
+        },
+        {
+          text: "Where should I continue the investigation?",
+          nextNodeId: "root-referral",
+          requirements: [
+            {
+              kind: "quest-status",
+              questId: "beneath-the-roots",
+              status: "active",
+            },
+          ],
+        },
         {
           text: "Which plants did you want to compare?",
           nextNodeId: "field-notes-advice",
@@ -132,5 +160,6 @@ export const yrsaDialogue = {
         "than tell somebody a plant can do something it cannot.",
       choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
     },
+    ...unnaturalHungerDialogueNodes,
   },
 } satisfies DialogueDefinition;

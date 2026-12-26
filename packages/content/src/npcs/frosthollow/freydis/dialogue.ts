@@ -15,37 +15,14 @@ export const freydisDialogue = {
           nextNodeId: "settlement",
         },
         {
-          text: "Ragnar asked me to speak with you about the wolves.",
+          text: "Have the frost wolves been troubling the roads?",
           nextNodeId: "northern-tracks",
           requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-northern-warning",
-              status: "not-started",
-            },
             {
               kind: "quest-status",
               questId: "wolves-at-the-gate",
               status: "completed",
             },
-          ],
-        },
-        {
-          text: "Have you heard anything else about the frost wolves?",
-          nextNodeId: "northern-tracks-advice",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-northern-warning",
-              status: "active",
-            },
-          ],
-        },
-        {
-          text: "I've spoken to Sven and dealt with the wolves.",
-          nextNodeId: "northern-tracks-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "a-northern-warning" },
           ],
         },
         {
@@ -102,23 +79,7 @@ export const freydisDialogue = {
           requirements: [
             {
               kind: "quest-status",
-              questId: "a-northern-warning",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
               questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
-        },
-        {
-          text: "Do you think Ragnar's warning was connected to ours?",
-          nextNodeId: "northern-tracks-afterwards",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-northern-warning",
               status: "completed",
             },
           ],
@@ -200,105 +161,13 @@ export const freydisDialogue = {
 
     "northern-tracks": {
       text:
-        "Ragnar noticed it too, then. I had hoped our reports were just the result of a difficult " +
-        "winter. Sven sees the trails day after day; he says the frost wolves are moving differently, " +
-        "and I trust his judgement more than an excited traveller's.",
+        "Our hunters have noticed strange tracks that circle the roads. Sven works in " +
+        "Rimewood Forest and has spent more time among the wolves than anyone I know. " +
+        "If you have news from Goldvale, he is the person to speak with.",
       choices: [
-        {
-          text: "Would you like me to talk to Sven?",
-          nextNodeId: "northern-tracks-request",
-        },
-        { text: "I will think about it.", nextNodeId: "farewell" },
+        { text: "I'll seek out Sven.", nextNodeId: "farewell" },
+        { text: "I had another question.", nextNodeId: "greeting" },
       ],
-    },
-
-    "northern-tracks-request": {
-      text:
-        "Yes. Find him in Rimewood Forest and ask about the tracks. Once you have heard him out, help " +
-        "us reduce the danger by defeating thirty frost wolves. Let us learn what we can before we turn" +
-        " two reports into a grand theory.",
-      choices: [
-        {
-          text: "I'll find Sven.",
-          nextNodeId: "northern-tracks-agreed",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "a-northern-warning",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "wolves-at-the-gate",
-              status: "completed",
-            },
-          ],
-          effects: [{ kind: "start-quest", questId: "a-northern-warning" }],
-        },
-        { text: "I will come back when I am ready.", nextNodeId: "farewell" },
-      ],
-    },
-
-    "northern-tracks-agreed": {
-      text:
-        "He may not say much at first. Ask him about what he has seen, not what you think is happening." +
-        " Keep your food ready in the forest.",
-      choices: [],
-    },
-
-    "northern-tracks-advice": {
-      text:
-        "Sven is still our best source of information. Speak to him in Rimewood before you engage the " +
-        "wolves; once you've heard his account, deal with thirty of them.",
-      choices: [
-        {
-          text: "I've spoken to Sven and dealt with the wolves.",
-          nextNodeId: "northern-tracks-settled",
-          requirements: [
-            { kind: "quest-ready", questId: "a-northern-warning" },
-          ],
-        },
-        { text: "I had better get back to it.", nextNodeId: "farewell" },
-        {
-          text: "There was something else I wanted to ask.",
-          nextNodeId: "greeting",
-        },
-      ],
-    },
-
-    "northern-tracks-settled": {
-      text:
-        "Good work. His account and Ragnar's are worth recording together, but a resemblance is not " +
-        "proof of a shared cause. I'll send word south. We can keep the routes safer while the scholars" +
-        " argue about what it all means.",
-      choices: [
-        {
-          text: "There is something else I learned from Hilda.",
-          nextNodeId: "frozen-court",
-          requirements: [
-            {
-              kind: "quest-status",
-              questId: "beyond-the-frozen-throne",
-              status: "not-started",
-            },
-            {
-              kind: "quest-status",
-              questId: "the-king-without-a-name",
-              status: "completed",
-            },
-          ],
-        },
-        { text: "I will leave you to it.", nextNodeId: "farewell" },
-      ],
-      onEnter: [{ kind: "complete-quest", questId: "a-northern-warning" }],
-    },
-
-    "northern-tracks-afterwards": {
-      text:
-        "Possibly. We have two credible accounts now, which is better than one. Until we have more " +
-        "evidence, I'll keep the watch alert rather than tell the villages that a greater danger is " +
-        "coming.",
-      choices: [{ text: "Until next time.", nextNodeId: "farewell" }],
     },
 
     "frozen-court": {

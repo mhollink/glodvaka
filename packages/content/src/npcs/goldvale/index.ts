@@ -19,6 +19,7 @@ import { leif } from "./leif/npc";
 import { oddvar } from "./oddvar/npc";
 import { ragnar } from "./ragnar/npc";
 import { ragnhild } from "./ragnhild/npc";
+import { renfri } from "./renfri/npc";
 import { sigrid } from "./sigrid/npc";
 import { thyra } from "./thyra/npc";
 import { torsten } from "./torsten/npc";
@@ -34,6 +35,7 @@ export const goldvaleNpcs = [
   vidar,
   haldor,
   ragnar,
+  renfri,
   inga,
   tova,
   bjarne,
