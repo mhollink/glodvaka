@@ -29,7 +29,7 @@ export const zombie = {
         kind: "conditional",
         oneIn: 5,
         success: quantityRange("cloth-scraps", 3, 8),
-        failure: { kind: "nothing" }
+        failure: { kind: "nothing" },
       },
       {
         kind: "weighted",
