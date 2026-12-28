@@ -7,9 +7,10 @@ import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
-import { LuMessageCircle } from "react-icons/lu";
+import { LuBookOpen, LuMessageCircle } from "react-icons/lu";
 import { getAvailableMerchantForNpc } from "@/features/merchants/merchant-catalog";
 import { selectDispatch, selectGame, useGameStore } from "@/game";
+import { getAvailableQuestNpcIds } from "../npc-catalog";
 import { NpcAvatar } from "./NpcAvatar";
 import { NpcDialogueDialog } from "./NpcDialogueDialog";
 
@@ -24,6 +25,7 @@ export function NpcList({ npcs, canInteract }: Props) {
   const dispatch = useGameStore(selectDispatch);
 
   const selectedNpc = npcs.find((npc) => npc.id === selectedNpcId);
+  const availableQuestNpcIds = getAvailableQuestNpcIds(game, gameContent);
 
   function startConversation(npcId: string): void {
     const success = dispatch({
@@ -55,6 +57,15 @@ export function NpcList({ npcs, canInteract }: Props) {
                 sx={{ alignItems: "center", flexWrap: "wrap" }}
               >
                 <Typography variant="subtitle2">{npc.name}</Typography>
+                {availableQuestNpcIds.has(npc.id) && (
+                  <Chip
+                    size="small"
+                    color="primary"
+                    variant="outlined"
+                    icon={<LuBookOpen size={14} aria-hidden />}
+                    label="Quest available"
+                  />
+                )}
                 {getAvailableMerchantForNpc(game, gameContent, npc.id) && (
                   <Chip size="small" variant="outlined" label="Merchant" />
                 )}
