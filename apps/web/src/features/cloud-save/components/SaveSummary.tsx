@@ -1,27 +1,26 @@
 import { gameContent } from "@glodvaka/content";
-import { levelForSkill } from "@glodvaka/domain";
+import { type GameSave, levelForSkill } from "@glodvaka/domain";
+import { getQuestProgressSummary } from "@glodvaka/engine";
 import Alert from "@mui/material/Alert";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { reconcileGameSave } from "@/game/persistence/save-reconciliation";
-import { isGameSave } from "@/game/persistence/save-validation";
 
 interface Props {
   readonly title: string;
   readonly device: string;
-  readonly save: unknown;
+  readonly game: GameSave | undefined;
   readonly savedAt?: string;
 }
 
-export function SaveSummary({ title, device, save, savedAt }: Props) {
-  const game = reconcileGameSave(save, gameContent);
-
-  if (!isGameSave(game, gameContent)) {
+export function SaveSummary({ title, device, game, savedAt }: Props) {
+  if (!game) {
     return <Alert severity="warning">{title}: Incompatible save.</Alert>;
   }
 
   const { character } = game;
+  const { completedQuests, totalQuests, earnedQuestPoints, totalQuestPoints } =
+    getQuestProgressSummary(game, gameContent);
   const totalLevel = Object.keys(gameContent.skills).reduce(
     (total, id) => total + levelForSkill(character.skills, id),
     0,
@@ -52,6 +51,12 @@ export function SaveSummary({ title, device, save, savedAt }: Props) {
         </Typography>
         <Typography variant="body2">
           Coins: {character.coins.toLocaleString()}
+        </Typography>
+        <Typography variant="body2">
+          Quests completed: {completedQuests} / {totalQuests}
+        </Typography>
+        <Typography variant="body2">
+          Quest Points: {earnedQuestPoints} / {totalQuestPoints}
         </Typography>
         <Typography variant="body2">
           Location: {node?.name ?? character.nodeId}
