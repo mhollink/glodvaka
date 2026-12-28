@@ -51,7 +51,6 @@ export function EquipmentSelectionDialog({
   const dismissError = useGameStore(selectDismissCommandError);
 
   const options = getEquipmentOptions(character, bank, gameContent.items, slot);
-
   const equippedId = character.equipment[slot];
 
   const [selectedId, setSelectedId] = useState(
@@ -59,8 +58,10 @@ export function EquipmentSelectionDialog({
   );
   const [infoItemId, setInfoItemId] = useState<string | null>(null);
 
-  const selected = options.find((option) => option.item.id === selectedId);
-
+  const selected =
+    options.find((option) => option.item.id === selectedId) ??
+    options.find((option) => option.equipped) ??
+    options[0];
   const equipment = selected?.item.equipment;
 
   const change =
@@ -141,8 +142,8 @@ export function EquipmentSelectionDialog({
                 <ListItemButton
                   key={option.item.id}
                   component="button"
-                  selected={selectedId === option.item.id}
-                  aria-pressed={selectedId === option.item.id}
+                  selected={selected?.item.id === option.item.id}
+                  aria-pressed={selected?.item.id === option.item.id}
                   onClick={() => {
                     dismissError();
                     setSelectedId(option.item.id);
@@ -234,8 +235,8 @@ export function EquipmentSelectionDialog({
           </Button>
         )}
 
-        {selectedId && (
-          <Button onClick={() => setInfoItemId(selectedId)}>
+        {selected && (
+          <Button onClick={() => setInfoItemId(selected.item.id)}>
             Item information
           </Button>
         )}
