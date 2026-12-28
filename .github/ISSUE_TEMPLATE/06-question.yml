@@ -1,6 +1,6 @@
 name: Question
 description: Ask a question about GLÓÐVAKA, its mechanics or progression.
-labels: ["question", "triage"]
+labels: ["question"]
 body:
   - type: markdown
     attributes:

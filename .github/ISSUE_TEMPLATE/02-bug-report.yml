@@ -1,7 +1,6 @@
 name: Bug report
 description: Report something in GLÓÐVAKA that does not work as expected.
 type: Bug
-labels: ["triage"]
 body:
   - type: markdown
     attributes:

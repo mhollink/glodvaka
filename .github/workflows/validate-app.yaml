@@ -38,4 +38,4 @@ jobs:
 
   validate-api:
     name: Validate PHP API
-    uses: validate-api.yaml
+    uses: ./.github/workflows/validate-api.yaml

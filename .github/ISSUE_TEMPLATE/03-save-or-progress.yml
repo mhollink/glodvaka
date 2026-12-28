@@ -1,7 +1,6 @@
 name: Save or progress problem
 description: Report missing progress, failed saving, or problems switching tabs and resuming play.
 type: Bug
-labels: ["triage"]
 body:
   - type: markdown
     attributes:

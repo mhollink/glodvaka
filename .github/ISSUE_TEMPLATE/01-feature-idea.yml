@@ -1,7 +1,6 @@
 name: Feature idea
 description: Suggest a gameplay feature, quality-of-life improvement, or accessibility enhancement.
 type: Feature
-labels: ["triage"]
 body:
   - type: markdown
     attributes:
