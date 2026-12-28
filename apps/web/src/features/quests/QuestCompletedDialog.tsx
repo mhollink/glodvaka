@@ -31,8 +31,6 @@ export function QuestCompletedDialog({ quest, onClose }: Props) {
   )) {
     itemQuantities.set(itemId, (itemQuantities.get(itemId) ?? 0) + quantity);
   }
-  const hasRewards =
-    (coins ?? 0) > 0 || experience.length > 0 || itemQuantities.size > 0;
 
   return (
     <Dialog
@@ -101,80 +99,81 @@ export function QuestCompletedDialog({ quest, onClose }: Props) {
           </Typography>
         </Stack>
       </DialogTitle>
-      {hasRewards && (
-        <DialogContent>
-          <Stack spacing={2}>
-            <Divider />
-            <Typography variant="subtitle2" sx={{ textAlign: "center" }}>
-              Rewards received
-            </Typography>
-            {((coins ?? 0) > 0 || experience.length > 0) && (
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(112px, 1fr))",
-                  gap: 1,
-                }}
-              >
-                {coins !== undefined && coins > 0 && (
-                  <RewardTile
-                    icon={<LuCoins size={28} aria-hidden />}
-                    value={`+${coins.toLocaleString()}`}
-                    label="Coins"
-                  />
-                )}
-                {experience.map(({ skillId, amount }) => (
-                  <RewardTile
-                    key={skillId}
-                    icon={<SkillIcon skillId={skillId} size={28} />}
-                    value={`+${amount.toLocaleString()} XP`}
-                    label={gameContent.skills[skillId]?.name ?? skillId}
-                  />
-                ))}
-              </Box>
+      <DialogContent>
+        <Stack spacing={2}>
+          <Divider />
+          <Typography variant="subtitle2" sx={{ textAlign: "center" }}>
+            Rewards received
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(112px, 1fr))",
+              gap: 1,
+            }}
+          >
+            <RewardTile
+              icon={<LuAward size={28} aria-hidden />}
+              value={`+${quest.questPoints}`}
+              label={quest.questPoints === 1 ? "Quest Point" : "Quest Points"}
+            />
+            {coins !== undefined && coins > 0 && (
+              <RewardTile
+                icon={<LuCoins size={28} aria-hidden />}
+                value={`+${coins.toLocaleString()}`}
+                label="Coins"
+              />
             )}
-            {itemQuantities.size > 0 && (
-              <Stack spacing={1}>
-                {Array.from(itemQuantities, ([itemId, quantity]) => (
-                  <Paper
-                    key={itemId}
-                    variant="outlined"
-                    sx={{ p: 1.5, bgcolor: "background.default" }}
-                  >
-                    <Stack
-                      direction="row"
-                      spacing={1.5}
-                      sx={{ alignItems: "center" }}
-                    >
-                      <ItemIcon itemId={itemId} size={36} />
-                      <Typography
-                        variant="body2"
-                        sx={{ flex: 1, overflowWrap: "anywhere" }}
-                      >
-                        {gameContent.items[itemId]?.name ?? itemId}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        color="primary.main"
-                        sx={{ fontWeight: 600 }}
-                      >
-                        +{quantity.toLocaleString()}
-                      </Typography>
-                    </Stack>
-                  </Paper>
-                ))}
-                <Typography
-                  variant="caption"
-                  color="textSecondary"
-                  sx={{ textAlign: "center" }}
+            {experience.map(({ skillId, amount }) => (
+              <RewardTile
+                key={skillId}
+                icon={<SkillIcon skillId={skillId} size={28} />}
+                value={`+${amount.toLocaleString()} XP`}
+                label={gameContent.skills[skillId]?.name ?? skillId}
+              />
+            ))}
+          </Box>
+          {itemQuantities.size > 0 && (
+            <Stack spacing={1}>
+              {Array.from(itemQuantities, ([itemId, quantity]) => (
+                <Paper
+                  key={itemId}
+                  variant="outlined"
+                  sx={{ p: 1.5, bgcolor: "background.default" }}
                 >
-                  Item rewards have been deposited into your bank.
-                </Typography>
-              </Stack>
-            )}
-          </Stack>
-        </DialogContent>
-      )}
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ alignItems: "center" }}
+                  >
+                    <ItemIcon itemId={itemId} size={36} />
+                    <Typography
+                      variant="body2"
+                      sx={{ flex: 1, overflowWrap: "anywhere" }}
+                    >
+                      {gameContent.items[itemId]?.name ?? itemId}
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      color="primary.main"
+                      sx={{ fontWeight: 600 }}
+                    >
+                      +{quantity.toLocaleString()}
+                    </Typography>
+                  </Stack>
+                </Paper>
+              ))}
+              <Typography
+                variant="caption"
+                color="textSecondary"
+                sx={{ textAlign: "center" }}
+              >
+                Item rewards have been deposited into your bank.
+              </Typography>
+            </Stack>
+          )}
+        </Stack>
+      </DialogContent>
       <DialogActions sx={{ p: 2, pt: 1 }}>
         <Button fullWidth variant="contained" onClick={onClose}>
           Continue adventure
