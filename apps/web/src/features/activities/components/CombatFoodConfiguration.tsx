@@ -44,14 +44,15 @@ export function CombatFoodConfiguration({
         (backpack ? countInventoryItem(backpack, item.id) : 0),
     }))
     .filter(({ item, available }) => available > 0 || item.id === value?.itemId)
-    .sort((a, b) => a.item.name.localeCompare(b.item.name));
+    .sort(
+      (a, b) =>
+        (b.item.consumable?.heals ?? 0) - (a.item.consumable?.heals ?? 0) ||
+        a.item.name.localeCompare(b.item.name),
+    );
 
   const selected = foods.find(({ item }) => item.id === value?.itemId);
-
   const food = selected?.item.consumable;
-
   const healing = food?.kind === "food" ? food.heals : 0;
-
   const canConfigure = maxQuantity > 0 && maxHitpoints > 1;
 
   function selectFood(itemId: string) {
