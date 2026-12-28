@@ -7,6 +7,7 @@ import Typography from "@mui/material/Typography";
 import { useMemo, useState } from "react";
 import { LuBackpack } from "react-icons/lu";
 import { useScreenView } from "@/analytics/use-screen-view";
+import { BackpackUpgradeInfo } from "@/features/inventory/components/BackpackUpgradeInfo.tsx";
 import { selectBackpack, useGameStore } from "@/game";
 import { ItemDetails } from "@/shared/components/ItemDetails";
 import { ItemSlot } from "@/shared/components/ItemSlot";
@@ -109,6 +110,8 @@ export function InventoryPage() {
             <Typography variant="caption" color="textSecondary">
               {capacity - usedSlots} slots available
             </Typography>
+
+            <BackpackUpgradeInfo />
           </Stack>
         </Paper>
 
