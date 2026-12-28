@@ -1,7 +1,7 @@
 name: Game balance feedback
 description: Suggest adjustments to XP, combat, rewards, travel times, or progression.
-title: "[Balance] "
-labels: ["enhancement"]
+type: Bug
+labels: ["triage"]
 body:
   - type: markdown
     attributes:

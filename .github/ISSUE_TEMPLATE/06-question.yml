@@ -1,0 +1,45 @@
+name: Question
+description: Ask a question about GLÓÐVAKA, its mechanics or progression.
+labels: ["question", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question about GLÓÐVAKA?
+        Feel free to ask about gameplay, progression, quests,
+        game mechanics or anything else related to the game.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: What is your question related to?
+      options:
+        - General gameplay
+        - Skills and progression
+        - Combat and equipment
+        - Quests and exploration
+        - Items and resources
+        - Account and cloud saves
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Describe what you would like to know.
+      placeholder: I would like to know...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: |
+        Provide any additional information or screenshots
+        that may help us answer your question.
+    validations:
+      required: false

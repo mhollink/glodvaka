@@ -1,7 +1,7 @@
 name: Content correction
 description: Report typos, unclear text, incorrect item details, or world and quest inconsistencies.
-title: "[Content] "
-labels: ["bug"]
+type: Bug
+labels: ["triage"]
 body:
   - type: markdown
     attributes:
