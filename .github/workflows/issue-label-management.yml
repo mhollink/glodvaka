@@ -1,0 +1,105 @@
+name: Issue Label Management
+
+on:
+  issues:
+    types: [opened, reopened, closed]
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  manage-labels:
+    if: ${{ !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Manage issue labels
+        uses: actions/github-script@v9
+        env:
+          MAINTAINER: mhollink
+        with:
+          script: |
+            const TRIAGE = 'triage';
+            const WAITING_AUTHOR = 'waiting for author';
+            const WAITING_REVIEW = 'waiting for review';
+            const BLOCKED = 'blocked';
+
+            const { action, comment } = context.payload;
+
+            const params = {
+              ...context.repo,
+              issue_number: context.issue.number
+            };
+
+            const { data: issue } = await github.rest.issues.get(params);
+            const labels = new Set(issue.labels.map(label => label.name));
+
+            async function addLabel(name) {
+              if (labels.has(name)) return;
+
+              await github.rest.issues.addLabels({
+                ...params,
+                labels: [name]
+              });
+
+              labels.add(name);
+            }
+
+            async function removeLabel(name) {
+              if (!labels.has(name)) return;
+
+              try {
+                await github.rest.issues.removeLabel({
+                  ...params,
+                  name
+                });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+
+              labels.delete(name);
+            }
+
+            // Clean up closed issues.
+            if (action === 'closed') {
+              if (issue.state !== 'closed') return;
+
+              await removeLabel(TRIAGE);
+              await removeLabel(WAITING_AUTHOR);
+              await removeLabel(WAITING_REVIEW);
+              await removeLabel(BLOCKED);
+
+              return;
+            }
+
+            // Ignore further activity on closed issues.
+            if (issue.state !== 'open') return;
+
+            // Newly created or reopened issues require triage.
+            if (action === 'opened' || action === 'reopened') {
+              await addLabel(TRIAGE);
+              return;
+            }
+
+            if (context.eventName !== 'issue_comment') return;
+
+            // Ignore comments made by the maintainer or bots.
+            const isMaintainer = comment.user.login.toLowerCase() === process.env.MAINTAINER.toLowerCase();
+
+            if (isMaintainer || comment.user.type === 'Bot') {
+              return;
+            }
+
+            // Issues undergoing triage do not require
+            // additional review labels.
+            const wasInTriage = context.payload.issue.labels.some(label => label.name === TRIAGE);
+
+            if (wasInTriage || labels.has(TRIAGE)) {
+              return;
+            }
+
+            // A community member has provided additional input.
+            await addLabel(WAITING_REVIEW);
+            await removeLabel(WAITING_AUTHOR);

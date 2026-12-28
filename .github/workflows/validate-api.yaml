@@ -1,4 +1,4 @@
-name: Validate PHP API
+name: Validate API
 
 on:
   workflow_call:

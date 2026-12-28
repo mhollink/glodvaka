@@ -17,7 +17,7 @@ concurrency:
 jobs:
   validate-api:
     name: Validate and build PHP API
-    uses: ./.github/workflows/api-ci.yaml
+    uses: validate-api.yaml
     with:
       build-distribution: true
 
