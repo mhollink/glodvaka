@@ -46,6 +46,12 @@ export interface NodeConnection {
   readonly destination: RegionalNode;
 }
 
+export function worldPath(regionId: string, nodeId?: string): string {
+  const path = `/world/${encodeURIComponent(regionId)}`;
+
+  return nodeId ? `${path}?node=${encodeURIComponent(nodeId)}` : path;
+}
+
 export function getWorldNode(
   content: GameContent,
   nodeId: string,

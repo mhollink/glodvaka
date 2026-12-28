@@ -16,7 +16,9 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useId } from "react";
 import { LuCheck, LuCircle, LuCoins, LuLockOpen } from "react-icons/lu";
+import { useNavigate } from "react-router";
 import { TravelAction } from "@/features/world/components/TravelAction";
+import { worldPath } from "@/features/world/world-model";
 import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
 import { SkillIcon } from "@/shared/components/SkillIcon.tsx";
 import { getQuestJournalEntry, getQuestTravelNpcIds } from "./journal-model";
@@ -240,6 +242,8 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
 }
 
 function QuestNpcTravel({ npcIds }: { readonly npcIds: readonly string[] }) {
+  const navigate = useNavigate();
+
   return (
     <>
       {npcIds.map((npcId) => {
@@ -259,7 +263,11 @@ function QuestNpcTravel({ npcIds }: { readonly npcIds: readonly string[] }) {
             <Typography variant="body2" sx={{ flex: 1 }}>
               {npc.name} · {node.name}
             </Typography>
-            <TravelAction nodeId={node.id} />
+            <TravelAction
+              nodeId={node.id}
+              label={`Find ${npc.name}`}
+              onLocate={() => navigate(worldPath(node.regionId, node.id))}
+            />
           </Stack>
         );
       })}
