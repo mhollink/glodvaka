@@ -4,6 +4,7 @@ import { SaveRecoveryDialog } from "@/app/layout/SaveRecoveryAlert.tsx";
 import { ActiveActivity } from "@/features/activities/components/ActiveActivity";
 import { DeathRecoveryDialog } from "@/features/activities/components/DeathRecoveryDialog.tsx";
 import { OfflineProgressDialog } from "@/features/offline-progress/OfflineProgressDialog.tsx";
+import { GettingStartedCard } from "@/features/quests/components/GettingStartedCard";
 import { GameHeader } from "./GameHeader";
 import { GameNavigation } from "./GameNavigation";
 import { GameNotifications } from "./GameNotifications";
@@ -66,6 +67,7 @@ export function GameLayout() {
         >
           <GameNotifications />
           <SaveRecoveryDialog />
+          <GettingStartedCard />
           <Outlet />
         </Box>
       </Box>

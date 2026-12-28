@@ -11,6 +11,8 @@ import {
   getJournalQuests,
   getQuestJournalEntry,
   getQuestTravelNpcIds,
+  getSelectedJournalQuest,
+  withSelectedJournalQuest,
 } from "./journal-model";
 
 function quest(id: string): QuestDefinition {
@@ -200,5 +202,34 @@ describe("Quest travel destinations", () => {
       getQuestTravelNpcIds(definition, "active", completedNpcStage),
     ).toEqual([]);
     expect(getQuestTravelNpcIds(definition, "active")).toEqual([]);
+  });
+});
+
+describe("journal quest deep links", () => {
+  it("resolves the selected quest even if it is not in the active filter", () => {
+    const params = new URLSearchParams("quest=the-first-hearth");
+    expect(getSelectedJournalQuest(params)?.id).toBe("the-first-hearth");
+  });
+
+  it("ignores missing and unknown quest IDs", () => {
+    expect(getSelectedJournalQuest(new URLSearchParams())).toBeUndefined();
+    expect(
+      getSelectedJournalQuest(new URLSearchParams("quest=missing")),
+    ).toBeUndefined();
+    expect(
+      getSelectedJournalQuest(new URLSearchParams("quest=toString")),
+    ).toBeUndefined();
+  });
+
+  it("opens and closes a quest without changing unrelated parameters", () => {
+    const initial = new URLSearchParams("source=onboarding");
+    const opened = withSelectedJournalQuest(initial, "the-first-hearth");
+    expect(initial.get("quest")).toBeNull();
+    expect(opened.get("quest")).toBe("the-first-hearth");
+    expect(opened.get("source")).toBe("onboarding");
+
+    const closed = withSelectedJournalQuest(opened, null);
+    expect(closed.get("quest")).toBeNull();
+    expect(closed.get("source")).toBe("onboarding");
   });
 });

@@ -12,13 +12,16 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
 import { LuBookOpen } from "react-icons/lu";
+import { useSearchParams } from "react-router";
 import { useScreenView } from "@/analytics/use-screen-view";
 import { selectGame, useGameStore } from "@/game";
 import {
   filterJournalEntries,
   getQuestJournalEntry,
+  getSelectedJournalQuest,
   type JournalQuestStatus,
   type QuestFilter,
+  withSelectedJournalQuest,
 } from "./journal-model";
 import { QuestDetailsDialog } from "./QuestDetailsDialog";
 
@@ -32,7 +35,7 @@ export function JournalPage() {
 
 function JournalPageInner({ game }: { game: GameSave }) {
   const [filter, setFilter] = useState<QuestFilter>("active");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const quests = Object.values(gameContent.quests);
   const entries = quests.map((quest) => getQuestJournalEntry(game, quest));
@@ -40,7 +43,7 @@ function JournalPageInner({ game }: { game: GameSave }) {
   const available = filterJournalEntries(entries, "available").length;
   const completed = filterJournalEntries(entries, "completed").length;
   const visible = filterJournalEntries(entries, filter);
-  const selected = selectedId ? gameContent.quests[selectedId] : undefined;
+  const selected = getSelectedJournalQuest(searchParams);
 
   useEffect(() => {
     if (active !== 0) return;
@@ -174,7 +177,11 @@ function JournalPageInner({ game }: { game: GameSave }) {
           return (
             <Card variant="outlined" key={quest.id}>
               <CardActionArea
-                onClick={() => setSelectedId(quest.id)}
+                onClick={() =>
+                  setSearchParams((params) =>
+                    withSelectedJournalQuest(params, quest.id),
+                  )
+                }
                 aria-label={`View ${quest.name}`}
               >
                 {content}
@@ -187,7 +194,12 @@ function JournalPageInner({ game }: { game: GameSave }) {
         <QuestDetailsDialog
           quest={selected}
           game={game}
-          onClose={() => setSelectedId(null)}
+          onClose={() =>
+            setSearchParams(
+              (params) => withSelectedJournalQuest(params, null),
+              { replace: true },
+            )
+          }
         />
       )}
     </Stack>

@@ -126,6 +126,30 @@ export function getQuestJournalEntry(
   return { quest, status, startLocation, requirements };
 }
 
+/** Resolve a quest deep link independently of the current journal filter. */
+export function getSelectedJournalQuest(
+  params: URLSearchParams,
+  content: GameContent = gameContent,
+): QuestDefinition | undefined {
+  const questId = params.get("quest");
+  return questId && Object.hasOwn(content.quests, questId)
+    ? content.quests[questId]
+    : undefined;
+}
+
+export function withSelectedJournalQuest(
+  params: URLSearchParams,
+  questId: string | null,
+): URLSearchParams {
+  const next = new URLSearchParams(params);
+  if (questId === null) {
+    next.delete("quest");
+  } else {
+    next.set("quest", questId);
+  }
+  return next;
+}
+
 export function getQuestTravelNpcIds(
   quest: QuestDefinition,
   status: JournalQuestStatus,
