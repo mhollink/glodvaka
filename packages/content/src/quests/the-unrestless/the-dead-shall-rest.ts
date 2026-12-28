@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { tutorialCompleted } from "../tutorials";
 
 export const theDeadShallRest = {
@@ -6,6 +6,7 @@ export const theDeadShallRest = {
   name: "The Dead Shall Rest",
   description:
     "Repair the burial grounds and investigate why the recently deceased have risen.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "vidar",
   completionNpcId: "vidar",
   requirements: [tutorialCompleted()],

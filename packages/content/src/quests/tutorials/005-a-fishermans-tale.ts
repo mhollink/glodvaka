@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { catchBream } from "../../activities/gathering/fishing/catch-bream";
 import { cookBream } from "../../activities/production/cooking/cook-bream";
 import { cookedBream } from "../../items/cooked-bream";
@@ -9,6 +9,7 @@ export const aFishermansTale = {
   id: "a-fishermans-tale",
   name: "A Fisherman's Tale",
   description: "Discover a dependable source of food in the Elden River.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "leif",
   completionNpcId: "leif",
   requirements: [minimalSkillLevel("cooking", 5)],

@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const aStrongerHand = {
   name: "A Stronger Hand",
   description:
     "Help Ragnhild fulfil an order for iron pickaxes from the workers of Riverbend Quarry.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "ragnhild",
   completionNpcId: "ulf",
   requirements: [

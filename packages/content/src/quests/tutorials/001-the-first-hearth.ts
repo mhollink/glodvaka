@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { gatherWheat } from "../../activities/gathering/foraging/gather-wheat";
 import { bakeBread } from "../../activities/production/cooking/bake-bread";
 import { millFlour } from "../../activities/production/cooking/mill-flour";
@@ -12,6 +12,7 @@ export const theFirstHearth = {
   name: "The First Hearth",
   description:
     "Help Astrid prepare food for the inhabitants and travellers of Eldenvik.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "astrid",
   completionNpcId: "astrid",
   objectives: [

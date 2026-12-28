@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { whatTheSeaKeeps } from "./what-the-sea-keeps";
 
@@ -7,6 +7,7 @@ export const beneathTheTide = {
   name: "Beneath the Tide",
   description:
     "Aid Knut's coastal watch and recover a runestone from the drowned seers for Vidar.",
+  questPoints: QuestWeight.Substantial,
   startNpcId: "knut",
   completionNpcId: "vidar",
   requirements: [

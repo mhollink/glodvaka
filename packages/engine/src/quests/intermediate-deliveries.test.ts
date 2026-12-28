@@ -32,6 +32,7 @@ const quest: QuestDefinition = {
   id: "handover",
   name: "Handover",
   description: "Deliver goods in two steps.",
+  questPoints: 1,
   startNpcId: npc.id,
   completionNpcId: npc.id,
   objectives: [

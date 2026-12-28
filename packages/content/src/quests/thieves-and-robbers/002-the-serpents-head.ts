@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { questComplete } from "../quest-start-requirements";
 import { honourAmongThieves } from "./001-honour-among-thieves";
 
@@ -6,6 +6,7 @@ export const theSerpentsHead = {
   id: "the-serpents-head",
   name: "The Serpent's Head",
   description: "Confront the outlaw leader and discover the wider threat.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "ragnar",
   completionNpcId: "ragnar",
   requirements: [questComplete(honourAmongThieves)],

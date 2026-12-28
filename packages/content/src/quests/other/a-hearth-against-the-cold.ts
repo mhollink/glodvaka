@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const aHearthAgainstTheCold = {
   name: "A Hearth Against the Cold",
   description:
     "Provide warm meals for miners and travellers returning to Ylva's hearth.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "ylva",
   completionNpcId: "ylva",
   requirements: [

@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { gatherElderberries } from "../../activities/gathering/foraging/gather-elderberries";
 import { cookBreamOnHearthbread } from "../../activities/production/cooking/cook-bream-on-hearthbread";
 import { breamOnHeartbread } from "../../items/bream-on-heartbread";
@@ -13,6 +13,7 @@ export const moreThanMorsel = {
   name: "More Than a Morsel",
   description:
     "Learn a retired adventurer's recipe for making the most of Goldvale's food before venturing farther afield.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "bjarne",
   completionNpcId: "bjarne",
   requirements: [

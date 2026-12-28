@@ -28,6 +28,7 @@ const quest: QuestDefinition = {
   id: "supplies",
   name: "Supplies",
   description: "Bring supplies.",
+  questPoints: 1,
   startNpcId: "giver",
   completionNpcId: "giver",
   journal: [],

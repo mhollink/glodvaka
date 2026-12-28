@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { howlsInTheFrost } from "./howls-in-the-frost";
 
@@ -6,6 +6,7 @@ export const beneathTheRoots = {
   id: "beneath-the-roots",
   name: "Beneath the Roots",
   description: "Investigate the corruption with Yrsa and Alva in Eldermoor.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "yrsa",
   completionNpcId: "alva",
   requirements: [

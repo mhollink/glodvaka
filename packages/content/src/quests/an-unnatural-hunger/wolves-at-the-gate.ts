@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const wolvesAtTheGate = {
   name: "Wolves at the Gate",
   description:
     "Protect Goldvale from unusually aggressive wolves and investigate their behaviour.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "ragnar",
   completionNpcId: "renfri",
   requirements: [

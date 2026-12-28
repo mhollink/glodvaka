@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { beneathTheRoots } from "./beneath-the-roots";
 
@@ -7,6 +7,7 @@ export const theTwistedWilds = {
   name: "The Twisted Wilds",
   description:
     "Contain the corrupted wolves of Eldermoor and recover evidence for further research.",
+  questPoints: QuestWeight.Substantial,
   startNpcId: "alva",
   completionNpcId: "alva",
   requirements: [

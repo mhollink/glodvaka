@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { theSerpentsHead } from "./002-the-serpents-head";
 
@@ -7,6 +7,7 @@ export const theGatheringStorm = {
   name: "The Gathering Storm",
   description:
     "Raiders are preparing increasingly ambitious attacks. Its time to take the fight to them.",
+  questPoints: QuestWeight.Substantial,
   startNpcId: "knut",
   completionNpcId: "knut",
   requirements: [

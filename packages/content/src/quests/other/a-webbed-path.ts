@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { tutorialCompleted } from "../tutorials";
 
 export const aWebbedPath = {
@@ -6,6 +6,7 @@ export const aWebbedPath = {
   name: "A Webbed Path",
   description:
     "Clear the woodland paths so Aksel and Goldvale's woodcutters can return to work.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "aksel",
   completionNpcId: "aksel",
   requirements: [tutorialCompleted()],

@@ -19,6 +19,7 @@ const quest: QuestDefinition = {
   id: "training",
   name: "Training",
   description: "Gather and cook.",
+  questPoints: 1,
   startNpcId: "test",
   completionNpcId: "test",
   journal: [],

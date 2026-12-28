@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { questComplete } from "../quest-start-requirements";
 import { theDeadShallRest } from "./the-dead-shall-rest";
 
@@ -7,6 +7,7 @@ export const forgottenRites = {
   name: "Forgotten Rites",
   description:
     "Learn the old burial rites and investigate whether they were carried out properly.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "vidar",
   completionNpcId: "vidar",
   requirements: [questComplete(theDeadShallRest)],

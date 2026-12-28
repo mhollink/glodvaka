@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { theGatheringStorm } from "./003-the-gathering-storm";
 
@@ -6,6 +6,7 @@ export const noSafeHaven = {
   id: "no-safe-haven",
   name: "No Safe Haven",
   description: "Eradicate the remaining stronghold of organised banditry.",
+  questPoints: QuestWeight.Major,
   startNpcId: "knut",
   completionNpcId: "ragnar",
   requirements: [

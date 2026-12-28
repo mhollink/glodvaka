@@ -20,6 +20,7 @@ function quest(id: string): QuestDefinition {
     id,
     name: id,
     description: id,
+    questPoints: 1,
     startNpcId: "npc",
     completionNpcId: "npc",
     objectives: [],
