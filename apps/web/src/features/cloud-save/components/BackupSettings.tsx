@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { MdHistory } from "react-icons/md";
 import type { CloudBackup, CloudBackupMetadata } from "../cloud-save-types";
+import { getSavePreview } from "../save-comparison-model";
 import type { SyncInspection } from "../sync-service";
 import { useSync } from "../use-sync";
 import { useSyncStore } from "../use-sync-store";
@@ -128,7 +129,7 @@ export function BackupSettings() {
                 title="Backup"
                 device={preview.backup.deviceName ?? "Unknown device"}
                 savedAt={preview.backup.createdAt}
-                save={preview.backup.save}
+                game={getSavePreview(preview.backup.save)}
               />
               <Typography sx={{ mt: 2 }}>
                 Current cloud and independent local progression will be backed

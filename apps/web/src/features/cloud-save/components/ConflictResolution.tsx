@@ -9,9 +9,14 @@ import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { useAuth } from "@/features/auth/use-auth";
 import type { ConflictChoice } from "../cloud-save-types";
+import {
+  getQuestProgressDifferences,
+  getSavePreview,
+} from "../save-comparison-model";
 import type { SyncInspection } from "../sync-service";
 import { useSync } from "../use-sync";
 import { useSyncStore } from "../use-sync-store";
+import { QuestProgressDifferences } from "./QuestProgressDifferences";
 import { SaveSummary } from "./SaveSummary";
 
 export function ConflictResolution() {
@@ -63,6 +68,13 @@ function ConflictPrompt() {
 
   if (!reviewed && decision !== "conflict" && !working) return null;
 
+  const localGame = reviewed?.local
+    ? getSavePreview(reviewed.local.game)
+    : undefined;
+  const cloudGame = reviewed?.cloud
+    ? getSavePreview(reviewed.cloud.save)
+    : undefined;
+
   return (
     <>
       <Alert
@@ -104,15 +116,23 @@ function ConflictPrompt() {
                 <SaveSummary
                   title="Local save"
                   device="This device"
-                  save={reviewed.local.game}
+                  game={localGame}
                 />
                 <SaveSummary
                   title="Cloud save"
                   device={reviewed.cloud.deviceName ?? "Cloud device"}
-                  save={reviewed.cloud.save}
+                  game={cloudGame}
                   savedAt={reviewed.cloud.updatedAt}
                 />
               </Stack>
+              {localGame && cloudGame && (
+                <QuestProgressDifferences
+                  differences={getQuestProgressDifferences(
+                    localGame,
+                    cloudGame,
+                  )}
+                />
+              )}
               <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                 <Button
                   variant="outlined"
