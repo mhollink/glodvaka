@@ -33,7 +33,10 @@ export {
   type AvailableDialogueChoice,
   getAvailableDialogueChoices,
 } from "./npcs/dialogue-choices";
-export { meetsRequirement } from "./progression/requirements";
+export {
+  meetsRequirement,
+  meetsRequirements,
+} from "./progression/requirements";
 export {
   getQuestObjectiveDisplayProgress,
   getTrackedObjectiveProgress,
