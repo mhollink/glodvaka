@@ -8,6 +8,7 @@ import {
   createRegionGraph,
   getNodeConnections,
   getRegionalNodes,
+  worldPath,
 } from "./world-model";
 
 const route: TravelRouteDefinition = {
@@ -339,5 +340,20 @@ describe("Regional gateways", () => {
     expect(
       createRegionGateways(extendedContent, null, { bridge: [90, 50] }),
     ).toEqual([]);
+  });
+});
+
+describe("World navigation paths", () => {
+  it("opens the selected region and NPC location", () => {
+    expect(worldPath("goldvale", "eldenvik")).toBe(
+      "/world/goldvale?node=eldenvik",
+    );
+  });
+
+  it("supports region-only links and encodes IDs", () => {
+    expect(worldPath("goldvale")).toBe("/world/goldvale");
+    expect(worldPath("region/id", "node & id")).toBe(
+      "/world/region%2Fid?node=node%20%26%20id",
+    );
   });
 });

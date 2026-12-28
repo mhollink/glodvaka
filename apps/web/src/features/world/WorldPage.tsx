@@ -33,18 +33,13 @@ import {
   createRegionGraph,
   getRegionalNodes,
   getWorldNode,
+  worldPath,
 } from "./world-model";
 
 type WorldView = "map" | "list";
 
 const regions = Object.values(gameContent.regions);
 const routes = Object.values(gameContent.routes);
-
-function worldPath(regionId: string, nodeId?: string): string {
-  const path = `/world/${encodeURIComponent(regionId)}`;
-
-  return nodeId ? `${path}?node=${encodeURIComponent(nodeId)}` : path;
-}
 
 export function WorldPage() {
   const navigate = useNavigate();

@@ -1,10 +1,10 @@
 import { gameContent } from "@glodvaka/content";
-import { findShortestRoute, routeDuration } from "@glodvaka/engine";
+import { findShortestRoute } from "@glodvaka/engine";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
 import { useMemo } from "react";
-import { LuFootprints } from "react-icons/lu";
+import { LuFootprints, LuMapPin } from "react-icons/lu";
 import {
   selectHasActiveOperation,
   selectNodeId,
@@ -12,13 +12,23 @@ import {
   useGameStore,
 } from "@/game";
 import { formatDuration } from "@/shared/utils/format-duration";
+import { getTravelActionState } from "../travel-action-model";
 
 interface Props {
   readonly nodeId: string;
   readonly label?: string;
+  /** Open the destination even when no new journey needs to be started. */
+  readonly onLocate?: () => void;
 }
 
-export function TravelAction({ nodeId, label = "Travel" }: Props) {
+const travelStatusLabels = {
+  traveling: "Traveling",
+  "current-location": "Current location",
+  departed: "Departed",
+  unreachable: "Unreachable",
+} as const;
+
+export function TravelAction({ nodeId, label = "Travel", onLocate }: Props) {
   const currentNodeId = useGameStore(selectNodeId);
   const travelTo = useGameStore(selectTravelTo);
 
@@ -58,34 +68,45 @@ export function TravelAction({ nodeId, label = "Travel" }: Props) {
     [currentNodeId, nodeId],
   );
 
-  if (travelingToNode) {
-    return (
-      <Chip
-        icon={<LuFootprints size={16} aria-hidden />}
-        label="Traveling"
-        color="primary"
-        variant="outlined"
-        size="small"
-      />
-    );
-  }
+  const action = getTravelActionState({
+    currentNodeId,
+    destinationNodeId: nodeId,
+    travelingToNode,
+    isTraveling,
+    route,
+  });
 
-  if (currentNodeId === nodeId && !isTraveling) {
-    return (
-      <Chip
-        label="Current location"
-        color="primary"
-        variant="outlined"
-        size="small"
-      />
-    );
-  }
+  if (action.status !== "available") {
+    const statusLabel = travelStatusLabels[action.status];
 
-  if (!route || route.length === 0) {
+    if (onLocate) {
+      return (
+        <Tooltip title={`${statusLabel}. View this location.`} arrow>
+          <Button
+            variant="outlined"
+            size="small"
+            startIcon={<LuMapPin size={16} aria-hidden />}
+            onClick={onLocate}
+          >
+            {label}
+            {action.status === "traveling" ? " · Traveling" : ""}
+          </Button>
+        </Tooltip>
+      );
+    }
+
     return (
       <Chip
-        label={
-          isTraveling && currentNodeId === nodeId ? "Departed" : "Unreachable"
+        icon={
+          action.status === "traveling" ? (
+            <LuFootprints size={16} aria-hidden />
+          ) : undefined
+        }
+        label={statusLabel}
+        color={
+          action.status === "traveling" || action.status === "current-location"
+            ? "primary"
+            : "default"
         }
         variant="outlined"
         size="small"
@@ -98,17 +119,24 @@ export function TravelAction({ nodeId, label = "Travel" }: Props) {
       title={
         hasActiveOperation
           ? "Traveling will replace your current activity or journey."
-          : "Travel to this location."
+          : onLocate
+            ? "Travel to and open this location."
+            : "Travel to this location."
       }
       arrow
     >
       <Button
         variant="contained"
         size="small"
-        startIcon={<LuFootprints size={16} />}
-        onClick={() => travelTo(nodeId)}
+        startIcon={
+          onLocate ? <LuMapPin size={16} /> : <LuFootprints size={16} />
+        }
+        onClick={() => {
+          travelTo(nodeId);
+          onLocate?.();
+        }}
       >
-        {label} · {formatDuration(routeDuration(route))}
+        {label} · {formatDuration(action.durationMs)}
       </Button>
     </Tooltip>
   );
