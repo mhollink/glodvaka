@@ -15,7 +15,13 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useId } from "react";
-import { LuCheck, LuCircle, LuCoins, LuLockOpen } from "react-icons/lu";
+import {
+  LuAward,
+  LuCheck,
+  LuCircle,
+  LuCoins,
+  LuLockOpen,
+} from "react-icons/lu";
 import { useNavigate } from "react-router";
 import { TravelAction } from "@/features/world/components/TravelAction";
 import { worldPath } from "@/features/world/world-model";
@@ -167,6 +173,13 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
             {completed ? "Rewards received" : "Rewards"}
           </Typography>
           <Stack spacing={1}>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+              <LuAward size={20} aria-hidden />
+              <Typography variant="body2">
+                {quest.questPoints}{" "}
+                {quest.questPoints === 1 ? "Quest Point" : "Quest Points"}
+              </Typography>
+            </Stack>
             {quest.rewards.coins !== undefined && (
               <Stack
                 direction="row"

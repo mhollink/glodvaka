@@ -1,5 +1,6 @@
 import { gameContent } from "@glodvaka/content";
 import type { GameSave } from "@glodvaka/domain";
+import { getQuestProgressSummary } from "@glodvaka/engine";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
@@ -41,7 +42,8 @@ function JournalPageInner({ game }: { game: GameSave }) {
   const entries = quests.map((quest) => getQuestJournalEntry(game, quest));
   const active = filterJournalEntries(entries, "active").length;
   const available = filterJournalEntries(entries, "available").length;
-  const completed = filterJournalEntries(entries, "completed").length;
+  const { completedQuests, totalQuests, earnedQuestPoints, totalQuestPoints } =
+    getQuestProgressSummary(game, gameContent);
   const visible = filterJournalEntries(entries, filter);
   const selected = getSelectedJournalQuest(searchParams);
 
@@ -71,6 +73,33 @@ function JournalPageInner({ game }: { game: GameSave }) {
       </Stack>
       <Paper variant="outlined" sx={{ p: 2 }}>
         <Stack spacing={2}>
+          <Box>
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{ alignItems: "baseline", justifyContent: "space-between" }}
+            >
+              <Typography variant="subtitle2">Quest Points</Typography>
+              <Typography variant="h5" color="primary.main">
+                {earnedQuestPoints} / {totalQuestPoints}
+              </Typography>
+            </Stack>
+            <LinearProgress
+              variant="determinate"
+              value={
+                totalQuestPoints === 0
+                  ? 0
+                  : (earnedQuestPoints / totalQuestPoints) * 100
+              }
+              color={
+                totalQuestPoints > 0 && earnedQuestPoints === totalQuestPoints
+                  ? "success"
+                  : "primary"
+              }
+              aria-label="Quest Points completion"
+              sx={{ mt: 1 }}
+            />
+          </Box>
           <Stack
             direction="row"
             spacing={3}
@@ -92,19 +121,13 @@ function JournalPageInner({ game }: { game: GameSave }) {
             </Box>
             <Box sx={{ textAlign: "center" }}>
               <Typography variant="h5">
-                {completed} / {quests.length}
+                {completedQuests} / {totalQuests}
               </Typography>
               <Typography variant="caption" color="textSecondary">
                 Completed quests
               </Typography>
             </Box>
           </Stack>
-          <LinearProgress
-            variant="determinate"
-            value={quests.length === 0 ? 0 : (completed / quests.length) * 100}
-            color={completed === quests.length ? "success" : "primary"}
-            aria-label="Overall quest completion"
-          />
         </Stack>
       </Paper>
 
