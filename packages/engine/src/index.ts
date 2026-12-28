@@ -41,6 +41,10 @@ export {
   getQuestObjectiveDisplayProgress,
   getTrackedObjectiveProgress,
 } from "./quests/quest-objectives";
+export {
+  getQuestProgressSummary,
+  type QuestProgressSummary,
+} from "./quests/quest-progress-summary";
 export { isQuestReady } from "./quests/quest-readiness";
 export {
   getQuestStageProgress,

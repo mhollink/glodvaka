@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { forgottenRites } from "./forgotten-rites";
 
@@ -7,6 +7,7 @@ export const echoesOfTheFallen = {
   name: "Echoes of the Fallen",
   description:
     "Supply Ragnar's watch, confront the draugar and retrieve a fragment of their burial rune.",
+  questPoints: QuestWeight.Substantial,
   startNpcId: "vidar",
   completionNpcId: "vidar",
   requirements: [

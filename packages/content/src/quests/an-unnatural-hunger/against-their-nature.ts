@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { questComplete } from "../quest-start-requirements";
 import { wolvesAtTheGate } from "./wolves-at-the-gate";
 
@@ -7,6 +7,7 @@ export const againstTheirNature = {
   name: "Against Their Nature",
   description:
     "Investigate whether the wolves are affected by an ordinary natural cause.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "renfri",
   completionNpcId: "sven",
   requirements: [questComplete(wolvesAtTheGate)],

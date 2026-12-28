@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { tutorialCompleted } from "../tutorials";
 
 export const borrowedByTheTide = {
@@ -6,6 +6,7 @@ export const borrowedByTheTide = {
   name: "Borrowed by the Tide",
   description:
     "Recover a lost keepsake from the crabs of Saltwind Cove and return it to its owner.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "siv",
   completionNpcId: "ingrid",
   requirements: [tutorialCompleted()],

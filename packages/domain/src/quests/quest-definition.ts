@@ -2,6 +2,7 @@ import type { ItemQuantity } from "../items/item-quantity";
 import type { RequirementDefinition } from "../progression/requirement-definition";
 import type { SkillId } from "../skills/skill";
 import type { QuestObjectiveDefinition } from "./quest-objective";
+import type { QuestWeight } from "./quest-weight";
 
 export interface QuestExperienceReward {
   readonly skillId: SkillId;
@@ -31,6 +32,7 @@ export interface QuestDefinition {
   readonly id: string;
   readonly name: string;
   readonly description: string;
+  readonly questPoints: QuestWeight;
   readonly startNpcId: string;
   readonly completionNpcId: string;
   readonly requirements?: readonly RequirementDefinition[];

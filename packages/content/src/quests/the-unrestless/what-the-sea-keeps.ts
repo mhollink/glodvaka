@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { echoesOfTheFallen } from "./echoes-of-the-fallen";
 
@@ -7,6 +7,7 @@ export const whatTheSeaKeeps = {
   name: "What the Sea Keeps",
   description:
     "Aid the coastal settlements and learn what the survivors witnessed at the Drowned Barrow.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "vidar",
   completionNpcId: "sigrun",
   requirements: [

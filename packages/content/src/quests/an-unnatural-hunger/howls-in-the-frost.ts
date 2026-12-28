@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel, questComplete } from "../quest-start-requirements";
 import { againstTheirNature } from "./against-their-nature";
 
@@ -7,6 +7,7 @@ export const howlsInTheFrost = {
   name: "Howls in the Frost",
   description:
     "Support the hunters and uncover evidence of a wider disturbance.",
+  questPoints: QuestWeight.Substantial,
   startNpcId: "sven",
   completionNpcId: "sven",
   requirements: [

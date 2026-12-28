@@ -26,6 +26,7 @@ const quest: QuestDefinition = {
   id: "relic",
   name: "Relic",
   description: "Find the relic.",
+  questPoints: 1,
   startNpcId: "test",
   completionNpcId: "test",
   objectives: [

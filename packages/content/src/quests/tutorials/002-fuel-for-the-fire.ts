@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { chopBirch } from "../../activities/gathering/woodcutting/chop-birch";
 import { birchLog } from "../../items/birch-log";
 import { questComplete } from "../quest-start-requirements";
@@ -9,6 +9,7 @@ export const fuelForTheFire = {
   name: "Fuel for the Fire",
   description:
     "Provide the hearth of Eldenvik with additional lumber to keep everyone warm and fed.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "astrid",
   completionNpcId: "astrid",
   requirements: [questComplete(theFirstHearth)],

@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const theKilnNeverSleeps = {
   name: "The Kiln Never Sleeps",
   description:
     "Replenish the coal that keeps the kilns and workshops of Grjotvik working.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "dagna",
   completionNpcId: "dagna",
   requirements: [tutorialCompleted(), minimalSkillLevel("mining", 30)],

@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const aBurdenWorthCarrying = {
   name: "A Burden Worth Carrying",
   description:
     "Help Haldor reopen his store by repairing his workshop and bringing supplies.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "haldor",
   completionNpcId: "haldor",
   requirements: [

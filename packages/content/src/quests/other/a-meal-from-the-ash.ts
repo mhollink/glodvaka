@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const aMealFromTheAsh = {
   name: "A Meal from the Ash",
   description:
     "Learn about the mushrooms that thrive in Ashenfields and prepare a local meal for Reykdal's hearth.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "signy",
   completionNpcId: "signy",
   requirements: [

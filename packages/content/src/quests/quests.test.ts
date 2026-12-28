@@ -1,7 +1,8 @@
-import type {
-  EffectDefinition,
-  LootNode,
-  RequirementDefinition,
+import {
+  type EffectDefinition,
+  type LootNode,
+  QuestWeight,
+  type RequirementDefinition,
 } from "@glodvaka/domain";
 import { describe, expect, it } from "vitest";
 import { gameContent } from "../game-content";
@@ -138,6 +139,7 @@ describe("Quest content", () => {
       expect(id.trim()).not.toBe("");
       expect(quest.name.trim(), id).not.toBe("");
       expect(quest.description.trim(), id).not.toBe("");
+      expect(Object.values(QuestWeight), id).toContain(quest.questPoints);
       expect(gameContent.npcs[quest.startNpcId], id).toBeDefined();
       expect(gameContent.npcs[quest.completionNpcId], id).toBeDefined();
       expect(quest.objectives.length, id).toBeGreaterThan(0);

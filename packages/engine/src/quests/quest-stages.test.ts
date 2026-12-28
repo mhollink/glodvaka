@@ -8,6 +8,7 @@ const quest: QuestDefinition = {
   id: "test-quest",
   name: "Test quest",
   description: "A test quest",
+  questPoints: 1,
   startNpcId: "test-npc",
   completionNpcId: "test-npc",
   objectives: [

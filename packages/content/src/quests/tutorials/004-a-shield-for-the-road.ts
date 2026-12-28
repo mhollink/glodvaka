@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { smithBrassHelmet } from "../../activities/production/smithing/smith-brass-helmet";
 import { smithBrassMailLeggings } from "../../activities/production/smithing/smith-brass-mail-leggings";
 import { smithBrassMailShirt } from "../../activities/production/smithing/smith-brass-mail-shirt";
@@ -18,6 +18,7 @@ export const aShieldForTheRoad = {
   name: "A Shield for the Road",
   description:
     "Learn to make your own weapon and armour before testing them in the field.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "torsten",
   completionNpcId: "torsten",
   requirements: [

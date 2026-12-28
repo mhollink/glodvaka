@@ -18,6 +18,7 @@ const quest: QuestDefinition = {
   id: "investigation",
   name: "Investigation",
   description: "Ask the scholar about the markings.",
+  questPoints: 1,
   startNpcId: "giver",
   completionNpcId: "giver",
   objectives: [

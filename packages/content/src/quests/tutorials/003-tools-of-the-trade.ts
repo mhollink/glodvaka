@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { makeBrassIngots } from "../../activities/production/smithing/make-brass-ingots";
 import { smithBrassAxe } from "../../activities/production/smithing/smith-brass-axe";
 import { smithBrassPickaxe } from "../../activities/production/smithing/smith-brass-pickaxe";
@@ -15,6 +15,7 @@ export const toolsOfTheTrade: QuestDefinition = {
   name: "Tools of the Trade",
   description:
     "Learn the crafts behind a reliable pair of gathering tools with Eirikr's guidance.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "eirikr",
   completionNpcId: "eirikr",
   requirements: [questComplete(fuelForTheFire)],

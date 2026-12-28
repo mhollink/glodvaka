@@ -32,6 +32,7 @@ const quest: QuestDefinition = {
   id: "ordered",
   name: "Ordered",
   description: "Follow the stages.",
+  questPoints: 1,
   startNpcId: npc.id,
   completionNpcId: npc.id,
   objectives: [

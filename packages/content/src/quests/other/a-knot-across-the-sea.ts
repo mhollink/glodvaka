@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -7,6 +7,7 @@ export const aKnotAcrossTheSea = {
   name: "A Knot Across the Sea",
   description:
     "Learn what distinguishes coastal fishing from the rivers of Goldvale.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "bergit",
   completionNpcId: "bergit",
   requirements: [tutorialCompleted(), minimalSkillLevel("fishing", 30)],

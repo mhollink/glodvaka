@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { minimalSkillLevel } from "../quest-start-requirements";
 import { tutorialCompleted } from "../tutorials";
 
@@ -6,6 +6,7 @@ export const aForagersEye = {
   id: "a-foragers-eye",
   name: "A Forager's Eye",
   description: "Help Linn compare the mushrooms that grow in Mossveil Woods.",
+  questPoints: QuestWeight.Minor,
   startNpcId: "linn",
   completionNpcId: "linn",
   requirements: [tutorialCompleted(), minimalSkillLevel("foraging", 35)],

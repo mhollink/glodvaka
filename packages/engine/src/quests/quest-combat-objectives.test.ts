@@ -16,6 +16,7 @@ const quest: QuestDefinition = {
   id: "combat-training",
   name: "Combat training",
   description: "Defeat chickens.",
+  questPoints: 1,
   startNpcId: "giver",
   completionNpcId: "giver",
   objectives: [

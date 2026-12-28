@@ -19,6 +19,7 @@ function quest(
     id,
     name: id,
     description: id,
+    questPoints: 1,
     startNpcId: "npc",
     completionNpcId: "npc",
     requirements,

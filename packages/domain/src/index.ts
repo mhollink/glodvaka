@@ -29,6 +29,7 @@ export * from "./progression/requirement-definition";
 export * from "./quests/quest-definition";
 export * from "./quests/quest-objective";
 export * from "./quests/quest-progress";
+export * from "./quests/quest-weight";
 export * from "./save/game-save";
 export * from "./skills/skill";
 export * from "./skills/skill-progress";

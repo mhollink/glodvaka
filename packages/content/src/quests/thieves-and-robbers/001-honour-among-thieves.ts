@@ -1,10 +1,11 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { tutorialCompleted } from "../tutorials";
 
 export const honourAmongThieves = {
   id: "honour-among-thieves",
   name: "Honour Among Thieves",
   description: "Disrupt local outlaw operations.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "ragnar",
   completionNpcId: "ragnar",
   requirements: [tutorialCompleted()],

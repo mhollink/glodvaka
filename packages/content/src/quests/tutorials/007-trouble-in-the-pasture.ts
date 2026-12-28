@@ -1,4 +1,4 @@
-import type { QuestDefinition } from "@glodvaka/domain";
+import { type QuestDefinition, QuestWeight } from "@glodvaka/domain";
 import { questComplete } from "../quest-start-requirements";
 import { aShieldForTheRoad } from "./004-a-shield-for-the-road";
 import { moreThanMorsel } from "./006-more-than-morsel";
@@ -7,6 +7,7 @@ export const troubleInThePasture = {
   id: "trouble-in-the-pasture",
   name: "Trouble in the Pasture",
   description: "Investigate the damaged fences reported by a farmer.",
+  questPoints: QuestWeight.Standard,
   startNpcId: "ragnar",
   completionNpcId: "ragnar",
   requirements: [
