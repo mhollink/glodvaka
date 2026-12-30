@@ -62,6 +62,26 @@ const axe = {
   },
 } satisfies ItemDefinition;
 
+const improvedAxe = {
+  ...axe,
+  id: "improved-axe",
+  equipment: { ...axe.equipment, tier: 2 },
+} satisfies ItemDefinition;
+
+const pickaxe = {
+  ...axe,
+  id: "pickaxe",
+  name: "Test Pickaxe",
+  equipment: { ...axe.equipment, slot: "pickaxe", skillId: "mining" },
+} satisfies ItemDefinition;
+
+const fishingRod = {
+  ...axe,
+  id: "fishing-rod",
+  name: "Test Fishing Rod",
+  equipment: { ...axe.equipment, slot: "fishing-rod", skillId: "fishing" },
+} satisfies ItemDefinition;
+
 const ore = {
   id: "ore",
   name: "Test Ore",
@@ -79,10 +99,17 @@ const restrictedSword = {
 } satisfies ItemDefinition;
 
 const items: Readonly<Record<string, ItemDefinition>> = Object.fromEntries(
-  [sword, greatsword, shield, axe, ore, restrictedSword].map((item) => [
-    item.id,
-    item,
-  ]),
+  [
+    sword,
+    greatsword,
+    shield,
+    axe,
+    improvedAxe,
+    pickaxe,
+    fishingRod,
+    ore,
+    restrictedSword,
+  ].map((item) => [item.id, item]),
 );
 
 function characterWithItems(
@@ -202,20 +229,34 @@ describe("Equipment", () => {
     ]);
   });
 
-  it("allows tools alongside combat equipment", () => {
-    let character = characterWithItems(4, [sword, shield, axe]);
+  it("equips all three tools alongside combat equipment", () => {
+    const definitions = [sword, shield, axe, pickaxe, fishingRod];
+    let character = characterWithItems(definitions.length, definitions);
 
-    character = equipItem(character, sword.id, items);
-    character = equipItem(character, shield.id, items);
-    character = equipItem(character, axe.id, items);
+    for (const item of definitions) {
+      character = equipItem(character, item.id, items);
+    }
 
     expect(character.equipment).toEqual({
       "main-hand": sword.id,
       "off-hand": shield.id,
       hatchet: axe.id,
+      pickaxe: pickaxe.id,
+      "fishing-rod": fishingRod.id,
     });
-
     expect(character.backpack.slots).toEqual([]);
+
+    const updated = unequipItem(character, "pickaxe", items);
+
+    expect(updated.equipment).toEqual({
+      "main-hand": sword.id,
+      "off-hand": shield.id,
+      hatchet: axe.id,
+      "fishing-rod": fishingRod.id,
+    });
+    expect(updated.backpack.slots).toEqual([
+      { itemId: pickaxe.id, quantity: 1 },
+    ]);
   });
 
   it("rejects non-equipment items", () => {
@@ -372,6 +413,62 @@ describe("Bank equipment", () => {
       [sword.id]: 1,
     });
 
+    expect(result.character.backpack).toEqual(character.backpack);
+  });
+
+  it("replaces only the matching tool and returns the old tool to the bank", () => {
+    const character: Character = {
+      ...characterWithItems(1, [ore]),
+      equipment: {
+        "main-hand": sword.id,
+        "off-hand": shield.id,
+        hatchet: axe.id,
+        pickaxe: pickaxe.id,
+        "fishing-rod": fishingRod.id,
+      },
+    };
+    const bank = { items: { [improvedAxe.id]: 2 } };
+
+    const result = equipItemAtBank(
+      character,
+      bank,
+      improvedAxe.id,
+      items,
+      "bank",
+    );
+
+    expect(result.character.equipment).toEqual({
+      ...character.equipment,
+      hatchet: improvedAxe.id,
+    });
+    expect(result.bank.items).toEqual({
+      [improvedAxe.id]: 1,
+      [axe.id]: 1,
+    });
+    expect(result.character.backpack).toEqual(character.backpack);
+  });
+
+  it("unequips only the selected tool into the bank", () => {
+    const character: Character = {
+      ...characterWithItems(1, [ore]),
+      equipment: {
+        hatchet: axe.id,
+        pickaxe: pickaxe.id,
+        "fishing-rod": fishingRod.id,
+      },
+    };
+
+    const result = unequipItemAtBank(
+      character,
+      { items: { [fishingRod.id]: 1 } },
+      "fishing-rod",
+    );
+
+    expect(result.character.equipment).toEqual({
+      hatchet: axe.id,
+      pickaxe: pickaxe.id,
+    });
+    expect(result.bank.items).toEqual({ [fishingRod.id]: 2 });
     expect(result.character.backpack).toEqual(character.backpack);
   });
 
