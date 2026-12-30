@@ -106,7 +106,6 @@ Firebase ID tokens without a separate revocation lookup, so an already-issued va
 expires. Wait until it can no longer be accepted before removing the associated GLÓÐVAKA user record, whose foreign
 keys cascade to identities, saves and backups. Verify the removal. Do not request passwords or ID tokens by email.
 
-
 ## Patreon account linking
 
 Register an OAuth v2 client with the exact callback URI

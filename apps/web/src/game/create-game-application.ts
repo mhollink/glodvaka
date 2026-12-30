@@ -115,5 +115,6 @@ export function createGameApplication() {
   return {
     ...runtime,
     synchronization,
+    flushLocalSave,
   };
 }

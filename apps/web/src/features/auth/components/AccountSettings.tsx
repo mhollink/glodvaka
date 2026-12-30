@@ -11,11 +11,20 @@ import { useState } from "react";
 import { MdPersonOutline } from "react-icons/md";
 import { Link } from "react-router";
 import { CloudSaveSettings } from "@/features/cloud-save/components/CloudSaveSettings";
+import { PatreonSettings } from "@/features/patreon/components/PatreonSettings";
+import { getPatreonCallbackFeedback } from "@/features/patreon/patreon-callback";
+import { usePatreonCallback } from "@/features/patreon/use-patreon-callback";
 import { getAuthErrorMessage } from "../auth-error";
 import { useAuth } from "../use-auth";
 
 export function AccountSettings() {
   const auth = useAuth();
+  const patreonCallback = usePatreonCallback();
+
+  const signedOutFeedback =
+    !auth.initializing && !auth.user && patreonCallback.result
+      ? getPatreonCallbackFeedback(patreonCallback.result, "signed-out")
+      : null;
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +58,14 @@ export function AccountSettings() {
 
           {error && <Alert severity="error">{error}</Alert>}
           {message && <Alert severity="success">{message}</Alert>}
+          {signedOutFeedback && (
+            <Alert
+              severity={signedOutFeedback.severity}
+              onClose={patreonCallback.dismiss}
+            >
+              {signedOutFeedback.message}
+            </Alert>
+          )}
 
           {auth.initializing ? (
             <Typography color="textSecondary">
@@ -155,6 +172,13 @@ export function AccountSettings() {
 
               <Divider />
               <CloudSaveSettings key={auth.user.uid} />
+              <Divider />
+              <PatreonSettings
+                key={auth.user.uid}
+                user={auth.user}
+                callbackResult={patreonCallback.result}
+                onDismissCallback={patreonCallback.dismiss}
+              />
             </>
           ) : (
             <Stack

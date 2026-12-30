@@ -24,4 +24,5 @@ export {
   type GameStoreApi,
   type GameStoreDependencies,
 } from "./store/game-store";
+export { useFlushLocalSave } from "./store/local-save-context";
 export { useGameStore } from "./store/use-game-store";
