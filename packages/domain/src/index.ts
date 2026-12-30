@@ -12,6 +12,7 @@ export * from "./common/icon-definition";
 export * from "./equipment/bank-equipment";
 export * from "./equipment/equipment";
 export * from "./equipment/equipment-definition";
+export * from "./equipment/get-equipped-tool";
 export * from "./experience/experience-table";
 export * from "./inventory/inventory";
 export * from "./items/consumable-definition";

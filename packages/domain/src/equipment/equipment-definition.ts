@@ -43,7 +43,7 @@ export interface WeaponEquipmentDefinition extends BaseEquipmentDefinition {
 
 export interface WearableEquipmentDefinition extends BaseEquipmentDefinition {
   readonly kind: "wearable";
-  readonly slot: Exclude<EquipmentSlot, "main-hand" | "tool">;
+  readonly slot: Exclude<EquipmentSlot, "main-hand" | "ammo" | ToolType>;
   readonly bonuses?: EquipmentBonuses;
 }
 

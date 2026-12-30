@@ -1,6 +1,7 @@
 import { gameContent } from "@glodvaka/content";
 import {
   type Equipment,
+  getEquippedTool,
   getUnmetSkillRequirements,
   type SkillProgress,
   type ToolType,
@@ -157,7 +158,11 @@ export function ActivityCard({
               <Typography
                 variant="caption"
                 color={
-                  hasToolEquipped(activity.requiredTool, equipment)
+                  getEquippedTool(
+                    equipment,
+                    activity.requiredTool,
+                    gameContent.items,
+                  )
                     ? "textSecondary"
                     : "warning"
                 }
