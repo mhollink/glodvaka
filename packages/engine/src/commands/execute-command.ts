@@ -11,6 +11,7 @@ import {
   type EquipmentTransfer,
   equipItemAtBank,
   type GameSave,
+  getEquippedTool,
   getUnmetSkillRequirements,
   type ItemDefinition,
   isCombatStyle,
@@ -143,18 +144,8 @@ function getUnmetToolRequirements(
   items: Record<string, ItemDefinition>,
 ): ToolType | null {
   if (!requiredTool) return null;
-
-  const toolId = equipment[requiredTool];
-  if (!toolId) return requiredTool;
-
-  const tool = items[toolId];
-  if (!tool) return requiredTool;
-
-  const isTool = tool.equipment?.kind === "tool";
-  const correctTool = tool.equipment?.slot === requiredTool;
-  if (!isTool || !correctTool) return requiredTool;
-
-  return null;
+  const tool = getEquippedTool(equipment, requiredTool, items);
+  return tool !== undefined ? null : requiredTool;
 }
 
 function createActivitySession(
