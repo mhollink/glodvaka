@@ -10,9 +10,8 @@ export const wornPickaxe = {
   icon: { name: "pickaxe", color: "#9D8F6072" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "pickaxe",
     skillId: "mining",
-    toolType: "pickaxe",
     tier: 0,
     requirements: [{ skillId: "mining", level: 1 }],
   },

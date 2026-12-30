@@ -7,11 +7,14 @@ import {
   type CombatStyle,
   countInventoryItem,
   DEFAULT_COMBAT_STYLE,
+  type Equipment,
   type EquipmentTransfer,
   equipItemAtBank,
   type GameSave,
   getUnmetSkillRequirements,
+  type ItemDefinition,
   isCombatStyle,
+  type ToolType,
   unequipItemAtBank,
 } from "@glodvaka/domain";
 import { tryProduce } from "../activities/production-operations";
@@ -133,6 +136,27 @@ function updateActivity(
     },
   };
 }
+
+function getUnmetToolRequirements(
+  equipment: Equipment,
+  requiredTool: ToolType | undefined,
+  items: Record<string, ItemDefinition>,
+): ToolType | null {
+  if (!requiredTool) return null;
+
+  const toolId = equipment[requiredTool];
+  if (!toolId) return requiredTool;
+
+  const tool = items[toolId];
+  if (!tool) return requiredTool;
+
+  const isTool = tool.equipment?.kind === "tool";
+  const correctTool = tool.equipment?.slot === requiredTool;
+  if (!isTool || !correctTool) return requiredTool;
+
+  return null;
+}
+
 function createActivitySession(
   character: Character,
   content: GameContent,
@@ -142,13 +166,24 @@ function createActivitySession(
   combatStyle?: CombatStyle,
 ): ActivitySession {
   const { node, activity } = resolveActivity(content, nodeId, activityId);
-  const unmetRequirements = getUnmetSkillRequirements(
+  const unmetSkillRequirements = getUnmetSkillRequirements(
     character.skills,
     activity.requirements,
   );
-  if (unmetRequirements.length > 0) {
+  if (unmetSkillRequirements.length > 0) {
     throw new Error(`Skill requirements not met for ${activity.name}.`);
   }
+  const unmetToolRequirement = getUnmetToolRequirements(
+    character.equipment,
+    activity.requiredTool,
+    content.items,
+  );
+  if (unmetToolRequirement) {
+    throw new Error(
+      `Activity ${activity.name} requires an equipped ${unmetToolRequirement}.`,
+    );
+  }
+
   if (food) {
     if (activity.kind !== "combat") {
       throw new Error("Food can only be configured for combat activities.");

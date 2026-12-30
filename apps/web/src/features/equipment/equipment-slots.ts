@@ -1,8 +1,13 @@
 import type { EquipmentSlot } from "@glodvaka/domain";
 import type { IconType } from "react-icons";
-import { GiTrousers } from "react-icons/gi";
 import {
-  LuCircle,
+  GiArrowFlights,
+  GiBigDiamondRing,
+  GiFishingPole,
+  GiTrousers,
+} from "react-icons/gi";
+import {
+  LuAxe,
   LuFootprints,
   LuGem,
   LuHand,
@@ -46,7 +51,7 @@ export const equipmentSlots: Readonly<Record<EquipmentSlot, SlotPresentation>> =
     },
     ring: {
       label: "Ring",
-      icon: LuCircle,
+      icon: GiBigDiamondRing,
     },
     "main-hand": {
       label: "Main hand",
@@ -56,21 +61,38 @@ export const equipmentSlots: Readonly<Record<EquipmentSlot, SlotPresentation>> =
       label: "Off hand",
       icon: LuShield,
     },
-    tool: {
-      label: "Tool",
+    ammo: {
+      label: "Ammo",
+      icon: GiArrowFlights,
+    },
+    hatchet: {
+      label: "Hatchet",
+      icon: LuAxe,
+    },
+    pickaxe: {
+      label: "Pickaxe",
       icon: LuPickaxe,
+    },
+    "fishing-rod": {
+      label: "Fishing rod",
+      icon: GiFishingPole,
     },
   };
 
 export const equipmentSlotOrder: readonly EquipmentSlot[] = [
-  "neck",
   "head",
-  "ring",
+  "neck",
   "main-hand",
   "chest",
   "off-hand",
   "gloves",
   "legs",
-  "tool",
+  "ring",
   "boots",
+];
+
+export const toolbeltSlotOrder: readonly EquipmentSlot[] = [
+  "hatchet",
+  "pickaxe",
+  "fishing-rod",
 ];

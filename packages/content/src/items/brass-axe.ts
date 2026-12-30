@@ -12,9 +12,8 @@ export const brassAxe = {
 
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "hatchet",
     skillId: "woodcutting",
-    toolType: "hatchet",
     tier: 1,
     requirements: [{ skillId: "woodcutting", level: 1 }],
   },

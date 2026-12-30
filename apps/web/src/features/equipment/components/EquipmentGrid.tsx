@@ -5,13 +5,13 @@ import {
   hasTwoHandedWeapon,
 } from "@glodvaka/domain";
 import Box from "@mui/material/Box";
-import ButtonBase from "@mui/material/ButtonBase";
+import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { LuLock } from "react-icons/lu";
-import { ItemIcon } from "@/shared/components/ItemIcon";
-import { equipmentSlotOrder, equipmentSlots } from "../equipment-slots";
+import { EquipmentSlotCard } from "@/features/equipment/components/EquipmentSlotCard.tsx";
+import { equipmentSlotOrder, toolbeltSlotOrder } from "../equipment-slots";
 
 interface Props {
   readonly equipment: Equipment;
@@ -21,6 +21,20 @@ interface Props {
 export function EquipmentGrid({ equipment, onSelect }: Props) {
   const twoHanded = hasTwoHandedWeapon(equipment, gameContent.items);
 
+  function renderSlot(slot: EquipmentSlot) {
+    const itemId = equipment[slot];
+    const item = itemId ? gameContent.items[itemId] : undefined;
+
+    return (
+      <EquipmentSlotCard
+        slot={slot}
+        item={item}
+        twoHanded={twoHanded}
+        onSelect={onSelect}
+      />
+    );
+  }
+
   return (
     <Paper variant="outlined" sx={{ p: 2.5 }}>
       <Stack spacing={2}>
@@ -29,85 +43,44 @@ export function EquipmentGrid({ equipment, onSelect }: Props) {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-            gap: 1.5,
+            gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
+            gridTemplateAreas: `
+              ". . head head . ."
+              ". neck neck ammo ammo ."
+              "main-hand main-hand chest chest off-hand off-hand"
+              "gloves gloves legs legs ring ring"
+              ". . boots boots . ."
+            `,
+            gap: { xs: 1, sm: 1.5 },
           }}
         >
-          {equipmentSlotOrder.map((slot) => {
-            const itemId = equipment[slot];
-            const item = itemId ? gameContent.items[itemId] : undefined;
+          {equipmentSlotOrder.map((slot) => (
+            <Box key={slot} sx={{ gridArea: slot, minWidth: 0 }}>
+              {renderSlot(slot)}
+            </Box>
+          ))}
 
-            const occupiedByWeapon = slot === "off-hand" && twoHanded;
+          <Box sx={{ gridArea: "ammo", minWidth: 0 }}>
+            <AmmunitionPlaceholder />
+          </Box>
+        </Box>
 
-            const presentation = equipmentSlots[slot];
-            const Icon = presentation.icon;
+        <Divider />
 
-            const label =
-              item?.name ?? (occupiedByWeapon ? "Two-handed weapon" : "Empty");
+        <Typography variant="h6">Toolbelt</Typography>
 
-            return (
-              <ButtonBase
-                key={slot}
-                aria-label={`${presentation.label}: ${label}`}
-                onClick={() => onSelect(slot)}
-                sx={{
-                  gridColumn: slot === "boots" ? 2 : "auto",
-                  minWidth: 0,
-                  minHeight: 116,
-                  border: 1,
-                  borderColor: item ? "text.secondary" : "divider",
-                  bgcolor: "background.default",
-                  borderRadius: 2,
-                  p: 1.5,
-                  "&:hover": {
-                    borderColor: "primary.main",
-                    bgcolor: "action.hover",
-                  },
-                  "&.Mui-focusVisible": {
-                    outline: "2px solid",
-                    outlineColor: "primary.main",
-                  },
-                }}
-              >
-                <Stack
-                  spacing={1}
-                  sx={{
-                    alignItems: "center",
-                    width: "100%",
-                  }}
-                >
-                  <Typography variant="caption" color="textSecondary">
-                    {presentation.label}
-                  </Typography>
-
-                  {item ? (
-                    <ItemIcon itemId={item.id} size={36} />
-                  ) : (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        color: "text.disabled",
-                      }}
-                    >
-                      {occupiedByWeapon ? (
-                        <LuLock size={30} aria-hidden />
-                      ) : (
-                        <Icon size={30} aria-hidden />
-                      )}
-                    </Box>
-                  )}
-
-                  <Typography
-                    variant="caption"
-                    color={item ? "textPrimary" : "textSecondary"}
-                    sx={{ textAlign: "center" }}
-                  >
-                    {label}
-                  </Typography>
-                </Stack>
-              </ButtonBase>
-            );
-          })}
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            gap: { xs: 1, sm: 1.5 },
+          }}
+        >
+          {toolbeltSlotOrder.map((slot) => (
+            <Box key={slot} sx={{ minWidth: 0 }}>
+              {renderSlot(slot)}
+            </Box>
+          ))}
         </Box>
 
         <Typography variant="caption" color="textSecondary">
@@ -115,5 +88,36 @@ export function EquipmentGrid({ equipment, onSelect }: Props) {
         </Typography>
       </Stack>
     </Paper>
+  );
+}
+
+function AmmunitionPlaceholder() {
+  return (
+    <Box
+      sx={{
+        width: "100%",
+        height: "100%",
+        minHeight: 116,
+        border: 1,
+        borderColor: "divider",
+        bgcolor: "background.default",
+        borderRadius: 2,
+        display: "grid",
+        placeItems: "center",
+        opacity: 0.5,
+      }}
+    >
+      <Stack spacing={1} sx={{ alignItems: "center" }}>
+        <Typography variant="caption" color="textSecondary">
+          Ammo
+        </Typography>
+
+        <LuLock size={30} aria-hidden />
+
+        <Typography variant="caption" color="textSecondary">
+          Unavailable
+        </Typography>
+      </Stack>
+    </Box>
   );
 }

@@ -56,9 +56,8 @@ const axe = {
   stackable: false,
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "hatchet",
     skillId: "woodcutting",
-    toolType: "hatchet",
     tier: 1,
   },
 } satisfies ItemDefinition;
@@ -213,7 +212,7 @@ describe("Equipment", () => {
     expect(character.equipment).toEqual({
       "main-hand": sword.id,
       "off-hand": shield.id,
-      tool: axe.id,
+      hatchet: axe.id,
     });
 
     expect(character.backpack.slots).toEqual([]);

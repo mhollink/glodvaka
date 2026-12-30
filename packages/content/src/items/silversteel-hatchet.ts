@@ -11,9 +11,8 @@ export const silversteelHatchet = {
   icon: { name: "hatchet", color: "#D3DCEB" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "hatchet",
     skillId: "woodcutting",
-    toolType: "hatchet",
     tier: 4,
     requirements: [{ skillId: "woodcutting", level: 40 }],
   },

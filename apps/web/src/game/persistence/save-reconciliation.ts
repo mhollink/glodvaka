@@ -133,7 +133,7 @@ export function reconcileGameSave(
   value: unknown,
   content: GameContent,
 ): unknown {
-  const migrated = migrateGameSave(value);
+  const migrated = migrateGameSave(value, content);
   const withProgressionFlags = reconcileProgressionFlags(migrated);
   const withConsolidatedInventory = consolidateStackableInventory(
     withProgressionFlags,

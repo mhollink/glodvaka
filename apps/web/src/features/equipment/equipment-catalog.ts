@@ -7,7 +7,6 @@ import {
   getUnmetSkillRequirements,
   type ItemDefinition,
   type SkillRequirement,
-  type ToolType,
 } from "@glodvaka/domain";
 
 export interface EquipmentOption {
@@ -24,7 +23,7 @@ export function getEquipmentOptions(
   items: Readonly<Record<string, ItemDefinition>>,
   slot: EquipmentSlot,
 ): readonly EquipmentOption[] {
-  const options = Object.values(items)
+  return Object.values(items)
     .filter((item) => !item.stackable && item.equipment?.slot === slot)
     .map((item) => ({
       item,
@@ -48,44 +47,10 @@ export function getEquipmentOptions(
         first.item.name.localeCompare(second.item.name) ||
         first.item.id.localeCompare(second.item.id),
     );
-
-  return slot === "tool" ? selectBestToolOptions(options) : options;
 }
 
 function getEquipmentTier(item: ItemDefinition): number {
   return item.equipment?.kind === "tool"
     ? item.equipment.tier
     : (item.tier ?? -1);
-}
-
-function selectBestToolOptions(
-  options: readonly EquipmentOption[],
-): readonly EquipmentOption[] {
-  const bestByType = new Map<ToolType, EquipmentOption>();
-
-  // Options are already sorted from highest to lowest tier.
-  for (const option of options) {
-    const tool = option.item.equipment;
-    if (tool?.kind !== "tool") continue;
-
-    const best = bestByType.get(tool.toolType);
-
-    // Prefer the best usable tool, but keep the best locked tool
-    // when the player cannot equip any tool of this type yet.
-    if (
-      !best ||
-      (best.unmetRequirements.length > 0 &&
-        option.unmetRequirements.length === 0)
-    ) {
-      bestByType.set(tool.toolType, option);
-    }
-  }
-
-  return options.filter((option) => {
-    if (option.equipped) return true;
-
-    const tool = option.item.equipment;
-
-    return tool?.kind === "tool" && bestByType.get(tool.toolType) === option;
-  });
 }
