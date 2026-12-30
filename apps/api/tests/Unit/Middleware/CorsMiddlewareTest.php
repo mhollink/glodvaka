@@ -23,9 +23,26 @@ final class CorsMiddlewareTest extends TestCase
     $response = $app->handle($request);
 
     self::assertSame(204, $response->getStatusCode());
+    self::assertFalse($response->hasHeader('Access-Control-Allow-Credentials'));
     self::assertSame('https://play.glodvaka.com', $response->getHeaderLine('Access-Control-Allow-Origin'));
     self::assertStringContainsString('Authorization', $response->getHeaderLine('Access-Control-Allow-Headers'));
     self::assertStringContainsString('PUT', $response->getHeaderLine('Access-Control-Allow-Methods'));
+  }
+
+  public function testPatreonPreflightAllowsCredentialsOnlyForTrustedOrigins(): void
+  {
+    $app = $this->application();
+    $request = (new ServerRequestFactory())->createServerRequest('OPTIONS', '/v1/patreon/connect')
+      ->withHeader('Access-Control-Request-Method', 'POST')
+      ->withHeader('Access-Control-Request-Headers', 'Authorization');
+
+    $allowed = $app->handle($request->withHeader('Origin', 'https://play.glodvaka.com'));
+    self::assertSame(204, $allowed->getStatusCode());
+    self::assertSame('true', $allowed->getHeaderLine('Access-Control-Allow-Credentials'));
+
+    $denied = $app->handle($request->withHeader('Origin', 'https://other.example'));
+    self::assertSame(403, $denied->getStatusCode());
+    self::assertFalse($denied->hasHeader('Access-Control-Allow-Credentials'));
   }
 
   public function testDisallowedOriginReceivesNoCorsPermission(): void

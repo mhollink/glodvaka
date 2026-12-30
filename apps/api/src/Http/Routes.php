@@ -8,6 +8,7 @@ use Glodvaka\Api\Http\Controller\ConfigController;
 use Glodvaka\Api\Http\Controller\GameSaveBackupController;
 use Glodvaka\Api\Http\Controller\GameSaveController;
 use Glodvaka\Api\Http\Controller\HealthController;
+use Glodvaka\Api\Http\Controller\PatreonController;
 use Glodvaka\Api\Middleware\AuthorizationMiddleware;
 use Psr\Container\ContainerInterface;
 use Slim\App;
@@ -26,6 +27,7 @@ final class Routes
         // Public endpoints
         $routes->get('/health', HealthController::class);
         $routes->get('/config', ConfigController::class);
+        $routes->get('/patreon/callback', [PatreonController::class, 'callback']);
 
         // Authenticated endpoints
         $routes->group(
@@ -39,6 +41,10 @@ final class Routes
             $protected->get("/backups", [GameSaveBackupController::class, 'retrieveBackups']);
             $protected->get("/backups/{id}", [GameSaveBackupController::class, 'retrieveBackup']);
             $protected->post("/backups/{id}/restore", [GameSaveBackupController::class, 'restoreBackup']);
+
+            $protected->get('/patreon', [PatreonController::class, 'retrieveConnection']);
+            $protected->post('/patreon/connect', [PatreonController::class, 'connect']);
+            $protected->delete('/patreon', [PatreonController::class, 'disconnect']);
           }
         )->add(AuthorizationMiddleware::class);
       }

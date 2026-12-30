@@ -24,11 +24,11 @@ final readonly class UserRepository
     return new User((int)$this->pdo->lastInsertId());
   }
 
-  public function findById(int $id): ?User
+  public function findById(int $id, bool $forUpdate = false): ?User
   {
     $statement = $this->pdo->prepare('
             SELECT id FROM users WHERE id = :id
-        ');
+        ' . ($forUpdate ? ' FOR UPDATE' : ''));
 
     $statement->execute(['id' => $id]);
     $row = $statement->fetch(PDO::FETCH_ASSOC);

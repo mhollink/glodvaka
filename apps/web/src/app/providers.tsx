@@ -39,6 +39,7 @@ export function AppProviders({ coordinator, children }: Props) {
               <GameProvider
                 store={ownership.runtime.store}
                 onReset={ownership.runtime.reset}
+                onFlushLocalSave={ownership.runtime.flushLocalSave}
               >
                 <CelebrationProvider store={ownership.runtime.store}>
                   <GameRuntimeController runtime={ownership.runtime} />

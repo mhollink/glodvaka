@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Glodvaka\Api\Http;
 
 use Glodvaka\Api\Auth\InvalidTokenException;
+use Glodvaka\Api\Patreon\PatreonException;
 use Glodvaka\Api\Save\BackupNotFoundException;
 use Glodvaka\Api\Save\InvalidSaveException;
 use Glodvaka\Api\Save\SaveConflictException;
@@ -31,8 +32,12 @@ final readonly class ApiErrorHandler
     bool                   $logErrorDetails,
   ): ResponseInterface
   {
+    $path = $request->getUri()->getPath();
+    $patreonRequest = $path === '/v1/patreon' || str_starts_with($path, '/v1/patreon/');
+
     [$status, $code] = match (true) {
       $exception instanceof InvalidTokenException => [401, 'invalid_token'],
+      $exception instanceof PatreonException => [$exception->status, $exception->error],
 
       $exception instanceof BackupNotFoundException => [404, 'backup_not_found'],
       $exception instanceof SaveNotFoundException => [404, 'save_not_found'],
@@ -57,7 +62,7 @@ final readonly class ApiErrorHandler
       error_log(sprintf(
         '%s: %s',
         $exception::class,
-        $logErrorDetails
+        $logErrorDetails && !$patreonRequest
           ? $exception->getMessage()
           : 'Unexpected API error',
       ));
@@ -70,7 +75,7 @@ final readonly class ApiErrorHandler
       $body['currentRevision'] = $exception->currentRevision;
     }
 
-    if ($displayErrorDetails) {
+    if ($displayErrorDetails && !$patreonRequest) {
       $body['message'] = $exception->getMessage();
 
       $previous = $exception->getPrevious();
@@ -80,6 +85,12 @@ final readonly class ApiErrorHandler
     }
 
     $response = $this->responseFactory->createResponse($status);
+
+    if ($patreonRequest) {
+      $response = $response
+        ->withHeader('Cache-Control', 'no-store')
+        ->withHeader('Referrer-Policy', 'no-referrer');
+    }
 
     if ($status === 401) {
       $response = $response->withHeader('WWW-Authenticate', 'Bearer');
