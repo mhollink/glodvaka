@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace Glodvaka\Api\Patreon;
 
-final class PatreonService
+final readonly class PatreonService
 {
+  public function __construct(
+    private PatreonConnectionRepository $repository
+  )
+  {
+  }
+
   public function isConnected(int $userId): bool
   {
-    throw new PatreonNotImplementedException('Patreon connection lookup is not implemented.');
+    return $this->repository->findByUserId($userId) !== null;
   }
 
   /**
@@ -34,6 +40,6 @@ final class PatreonService
 
   public function disconnect(int $userId): void
   {
-    throw new PatreonNotImplementedException('Patreon disconnection is not implemented.');
+    $this->repository->deleteByUserId($userId);
   }
 }
