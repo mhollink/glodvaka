@@ -200,12 +200,12 @@ final class PatreonApiTest extends TestCase
     ], $statement->fetch(PDO::FETCH_ASSOC));
 
     // Neither an absent cookie nor a different browser may claim this state.
-    $this->assertRedirect($this->callback($state, null), 'invalid_state');
-    $this->assertRedirect($this->callback($state, str_repeat('b', 64)), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, null), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, str_repeat('b', 64)), 'invalid_state');
     self::assertCount(0, $this->history);
 
     $this->queueIdentity($this->patreonId);
-    $response = $this->callback($state, $browserToken);
+    $response = $this->requestCallback($state, $browserToken);
     $this->assertRedirect($response, 'connected');
     self::assertStringContainsString('Max-Age=0', $response->getHeaderLine('Set-Cookie'));
     $this->assertConnected('alice-token', true);
@@ -228,7 +228,7 @@ final class PatreonApiTest extends TestCase
     self::assertSame('https://www.patreon.com/api/oauth2/v2/identity', (string)$identityRequest->getUri());
     self::assertSame('Bearer test-access-token', $identityRequest->getHeaderLine('Authorization'));
 
-    $this->assertRedirect($this->callback($state, $browserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'invalid_state');
     self::assertCount(2, $this->history);
     $this->assertError(
       $this->request('POST', '/v1/patreon/connect', 'alice-token'), 409, 'patreon_already_connected',
@@ -242,22 +242,22 @@ final class PatreonApiTest extends TestCase
   public function testCancellationExpirationAndReplacementDoNotLinkAccounts(): void
   {
     [$state, $browserToken] = $this->start('alice-token');
-    $this->assertRedirect($this->callback($state, $browserToken, 'error=access_denied'), 'cancelled');
-    $this->assertRedirect($this->callback($state, $browserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, $browserToken, 'error=access_denied'), 'cancelled');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'invalid_state');
 
     [$state, $browserToken] = $this->start('alice-token');
     $expire = $this->pdo->prepare(
       'UPDATE patreon_oauth_states SET expires_at = UTC_TIMESTAMP(3) WHERE state_hash = ?',
     );
     $expire->execute([hash('sha256', $state)]);
-    $this->assertRedirect($this->callback($state, $browserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'invalid_state');
 
     [$oldState, $oldBrowserToken] = $this->start('alice-token');
     [$state, $browserToken] = $this->start('alice-token');
-    $this->assertRedirect($this->callback($oldState, $oldBrowserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($oldState, $oldBrowserToken), 'invalid_state');
 
     self::assertSame(204, $this->request('DELETE', '/v1/patreon', 'alice-token')->getStatusCode());
-    $this->assertRedirect($this->callback($state, $browserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'invalid_state');
     $this->assertConnected('alice-token', false);
     self::assertCount(0, $this->history);
   }
@@ -266,11 +266,11 @@ final class PatreonApiTest extends TestCase
   {
     [$state, $browserToken] = $this->start('alice-token');
     $this->queueIdentity($this->patreonId);
-    $this->assertRedirect($this->callback($state, $browserToken), 'connected');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'connected');
 
     [$state, $browserToken] = $this->start('bob-token');
     $this->queueIdentity($this->patreonId);
-    $this->assertRedirect($this->callback($state, $browserToken), 'already_connected');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'already_connected');
 
     $this->assertConnected('alice-token', true);
     $this->assertConnected('bob-token', false);
@@ -281,11 +281,11 @@ final class PatreonApiTest extends TestCase
     [$state, $browserToken] = $this->start('alice-token');
     $this->mock->append(new Response(400, [], '{"error_description":"provider-private-value"}'));
 
-    $response = $this->callback($state, $browserToken);
+    $response = $this->requestCallback($state, $browserToken);
     $this->assertRedirect($response, 'provider_error');
     self::assertStringNotContainsString('provider-private-value', (string)$response->getBody());
     $this->assertConnected('alice-token', false);
-    $this->assertRedirect($this->callback($state, $browserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'invalid_state');
     self::assertCount(1, $this->history);
   }
 
@@ -305,7 +305,7 @@ final class PatreonApiTest extends TestCase
       ], JSON_THROW_ON_ERROR)),
     );
 
-    $this->assertRedirect($this->callback($state, $browserToken), 'invalid_state');
+    $this->assertRedirect($this->requestCallback($state, $browserToken), 'invalid_state');
     $this->assertConnected('alice-token', false);
   }
 
@@ -338,7 +338,7 @@ final class PatreonApiTest extends TestCase
     return [$query['state'], $matches[1]];
   }
 
-  private function callback(
+  private function requestCallback(
     string $state,
     ?string $browserToken,
     string $query = 'code=example-code',
