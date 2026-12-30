@@ -21,9 +21,9 @@ import {
   LuCircle,
   LuCoins,
   LuLockOpen,
+  LuMapPin,
 } from "react-icons/lu";
-import { useNavigate } from "react-router";
-import { TravelAction } from "@/features/world/components/TravelAction";
+import { Link } from "react-router";
 import { worldPath } from "@/features/world/world-model";
 import { ItemIcon } from "@/shared/components/ItemIcon.tsx";
 import { SkillIcon } from "@/shared/components/SkillIcon.tsx";
@@ -255,8 +255,6 @@ export function QuestDetailsDialog({ quest, game, onClose }: Props) {
 }
 
 function QuestNpcTravel({ npcIds }: { readonly npcIds: readonly string[] }) {
-  const navigate = useNavigate();
-
   return (
     <>
       {npcIds.map((npcId) => {
@@ -276,11 +274,15 @@ function QuestNpcTravel({ npcIds }: { readonly npcIds: readonly string[] }) {
             <Typography variant="body2" sx={{ flex: 1 }}>
               {npc.name} · {node.name}
             </Typography>
-            <TravelAction
-              nodeId={node.id}
-              label={`Find ${npc.name}`}
-              onLocate={() => navigate(worldPath(node.regionId, node.id))}
-            />
+            <Button
+              component={Link}
+              to={worldPath(node.regionId, node.id)}
+              variant="outlined"
+              size="small"
+              startIcon={<LuMapPin size={16} aria-hidden />}
+            >
+              Find {npc.name}
+            </Button>
           </Stack>
         );
       })}
