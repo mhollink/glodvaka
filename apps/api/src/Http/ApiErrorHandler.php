@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Glodvaka\Api\Http;
 
 use Glodvaka\Api\Auth\InvalidTokenException;
+use Glodvaka\Api\Patreon\PatreonNotImplementedException;
 use Glodvaka\Api\Save\BackupNotFoundException;
 use Glodvaka\Api\Save\InvalidSaveException;
 use Glodvaka\Api\Save\SaveConflictException;
@@ -33,6 +34,7 @@ final readonly class ApiErrorHandler
   {
     [$status, $code] = match (true) {
       $exception instanceof InvalidTokenException => [401, 'invalid_token'],
+      $exception instanceof PatreonNotImplementedException => [501, 'not_implemented'],
 
       $exception instanceof BackupNotFoundException => [404, 'backup_not_found'],
       $exception instanceof SaveNotFoundException => [404, 'save_not_found'],
@@ -53,7 +55,7 @@ final readonly class ApiErrorHandler
       default => [500, 'internal_error'],
     };
 
-    if ($logErrors && $status >= 500) {
+    if ($logErrors && $status >= 500 && !($exception instanceof PatreonNotImplementedException)) {
       error_log(sprintf(
         '%s: %s',
         $exception::class,
@@ -80,6 +82,12 @@ final readonly class ApiErrorHandler
     }
 
     $response = $this->responseFactory->createResponse($status);
+
+    if ($exception instanceof PatreonNotImplementedException) {
+      $response = $response
+        ->withHeader('Cache-Control', 'no-store')
+        ->withHeader('Referrer-Policy', 'no-referrer');
+    }
 
     if ($status === 401) {
       $response = $response->withHeader('WWW-Authenticate', 'Bearer');
