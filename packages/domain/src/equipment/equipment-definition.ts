@@ -2,20 +2,23 @@ import type { AttackType } from "../combat/combat-stats";
 import type { SkillId } from "../skills/skill";
 import type { SkillRequirement } from "../skills/skill-requirement";
 
+export const TOOL_TYPES = ["hatchet", "pickaxe", "fishing-rod"] as const;
+
+export type ToolType = (typeof TOOL_TYPES)[number];
+
 export const EQUIPMENT_SLOTS = [
   "head",
   "chest",
   "legs",
   "boots",
   "gloves",
-  "neck",
-  "ring",
+  "ammo",
   "main-hand",
   "off-hand",
-  "tool",
+  "neck",
+  "ring",
+  ...TOOL_TYPES,
 ] as const;
-
-export type ToolType = "hatchet" | "pickaxe" | "fishing-rod";
 
 export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
 
@@ -46,9 +49,8 @@ export interface WearableEquipmentDefinition extends BaseEquipmentDefinition {
 
 export interface ToolEquipmentDefinition extends BaseEquipmentDefinition {
   readonly kind: "tool";
-  readonly slot: "tool";
+  readonly slot: ToolType;
   readonly skillId: SkillId;
-  readonly toolType: ToolType;
   readonly tier: number;
 }
 

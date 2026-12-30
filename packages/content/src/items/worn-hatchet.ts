@@ -12,9 +12,8 @@ export const wornHatchet = {
 
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "hatchet",
     skillId: "woodcutting",
-    toolType: "hatchet",
     tier: 0,
     requirements: [{ skillId: "woodcutting", level: 1 }],
   },

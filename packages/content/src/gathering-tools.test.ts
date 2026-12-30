@@ -36,7 +36,7 @@ describe("craftable gathering tools", () => {
           stackable: false,
           equipment: {
             kind: "tool",
-            slot: "tool",
+            slot: type,
             skillId,
             requirements: [{ skillId, level: gatheringLevel }],
           },

@@ -11,9 +11,8 @@ export const frostsilverHatchet = {
   icon: { name: "hatchet", color: "#A8D9EE" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "hatchet",
     skillId: "woodcutting",
-    toolType: "hatchet",
     tier: 6,
     requirements: [{ skillId: "woodcutting", level: 60 }],
   },

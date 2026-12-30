@@ -11,9 +11,8 @@ export const embersteelPickaxe = {
   icon: { name: "pickaxe", color: "#D85D39" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "pickaxe",
     skillId: "mining",
-    toolType: "pickaxe",
     tier: 7,
     requirements: [{ skillId: "mining", level: 75 }],
   },

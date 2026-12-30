@@ -11,9 +11,8 @@ export const embersteelHatchet = {
   icon: { name: "hatchet", color: "#D85D39" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "hatchet",
     skillId: "woodcutting",
-    toolType: "hatchet",
     tier: 7,
     requirements: [{ skillId: "woodcutting", level: 75 }],
   },

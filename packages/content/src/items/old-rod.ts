@@ -10,9 +10,8 @@ export const oldRod = {
   icon: { name: "fishingRod", color: "#9D8F60" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "fishing-rod",
     skillId: "fishing",
-    toolType: "fishing-rod",
     tier: 0,
     requirements: [{ skillId: "fishing", level: 1 }],
   },

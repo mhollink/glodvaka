@@ -12,9 +12,8 @@ export const brassPickaxe = {
 
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "pickaxe",
     skillId: "mining",
-    toolType: "pickaxe",
     tier: 1,
     requirements: [{ skillId: "mining", level: 1 }],
   },

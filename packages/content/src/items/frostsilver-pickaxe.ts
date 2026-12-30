@@ -11,9 +11,8 @@ export const frostsilverPickaxe = {
   icon: { name: "pickaxe", color: "#A8D9EE" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "pickaxe",
     skillId: "mining",
-    toolType: "pickaxe",
     tier: 6,
     requirements: [{ skillId: "mining", level: 60 }],
   },

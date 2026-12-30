@@ -267,7 +267,7 @@ describe("Beginner quests", () => {
       [wornPickaxe, mineCopper],
       [oldRod, catchBream],
     ] as const) {
-      expect(item.equipment.toolType).toBe(activity.requiredTool);
+      expect(item.equipment.slot).toBe(activity.requiredTool);
       expect(item.equipment.skillId).toBe(activity.skillId);
       expect(item.equipment.tier).toBe(0);
       expect(item.equipment.requirements).toEqual([

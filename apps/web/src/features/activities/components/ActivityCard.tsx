@@ -254,11 +254,9 @@ function hasToolEquipped(
 ): boolean {
   if (!requiredTool) return true;
 
-  const toolId = equipment?.tool;
+  const toolId = equipment[requiredTool];
   if (!toolId) return false;
 
   const tool = gameContent.items[toolId];
-  if (tool?.equipment?.kind !== "tool") return false;
-
-  return tool.equipment.toolType === requiredTool;
+  return tool?.equipment?.kind === "tool";
 }

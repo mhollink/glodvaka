@@ -11,9 +11,8 @@ export const steelPickaxe = {
   icon: { name: "pickaxe", color: "#8997A6" },
   equipment: {
     kind: "tool",
-    slot: "tool",
+    slot: "pickaxe",
     skillId: "mining",
-    toolType: "pickaxe",
     tier: 3,
     requirements: [{ skillId: "mining", level: 30 }],
   },
