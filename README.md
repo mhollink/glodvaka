@@ -27,6 +27,8 @@ GLÓÐVAKA is currently in early development.
 The core gameplay systems are in place, but the world, available content and progression mechanics will continue to
 expand. Game balance, mechanics and save formats may change during development.
 
+![The 8 initially planned expansions (AI generated image)](roadmap.png)
+
 ## Technology
 
 GLÓÐVAKA is built as a TypeScript monorepo, separating game mechanics, content and presentation.
