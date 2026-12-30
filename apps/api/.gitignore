@@ -4,3 +4,5 @@
 !.env.example
 /dist/
 /api-dist.tar.gz
+private-creator-access.json
+private-fetch-creator-ids.sh

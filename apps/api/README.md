@@ -142,8 +142,59 @@ should display appropriate feedback, remove the parameter, then fetch
 `GET /v1/patreon` to determine the actual current connection. A connect start
 can also return a 409 (already connected) or 503 (OAuth configuration missing).
 
-Access tokens and refresh tokens are not stored. Membership verification is
+Player access tokens and refresh tokens are not stored. Membership verification is
 not implemented by account linking. Keep API debug disabled in production, and
 configure web server/proxy logging to omit the query string of the public
 callback, which can contain one-time authorization codes and state values.
 The integration suite replaces the HTTP transport and does not contact Patreon.
+
+## Patreon campaign membership synchronization
+
+Account linking still uses only the player's identity and does not retain player
+OAuth tokens. Campaign synchronization instead uses the creator credentials,
+independently of GLÓÐVAKA accounts. It saves only Patreon user/member IDs,
+patron status, currently entitled tier IDs and server verification times.
+
+Configure the following additional **server-side** values:
+
+- `PATREON_CAMPAIGN_ID`: ID of the GLÓÐVAKA Patreon campaign.
+- `PATREON_REGULAR_TIER_ID` and `PATREON_EARLY_SUPPORTER_TIER_ID`: the distinct
+  numeric IDs of the two eligible tiers. Use IDs, not prices or names.
+- `PATREON_CREATOR_TOKEN_FILE`: absolute path to the creator credential file.
+  Place it in a dedicated directory outside **all** web document roots and
+  deployment directories. The directory must have permissions `0700` and the
+  JSON file `0600`, owned by the account running the synchronization process.
+
+```json
+{
+  "access_token": "REPLACE_WITH_CREATOR_ACCESS_TOKEN",
+  "refresh_token": "REPLACE_WITH_CREATOR_REFRESH_TOKEN"
+}
+```
+
+The creator token needs access to the campaign member list (`campaigns.members`).
+The creator client ID and secret are the existing `PATREON_CLIENT_ID` and
+`PATREON_CLIENT_SECRET`.
+
+A successful run prints the number of campaign members synchronized, not their
+identities or credentials. Verify the two tables `patreon_memberships` and
+`patreon_membership_sync` using your database administration tools. Rows are
+independent of game accounts. A missing member can only be concluded from a
+complete successful snapshot; a failed refresh preserves the previous snapshot
+and timestamp.
+
+After the manual test succeeds, configure a cron job every 15 minutes using the
+absolute path to the deployed script and your host's PHP CLI executable
+(compatible with the API's PHP version). Check cron errors. The same lock file
+must be shared by all synchronization processes on this deployment. If Patreon
+rejects the creator access token with HTTP 401, the job attempts one refresh,
+atomically writes the replacement token pair, and tries again. If refreshing or
+saving rotated credentials fails, investigate and, if necessary, replace the
+private credential file with a current pair from the Patreon developer portal
+while synchronization is stopped.
+
+A complete snapshot replaces only the configured campaign's rows in a single
+database transaction. Missing members are removed only after complete pagination.
+No account connection or game save is modified. This is the data foundation;
+game entitlement endpoints, webhook processing, on-demand refresh and frontend
+membership state are subsequent changes.

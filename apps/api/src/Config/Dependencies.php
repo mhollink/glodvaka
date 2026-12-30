@@ -24,6 +24,7 @@ class Dependencies
     return [
       ApplicationConfig::class => static fn() => ApplicationConfig::fromEnvironment(),
       PatreonConfig::class => static fn() => PatreonConfig::fromEnvironment(),
+      PatreonMembershipConfig::class => static fn() => PatreonMembershipConfig::fromEnvironment(),
       DatabaseConfig::class => static fn() => DatabaseConfig::fromEnvironment(),
 
       TokenVerifier::class => static fn(ApplicationConfig $config) => new FirebaseTokenVerifier(
