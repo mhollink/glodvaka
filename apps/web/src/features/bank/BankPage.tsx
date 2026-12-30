@@ -154,7 +154,11 @@ export function BankPage() {
           </Stack>
         </Paper>
 
-        <ItemDetails itemId={selectedItemId} source="bank" />
+        <ItemDetails
+          itemId={selectedItemId}
+          source="bank"
+          onClose={() => setSelectedItemId(null)}
+        />
       </Box>
     </Stack>
   );

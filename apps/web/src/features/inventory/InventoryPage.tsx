@@ -115,7 +115,11 @@ export function InventoryPage() {
           </Stack>
         </Paper>
 
-        <ItemDetails itemId={selectedItemId} source="backpack" />
+        <ItemDetails
+          itemId={selectedItemId}
+          source="backpack"
+          onClose={() => setSelectedItemId(null)}
+        />
       </Box>
     </Stack>
   );
