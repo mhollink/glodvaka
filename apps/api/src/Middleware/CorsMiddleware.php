@@ -50,7 +50,9 @@ final readonly class CorsMiddleware implements MiddlewareInterface
 
     if (!$allowed) return $response;
 
-    return $response->withHeader('Access-Control-Allow-Origin', $origin);
+    $response = $response->withHeader('Access-Control-Allow-Origin', $origin);
+
+    return $this->allowCredentials($request, $response, $request->getMethod());
   }
 
   private function handlePreflight(
@@ -73,7 +75,7 @@ final readonly class CorsMiddleware implements MiddlewareInterface
       );
     }
 
-    return (new Response(204))
+    $response = (new Response(204))
       ->withHeader('Access-Control-Allow-Origin', $origin)
       ->withHeader(
         'Access-Control-Allow-Methods',
@@ -88,5 +90,19 @@ final readonly class CorsMiddleware implements MiddlewareInterface
         'Vary',
         'Origin, Access-Control-Request-Method, Access-Control-Request-Headers',
       );
+
+    return $this->allowCredentials($request, $response, $method);
+  }
+
+  private function allowCredentials(
+    ServerRequestInterface $request,
+    ResponseInterface $response,
+    string $method,
+  ): ResponseInterface
+  {
+    // Only the authenticated authorization start needs to set a browser cookie.
+    return $method === 'POST' && $request->getUri()->getPath() === '/v1/patreon/connect'
+      ? $response->withHeader('Access-Control-Allow-Credentials', 'true')
+      : $response;
   }
 }

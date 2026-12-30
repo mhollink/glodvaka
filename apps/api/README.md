@@ -105,3 +105,46 @@ For full account deletion, remove the Firebase account and invalidate its sessio
 Firebase ID tokens without a separate revocation lookup, so an already-issued valid token can remain usable until it
 expires. Wait until it can no longer be accepted before removing the associated GLÓÐVAKA user record, whose foreign
 keys cascade to identities, saves and backups. Verify the removal. Do not request passwords or ID tokens by email.
+
+
+## Patreon account linking
+
+Register an OAuth v2 client with the exact callback URI
+`https://api.glodvaka.com/v1/patreon/callback` for production. Configure the
+server-side environment (never Vite or GitHub repository contents):
+
+- `PATREON_CLIENT_ID` and `PATREON_CLIENT_SECRET`
+- `PATREON_REDIRECT_URI`: the registered API callback
+- `PATREON_RETURN_URI`: a fixed HTTPS frontend URL without query/fragment, e.g.
+  `https://play.glodvaka.com/`
+
+Apply the Patreon OAuth state migration before using the endpoints. Missing
+OAuth credentials do not disable existing Firebase authentication, saves,
+connection lookup or disconnect.
+
+The frontend must initiate `POST /v1/patreon/connect` with its existing Firebase
+Bearer token **and** `credentials: 'include'`. The response contains only an
+authorization URL. The browser receives a separate Secure, HttpOnly,
+SameSite=Lax, host-only cookie (valid for ten minutes). Navigate the same browser
+to the returned URL. The Patreon callback requires that cookie and its matching
+unexpired, single-use state; it never requires or accepts a Firebase identity
+from query parameters.
+
+Use HTTPS on the frontend and API within the same site during browser testing.
+A plain HTTP or cross-site localhost frontend may not be able to set this cookie;
+use separate HTTPS development hosts and OAuth client configuration. Test installed
+PWA behavior too, since an external browser with a separate cookie store will
+not possess the initiating browser's cookie.
+
+The API callback redirects to the configured frontend URL with a single
+`patreon` result parameter: `connected`, `cancelled`, `invalid_state`,
+`invalid_callback`, `already_connected`, or `provider_error`. The client
+should display appropriate feedback, remove the parameter, then fetch
+`GET /v1/patreon` to determine the actual current connection. A connect start
+can also return a 409 (already connected) or 503 (OAuth configuration missing).
+
+Access tokens and refresh tokens are not stored. Membership verification is
+not implemented by account linking. Keep API debug disabled in production, and
+configure web server/proxy logging to omit the query string of the public
+callback, which can contain one-time authorization codes and state values.
+The integration suite replaces the HTTP transport and does not contact Patreon.
