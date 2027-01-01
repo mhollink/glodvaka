@@ -33,7 +33,8 @@ final readonly class ApiErrorHandler
   ): ResponseInterface
   {
     $path = $request->getUri()->getPath();
-    $patreonRequest = $path === '/v1/patreon' || str_starts_with($path, '/v1/patreon/');
+    $sensitiveAccountRequest = $path === '/v1/whoami' ||
+      $path === '/v1/patreon' || str_starts_with($path, '/v1/patreon/');
 
     [$status, $code] = match (true) {
       $exception instanceof InvalidTokenException => [401, 'invalid_token'],
@@ -62,7 +63,7 @@ final readonly class ApiErrorHandler
       error_log(sprintf(
         '%s: %s',
         $exception::class,
-        $logErrorDetails && !$patreonRequest
+        $logErrorDetails && !$sensitiveAccountRequest
           ? $exception->getMessage()
           : 'Unexpected API error',
       ));
@@ -75,7 +76,7 @@ final readonly class ApiErrorHandler
       $body['currentRevision'] = $exception->currentRevision;
     }
 
-    if ($displayErrorDetails && !$patreonRequest) {
+    if ($displayErrorDetails && !$sensitiveAccountRequest) {
       $body['message'] = $exception->getMessage();
 
       $previous = $exception->getPrevious();
@@ -86,7 +87,7 @@ final readonly class ApiErrorHandler
 
     $response = $this->responseFactory->createResponse($status);
 
-    if ($patreonRequest) {
+    if ($sensitiveAccountRequest) {
       $response = $response
         ->withHeader('Cache-Control', 'no-store')
         ->withHeader('Referrer-Policy', 'no-referrer');

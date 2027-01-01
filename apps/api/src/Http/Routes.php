@@ -9,6 +9,7 @@ use Glodvaka\Api\Http\Controller\GameSaveBackupController;
 use Glodvaka\Api\Http\Controller\GameSaveController;
 use Glodvaka\Api\Http\Controller\HealthController;
 use Glodvaka\Api\Http\Controller\PatreonController;
+use Glodvaka\Api\Http\Controller\WhoAmIController;
 use Glodvaka\Api\Middleware\AuthorizationMiddleware;
 use Psr\Container\ContainerInterface;
 use Slim\App;
@@ -33,6 +34,8 @@ final class Routes
         $routes->group(
           '',
           static function (RouteCollectorProxy $protected): void {
+            $protected->get('/whoami', WhoAmIController::class);
+
             $protected->get("/save", [GameSaveController::class, 'retrieveSave']);
             $protected->put("/save", [GameSaveController::class, 'updateSave']);
             $protected->post("/save/resolve", [GameSaveController::class, 'overwriteSave']);

@@ -171,10 +171,10 @@ export function AccountSettings() {
               )}
 
               <Divider />
-              <CloudSaveSettings key={"save-" + auth.user.uid} />
+              <CloudSaveSettings key={`save-${auth.user.uid}`} />
               <Divider />
               <PatreonSettings
-                key={"patreon-" + auth.user.uid}
+                key={`patreon-${auth.user.uid}`}
                 user={auth.user}
                 callbackResult={patreonCallback.result}
                 onDismissCallback={patreonCallback.dismiss}

@@ -27,15 +27,21 @@ final readonly class PatreonMembershipConfig
     );
   }
 
-  public function assertConfigured(): void
+  // Account lookup does not need access to creator credentials.
+  public function hasEligibilityConfiguration(): bool
   {
     foreach ([$this->campaignId, $this->regularTierId, $this->earlySupporterTierId] as $id) {
       if (!preg_match('/\A[0-9]{1,255}\z/', $id)) {
-        throw new PatreonException('patreon_membership_not_configured', 503);
+        return false;
       }
     }
 
-    if ($this->regularTierId === $this->earlySupporterTierId ||
+    return $this->regularTierId !== $this->earlySupporterTierId;
+  }
+
+  public function assertConfigured(): void
+  {
+    if (!$this->hasEligibilityConfiguration() ||
       !str_starts_with($this->creatorTokenFile, '/') ||
       str_contains($this->creatorTokenFile, "\0")) {
       throw new PatreonException('patreon_membership_not_configured', 503);
