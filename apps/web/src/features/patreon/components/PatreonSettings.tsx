@@ -9,23 +9,23 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { User } from "firebase/auth";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { SiPatreon } from "react-icons/si";
+import type { AccountSettingsState } from "@/features/account/use-account-settings";
 import { auth } from "@/features/auth/firebase";
 import { useFlushLocalSave } from "@/game";
-import { createFirebasePatreonApi } from "../firebase-patreon-api";
 import { getPatreonCallbackFeedback } from "../patreon-callback";
 import { navigateToPatreon } from "../patreon-navigation";
 import type {
   PatreonCallbackResult,
   PatreonConnectionStatus,
 } from "../patreon-types";
-import { usePatreonConnection } from "../use-patreon-connection";
 
 interface Props {
   readonly user: User;
   readonly callbackResult: PatreonCallbackResult | null;
   readonly onDismissCallback: () => void;
+  readonly connection: AccountSettingsState;
 }
 
 const statusLabels: Record<PatreonConnectionStatus, string> = {
@@ -40,10 +40,9 @@ export function PatreonSettings({
   user,
   callbackResult,
   onDismissCallback,
+  connection,
 }: Props) {
-  const api = useMemo(() => createFirebasePatreonApi(user), [user]);
   const flushLocalSave = useFlushLocalSave();
-  const connection = usePatreonConnection(api);
   const [confirmDisconnect, setConfirmDisconnect] = useState(false);
 
   const { status, busy, error } = connection;
@@ -98,7 +97,9 @@ export function PatreonSettings({
               ? "Connect to the internet to manage your Patreon connection."
               : status === "connected"
                 ? "Your Patreon account is connected to GLÓÐVAKA."
-                : "Link your Patreon account to GLÓÐVAKA."}
+                : status === "disconnected"
+                  ? "Link your Patreon account to GLÓÐVAKA."
+                  : "Your Patreon connection has not yet been verified."}
           </Typography>
         </Stack>
 

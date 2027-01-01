@@ -10,8 +10,8 @@ import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { MdPersonOutline } from "react-icons/md";
 import { Link } from "react-router";
+import { AccountMembershipSettings } from "@/features/account/components/AccountMembershipSettings";
 import { CloudSaveSettings } from "@/features/cloud-save/components/CloudSaveSettings";
-import { PatreonSettings } from "@/features/patreon/components/PatreonSettings";
 import { getPatreonCallbackFeedback } from "@/features/patreon/patreon-callback";
 import { usePatreonCallback } from "@/features/patreon/use-patreon-callback";
 import { getAuthErrorMessage } from "../auth-error";
@@ -173,8 +173,8 @@ export function AccountSettings() {
               <Divider />
               <CloudSaveSettings key={`save-${auth.user.uid}`} />
               <Divider />
-              <PatreonSettings
-                key={`patreon-${auth.user.uid}`}
+              <AccountMembershipSettings
+                key={`membership-${auth.user.uid}`}
                 user={auth.user}
                 callbackResult={patreonCallback.result}
                 onDismissCallback={patreonCallback.dismiss}

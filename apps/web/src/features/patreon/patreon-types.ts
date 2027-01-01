@@ -1,7 +1,3 @@
-export interface PatreonConnection {
-  readonly connected: boolean;
-}
-
 export interface PatreonAuthorization {
   readonly authorizationUrl: string;
 }
