@@ -12,7 +12,7 @@ mkdir -p "$DIST_DIR"
 cp composer.json composer.lock phinx.php "$DIST_DIR/"
 cp .env.example .htaccess "$DIST_DIR/"
 
-cp -R src public migrations "$DIST_DIR/"
+cp -R src public migrations bin "$DIST_DIR/"
 
 composer install \
   --working-dir="$DIST_DIR" \

@@ -30,12 +30,12 @@ describe("Firebase Patreon API account isolation", () => {
     const getIdToken = vi.fn(async () => "first-token");
     const request = vi
       .fn<typeof fetch>()
-      .mockResolvedValue(Response.json({ connected: true }));
+      .mockResolvedValue(new Response(null, { status: 204 }));
     vi.stubGlobal("fetch", request);
 
     const api = createFirebasePatreonApi(createUser(getIdToken));
 
-    await expect(api.retrieve()).resolves.toEqual({ connected: true });
+    await expect(api.disconnect()).resolves.toBeUndefined();
     expect(getIdToken).toHaveBeenCalledOnce();
     expect(request).toHaveBeenCalledWith(
       "https://api.glodvaka.com/v1/patreon",
@@ -70,13 +70,13 @@ describe("Firebase Patreon API account isolation", () => {
       "fetch",
       vi.fn(async () => {
         authState.currentUser = null;
-        return Response.json({ connected: true });
+        return new Response(null, { status: 204 });
       }),
     );
 
     const api = createFirebasePatreonApi(createUser(async () => "first-token"));
 
-    await expect(api.retrieve()).rejects.toThrow(
+    await expect(api.disconnect()).rejects.toThrow(
       "Authenticated account has changed",
     );
   });

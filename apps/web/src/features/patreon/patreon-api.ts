@@ -1,5 +1,5 @@
 import { PatreonApiError } from "./patreon-api-error";
-import type { PatreonAuthorization, PatreonConnection } from "./patreon-types";
+import type { PatreonAuthorization } from "./patreon-types";
 
 interface Dependencies {
   readonly baseUrl: string;
@@ -11,7 +11,7 @@ export function createPatreonApi(dependencies: Dependencies) {
   const baseUrl = dependencies.baseUrl.replace(/\/+$/, "");
 
   async function request(
-    method: "GET" | "POST" | "DELETE",
+    method: "POST" | "DELETE",
     path: "/patreon" | "/patreon/connect",
     signal?: AbortSignal,
   ): Promise<Response> {
@@ -44,17 +44,6 @@ export function createPatreonApi(dependencies: Dependencies) {
     return response;
   }
 
-  async function retrieve(signal?: AbortSignal): Promise<PatreonConnection> {
-    const response = await request("GET", "/patreon", signal);
-    const body: unknown = await response.json();
-
-    if (!isRecord(body) || typeof body.connected !== "boolean") {
-      throw new Error("Invalid Patreon connection response.");
-    }
-
-    return { connected: body.connected };
-  }
-
   async function connect(signal?: AbortSignal): Promise<PatreonAuthorization> {
     const response = await request("POST", "/patreon/connect", signal);
     const body: unknown = await response.json();
@@ -76,7 +65,7 @@ export function createPatreonApi(dependencies: Dependencies) {
     }
   }
 
-  return { retrieve, connect, disconnect };
+  return { connect, disconnect };
 }
 
 export type PatreonApi = ReturnType<typeof createPatreonApi>;
